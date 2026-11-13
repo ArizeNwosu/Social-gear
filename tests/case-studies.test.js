@@ -2,6 +2,7 @@ const {test}=require('node:test');
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const path=require('node:path');
+const work=require('../case-studies.js');
 
 const root=path.resolve(__dirname,'..');
 const html=fs.readFileSync(path.join(root,'case-studies.html'),'utf8');
@@ -100,4 +101,36 @@ test('case study visuals define the six shared motion primitives',()=>{
     assert.match(css,new RegExp(`\\[data-vignette=["']${slug}["']\\]`),slug);
   }
   assert.match(css,/@media\s*\(prefers-reduced-motion:\s*reduce\)/);
+});
+
+test('tokenize matches exact data tokens rather than substrings',()=>{
+  assert.deepEqual(work.tokenize(' growth-sales   operations '),['growth-sales','operations']);
+  assert.equal(work.tokenize('growth-sales').includes('sales'),false);
+});
+
+test('matchesProject uses OR membership within a card and AND across filter groups',()=>{
+  const project={categories:['creator-social','growth-sales'],systems:['data-research']};
+  assert.equal(work.matchesProject(project,{need:'creator-social',system:'data-research'}),true);
+  assert.equal(work.matchesProject(project,{need:'operations',system:'data-research'}),false);
+  assert.equal(work.matchesProject(project,{need:'growth-sales',system:'ai-agents'}),false);
+  assert.equal(work.matchesProject(project,{need:'all',system:'data-research'}),true);
+});
+
+test('readFilterState preserves a valid group and normalizes an invalid group to all',()=>{
+  assert.deepEqual(work.readFilterState('?need=operations&system=not-real'),{need:'operations',system:'all'});
+  assert.deepEqual(work.readFilterState('?need=not-real&system=ai-agents'),{need:'all',system:'ai-agents'});
+});
+
+test('writeFilterSearch omits all-valued groups and uses stable need then system ordering',()=>{
+  assert.equal(work.writeFilterSearch({need:'operations',system:'ai-agents'}),'?need=operations&system=ai-agents');
+  assert.equal(work.writeFilterSearch({need:'all',system:'data-research'}),'?system=data-research');
+  assert.equal(work.writeFilterSearch({need:'all',system:'all'}),'');
+});
+
+test('an impossible valid combination returns zero matches for the empty state',()=>{
+  const projects=cardsFrom(html).map(card=>({
+    categories:attribute(card.opening,'data-category').split(/\s+/),
+    systems:attribute(card.opening,'data-system').split(/\s+/)
+  }));
+  assert.equal(projects.filter(project=>work.matchesProject(project,{need:'privacy-trust',system:'interactive-commerce'})).length,0);
 });
