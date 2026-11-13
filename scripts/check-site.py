@@ -22,7 +22,8 @@ class Page(HTMLParser):
   if tag=='script' and self.schema:self.schemas.append(json.loads(self.schema_text));self.schema=False
 pages={}
 for p in ROOT.rglob('*.html'):
- if any(x.startswith('.') for x in p.relative_to(ROOT).parts):continue
+ parts=p.relative_to(ROOT).parts
+ if any(x.startswith('.') for x in parts) or 'node_modules' in parts:continue
  parser=Page();parser.feed(p.read_text());pages[p.resolve()]=parser
 errors=[]
 for path,page in pages.items():

@@ -1,0 +1,90 @@
+const {test}=require('node:test');
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const path=require('node:path');
+
+const root=path.resolve(__dirname,'..');
+const html=fs.readFileSync(path.join(root,'case-studies.html'),'utf8');
+const expectedSlugs=[
+  'autofbo','redteam-ai','stop-at-two','promosignal','tripsheet-ai',
+  'sms2post','formwhisperer','sitestander','snark-engine','mindprint',
+  'instagram-tracker','manufacturing-radar','zoning-radar','inbox-pulse',
+  'privatas','pii-stripper','redactchat','postlock','postwallet',
+  'splitflask-configurator'
+];
+const needs=new Set(['growth-sales','operations','creator-social','privacy-trust','decision-intelligence','ecommerce']);
+const systems=new Set(['ai-agents','workflow-automation','voice-messaging','data-research','interactive-commerce','websites-conversion']);
+
+function attribute(markup,name){
+  return markup.match(new RegExp(`\\b${name}="([^"]*)"`))?.[1]||'';
+}
+
+function count(markup,pattern){
+  return [...markup.matchAll(pattern)].length;
+}
+
+function cardsFrom(markup){
+  return [...markup.matchAll(/<article\b(?=[^>]*\bclass="[^"]*\bwork-card\b)[^>]*>[\s\S]*?<\/article>/g)].map(match=>({
+    markup:match[0],
+    opening:match[0].slice(0,match[0].indexOf('>')+1)
+  }));
+}
+
+test('case studies renders the exact audited project collection',()=>{
+  const slugs=cardsFrom(html).map(card=>attribute(card.opening,'data-project'));
+  assert.equal(slugs.length,20);
+  assert.equal(new Set(slugs).size,20);
+  assert.deepEqual(slugs,expectedSlugs);
+});
+
+test('featured work is one filterable collection rather than duplicated cards',()=>{
+  const slugs=cardsFrom(html).map(card=>attribute(card.opening,'data-project'));
+  assert.deepEqual(slugs.slice(0,4),['autofbo','redteam-ai','stop-at-two','promosignal']);
+  for(const slug of slugs.slice(0,4))assert.equal(slugs.filter(value=>value===slug).length,1,slug);
+});
+
+test('every project has evidence-safe narrative anatomy',()=>{
+  const cards=cardsFrom(html);
+  const allowedOutcomes=new Set(['reported','capability','designed','verified']);
+  for(const card of cards){
+    const slug=attribute(card.opening,'data-project');
+    assert.equal(count(card.markup,/<h2\b/g),1,`${slug}: heading`);
+    for(const className of ['work-target','work-problem','work-intervention','work-outcome']){
+      assert.equal(count(card.markup,new RegExp(`class="[^"]*\\b${className}\\b[^"]*"`,'g')),1,`${slug}: ${className}`);
+    }
+    assert.ok(allowedOutcomes.has(attribute(card.opening,'data-outcome-kind')),`${slug}: outcome kind`);
+  }
+  const stopAtTwo=cards.find(card=>attribute(card.opening,'data-project')==='stop-at-two');
+  assert.equal(attribute(stopAtTwo?.opening||'','data-outcome-kind'),'reported');
+  assert.doesNotMatch(stopAtTwo?.markup||'',/\d+(?:\.\d+)?%/);
+});
+
+test('existing case studies retain their detail links',()=>{
+  for(const href of [
+    'case-studies/manufacturing-radar.html',
+    'case-studies/zoning-radar.html',
+    'case-studies/inbox-pulse.html'
+  ])assert.match(html,new RegExp(`href="${href.replaceAll('.','\\.')}"`),href);
+});
+
+test('work atlas metadata describes the complete portfolio',()=>{
+  assert.match(html,/<title>Selected work · Social Gear AI<\/title>/);
+  assert.match(html,/<meta name="description" content="[^"]*20[^"]*">/);
+  assert.match(html,/<meta property="og:description" content="[^"]*20[^"]*">/);
+  assert.match(html,/<meta name="twitter:description" content="[^"]*20[^"]*">/);
+  assert.match(html,/"@type":\s*"CollectionPage"/);
+  assert.match(html,/"numberOfItems":\s*20/);
+  assert.equal(count(html,/<h1\b/g),1);
+});
+
+test('all filter tokens come from the approved vocabularies',()=>{
+  for(const card of cardsFrom(html)){
+    const slug=attribute(card.opening,'data-project');
+    const categoryTokens=attribute(card.opening,'data-category').split(/\s+/).filter(Boolean);
+    const systemTokens=attribute(card.opening,'data-system').split(/\s+/).filter(Boolean);
+    assert.ok(categoryTokens.length>0,`${slug}: category tokens`);
+    assert.ok(systemTokens.length>0,`${slug}: system tokens`);
+    for(const token of categoryTokens)assert.ok(needs.has(token),`${slug}: invalid category ${token}`);
+    for(const token of systemTokens)assert.ok(systems.has(token),`${slug}: invalid system ${token}`);
+  }
+});
