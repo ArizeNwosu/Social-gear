@@ -42,3 +42,13 @@ test('mobile layer keeps zoom, touch, hover, and safe-area behavior native',()=>
   assert.match(css,/env\(safe-area-inset-bottom/);
   assert.match(css,/100dvh/);
 });
+
+test('work atlas keeps filters cards and motion native on small screens',()=>{
+  const css=fs.readFileSync(path.join(root,'case-studies.css'),'utf8');
+  assert.match(css,/@media\s*\(max-width:\s*768px\)[\s\S]*?\.work-collection\s*\{[^}]*grid-template-columns:\s*minmax\(0,\s*1fr\)/);
+  assert.match(css,/\.work-filters[\s\S]*?button[^}]*min-height:\s*44px/);
+  assert.match(css,/body:has\(\.work-browser\)[^}]*overflow-x:\s*clip/);
+  assert.match(css,/@media\s*\(max-width:\s*768px\)[\s\S]*?\.filter-row\s*\{[^}]*overflow-x:\s*auto/);
+  assert.match(css,/@media\s*\(hover:\s*none\),\s*\(pointer:\s*coarse\)[\s\S]*?transition:\s*none/);
+  assert.match(css,/@media\s*\(prefers-reduced-motion:\s*reduce\)[\s\S]*?animation:\s*none\s*!important[\s\S]*?opacity:\s*1/);
+});

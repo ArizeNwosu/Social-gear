@@ -88,3 +88,16 @@ test('all filter tokens come from the approved vocabularies',()=>{
     for(const token of systemTokens)assert.ok(systems.has(token),`${slug}: invalid system ${token}`);
   }
 });
+
+test('case study visuals define the six shared motion primitives',()=>{
+  const css=fs.readFileSync(path.join(root,'case-studies.css'),'utf8');
+  for(const primitive of ['v-queue','v-signal','v-classify','v-redact','v-configure','v-graph']){
+    assert.match(css,new RegExp(`\\.${primitive}\\b`),primitive);
+  }
+  assert.match(css,/\.is-motion-active\b/);
+  assert.match(css,/\.is-motion-complete\b/);
+  for(const slug of expectedSlugs){
+    assert.match(css,new RegExp(`\\[data-vignette=["']${slug}["']\\]`),slug);
+  }
+  assert.match(css,/@media\s*\(prefers-reduced-motion:\s*reduce\)/);
+});
