@@ -68,8 +68,8 @@
           "note": "We design the final page around these items.",
           "needs": [
             {
-              "text": "Your logo",
-              "detail": "The original file if you have it (AI, EPS, SVG or a large PNG).",
+              "text": "A logo for More Money More Music",
+              "detail": "The original file if you have one (AI, EPS, SVG or a large PNG). The logo on your recital banner is for your studio. If this brand has no logo yet, tell us.",
               "first": true
             },
             {
@@ -77,6 +77,11 @@
               "detail": "Large original files. The photo on your current site is too small to use at full size.",
               "first": true,
               "done": true
+            },
+            {
+              "text": "One photo in the same look as your video",
+              "detail": "The tan hat, in daylight. A phone photo is fine. It makes the page and the video feel like one brand.",
+              "first": true
             },
             {
               "text": "Your colors and fonts, if you have them",
