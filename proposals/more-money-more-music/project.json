@@ -122,21 +122,28 @@
           ]
         },
         {
-          "title": "Your accounts",
+          "title": "In-person meeting: Vercel and Klaviyo setup",
           "status": "waiting",
-          "note": "You create and own each account, so everything stays yours. Riz will walk you through the Vercel setup at your in-person meeting.",
+          "note": "You create and own each account, so everything stays yours. Riz sets up both accounts with you at one in-person meeting. The Social Starter session happens at the same meeting, unless you want a separate call.",
           "needs": [
             {
-              "text": "A Vercel account on the Pro plan",
-              "detail": "This is the website hosting. We set it up together at the in-person meeting. Bring your laptop and a payment card."
+              "text": "Send two or three times that work for the meeting"
             },
             {
-              "text": "Create a Klaviyo account",
-              "detail": "This is the email list. The free plan is enough to start. Then invite riz@social-gear.com."
+              "text": "A Vercel account on the Pro plan",
+              "detail": "This is the website hosting. We create it together at the meeting."
+            },
+            {
+              "text": "A Klaviyo account",
+              "detail": "This is the email list. The free plan is enough to start. We create it together at the meeting."
+            },
+            {
+              "text": "Bring your laptop and a payment card",
+              "detail": "Vercel Pro bills $20 per month to your card. Klaviyo is free to start."
             },
             {
               "text": "Tell us where you bought moremoneymoremusic.com",
-              "detail": "We need this to connect the domain to the page. Your login stays with you."
+              "detail": "Bring that login to the meeting, so we can connect the domain. Your login stays with you."
             }
           ]
         },
@@ -197,14 +204,9 @@
           "note": "Fifteen ideas that you can record, written for singing teachers."
         },
         {
-          "title": "45-minute call",
+          "title": "45-minute session",
           "status": "upcoming",
-          "note": "We go through the profile, the ideas and how to post.",
-          "needs": [
-            {
-              "text": "Send two or three times that work for you"
-            }
-          ]
+          "note": "We go through the profile, the ideas and how to post. We do this at the in-person meeting, unless you want a separate call."
         },
         {
           "title": "Posting checklist",
