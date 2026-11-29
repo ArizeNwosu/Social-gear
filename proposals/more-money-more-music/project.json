@@ -88,7 +88,7 @@
             },
             {
               "text": "The final video",
-              "detail": "The first video ends with \"Follow me\". On this page the video must end with \"Enter your email below\". We will send you one line to record.",
+              "detail": "The first video ends with \"Follow me\". For this page, record the same video with this ending: \"Enter your name and email below, and I'll tell you first when the course opens.\"",
               "first": true
             }
           ]
@@ -124,11 +124,11 @@
         {
           "title": "Your accounts",
           "status": "waiting",
-          "note": "You create and own each account, so everything stays yours. We send you step-by-step instructions for each one.",
+          "note": "You create and own each account, so everything stays yours. Riz will walk you through the Vercel setup at your in-person meeting.",
           "needs": [
             {
-              "text": "Create a Vercel account on the Pro plan",
-              "detail": "This is the website hosting. Then invite riz@social-gear.com."
+              "text": "A Vercel account on the Pro plan",
+              "detail": "This is the website hosting. We set it up together at the in-person meeting. Bring your laptop and a payment card."
             },
             {
               "text": "Create a Klaviyo account",
@@ -136,7 +136,7 @@
             },
             {
               "text": "Tell us where you bought moremoneymoremusic.com",
-              "detail": "We will send you the exact settings to connect the domain. Your login stays with you."
+              "detail": "We need this to connect the domain to the page. Your login stays with you."
             }
           ]
         },
