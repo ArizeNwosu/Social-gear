@@ -87,8 +87,12 @@ section{padding:64px 0}
 .problem{background:var(--felt)}
 .problem p+p{margin-top:16px}
 .problem .big{font-family:var(--display);font-weight:600;font-size:clamp(22px,3vw,30px);line-height:1.25}
-.photo{border-radius:20px;max-width:min(100%,498px);height:auto;justify-self:center}  /* 498px is the true width of the file: never scale it up */
+.photo{border-radius:20px;max-width:min(100%,420px);height:auto;justify-self:center}
 .site{font-weight:700;color:var(--hot);text-underline-offset:4px}
+.player.small{max-width:300px}
+.recital{margin:24px 0 0}
+.recital img{border-radius:16px;width:100%;height:auto}
+.recital figcaption{font-size:14px;color:var(--ink-soft);margin-top:8px}
 .credits{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px;padding:0;list-style:none}
 .credits li{font-size:14px;font-weight:500;border:1px solid var(--line);border-radius:999px;padding:6px 12px;background:#fff}
 .modules{display:grid;gap:14px;margin-top:28px}
@@ -187,7 +191,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 
 <section aria-labelledby="h-angela">
   <div class="wrap two">
-    <img class="photo" src="media/angela.jpg" alt="Angela Michael in a black lace top, standing on a city street at night" width="498" height="381" loading="lazy">
+    <img class="photo" src="media/angela-piano.jpg" alt="Angela Michael playing a grand piano on a stage with a red curtain" width="1132" height="1390" loading="lazy">
     <div>
       <p class="eyebrow muted">Meet Angela</p>
       <h2 id="h-angela">“I’m a mediocre pianist, and a pretty darn good beginning piano teacher.”</h2>
@@ -197,6 +201,25 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
         <li>Rod Stewart</li><li>Smashing Pumpkins</li><li>Imagine Dragons</li><li>Stevie Wonder</li><li>American Idol</li><li>The X Factor</li><li>Dancing with the Stars</li>
       </ul>
       <p style="margin-top:22px"><a class="site" href="https://angelamichael.com" target="_blank" rel="noopener">angelamichael.com <span aria-hidden="true">→</span></a></p>
+    </div>
+  </div>
+</section>
+
+<section class="studio" style="padding-top:0" aria-labelledby="h-studio">
+  <div class="wrap two">
+    <div class="player small">
+      <video controls playsinline preload="none" poster="media/studio-poster.jpg" aria-label="Short video of Angela Michael teaching beginner piano to children and an adult">
+        <source src="media/studio-720.mp4" type="video/mp4">
+      </video>
+    </div>
+    <div>
+      <p class="eyebrow muted">Inside Angela’s studio</p>
+      <h2 id="h-studio">This is what beginner piano lessons look like.</h2>
+      <p style="margin-top:20px">Angela teaches beginner piano to children and adults in her own studio: how to identify the notes, how to understand rhythm, and how to enjoy it. The course shows you how she does it.</p>
+      <figure class="recital">
+        <img src="media/recital.jpg" alt="Angela Michael’s students on stage at a studio recital" width="1600" height="843" loading="lazy">
+        <figcaption>Angela’s students at their studio recital.</figcaption>
+      </figure>
     </div>
   </div>
 </section>

@@ -30,6 +30,20 @@
     if (/^https:\/\//.test(l.href || '')) { a.target = '_blank'; a.rel = 'noopener'; }
     return a;
   }
+  // Before -> after pictures for an approval item. Only image paths on this site are used.
+  function compare(n) {
+    if (!n.compare || n.done) return null;
+    var box = el('div', 'compare');
+    [['before', 'What you sent'], ['after', 'Our version']].forEach(function (k, i) {
+      var c = n.compare[k[0]]; if (!c || !/^\/[\w\/.-]+\.(jpg|jpeg|png|webp)$/.test(c.src || '')) return;
+      if (i && box.firstChild) box.appendChild(el('span', 'arrow', '\u2192'));
+      var fig = el('figure'), im = el('img');
+      im.src = c.src; im.alt = c.alt || k[1]; im.loading = 'lazy';
+      fig.appendChild(im); fig.appendChild(el('figcaption', null, c.label || k[1]));
+      box.appendChild(fig);
+    });
+    return box.firstChild ? box : null;
+  }
   function status(s) { return LABEL[s.status] ? s.status : 'upcoming'; }
 
   function render(p) {
@@ -72,6 +86,7 @@
         var li = el('li'); li.appendChild(el('span', 'box'));
         var d = el('div'); d.appendChild(el('span', 'from', o.step.title)); d.appendChild(el('b', null, o.need.text));
         if (o.need.detail) d.appendChild(el('small', null, o.need.detail));
+        var cmp = compare(o.need); if (cmp) d.appendChild(cmp);
         li.appendChild(d); ul.appendChild(li);
       });
       now.appendChild(ul);
@@ -108,6 +123,7 @@
             ni.appendChild(tk);
             var nt = el('span', null, n.text + (n.done ? ' (received)' : ''));
             if (n.detail && !n.done) nt.appendChild(el('small', null, n.detail));
+            var cp = compare(n); if (cp) nt.appendChild(cp);
             ni.appendChild(nt);
             nl.appendChild(ni);
           });
