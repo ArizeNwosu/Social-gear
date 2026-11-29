@@ -63,6 +63,31 @@
           ]
         },
         {
+          "title": "Your approval: brightened piano photo",
+          "status": "waiting",
+          "when": "Added November 29",
+          "note": "The piano photo you sent was dark. We made a brighter version and used it in the page draft, in the Meet Angela section.",
+          "needs": [
+            {
+              "text": "Approve the brightened piano photo",
+              "first": true,
+              "detail": "The edit changed the light, and it redrew some detail in your face and hands. Tell us \"approved\", or tell us what looks wrong. If you have the original video or photo file, send it and we will work from that.",
+              "compare": {
+                "before": {
+                  "src": "/proposals/more-money-more-music/approvals/piano-original.jpg",
+                  "label": "What you sent",
+                  "alt": "The dark original piano photo"
+                },
+                "after": {
+                  "src": "/proposals/more-money-more-music/approvals/piano-brightened.jpg",
+                  "label": "Brightened version",
+                  "alt": "The brightened piano photo"
+                }
+              }
+            }
+          ]
+        },
+        {
           "title": "Your brand materials",
           "status": "waiting",
           "note": "We design the final page around these items.",

@@ -24,6 +24,7 @@ Edit `project.json` only, then change `updated`.
 - A client item is received: set `"done": true` on that item in `needs`.
 - `"first": true` on an item puts it in the short list at the top of the page.
 - Open items of `upcoming` steps do not show in the top list.
+- An approval item can show two pictures: add `"compare": {"before": {"src": "/proposals/<client>/approvals/a.jpg", "label": "..."}, "after": {...}}` to the item.
 - `href` values must start with `https://`, `mailto:` or `/`.
 
 ## Rules
