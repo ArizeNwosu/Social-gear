@@ -3,7 +3,7 @@
   "project": "More Money More Music",
   "summary": "Your landing page, video and email list. This page shows where the project is, what comes next, and what we need from you.",
   "updated": "November 29, 2026",
-  "needsIntro": "Start with these five. The 10-day launch clock starts when we have your logo, photos, credits and final video.",
+  "needsIntro": "Start with these. The 10-day launch clock starts when we have your logo, photos, credits and final video.",
   "timelineIntro": "A green check means the step is done. Steps marked \"Waiting on you\" cannot move until we have your items.",
   "tracks": [
     {
@@ -75,7 +75,8 @@
             {
               "text": "3 to 5 photos of you",
               "detail": "Large original files. The photo on your current site is too small to use at full size.",
-              "first": true
+              "first": true,
+              "done": true
             },
             {
               "text": "Your colors and fonts, if you have them",
