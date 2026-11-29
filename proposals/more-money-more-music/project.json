@@ -51,7 +51,7 @@
           "links": [
             {
               "label": "Open the draft",
-              "href": "https://claude.ai/artifact/CU2qptBKj3gZU4QaZzmGw7"
+              "href": "/proposals/more-money-more-music/draft/index.html"
             }
           ],
           "needs": [
@@ -235,7 +235,7 @@
     {
       "label": "Page draft",
       "note": "First draft, November 29",
-      "href": "https://claude.ai/artifact/CU2qptBKj3gZU4QaZzmGw7"
+      "href": "/proposals/more-money-more-music/draft/index.html"
     }
   ],
   "costsIntro": "You pay third-party services directly, in your own accounts. Their prices can change.",
