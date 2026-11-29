@@ -1,0 +1,326 @@
+{
+  "client": "Angela Michael",
+  "project": "More Money More Music",
+  "summary": "Your landing page, video and email list. This page shows where the project is, what comes next, and what we need from you.",
+  "updated": "November 29, 2026",
+  "needsIntro": "Start with these five. The 10-day launch clock starts when we have your logo, photos, credits and final video.",
+  "timelineIntro": "A green check means the step is done. Steps marked \"Waiting on you\" cannot move until we have your items.",
+  "tracks": [
+    {
+      "title": "Phase 1: Landing page",
+      "steps": [
+        {
+          "title": "Blueprint and presentation",
+          "status": "done",
+          "when": "November 2026",
+          "note": "The plan for the landing page, the video and the email list.",
+          "links": [
+            {
+              "label": "Read the blueprint",
+              "href": "/proposals/more-money-more-music/blueprint.html"
+            },
+            {
+              "label": "View the presentation",
+              "href": "/proposals/more-money-more-music/presentation.html"
+            }
+          ]
+        },
+        {
+          "title": "Agreement signed by both parties",
+          "status": "done",
+          "when": "Social Gear signed November 25 · You signed November 29",
+          "note": "The signed copy went to both of us by email. Keep that email for your records.",
+          "links": [
+            {
+              "label": "Read the agreement",
+              "href": "/proposals/more-money-more-music/agreement.html"
+            }
+          ]
+        },
+        {
+          "title": "Build fee paid",
+          "status": "done",
+          "when": "Received",
+          "note": "The $1,500 build fee is paid. Thank you."
+        },
+        {
+          "title": "First draft of the page",
+          "status": "done",
+          "when": "November 29",
+          "note": "A first layout with draft words and placeholder colors. Your first video is in it as a placeholder. The sign-up form does not save emails yet.",
+          "links": [
+            {
+              "label": "Open the draft",
+              "href": "https://claude.ai/artifact/CU2qptBKj3gZU4QaZzmGw7"
+            }
+          ],
+          "needs": [
+            {
+              "text": "Look at the draft and send your first reactions",
+              "detail": "Tell us what feels right and what feels wrong. Short notes are fine.",
+              "first": true
+            }
+          ]
+        },
+        {
+          "title": "Your brand materials",
+          "status": "waiting",
+          "note": "We design the final page around these items.",
+          "needs": [
+            {
+              "text": "Your logo",
+              "detail": "The original file if you have it (AI, EPS, SVG or a large PNG).",
+              "first": true
+            },
+            {
+              "text": "3 to 5 photos of you",
+              "detail": "Large original files. The photo on your current site is too small to use at full size.",
+              "first": true
+            },
+            {
+              "text": "Your colors and fonts, if you have them",
+              "detail": "If you do not, tell us and we will propose a set."
+            },
+            {
+              "text": "The credits we can show",
+              "detail": "Confirm the list of artists and shows that you want on the page.",
+              "first": true
+            },
+            {
+              "text": "The final video",
+              "detail": "The first video ends with \"Follow me\". For this page, record the same video with this ending: \"Enter your name and email below, and I'll tell you first when the course opens.\"",
+              "first": true
+            }
+          ]
+        },
+        {
+          "title": "Your words and your offer",
+          "status": "waiting",
+          "note": "We publish only the statements that you confirm.",
+          "needs": [
+            {
+              "text": "The name of the course"
+            },
+            {
+              "text": "What the founding list gets",
+              "detail": "For example: first access, and a lower price for the first group. Confirm or change this."
+            },
+            {
+              "text": "The main parts of the course",
+              "detail": "Three to five short lines. The draft shows our guess."
+            },
+            {
+              "text": "The numbers we can state",
+              "detail": "For example: \"over 40 singing and piano lessons a week\"."
+            },
+            {
+              "text": "The Instagram or TikTok account to show on the page"
+            },
+            {
+              "text": "The contact email for the privacy page"
+            }
+          ]
+        },
+        {
+          "title": "In-person meeting: Vercel and Klaviyo setup",
+          "status": "waiting",
+          "note": "You create and own each account, so everything stays yours. Riz sets up both accounts with you at one in-person meeting. The Social Starter session happens at the same meeting, unless you want a separate call.",
+          "needs": [
+            {
+              "text": "Send two or three times that work for the meeting"
+            },
+            {
+              "text": "A Vercel account on the Pro plan",
+              "detail": "This is the website hosting. We create it together at the meeting."
+            },
+            {
+              "text": "A Klaviyo account",
+              "detail": "This is the email list. The free plan is enough to start. We create it together at the meeting."
+            },
+            {
+              "text": "Bring your laptop and a payment card",
+              "detail": "Vercel Pro bills $20 per month to your card. Klaviyo is free to start."
+            },
+            {
+              "text": "Tell us where you bought moremoneymoremusic.com",
+              "detail": "Bring that login to the meeting, so we can connect the domain. Your login stays with you."
+            }
+          ]
+        },
+        {
+          "title": "Full build",
+          "status": "upcoming",
+          "note": "The final design with your brand, the edited video, the sign-up form connected to Klaviyo, one automatic welcome email, visitor tracking, and the domain connected."
+        },
+        {
+          "title": "Your review: two rounds of changes",
+          "status": "upcoming",
+          "note": "You see the full page on a private link. You send your changes in one list for each round.",
+          "needs": [
+            {
+              "text": "Round 1 changes, in one list"
+            },
+            {
+              "text": "Round 2 changes, in one list"
+            }
+          ]
+        },
+        {
+          "title": "Your final approval and launch",
+          "status": "upcoming",
+          "when": "Target: 10 days after we have your logo, photos, credits and final video",
+          "note": "We test the form, the welcome email and the page on phones. Then the page goes live at moremoneymoremusic.com.",
+          "needs": [
+            {
+              "text": "Your written approval to go live"
+            }
+          ]
+        },
+        {
+          "title": "Management plan starts",
+          "status": "upcoming",
+          "when": "On launch day",
+          "note": "$150 per month, month to month. You can cancel with 30 days' notice by email."
+        }
+      ]
+    },
+    {
+      "title": "Social Starter",
+      "steps": [
+        {
+          "title": "Social Starter paid",
+          "status": "done",
+          "when": "Received",
+          "note": "The $350 setup fee is paid. Thank you."
+        },
+        {
+          "title": "Profile setup",
+          "status": "upcoming",
+          "note": "We set up your profile so that a new visitor knows who you help and where to go next."
+        },
+        {
+          "title": "15 video ideas",
+          "status": "upcoming",
+          "note": "Fifteen ideas that you can record, written for singing teachers."
+        },
+        {
+          "title": "45-minute session",
+          "status": "upcoming",
+          "note": "We go through the profile, the ideas and how to post. We do this at the in-person meeting, unless you want a separate call."
+        },
+        {
+          "title": "Posting checklist",
+          "status": "upcoming",
+          "note": "A short checklist to use each time you post."
+        }
+      ]
+    }
+  ],
+  "documents": [
+    {
+      "label": "Launch blueprint",
+      "note": "The full plan",
+      "href": "/proposals/more-money-more-music/blueprint.html"
+    },
+    {
+      "label": "Presentation",
+      "note": "The plan in 9 slides",
+      "href": "/proposals/more-money-more-music/presentation.html"
+    },
+    {
+      "label": "Agreement",
+      "note": "The terms we both signed",
+      "href": "/proposals/more-money-more-music/agreement.html"
+    },
+    {
+      "label": "Page draft",
+      "note": "First draft, November 29",
+      "href": "https://claude.ai/artifact/CU2qptBKj3gZU4QaZzmGw7"
+    }
+  ],
+  "costsIntro": "You pay third-party services directly, in your own accounts. Their prices can change.",
+  "costs": [
+    {
+      "item": "Landing page build",
+      "amount": "$1,500 · paid",
+      "note": "One time. Paid to Social Gear."
+    },
+    {
+      "item": "Social Starter",
+      "amount": "$350 · paid",
+      "note": "One time. Paid to Social Gear."
+    },
+    {
+      "item": "Management plan",
+      "amount": "$150 / month",
+      "note": "Starts on launch day. Paid to Social Gear. For our work only."
+    },
+    {
+      "item": "Website hosting (Vercel Pro)",
+      "amount": "$20 / month",
+      "note": "Paid by you to Vercel. Current price."
+    },
+    {
+      "item": "Email list (Klaviyo)",
+      "amount": "Free to start",
+      "note": "Free up to 250 contacts at this time. Paid by you to Klaviyo above that."
+    },
+    {
+      "item": "Domain renewal",
+      "amount": "Yearly",
+      "note": "Paid by you to the company where you bought the domain."
+    }
+  ],
+  "faq": [
+    {
+      "q": "When does my page go live?",
+      "a": "The target is 10 days after we have your logo, photos, credits and final video. It is a target, not a guarantee. Late materials or late approvals move the date."
+    },
+    {
+      "q": "What do you need from me first?",
+      "a": "The list at the top of this page. Start with the logo, the photos and the final video, because the 10-day clock starts with those."
+    },
+    {
+      "q": "How do I send files?",
+      "a": "Email them to riz@social-gear.com. For large video files, send a Google Drive, Dropbox or iCloud link."
+    },
+    {
+      "q": "Who owns the website, the domain and the email list?",
+      "a": "You do. The domain, the Vercel account and the Klaviyo account are in your name. Once the build fee is paid, the website is yours. You can remove our access at any time."
+    },
+    {
+      "q": "Can I cancel the monthly plan?",
+      "a": "Yes. It runs month to month. Send 30 days' notice by email. There is no cancellation fee or penalty."
+    },
+    {
+      "q": "What happens to my site if I cancel?",
+      "a": "It stays yours and stays live, as long as you keep your hosting, domain and other subscriptions paid. Our monitoring, updates and edits stop at the end of the notice period."
+    },
+    {
+      "q": "Can I move the site to another provider later?",
+      "a": "Yes. The site is built as standard web files. On request we send you all transferable files and the latest backup within 5 business days, at no charge."
+    },
+    {
+      "q": "How many changes can I ask for?",
+      "a": "The build includes two rounds of revisions. Send each round as one list, so nothing is missed."
+    },
+    {
+      "q": "Who writes the emails?",
+      "a": "We set up one automatic welcome email. You write and send your newsletters from Klaviyo whenever you have something to say. There is no fixed schedule."
+    },
+    {
+      "q": "Do you guarantee subscribers or sales?",
+      "a": "No. Nobody can honestly guarantee that. We build the page and the list so that each visitor has a clear reason to sign up, and we track what works."
+    },
+    {
+      "q": "What comes after Phase 1?",
+      "a": "A sales page and a member area with your course videos. We quote that work separately, and nothing starts without your approval."
+    }
+  ],
+  "contact": {
+    "name": "Riz",
+    "role": "Founder, Social Gear",
+    "email": "riz@social-gear.com",
+    "phone": "310-873-8883"
+  }
+}
