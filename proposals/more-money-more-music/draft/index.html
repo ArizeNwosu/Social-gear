@@ -93,6 +93,10 @@ section{padding:64px 0}
 .recital{margin:24px 0 0}
 .recital img{border-radius:16px;width:100%;height:auto}
 .recital figcaption{font-size:14px;color:var(--ink-soft);margin-top:8px}
+.proof{display:flex;gap:18px;align-items:flex-start;margin-top:20px}
+.proof img{flex:none;width:132px;height:auto;border-radius:14px}
+.proof .credits{margin-top:10px}
+.face{width:120px;height:120px;border-radius:50%;border:3px solid var(--felt);margin-bottom:18px}
 .credits{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px;padding:0;list-style:none}
 .credits li{font-size:14px;font-weight:500;border:1px solid var(--line);border-radius:999px;padding:6px 12px;background:#fff}
 .modules{display:grid;gap:14px;margin-top:28px}
@@ -196,10 +200,15 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
       <p class="eyebrow muted">Meet Angela</p>
       <h2 id="h-angela">“I’m a mediocre pianist, and a pretty darn good beginning piano teacher.”</h2>
       <p style="margin-top:20px">Angela Michael is a working singer and voice teacher in Los Angeles. Adding piano lessons to her studio significantly increased her income. She spent six years making the process simple enough to teach, and she is now putting it into a step-by-step course.</p>
-      <p class="muted" style="margin-top:20px;font-size:15px">She has worked with: <span class="tag" style="margin-left:0">Draft: Angela to confirm credits</span></p>
-      <ul class="credits" style="margin-top:10px" aria-label="Credits">
-        <li>Rod Stewart</li><li>Smashing Pumpkins</li><li>Imagine Dragons</li><li>Stevie Wonder</li><li>American Idol</li><li>The X Factor</li><li>Dancing with the Stars</li>
-      </ul>
+      <div class="proof">
+        <img src="media/angela-stage.jpg" alt="Angela Michael singing on stage under purple lights" width="720" height="960" loading="lazy">
+        <div>
+          <p class="muted" style="font-size:15px">She has worked with: <span class="tag" style="margin-left:0">Draft: Angela to confirm credits</span></p>
+          <ul class="credits" style="margin-top:10px" aria-label="Credits">
+            <li>Rod Stewart</li><li>Smashing Pumpkins</li><li>Imagine Dragons</li><li>Stevie Wonder</li><li>American Idol</li><li>The X Factor</li><li>Dancing with the Stars</li>
+          </ul>
+        </div>
+      </div>
       <p style="margin-top:22px"><a class="site" href="https://angelamichael.com" target="_blank" rel="noopener">angelamichael.com <span aria-hidden="true">→</span></a></p>
     </div>
   </div>
@@ -251,6 +260,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 <section class="final" aria-labelledby="h-final">
   <div class="wrap two">
     <div>
+      <img class="face" src="media/angela-face.jpg" alt="Angela Michael" width="480" height="480" loading="lazy">
       <h2 id="h-final">Think you’re not good enough to teach beginning piano? Think again.</h2>
       <p class="lede">Join the founding list. You get first access and founding-member pricing.</p>
     </div>
