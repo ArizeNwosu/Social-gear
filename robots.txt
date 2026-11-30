@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /prospects/
 
 Sitemap: https://www.social-gear.com/sitemap.xml
