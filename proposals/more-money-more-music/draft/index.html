@@ -12,15 +12,16 @@
 <style>
 /* Layout idea: a dark studio-wall hero with the vertical video beside the form; cream sections below, split by a piano-key strip. */
 :root{
-  --wall:#2C383D;        /* the blue-grey wall in Angela's video */
-  --wall-deep:#1F282C;
-  --felt:#D9BF95;        /* the tan hat */
-  --paper:#F7F2E8;
-  --ink:#1B2023;
-  --ink-soft:#4A5459;
-  --hot:#C515C5;         /* the magenta of her captions */
-  --hot-ink:#FFFFFF;
-  --line:#DCD3C2;
+  --wall:#000000;        /* the black of the logo, so the logo sits on it with no edge */
+  --wall-deep:#000000;
+  --felt:#9AF711;        /* the neon green of the logo and of her captions */
+  --paper:#F6F6F1;
+  --ink:#111411;
+  --ink-soft:#4E554C;
+  --hot:#9AF711;         /* buttons: logo green with black text */
+  --hot-ink:#000000;
+  --hot-text:#2A6A00;    /* the same green, darkened so it can be read as text on a light page */
+  --line:#DADBD2;
   --display:'Bricolage Grotesque','Trebuchet MS',Arial,sans-serif;
   --body:'Figtree',Arial,Helvetica,sans-serif;
   color-scheme:light;
@@ -37,13 +38,15 @@ h3{font-size:22px;font-weight:600;line-height:1.2}
 p{margin:0}
 .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
 .eyebrow{font-size:14px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
-:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+:focus-visible{outline:3px solid #2A6A00;outline-offset:3px}
 
 .draft{background:#FFE9A8;color:#3B2F00;font-size:14px;padding:8px 20px;text-align:center}
 
 /* Hero */
-.hero{background:var(--wall);color:var(--paper);padding:28px 0 64px}
-.brand{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:800;font-size:18px;letter-spacing:.02em;margin-bottom:36px}
+.hero{background:var(--wall);color:var(--paper);padding:20px 0 64px}
+.hero :focus-visible,.final :focus-visible{outline-color:var(--felt)}
+.brand{margin-bottom:28px}
+.brand img{width:190px;height:auto}
 .brand .note{width:30px;height:30px;border-radius:50%;background:var(--felt);color:var(--wall-deep);display:grid;place-items:center;font-size:17px}
 .hero-grid{display:grid;gap:28px;align-items:start}
 .hero .card{margin-top:0;width:100%;justify-self:center}
@@ -67,7 +70,7 @@ textarea{min-height:92px;resize:vertical}
 .fine{font-size:13px;color:var(--ink-soft);margin-top:10px}
 .err{font-size:14px;font-weight:700;color:#A01313;margin-top:10px;min-height:1.2em}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
-.done h3{color:var(--hot)}
+.done h3{color:var(--hot-text)}
 
 /* Piano-key strip: 2 and 3 black keys per octave, as on a real keyboard */
 .keys{height:34px;background:
@@ -83,21 +86,22 @@ section{padding:64px 0}
 .list{display:grid;gap:14px;list-style:none;padding:0;margin:28px 0 0}
 .list li{display:flex;gap:14px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px}
 .list b{display:block}
-.num{flex:none;font-family:var(--display);font-weight:800;font-size:22px;color:var(--hot);width:28px}
+.num{flex:none;font-family:var(--display);font-weight:800;font-size:22px;color:var(--hot-text);width:28px}
 .problem{background:var(--felt)}
 .problem p+p{margin-top:16px}
 .problem .big{font-family:var(--display);font-weight:600;font-size:clamp(22px,3vw,30px);line-height:1.25}
-.photo{border-radius:20px;max-width:min(100%,420px);height:auto;justify-self:center}
-.site{font-weight:700;color:var(--hot);text-underline-offset:4px}
+.photo{border-radius:20px;max-width:min(100%,360px);height:auto;justify-self:center}
+.site{font-weight:700;color:var(--hot-text);text-underline-offset:4px}
 .player.small{max-width:300px}
 .recital{margin:24px 0 0}
 .recital img{border-radius:16px;width:100%;height:auto}
 .recital figcaption{font-size:14px;color:var(--ink-soft);margin-top:8px}
 .proof{display:flex;gap:18px;align-items:flex-start;margin-top:20px}
 .proof img{flex:none;width:132px;height:auto;border-radius:14px}
-.proof .problem h2{font-size:clamp(26px,3.6vw,38px)}
+.proof .credits{margin-top:10px}
+.problem h2{font-size:clamp(26px,3.6vw,38px)}
+.problem .muted{color:var(--ink)}
 section.contact{padding:56px 0;background:var(--paper)}
-.credits{margin-top:10px}
 .face{width:120px;height:120px;border-radius:50%;border:3px solid var(--felt);margin-bottom:18px}
 .credits{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px;padding:0;list-style:none}
 .credits li{font-size:14px;font-weight:500;border:1px solid var(--line);border-radius:999px;padding:6px 12px;background:#fff}
@@ -132,11 +136,11 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 </head>
 <body>
 
-<div class="draft">Draft preview. The form is not connected yet, and the colors are placeholders.</div>
+<div class="draft">Draft preview. The form is not connected yet.</div>
 
 <header class="hero">
   <div class="wrap">
-    <div class="brand"><span class="note" aria-hidden="true">♪</span> More Money More Music</div>
+    <div class="brand"><img src="media/logo.png" alt="More Money More Music" width="900" height="482"></div>
     <div class="hero-grid">
       <div class="hero-text">
         <p class="eyebrow">For singing teachers and vocal coaches</p>
@@ -198,7 +202,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 
 <section aria-labelledby="h-angela">
   <div class="wrap two">
-    <img class="photo" src="media/angela-piano.jpg" alt="Angela Michael playing a grand piano on a stage with a red curtain" width="1132" height="1390" loading="lazy">
+    <img class="photo" src="media/angela-piano.jpg" alt="Angela Michael playing a keyboard" width="803" height="1415" loading="lazy">
     <div>
       <p class="eyebrow muted">Meet Angela</p>
       <h2 id="h-angela">“I’m a mediocre pianist, and a pretty darn good beginning piano teacher.”</h2>

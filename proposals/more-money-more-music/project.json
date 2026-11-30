@@ -47,7 +47,7 @@
           "title": "First draft of the page",
           "status": "done",
           "when": "First draft November 29 · Second draft November 30",
-          "note": "The second draft has your changes: your new video, your words for the problem and the solution, your credits, the three course parts, and a contact section. The sign-up form does not save emails yet.",
+          "note": "The second draft has your changes: your logo and its colors, your new video, your new piano photo, your words for the problem and the solution, your credits, the three course parts, and a contact section. The sign-up form does not save emails yet.",
           "links": [
             {
               "label": "Open the draft",
@@ -64,9 +64,9 @@
         },
         {
           "title": "Piano photo",
-          "status": "active",
+          "status": "done",
           "when": "November 30",
-          "note": "You sent a different piano photo to use. We will put it in the draft in place of the brightened one.",
+          "note": "Your new piano photo is in the draft, in the Meet Angela section.",
           "needs": [
             {
               "text": "Choose the piano photo",
@@ -97,7 +97,8 @@
             },
             {
               "text": "Your colors and fonts, if you have them",
-              "detail": "If you do not, tell us and we will propose a set."
+              "detail": "If you do not, tell us and we will propose a set.",
+              "done": true
             },
             {
               "text": "The credits we can show",
