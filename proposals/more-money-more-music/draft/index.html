@@ -95,7 +95,9 @@ section{padding:64px 0}
 .recital figcaption{font-size:14px;color:var(--ink-soft);margin-top:8px}
 .proof{display:flex;gap:18px;align-items:flex-start;margin-top:20px}
 .proof img{flex:none;width:132px;height:auto;border-radius:14px}
-.proof .credits{margin-top:10px}
+.proof .problem h2{font-size:clamp(26px,3.6vw,38px)}
+section.contact{padding:56px 0;background:var(--paper)}
+.credits{margin-top:10px}
 .face{width:120px;height:120px;border-radius:50%;border:3px solid var(--felt);margin-bottom:18px}
 .credits{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px;padding:0;list-style:none}
 .credits li{font-size:14px;font-weight:500;border:1px solid var(--line);border-radius:999px;padding:6px 12px;background:#fff}
@@ -130,7 +132,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 </head>
 <body>
 
-<div class="draft">Draft preview. The form is not connected yet, and the colors and video are placeholders.</div>
+<div class="draft">Draft preview. The form is not connected yet, and the colors are placeholders.</div>
 
 <header class="hero">
   <div class="wrap">
@@ -183,12 +185,13 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
   <div class="wrap two">
     <div>
       <p class="eyebrow">Sound familiar?</p>
-      <h2 id="h-problem">Your calendar is full. Your income stopped growing.</h2>
+      <h2 id="h-problem">Singing teachers, ever look at the gaps in your calendar and wonder how you’re going to find more students and make more money?</h2>
     </div>
     <div>
-      <p class="big">There are only so many voice lessons in a week.</p>
-      <p>Many of your students want piano too. So do their brothers and sisters. Today they go to another teacher for it.</p>
-      <p>Beginner piano is a second service for the families who already trust you. You do not need a new studio or a new audience.</p>
+      <p class="eyebrow">The solution</p>
+      <p class="big">Start with the students you already teach.</p>
+      <p>“When a singer is having trouble matching pitch, I have them sit at the piano with me. They play a note, hear it, and sing it back. Now they can see the key that goes with the note they’re singing. That little moment often opens the door to piano.”</p>
+      <p class="muted" style="font-size:15px">Angela Michael</p>
     </div>
   </div>
 </section>
@@ -203,9 +206,9 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
       <div class="proof">
         <img src="media/angela-stage.jpg" alt="Angela Michael singing on stage under purple lights" width="720" height="960" loading="lazy">
         <div>
-          <p class="muted" style="font-size:15px">She has worked with: <span class="tag" style="margin-left:0">Draft: Angela to confirm credits</span></p>
+          <p class="muted" style="font-size:15px">She has worked with:</p>
           <ul class="credits" style="margin-top:10px" aria-label="Credits">
-            <li>Rod Stewart</li><li>Smashing Pumpkins</li><li>Imagine Dragons</li><li>Stevie Wonder</li><li>American Idol</li><li>The X Factor</li><li>Dancing with the Stars</li>
+            <li>Rod Stewart</li><li>Stevie Wonder</li><li>Smashing Pumpkins</li><li>Imagine Dragons</li><li>Little Big Town</li><li>Eric Church</li><li>Jamie Foxx</li><li>American Idol</li><li>The X Factor</li><li>Dancing with the Stars</li><li>American Music Awards</li><li>Get Him to the Greek</li><li>Kim Possible</li><li>Phineas and Ferb</li><li>The Muppets</li>
           </ul>
         </div>
       </div>
@@ -225,10 +228,6 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
       <p class="eyebrow muted">Inside Angela’s studio</p>
       <h2 id="h-studio">This is what beginner piano lessons look like.</h2>
       <p style="margin-top:20px">Angela teaches beginner piano to children and adults in her own studio: how to identify the notes, how to understand rhythm, and how to enjoy it. The course shows you how she does it.</p>
-      <figure class="recital">
-        <img src="media/recital.jpg" alt="Angela Michael’s students on stage at a studio recital" width="1600" height="843" loading="lazy">
-        <figcaption>Angela’s students at their studio recital.</figcaption>
-      </figure>
     </div>
   </div>
 </section>
@@ -236,11 +235,11 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 <section style="padding-top:0" aria-labelledby="h-course">
   <div class="wrap">
     <p class="eyebrow muted">What is coming</p>
-    <h2 id="h-course">A step-by-step crash course <span class="tag">Draft: Angela to confirm modules</span></h2>
+    <h2 id="h-course">A step-by-step crash course</h2>
     <div class="modules">
-      <div class="mod"><span>Part 1</span><h3>What to teach in the first lessons</h3><p class="muted">A clear plan for a beginner’s first weeks at the piano.</p></div>
-      <div class="mod"><span>Part 2</span><h3>Teaching without advanced piano skill</h3><p class="muted">How to stay ahead of a beginner and teach with confidence.</p></div>
-      <div class="mod"><span>Part 3</span><h3>Adding piano to a voice studio</h3><p class="muted">How to offer it to the students and families you already have.</p></div>
+      <div class="mod"><span>Part 1</span><h3>Learn what you need to know</h3><p class="muted">This is not scary! Basic rhythm, basic theory, basic sight reading, and fun games to incorporate.</p></div>
+      <div class="mod"><span>Part 2</span><h3>Watch real lessons</h3><p class="muted">Video examples of real-time teaching in Angela’s studio, so you can see her exact approach.</p></div>
+      <div class="mod"><span>Part 3</span><h3>Putting it all together</h3><p class="muted">Step-by-step tools and guides, so you know exactly how to teach your first lessons.</p></div>
     </div>
   </div>
 </section>
@@ -278,10 +277,18 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
   </div>
 </section>
 
+<section class="contact" aria-labelledby="h-contact">
+  <div class="wrap" style="text-align:center">
+    <p class="eyebrow muted">Contact</p>
+    <h2 id="h-contact">A question for Angela?</h2>
+    <p style="margin-top:14px">Send an email to <a class="site" href="mailto:info@moremoneymoremusic.com">info@moremoneymoremusic.com</a></p>
+  </div>
+</section>
+
 <footer>
   <div class="wrap">
     <span>© 2026 More Money More Music · Angela Michael</span>
-    <span><a href="privacy.html">Privacy policy</a></span>
+    <span><a href="mailto:info@moremoneymoremusic.com">info@moremoneymoremusic.com</a> · <a href="privacy.html">Privacy policy</a></span>
   </div>
 </footer>
 
