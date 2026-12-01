@@ -67,6 +67,11 @@
   "savings": {
    "time": "A dispatcher no longer spends the morning calling FBOs and operators one by one and writing down answers. The calls run at the same time, and the answers come back already compared side by side.",
    "money": "Each trip's round of quote calls runs without tying up a dispatcher, so the same team can handle more trips without adding staff."
+  },
+  "estimate": {
+   "hours": 15,
+   "per": "a month",
+   "basis": "15 trips a month, about 10 quote calls per trip at 6 minutes each, including notes."
   }
  },
  {
@@ -139,6 +144,11 @@
   "savings": {
    "time": "A structured review that would otherwise mean briefing several advisors and waiting for their feedback runs in one sitting, with the findings written up as a decision record.",
    "money": "Weak spots in a plan, pitch or launch are found while they are still cheap to fix, not after money and months are committed."
+  },
+  "estimate": {
+   "hours": 8,
+   "per": "a month",
+   "basis": "Two major decisions a month, each needing about 4 hours of gathering and comparing outside feedback."
   }
  },
  {
@@ -205,6 +215,11 @@
   "savings": {
    "time": "Reps stop searching news, job boards and event listings for buying moments. Leads arrive scored by urgency, with the right contact role and a draft outreach email.",
    "money": "Sales time goes to the companies most likely to buy now, not cold lists, so fewer hours are spent per closed order."
+  },
+  "estimate": {
+   "hours": 20,
+   "per": "a month",
+   "basis": "One rep spending about 5 hours a week searching news, job posts and events for buying moments."
   }
  },
  {
@@ -272,6 +287,11 @@
   "savings": {
    "time": "Posting takes one text message instead of opening an app, logging in and uploading. The upload, optimizing and publishing happen in the background.",
    "money": "Owners keep a steady posting schedule themselves, without paying someone to handle routine uploads."
+  },
+  "estimate": {
+   "hours": 3,
+   "per": "a month",
+   "basis": "12 posts a month, each taking about 15 minutes to open the app, log in, upload and post."
   }
  },
  {
@@ -337,6 +357,11 @@
   "savings": {
    "time": "Instead of typing answers box by box, a person says their details once and the form fills itself in while they watch.",
    "money": "Less staff time goes into keying in form data and fixing entry mistakes, the hidden cost of every paper-style form."
+  },
+  "estimate": {
+   "hours": 5,
+   "per": "a month",
+   "basis": "20 forms a month, each about 15 minutes faster than typing field by field."
   }
  },
  {
@@ -405,6 +430,11 @@
   "savings": {
    "time": "The creator no longer reads every comment to find the ones that matter. Comments arrive sorted by intent, with replies already drafted in their voice for one-tap approval.",
    "money": "Buyer questions get answered while the buyer is still interested, without hiring a community manager to watch the feed."
+  },
+  "estimate": {
+   "hours": 15,
+   "per": "a month",
+   "basis": "About 30 minutes a day saved on sorting comments and writing replies."
   }
  },
  {
@@ -472,6 +502,11 @@
   "savings": {
    "time": "Sensitive documents are cleaned of names, account numbers and addresses automatically before they reach the AI. Nobody has to blank them out by hand first.",
    "money": "Expert-level help with life admin, without exposing the private details that make a data leak expensive."
+  },
+  "estimate": {
+   "hours": 2.5,
+   "per": "a month",
+   "basis": "10 sensitive documents a month, each taking about 15 minutes to clean by hand before asking an AI."
   }
  },
  {
@@ -539,6 +574,11 @@
   "savings": {
    "time": "Personal data is caught and removed as a file is uploaded to ChatGPT, so staff do not have to check every document by hand first.",
    "money": "Reduces the chance of a privacy incident, and the legal, notification and reputation costs that follow one."
+  },
+  "estimate": {
+   "hours": 3,
+   "per": "a month",
+   "basis": "20 documents a month, each needing about 10 minutes of manual checking before upload."
   }
  },
  {
@@ -611,6 +651,11 @@
   "savings": {
    "time": "A growth team stops checking forums, ad libraries and FDA letters by hand each week. One dashboard gathers them, with cited answers and ready-made briefs.",
    "money": "Compliance risks in ads and websites can be caught before launch, when a fix is cheap, not after a warning letter."
+  },
+  "estimate": {
+   "hours": 16,
+   "per": "a month",
+   "basis": "About 4 hours a week spent checking forums, ad libraries and FDA letters by hand."
   }
  },
  {
@@ -674,6 +719,11 @@
   "savings": {
    "time": "Thousands of addresses are checked in one upload instead of being reviewed row by row, and the cleaned list exports ready to send.",
    "money": "Fewer bounces protect sender reputation, and list providers that charge per contact are not paid for dead addresses."
+  },
+  "estimate": {
+   "hours": 4,
+   "per": "a month",
+   "basis": "One list of about 5,000 contacts a month, cleaned by sorting and spot-checking in a spreadsheet."
   }
  },
  {
@@ -802,6 +852,11 @@
   "savings": {
    "time": "A small team no longer reads hundreds of solicitations to find the few worth bidding on. AI triage returns a short list with scores, risks and a build plan.",
    "money": "Bid effort goes only to contracts the team can realistically win. Cached scores avoid paying the AI twice for the same listing."
+  },
+  "estimate": {
+   "hours": 24,
+   "per": "a month",
+   "basis": "About 6 hours a week spent reading solicitations to find the few worth bidding on."
   }
  },
  {
@@ -876,6 +931,11 @@
   "savings": {
    "time": "A first campaign, made of brand profile, creatives and a marketing email, is produced in one sitting instead of over days of back-and-forth with a designer.",
    "money": "Covers routine social creatives and emails without an agency retainer. The project's own notes show that drawing overlays in code cut the AI image cost from about $0.16 per campaign to zero, and generation from 10–15 seconds per image to under a second."
+  },
+  "estimate": {
+   "hours": 20,
+   "per": "a month",
+   "basis": "About 5 hours a week making social creatives and one marketing email by hand."
   }
  },
  {
@@ -948,6 +1008,11 @@
   "savings": {
    "time": "The research, writing, design, audience setup, testing and scheduling for every campaign happen without the owner. Their part is reading a short report and approving the send.",
    "money": "Covers the routine work of a part-time email marketer or agency retainer, and the safety stop protects the sender reputation that every future email depends on."
+  },
+  "estimate": {
+   "hours": 36,
+   "per": "a month",
+   "basis": "Three campaigns a week, each taking about 3 hours to research, write, build, test and schedule."
   }
  },
  {
@@ -1016,6 +1081,11 @@
   "savings": {
    "time": "Staff stop drafting what to say from scratch or circling a call for hours. A script, a rehearsal and a fallback message are ready in minutes.",
    "money": "Calls that bring money in, like payment reminders, renewals and callbacks, happen sooner, so less revenue waits on a postponed conversation."
+  },
+  "estimate": {
+   "hours": 7,
+   "per": "a month per employee",
+   "basis": "About 20 minutes a working day spent preparing for, putting off or redoing difficult calls."
   }
  }
 ]

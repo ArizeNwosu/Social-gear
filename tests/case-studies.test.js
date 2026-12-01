@@ -166,3 +166,13 @@ test('every case study says what it saves in time and money',()=>{
     assert.match(page,/<h2 id="cs-saves">What it saves<\/h2>/,`${story.slug}: savings section rendered`);
   }
 });
+
+test('savings estimates are labeled as estimates with their assumptions, never as client results',()=>{
+  for(const story of JSON.parse(fs.readFileSync(path.join(root,'case-studies','stories.json'),'utf8'))){
+    const page=fs.readFileSync(path.join(root,'case-studies',`${story.slug}.html`),'utf8');
+    assert.doesNotMatch(page,/client feedback/i,`${story.slug}: no unsupported client-feedback claim`);
+    if(!story.estimate)continue;
+    assert.match(page,/class="cs-estimate-tag">Estimate</,`${story.slug}: estimate tag`);
+    assert.match(page,/<b>Assumes:<\/b>/,`${story.slug}: assumption shown`);
+  }
+});

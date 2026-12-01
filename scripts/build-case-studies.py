@@ -25,6 +25,20 @@ OUTCOME_NOTES = {
 }
 
 e = lambda s: escape(str(s), quote=True)
+STAFF_RATE = 35  # dollars an hour, used to value estimated hours saved
+
+
+def estimate_block(est):
+    """Labeled estimate (not a measured result): hours saved and their staff-time value, with the assumption shown."""
+    if not est:
+        return '<p class="cs-note">This system is not built to save staff hours, so no time or cost estimate is given.</p>'
+    hours = est['hours']
+    dollars = round(hours * STAFF_RATE / 5) * 5
+    shown = f'{hours:g}'
+    return (f'<div class="cs-estimate"><span class="cs-estimate-tag">Estimate</span>'
+            f'<p class="cs-estimate-figure">About {shown} hours and ${dollars:,} {e(est["per"])} in staff time</p>'
+            f'<p class="cs-estimate-basis"><b>Assumes:</b> {e(est["basis"])} Staff time valued at ${STAFF_RATE} an hour.</p></div>'
+            '<p class="cs-note">Estimates are illustrations built from the stated assumptions, not measured client results. Your numbers will depend on your volume and costs.</p>')
 
 
 def shell_parts():
@@ -61,7 +75,7 @@ def page(story, prev_story, next_story, parts):
     problem = ''.join(f'<p>{e(p)}</p>' for p in story['problem'])
     sv = story['savings']
     savings = (f'<div class="cs-savings"><div><h3>Time saved</h3><p>{e(sv["time"])}</p></div><div><h3>Money saved</h3><p>{e(sv["money"])}</p></div></div>'
-               '<p class="cs-note">Savings describe the work each system removes. We publish hour and dollar figures only when they are measured.</p>')
+               + estimate_block(story.get('estimate')))
     steps = ''.join(f'<li><span><b>{e(s["title"])}</b>{e(s["text"])}</span></li>' for s in story['steps'])
     caps = ''.join(f'<li>{e(c)}</li>' for c in story['capabilities'])
     stack = ''.join(f'<div><h3>{e(label)}</h3><ul class="cs-chips">{"".join(f"<li>{e(x)}</li>" for x in items)}</ul></div>'
