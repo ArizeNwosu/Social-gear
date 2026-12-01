@@ -1,0 +1,104 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content"><meta name="theme-color" media="(prefers-color-scheme: light)" content="#f7f6f0"><meta name="theme-color" media="(prefers-color-scheme: dark)" content="#f7f6f0"><meta name="color-scheme" content="light"><title>AutoFBO case study · Social Gear AI</title><meta name="description" content="AutoFBO case study: an AI voice dispatch system that calls private aviation FBOs and charter operators for availability and pricing, then compares the answers."><link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../sections.css">
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="../refinement.css">
+<style>
+  :root{--bg:#F4F5F1;--surface:#FFFFFF;--surface-2:#EEEFE9;--ink:#16181C;--ink-soft:#5B616A;--ink-faint:#8A8F96;--line:#DEDFD6;--line-soft:#E8E9E2;--accent:#2F5D5E;--accent-soft:#DDE8E6;--accent-ink:#1E4142;--warm:#B85C2C;--warm-soft:#F3E1D2;--warm-ink:#7A3C17;--good:#3C7A4E;--shadow:0 1px 2px rgba(20,22,18,0.04)}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1080px;margin:0 auto;padding:2rem max(16px,1.5rem) 5rem}
+  .sample-banner{margin:0 0 1.5rem;padding:.7rem 1rem;background:var(--warm-soft);color:var(--warm-ink);border-radius:6px;font-size:.88rem}
+  .sample-banner a{color:inherit}
+  .masthead{display:flex;justify-content:space-between;align-items:flex-end;gap:1.5rem;padding-bottom:1.5rem;border-bottom:1px solid var(--line);margin-bottom:2rem;flex-wrap:wrap}
+  .masthead h1{font-family:"Newsreader",Georgia,serif;font-weight:500;font-size:2.15rem;letter-spacing:-0.01em;margin:0 0 .3rem;text-wrap:balance}
+  .masthead .sub{color:var(--ink-soft);font-size:.95rem;margin:0;overflow-wrap:anywhere}
+  .masthead .period{text-align:right;font-family:"IBM Plex Mono",monospace;font-size:.78rem;color:var(--ink-faint);text-transform:uppercase;letter-spacing:.06em;line-height:1.6}
+  .masthead .period strong{display:block;font-size:.95rem;color:var(--ink);font-weight:500;letter-spacing:0;text-transform:none;font-family:"IBM Plex Sans",sans-serif}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-bottom:2rem}
+  .stat{background:var(--surface);padding:1.35rem 1.4rem;display:flex;flex-direction:column;gap:.4rem}
+  .stat .label{font-size:.72rem;text-transform:uppercase;letter-spacing:.07em;color:var(--ink-faint);font-weight:500}
+  .stat .value{font-family:"IBM Plex Mono",monospace;font-size:2.1rem;font-weight:500;font-variant-numeric:tabular-nums;letter-spacing:-0.02em}
+  .stat .note{font-size:.82rem;color:var(--ink-soft)}
+  .stat.accent .value{color:var(--accent-ink)} .stat.warm .value{color:var(--warm-ink)}
+  .panel{background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);min-width:0}
+  .panel-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:1.1rem 1.4rem .9rem;border-bottom:1px solid var(--line-soft)}
+  .panel-head h2{font-family:"Newsreader",Georgia,serif;font-size:1.15rem;font-weight:500;margin:0}
+  .panel-head .meta{font-size:.78rem;color:var(--ink-faint);font-family:"IBM Plex Mono",monospace}
+  .grid-2{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:1.25rem;margin-bottom:1.25rem;align-items:start}
+  @media (max-width:760px){.grid-2{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,1fr)}}
+  .chart-body{padding:1.3rem 1.4rem 1rem}
+  .bars{display:flex;align-items:flex-end;gap:3px;height:120px;border-bottom:1px solid var(--line);padding-bottom:2px}
+  .bar-col{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;position:relative}
+  .bar{width:100%;background:var(--accent-soft);border-radius:2px 2px 0 0;min-height:2px}
+  .bar-col.peak .bar,.bar-col:hover .bar{background:var(--accent)}
+  .bar-col .tip{position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);font-family:"IBM Plex Mono",monospace;font-size:.68rem;padding:2px 5px;border-radius:3px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .1s}
+  .bar-col:hover .tip{opacity:1}
+  .chart-axis{display:flex;justify-content:space-between;font-family:"IBM Plex Mono",monospace;font-size:.68rem;color:var(--ink-faint);margin-top:.45rem}
+  .chart-foot{display:flex;flex-wrap:wrap;gap:6px;justify-content:space-between;align-items:center;padding:.85rem 1.4rem 1.1rem;border-top:1px solid var(--line-soft);font-size:.85rem;color:var(--ink-soft)}
+  .chart-foot b{color:var(--ink);font-weight:600}
+  .senders{padding:.4rem 0}
+  .sender-row{display:grid;grid-template-columns:minmax(0,1fr) auto 64px;align-items:center;gap:.7rem;padding:.6rem 1.4rem;border-bottom:1px solid var(--line-soft)}
+  .sender-row:last-child{border-bottom:none}
+  .sender-row .who{min-width:0}
+  .sender-row .name{font-weight:500;font-size:.88rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .sender-row .kind{font-size:.74rem;color:var(--ink-faint)}
+  .sender-row .count{font-family:"IBM Plex Mono",monospace;font-size:.88rem;font-variant-numeric:tabular-nums;color:var(--ink-soft);text-align:right}
+  .meter{height:5px;background:var(--surface-2);border-radius:3px;overflow:hidden}
+  .meter i{display:block;height:100%;background:var(--accent);border-radius:3px}
+  .reply-panel{padding:1.3rem 1.4rem 1.4rem}
+  .reply-ring-row{display:flex;align-items:center;gap:1.2rem}
+  .ring{flex-shrink:0}
+  .reply-copy p{margin:0 0 .5rem;font-size:.88rem;color:var(--ink-soft);line-height:1.55}
+  .reply-copy .big{font-family:"IBM Plex Mono",monospace;font-size:1.6rem;color:var(--ink);font-weight:500}
+  .pending{padding:.5rem 0 .2rem}
+  .pend-row{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:.85rem;align-items:start;padding:.85rem 1.4rem;border-bottom:1px solid var(--line-soft)}
+  .pend-row:last-child{border-bottom:none}
+  .pend-dot{width:9px;height:9px;border-radius:50%;margin-top:.35rem;background:var(--ink-faint)}
+  .pend-dot.high{background:var(--warm)} .pend-dot.med{background:var(--accent)}
+  .pend-who{font-weight:600;font-size:.92rem}
+  .pend-what{font-size:.86rem;color:var(--ink-soft);margin-top:.15rem;line-height:1.45}
+  .pend-age{font-family:"IBM Plex Mono",monospace;font-size:.74rem;color:var(--ink-faint);white-space:nowrap;text-align:right;padding-top:.15rem}
+  .tag{display:inline-block;font-size:.66rem;text-transform:uppercase;letter-spacing:.05em;font-weight:600;padding:1px 6px;border-radius:3px;margin-left:.5rem;vertical-align:middle;position:relative;top:-1px}
+  .tag.high{background:var(--warm-soft);color:var(--warm-ink)} .tag.med{background:var(--accent-soft);color:var(--accent-ink)}
+  .foot-note{margin-top:1.75rem;font-size:.8rem;color:var(--ink-faint);line-height:1.6;border-top:1px solid var(--line);padding-top:1.1rem;max-width:80ch}
+  .trust-section{margin-top:2.5rem;padding-top:2rem;border-top:1px solid var(--line);max-width:72ch}
+  .trust-section h2{font-family:"Newsreader",Georgia,serif;font-weight:500;font-size:1.55rem;letter-spacing:-0.01em;margin:0 0 .75rem;text-wrap:balance}
+  .trust-section p{font-size:.93rem;color:var(--ink-soft);line-height:1.65;margin:0 0 1.25rem}
+  .trust-callout{border-left:3px solid var(--accent);padding:.75rem 1rem .75rem 1.1rem;margin:0 0 1.25rem;background:var(--accent-soft)}
+  .trust-callout .callout-label{font-size:.72rem;text-transform:uppercase;letter-spacing:.07em;color:var(--accent-ink);font-weight:600;margin:0 0 .3rem;display:flex;align-items:center;gap:0}
+  .trust-callout .callout-body{font-size:.9rem;color:var(--ink-soft);margin:0;line-height:1.5}
+  .trust-link{font-size:.88rem;color:var(--accent);text-decoration:none;display:inline-block;margin-bottom:1.5rem}
+  .trust-link:hover{text-decoration:underline}
+  .trust-video-wrap{position:relative;display:inline-block;max-width:480px;width:100%}
+  .trust-video-wrap video{display:block;width:100%;border-radius:8px;background:#000}
+  .trust-video-label{position:absolute;bottom:10px;left:10px;background:rgba(0,0,0,0.6);color:#fff;font-size:.7rem;letter-spacing:.05em;text-transform:uppercase;padding:3px 8px;border-radius:4px;font-family:"IBM Plex Sans",sans-serif;pointer-events:none}
+  .trust-video-caption{font-size:.78rem;color:var(--ink-faint);margin:.5rem 0 0;font-style:italic}
+</style>
+<link rel="stylesheet" href="../content.css"><link rel="stylesheet" href="../ui.css">
+<!-- SEO:START -->
+<link rel="canonical" href="https://www.social-gear.com/case-studies/autofbo.html">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Social Gear AI">
+<meta property="og:title" content="AutoFBO case study · Social Gear AI">
+<meta property="og:description" content="AutoFBO case study: an AI voice dispatch system that calls private aviation FBOs and charter operators for availability and pricing, then compares the answers.">
+<meta property="og:url" content="https://www.social-gear.com/case-studies/autofbo.html">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "AutoFBO: An AI dispatcher that phones FBOs and charter operators, asks the questions a dispatcher would, and lays the answers side by side.", "description": "AutoFBO case study: an AI voice dispatch system that calls private aviation FBOs and charter operators for availability and pricing, then compares the answers.", "url": "https://www.social-gear.com/case-studies/autofbo.html", "author": {"@type": "Organization", "name": "Social Gear AI", "url": "https://www.social-gear.com/"}, "about": {"@type": "SoftwareApplication", "name": "AutoFBO", "applicationCategory": "AI voice agent and workflow automation"}}</script>
+<!-- SEO:END -->
+<link rel="stylesheet" href="../mobile.css"><link rel="stylesheet" href="../case-study.css"></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="shell navigation"><a class="brand" href="/"><span>✳</span> Social Gear <b>AI</b></a><button class="menu" aria-expanded="false" aria-controls="navigation">Menu ☰</button><nav id="navigation"><a href="../automations.html">Automations</a><a href="../services.html">Services</a><a href="../approach.html">Our approach</a><a href="../case-studies.html" aria-current="page">Case studies</a><a href="../audit.html">Free AI audit</a><a href="../pricing.html">Pricing</a><a href="../trust.html">Trust</a><a href="../blog.html">Blog</a><a class="button" href="../contact.html">Let's talk ↗</a></nav></header>
+<main id="main">
+<div class="shell"><a class="cs-back" href="../case-studies.html">← All work</a></div>
+<section class="shell cs-hero" aria-labelledby="cs-title"><div><p class="cs-kicker">Operations · AI voice agents</p><h1 id="cs-title">AutoFBO</h1><p class="cs-lede">An AI dispatcher that phones FBOs and charter operators, asks the questions a dispatcher would, and lays the answers side by side.</p></div><dl class="cs-facts"><div><dt>Built for</dt><dd>Private aviation dispatchers and charter brokers</dd></div><div><dt>System</dt><dd>AI voice agent and workflow automation</dd></div><div><dt>Status</dt><dd><span class="cs-outcome-badge" data-kind="capability">Working capability</span></dd></div></dl></section>
+<section class="shell cs-section" aria-labelledby="cs-problem"><h2 id="cs-problem">The problem</h2><div><p>Arranging a private flight still runs on the phone. A dispatcher calls one FBO or operator after another to ask about availability, pricing and services, writes the answers down, then compares them by hand.</p><p>Every trip repeats the same round of calls, and the information arrives scattered across notes, voicemails and call-backs.</p></div></section>
+<section class="shell cs-section" aria-labelledby="cs-how"><h2 id="cs-how">How it works</h2><ol class="cs-steps"><li><span><b>Define the trip</b>The dispatcher enters the route, dates, passengers and aircraft.</span></li><li><span><b>Choose who to call</b>They pick FBOs or charter operators from built-in directories.</span></li><li><span><b>The AI places the calls</b>Calls go out over the regular phone network, several at once, and the AI navigates phone menus and redials when needed.</span></li><li><span><b>A live conversation</b>Speech recognition, Gemini and natural text-to-speech run each call in real time, asking for availability and pricing.</span></li><li><span><b>Answers become data</b>Gemini turns each conversation into structured results and the dashboard shows them side by side, with optional confirmation calls.</span></li></ol></section>
+<section class="shell cs-section" aria-labelledby="cs-does"><h2 id="cs-does">What it does</h2><ul class="cs-list"><li>Parallel outbound calls to FBOs and operators</li><li>Phone-menu navigation and automatic redial</li><li>Structured quote comparison across every call</li><li>Optional confirmation calls</li><li>A live voice assistant and chat for dispatcher questions</li><li>Airport research grounded in Google Maps</li></ul></section>
+<section class="shell cs-section" aria-labelledby="cs-under"><h2 id="cs-under">Under the hood</h2><div class="cs-stack"><div><h3>AI</h3><ul class="cs-chips"><li>Google Gemini (call logic, extraction)</li><li>Gemini Live native audio</li><li>Google speech-to-text and text-to-speech</li></ul></div><div><h3>Connects to</h3><ul class="cs-chips"><li>Twilio phone calls and media streams</li><li>Google Maps grounding</li><li>Firestore</li></ul></div><div><h3>Built with</h3><ul class="cs-chips"><li>React and TypeScript</li><li>Firebase Functions</li><li>Cloud Run streaming service</li><li>Vercel</li></ul></div></div></section>
+<section class="shell cs-section cs-outcome" aria-labelledby="cs-stands"><h2 id="cs-stands">Where it stands</h2><div><span class="cs-outcome-badge" data-kind="capability">Working capability</span><p class="cs-outcome-text">Calls become comparable quotes side by side, instead of notes from a round of phone tag.</p><ul class="cs-list"><li>End-to-end call pipeline: phone network, real-time audio streaming, speech and structured extraction</li><li>Directories, trip set-up, call center and comparison dashboard built as one workflow</li></ul><p class="cs-note">Describes what the working system does today. No business metrics are claimed.</p></div></section>
+<nav class="shell cs-pager" aria-label="More case studies"><a href="contract-scanner.html"><small>← Previous</small><b>Contract Scanner</b></a><a class="next" href="redteam-ai.html"><small>Next →</small><b>RedTeam AI</b></a></nav>
+</main>
+<section class="shell final-cta"><p class="eyebrow">YOUR WORK, NEXT</p><h2>Have a workflow like this<br>that still runs by hand?</h2><a class="button" href="../audit.html">Get a free AI audit ↗</a></section>
+<footer class="shell"><a class="brand" href="/">✳ Social Gear AI</a><p>Your AI Sherpa. From first question to everyday progress.</p><div><a href="../automations.html">Automations</a><a href="../services.html">Services</a><a href="../case-studies.html">Case studies</a><a href="../pricing.html">Pricing</a><a href="../trust.html">Data & trust</a><a href="../blog.html">Blog</a><a href="../contact.html">Contact</a></div><span class="footer-partners" aria-label="Technology partnerships"><img class="footer-partner-badge footer-partner-badge-openai" src="../openai-badge.svg" alt="OpenAI Select Partner" width="120" height="57" loading="lazy" decoding="async"><img class="footer-partner-badge footer-partner-badge-microsoft" src="../microsoft-partner.png" alt="Microsoft Partner" width="190" height="49" loading="lazy" decoding="async"></span><small>© 2026 Social Gear AI</small></footer><script src="../site.js"></script><script src="../assessment.js"></script><script src="../ui.js"></script></body></html>

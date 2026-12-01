@@ -1,0 +1,759 @@
+[
+  {
+    "slug": "autofbo",
+    "card": "autofbo",
+    "name": "AutoFBO",
+    "kicker": "Operations · AI voice agents",
+    "lede": "An AI dispatcher that phones FBOs and charter operators, asks the questions a dispatcher would, and lays the answers side by side.",
+    "meta_description": "AutoFBO case study: an AI voice dispatch system that calls private aviation FBOs and charter operators for availability and pricing, then compares the answers.",
+    "built_for": "Private aviation dispatchers and charter brokers",
+    "system_type": "AI voice agent and workflow automation",
+    "problem": [
+      "Arranging a private flight still runs on the phone. A dispatcher calls one FBO or operator after another to ask about availability, pricing and services, writes the answers down, then compares them by hand.",
+      "Every trip repeats the same round of calls, and the information arrives scattered across notes, voicemails and call-backs."
+    ],
+    "steps": [
+      {
+        "title": "Define the trip",
+        "text": "The dispatcher enters the route, dates, passengers and aircraft."
+      },
+      {
+        "title": "Choose who to call",
+        "text": "They pick FBOs or charter operators from built-in directories."
+      },
+      {
+        "title": "The AI places the calls",
+        "text": "Calls go out over the regular phone network, several at once, and the AI navigates phone menus and redials when needed."
+      },
+      {
+        "title": "A live conversation",
+        "text": "Speech recognition, Gemini and natural text-to-speech run each call in real time, asking for availability and pricing."
+      },
+      {
+        "title": "Answers become data",
+        "text": "Gemini turns each conversation into structured results and the dashboard shows them side by side, with optional confirmation calls."
+      }
+    ],
+    "capabilities": [
+      "Parallel outbound calls to FBOs and operators",
+      "Phone-menu navigation and automatic redial",
+      "Structured quote comparison across every call",
+      "Optional confirmation calls",
+      "A live voice assistant and chat for dispatcher questions",
+      "Airport research grounded in Google Maps"
+    ],
+    "ai": [
+      "Google Gemini (call logic, extraction)",
+      "Gemini Live native audio",
+      "Google speech-to-text and text-to-speech"
+    ],
+    "integrations": [
+      "Twilio phone calls and media streams",
+      "Google Maps grounding",
+      "Firestore"
+    ],
+    "stack": [
+      "React and TypeScript",
+      "Firebase Functions",
+      "Cloud Run streaming service",
+      "Vercel"
+    ],
+    "outcome_kind": "capability",
+    "outcome_text": "Calls become comparable quotes side by side, instead of notes from a round of phone tag.",
+    "evidence": [
+      "End-to-end call pipeline: phone network, real-time audio streaming, speech and structured extraction",
+      "Directories, trip set-up, call center and comparison dashboard built as one workflow"
+    ]
+  },
+  {
+    "slug": "redteam-ai",
+    "card": "redteam-ai",
+    "name": "RedTeam AI",
+    "kicker": "Decision intelligence · Multi-model AI",
+    "lede": "Several AI models argue about your decision before reality does, so the weak spots surface while they are still cheap to fix.",
+    "meta_description": "RedTeam AI case study: a multi-model adversarial review that stress-tests business decisions, fundraising plans and code with Claude, GPT, Gemini and Grok.",
+    "built_for": "Founders, investors and teams making high-stakes calls",
+    "system_type": "Multi-model AI agents",
+    "problem": [
+      "Asking one AI for feedback tends to return agreement. The same model that helped shape an idea is a poor judge of what is wrong with it.",
+      "Teams need a structured way to find the risks in a decision, a pitch or a pull request before committing to it."
+    ],
+    "steps": [
+      {
+        "title": "Submit the decision",
+        "text": "Choose a domain (business decision, deal review, fundraising prep or code review) and add context, documents or a GitHub pull request."
+      },
+      {
+        "title": "Clarify",
+        "text": "Gemini, grounded in Google Search, frames the question and fills in missing context."
+      },
+      {
+        "title": "Advocate",
+        "text": "Claude makes the strongest case for the decision."
+      },
+      {
+        "title": "Prosecute and refine",
+        "text": "A different model attacks it, and another refines the result. The code enforces that no model reviews its own work."
+      },
+      {
+        "title": "Get the verdict",
+        "text": "Risk cards and an uncomfortable truth come first; deeper multi-round reviews produce a PDF decision record."
+      }
+    ],
+    "capabilities": [
+      "Adversarial review across Claude, GPT, Gemini and Grok",
+      "Multi-round tiers for deeper scrutiny",
+      "Pre-mortem mode",
+      "Supporting documents: PDF, spreadsheets and Word files",
+      "PDF decision records",
+      "Scheduled checks for what actually happened after a decision"
+    ],
+    "ai": [
+      "Anthropic Claude",
+      "OpenAI GPT",
+      "Google Gemini with Search grounding",
+      "xAI Grok"
+    ],
+    "integrations": [
+      "GitHub pull requests",
+      "Stripe payments",
+      "Email notifications"
+    ],
+    "stack": [
+      "Next.js",
+      "Supabase Postgres",
+      "PDF rendering",
+      "Vercel with scheduled jobs"
+    ],
+    "outcome_kind": "capability",
+    "outcome_text": "Every decision gets argued from both sides by different models, and the result is a record the team can act on.",
+    "evidence": [
+      "Model rotation rules enforced in code",
+      "Paid tiers, PDF records and an API for programmatic reviews",
+      "Design specs and implementation plans for each feature"
+    ]
+  },
+  {
+    "slug": "promosignal",
+    "card": "promosignal",
+    "name": "PromoSignal",
+    "kicker": "Growth & sales · AI prospecting",
+    "lede": "A prospecting tool for promotional-product distributors that watches for the moments a company is likely to need branded merchandise.",
+    "meta_description": "PromoSignal case study: an AI prospecting tool that finds trigger events like awards, events, hiring and new offices for promotional-product distributors.",
+    "built_for": "Promotional-product distributors",
+    "system_type": "AI research agent and lead management",
+    "problem": [
+      "Distributors sell best at the moment a need appears: an award, an event, a hiring push, a new office. Those moments are scattered across the web and easy to miss.",
+      "The product plan puts it plainly: knowing which companies might buy is not enough; the seller needs to know who to contact right now, and why."
+    ],
+    "steps": [
+      {
+        "title": "Sign in and search",
+        "text": "The distributor signs in with Google and describes the market they want to watch."
+      },
+      {
+        "title": "Find trigger events",
+        "text": "Gemini, grounded in Google Search, returns recent events that signal a merchandise need."
+      },
+      {
+        "title": "Score and sort",
+        "text": "Each lead is saved, tagged by vertical (awards, events, hiring, leases) and scored for urgency."
+      },
+      {
+        "title": "Work the pipeline",
+        "text": "Status, tasks, territories and analytics keep follow-up organized."
+      },
+      {
+        "title": "Reach out",
+        "text": "Gemini drafts an outreach email tied to the trigger, ready to save as a template or send."
+      }
+    ],
+    "capabilities": [
+      "AI lead scanner grounded in live search",
+      "Urgency scoring and vertical tagging",
+      "Buyer-role maps for each vertical",
+      "Outreach email drafts tied to the trigger event",
+      "Lead dashboard, tasks and analytics",
+      "Per-user data isolation"
+    ],
+    "ai": [
+      "Google Gemini with Search grounding"
+    ],
+    "integrations": [
+      "Firebase Auth and Firestore"
+    ],
+    "stack": [
+      "React and TypeScript",
+      "Tailwind",
+      "Firebase",
+      "Recharts"
+    ],
+    "outcome_kind": "designed",
+    "outcome_text": "Designed to put the right reason to reach out in front of a distributor while the need is still fresh.",
+    "evidence": [
+      "Detailed product requirements document guiding the build",
+      "Verified work-email enrichment is specified in the plan and not yet connected"
+    ]
+  },
+  {
+    "slug": "sms2post",
+    "card": "sms2post",
+    "name": "SMS2Post",
+    "kicker": "Creator & social · Messaging automation",
+    "lede": "Text a photo and caption to one number, and it is published to Instagram. No app to open, no login.",
+    "meta_description": "SMS2Post case study: a messaging automation that turns a text message with a photo into an Instagram post through a queued publishing pipeline.",
+    "built_for": "Creators and small businesses who post on the go",
+    "system_type": "Messaging and workflow automation",
+    "problem": [
+      "Posting consistently means stopping work, opening an app, logging in and fiddling with uploads. For busy owners and creators, that friction is the reason posts do not happen.",
+      "Texting is already second nature, so the product turns a text message into the publishing workflow."
+    ],
+    "steps": [
+      {
+        "title": "Sign up and verify",
+        "text": "The user registers with email and verifies their phone number."
+      },
+      {
+        "title": "Connect Instagram",
+        "text": "The account is linked so posts can be published on the user's behalf."
+      },
+      {
+        "title": "Text the post",
+        "text": "A photo and caption are sent to a dedicated number."
+      },
+      {
+        "title": "Queue and prepare",
+        "text": "The media is stored, optimized and placed in a job queue."
+      },
+      {
+        "title": "Publish",
+        "text": "The Instagram Graph API publishes the post, and its status is tracked."
+      }
+    ],
+    "capabilities": [
+      "SMS and MMS intake through a dedicated number",
+      "Image optimization before publishing",
+      "Reliable job queue with status tracking",
+      "Monthly post limits by plan",
+      "Secure accounts with hashed passwords and tokens",
+      "Landing page, terms and privacy pages"
+    ],
+    "integrations": [
+      "Twilio SMS and MMS",
+      "Instagram Graph API",
+      "AWS S3",
+      "Redis queue"
+    ],
+    "stack": [
+      "Node and Express",
+      "SQLite",
+      "React",
+      "Docker, Nginx and VPS deployment scripts"
+    ],
+    "outcome_kind": "capability",
+    "outcome_text": "A text message becomes a published Instagram post through a queued, trackable pipeline.",
+    "evidence": [
+      "Container and VPS deployment setup with SSL",
+      "Quick-start and deployment guides",
+      "AI caption help is planned and not yet built"
+    ]
+  },
+  {
+    "slug": "formwhisper",
+    "card": "formwhisperer",
+    "name": "FormWhisper",
+    "kicker": "Operations · Document automation",
+    "lede": "Upload a PDF form, then say or type your details the way you would to a person. The form fills itself in as you talk.",
+    "meta_description": "FormWhisper case study: a voice and text tool that uses Gemini vision to find PDF form fields and fill them from natural speech.",
+    "built_for": "Anyone who fills in PDF forms",
+    "system_type": "Document workflow automation",
+    "problem": [
+      "PDF forms ask for the same information in rigid boxes, one field at a time. Filling them is slow, error-prone and tedious, especially on a phone or for someone who finds typing hard.",
+      "People already know their answers. The friction is in matching those answers to the boxes."
+    ],
+    "steps": [
+      {
+        "title": "Upload the form",
+        "text": "The user uploads any PDF."
+      },
+      {
+        "title": "Find the fields",
+        "text": "Gemini looks at the page and identifies each form field and where it sits."
+      },
+      {
+        "title": "Talk or type",
+        "text": "The user speaks or types naturally, for example: my name is Jane Doe, born in May 1990."
+      },
+      {
+        "title": "Map the answers",
+        "text": "Gemini matches what was said to the right fields."
+      },
+      {
+        "title": "Review and download",
+        "text": "The values appear on a live preview and the completed PDF downloads."
+      }
+    ],
+    "capabilities": [
+      "Vision-based field detection on any PDF",
+      "Voice input through the browser",
+      "Natural-language answers mapped to fields",
+      "Live preview while filling",
+      "One-click download and reset"
+    ],
+    "ai": [
+      "Google Gemini (vision and field mapping)"
+    ],
+    "integrations": [
+      "Browser speech recognition",
+      "pdf.js and pdf-lib"
+    ],
+    "stack": [
+      "React and TypeScript",
+      "Vite",
+      "Runs in the browser"
+    ],
+    "outcome_kind": "capability",
+    "outcome_text": "A form that once took careful box-by-box typing can be completed in a sentence or two.",
+    "evidence": [
+      "Working prototype",
+      "The current version reads and fills the first page of a form"
+    ]
+  },
+  {
+    "slug": "snark-engine",
+    "card": "snark-engine",
+    "name": "Snark Engine",
+    "kicker": "Creator & social · Voice engine",
+    "lede": "Comments sorted by intent, with reply drafts written in the creator's own voice before they even open the app.",
+    "meta_description": "Snark Engine case study: an AI comment-reply system for Instagram and Facebook that classifies comments by intent and drafts replies in the creator's voice.",
+    "built_for": "Creators and brands on Instagram and Facebook",
+    "system_type": "AI agents for social messaging",
+    "problem": [
+      "Valuable comments, like a buyer asking where to purchase, get buried in the feed. Replying to everything by hand does not scale.",
+      "Generic AI replies make it worse: they flatten the creator's personality, which is the reason people follow them."
+    ],
+    "steps": [
+      {
+        "title": "Connect the accounts",
+        "text": "The creator links Instagram or Facebook; access tokens are stored encrypted."
+      },
+      {
+        "title": "Learn the voice",
+        "text": "Past comment-and-reply pairs are collected to capture how the creator actually talks."
+      },
+      {
+        "title": "Watch for comments",
+        "text": "A scheduler checks each account for new comments."
+      },
+      {
+        "title": "Sort by intent",
+        "text": "Claude classifies each comment as high intent, engagement, skepticism or spam."
+      },
+      {
+        "title": "Draft and decide",
+        "text": "Claude drafts a reply with a confidence score. The creator approves, edits or regenerates it, or trusted replies post automatically."
+      }
+    ],
+    "capabilities": [
+      "Intent classification for every comment",
+      "Replies in the creator's own voice",
+      "Voice intensity from safe to spicy",
+      "Confidence scores and an approval queue",
+      "Optional auto-posting for trusted replies",
+      "Flagged-keyword review and email alerts"
+    ],
+    "ai": [
+      "Anthropic Claude (drafting and classification)",
+      "Prompt caching"
+    ],
+    "integrations": [
+      "Meta Graph API (Instagram and Facebook)",
+      "Email alerts"
+    ],
+    "stack": [
+      "Node and Express",
+      "Postgres and SQLite",
+      "React dashboard",
+      "Encrypted token storage"
+    ],
+    "outcome_kind": "capability",
+    "outcome_text": "High-intent comments get fast, on-voice replies while skepticism stays in human review.",
+    "evidence": [
+      "About 86 automated tests across 11 test files",
+      "Design document and staged implementation plans"
+    ]
+  },
+  {
+    "slug": "privatas",
+    "card": "privatas",
+    "name": "Privatas",
+    "kicker": "Privacy & trust · Private AI workspace",
+    "lede": "An AI workspace for sensitive life admin that strips personal details out of documents before anything reaches the AI.",
+    "meta_description": "Privatas case study: a privacy-first AI workspace that sanitizes personal data from documents before sending them to Gemini, with specialist modules.",
+    "built_for": "High-net-worth individuals and the people who support them",
+    "system_type": "Privacy workflow and AI assistant",
+    "problem": [
+      "The most useful questions to ask an AI often involve the most sensitive documents: health records, financial statements, travel plans.",
+      "Pasting those into a chatbot sends names, account numbers and addresses along with the question."
+    ],
+    "steps": [
+      {
+        "title": "Pick a specialist",
+        "text": "Choose a module such as Health & Longevity, Portfolio & Wealth, Private Aviation or Travel Concierge."
+      },
+      {
+        "title": "Add documents",
+        "text": "Text is extracted locally from PDFs, Word files and images (with on-device OCR)."
+      },
+      {
+        "title": "Sanitize first",
+        "text": "Emails, phone numbers, addresses, ID numbers, card numbers and names are tokenized, redacted or removed. Large pastes prompt the user to sanitize."
+      },
+      {
+        "title": "Ask safely",
+        "text": "Only the cleaned text goes to Gemini, with Search grounding for current information."
+      },
+      {
+        "title": "Keep a record",
+        "text": "Sanitized files can be downloaded, with a history kept for each module."
+      }
+    ],
+    "capabilities": [
+      "Nine specialist modules",
+      "Local text extraction from PDF, Word and images",
+      "Four sanitizing modes: tokenize, redact, delete or none",
+      "Manual redaction of any selection",
+      "Search-grounded answers",
+      "Sanitization history per module"
+    ],
+    "ai": [
+      "Google Gemini with Search grounding",
+      "On-device OCR (Tesseract)"
+    ],
+    "integrations": [
+      "pdf.js",
+      "Word document extraction"
+    ],
+    "stack": [
+      "React and TypeScript",
+      "Tailwind",
+      "Runs in the browser"
+    ],
+    "outcome_kind": "designed",
+    "outcome_text": "Designed so sensitive questions can be asked without handing personal identifiers to an AI provider.",
+    "evidence": [
+      "Working prototype",
+      "Pattern-based sanitizing reduces exposure; it is not a guarantee that every identifier is caught"
+    ]
+  },
+  {
+    "slug": "redactchat",
+    "card": "redactchat",
+    "name": "RedactChat",
+    "kicker": "Privacy & trust · Browser extension",
+    "lede": "A Chrome extension that catches documents on their way into ChatGPT and lets you remove personal data before it leaves your computer.",
+    "meta_description": "RedactChat case study: a Chrome extension that reviews and sanitizes documents and large pastes locally before they are uploaded to ChatGPT.",
+    "built_for": "Professionals who use ChatGPT with real documents",
+    "system_type": "Privacy workflow automation",
+    "problem": [
+      "People upload contracts, spreadsheets and reports to ChatGPT every day, often without noticing the social security numbers, card numbers or keys inside.",
+      "Once a file is uploaded, it is too late to take it back."
+    ],
+    "steps": [
+      {
+        "title": "Intercept",
+        "text": "File uploads, drag-and-drop and large pastes on ChatGPT are caught before they are sent."
+      },
+      {
+        "title": "Extract locally",
+        "text": "Text is read on the device from TXT, CSV, Markdown, RTF, PDF and Word files."
+      },
+      {
+        "title": "Detect",
+        "text": "Patterns find personal data such as ID numbers, phone numbers, card numbers, keys and custom terms."
+      },
+      {
+        "title": "Review",
+        "text": "The user chooses to redact, tokenize or delete each item, with edit, undo and redo."
+      },
+      {
+        "title": "Hand off",
+        "text": "Only after review is the cleaned file handed to ChatGPT. If processing fails, the original is blocked rather than sent."
+      }
+    ],
+    "capabilities": [
+      "Local processing: no document text is sent to RedactChat",
+      "Fails closed when a file cannot be processed",
+      "Redact, tokenize or delete, with consistent tokens",
+      "Allowlists and custom terms",
+      "Accessible review window",
+      "Free and Pro plans with offline grace"
+    ],
+    "integrations": [
+      "ChatGPT web app",
+      "Stripe licensing",
+      "Firestore"
+    ],
+    "stack": [
+      "Chrome Manifest V3",
+      "Strict TypeScript",
+      "pdf.js",
+      "Serverless backend on Vercel"
+    ],
+    "outcome_kind": "capability",
+    "outcome_text": "Documents are reviewed on the device, and nothing reaches ChatGPT until a person has approved what goes.",
+    "evidence": [
+      "About 99 unit and integration tests plus end-to-end browser tests with accessibility checks",
+      "Automated release workflow and reproducible builds",
+      "Version 1.0.3 with a changelog, security review and privacy data map",
+      "Final release checks are in progress before wide public launch"
+    ]
+  },
+  {
+    "slug": "pulseglp",
+    "card": "pulseglp",
+    "name": "PulseGLP",
+    "kicker": "Decision intelligence · Market and compliance signals",
+    "lede": "A market intelligence engine for the GLP-1 space that turns public conversations, ads and FDA warning letters into decisions a growth team can use.",
+    "meta_description": "PulseGLP case study: an intelligence platform that monitors GLP-1 discussions, ads and FDA enforcement letters, with Gemini-powered analysis and a compliance scanner.",
+    "built_for": "GLP-1 telehealth operators, agencies and healthcare growth teams",
+    "system_type": "Data research and AI analysis",
+    "problem": [
+      "Teams in fast-moving health markets have to read demand, competitor creative, patient concerns and regulatory risk all at once.",
+      "That information is spread across forums, ad libraries and enforcement letters, and it changes weekly."
+    ],
+    "steps": [
+      {
+        "title": "Collect",
+        "text": "FDA warning letters, public ads and community discussions are gathered on a schedule."
+      },
+      {
+        "title": "Understand",
+        "text": "Gemini classifies and summarizes each item and builds embeddings for semantic search."
+      },
+      {
+        "title": "Connect",
+        "text": "Signals are correlated across sources: what patients say, what ads promise, what regulators flag."
+      },
+      {
+        "title": "Check",
+        "text": "The FDA Scanner reviews a website, ad, email or screenshot against enforcement patterns."
+      },
+      {
+        "title": "Act",
+        "text": "Dashboards, an Ask Pulse chat, PDF briefs and alerts put the findings in front of the team."
+      }
+    ],
+    "capabilities": [
+      "FDA Scanner for sites, ads, emails and screenshots",
+      "Creative intelligence on competitor ads",
+      "Patient-signal dashboards (side effects, switching, food)",
+      "Ask Pulse: questions answered from cited evidence",
+      "Enforcement heatmap and cross-source correlation",
+      "PDF briefs, alerts and digests"
+    ],
+    "ai": [
+      "Google Gemini (analysis, summaries, vision)",
+      "Gemini embeddings for semantic search"
+    ],
+    "integrations": [
+      "FDA and FTC public records",
+      "Reddit",
+      "Meta ad data",
+      "Webhooks"
+    ],
+    "stack": [
+      "React and TypeScript",
+      "Express",
+      "Drizzle with SQLite or Postgres",
+      "Docker and scheduled data collection"
+    ],
+    "outcome_kind": "capability",
+    "outcome_text": "Scattered public signals become one evidence-backed view of demand, creative and regulatory risk.",
+    "evidence": [
+      "In beta",
+      "Scheduled data collection pipeline",
+      "Automated tests for core components",
+      "Built from public information; findings are research, not legal advice"
+    ]
+  },
+  {
+    "slug": "sendsafe",
+    "card": "sendsafe",
+    "name": "SendSafe",
+    "kicker": "Growth & sales · List hygiene",
+    "lede": "An email verifier that cleans a send list before it damages your sender reputation: bad syntax, typo domains, disposable inboxes and dead mail servers.",
+    "meta_description": "SendSafe case study: an email list verifier that checks syntax, typo domains, disposable and webmail addresses, and mail server records, with CSV cleaning.",
+    "built_for": "Teams who send email to lists",
+    "system_type": "Data quality workflow",
+    "problem": [
+      "Every bad address on a list costs something: bounces hurt sender reputation, typos lose real customers, and disposable inboxes inflate the numbers.",
+      "Cleaning a list by hand is not realistic once it has thousands of rows."
+    ],
+    "steps": [
+      {
+        "title": "Paste or upload",
+        "text": "Check a single address or upload a CSV or text file of up to 10,000 emails."
+      },
+      {
+        "title": "Check the basics",
+        "text": "Each address is checked for valid format, gibberish usernames and suspicious number runs."
+      },
+      {
+        "title": "Catch typos",
+        "text": "Common domain typos are flagged with a suggested correction."
+      },
+      {
+        "title": "Check the domain",
+        "text": "Disposable and webmail domains are identified, and the domain's mail server records are looked up."
+      },
+      {
+        "title": "Export a clean list",
+        "text": "Each address is marked valid, invalid, risky or unknown with a reason; the user can override and export a cleaned CSV."
+      }
+    ],
+    "capabilities": [
+      "Single and bulk verification",
+      "Typo-domain suggestions",
+      "Disposable and webmail detection",
+      "Mail server (MX) checks",
+      "Manual overrides",
+      "Cleaned or full CSV export"
+    ],
+    "integrations": [
+      "DNS lookups",
+      "Disposable-domain list"
+    ],
+    "stack": [
+      "React and TypeScript",
+      "Express",
+      "Tailwind"
+    ],
+    "outcome_kind": "capability",
+    "outcome_text": "A messy list becomes a clean one, with a plain-language reason for every address flagged.",
+    "evidence": [
+      "Working prototype",
+      "Rule- and DNS-based checks; mailbox-level SMTP verification is not part of the current version"
+    ]
+  },
+  {
+    "slug": "elderguard",
+    "card": "elderguard",
+    "name": "ElderGuard",
+    "kicker": "Privacy & trust · Fraud prevention",
+    "lede": "A browser extension that steps in at the moment a scam is most likely to work, and prompts an older adult to call someone they trust before money moves.",
+    "meta_description": "ElderGuard case study: a Chrome extension that detects scam patterns and fake tech-support tactics and shows a safety pause that prompts a call to a trusted contact.",
+    "built_for": "Older adults and the families who look out for them",
+    "system_type": "Browser protection and workflow",
+    "problem": [
+      "Much of the money lost to elder fraud is sent by the victim themselves, under pressure from a scammer on the phone or on screen.",
+      "Most protections act after the fact. The moment that matters is the one just before a payment or a remote-access install."
+    ],
+    "steps": [
+      {
+        "title": "Install and set a trusted contact",
+        "text": "The extension is added to Chrome and a trusted person's name and number are saved."
+      },
+      {
+        "title": "Watch for scam patterns",
+        "text": "Pages and what the user types are checked against more than 120 known scam patterns, such as payment-app and bank-detail requests."
+      },
+      {
+        "title": "Spot pressure tactics",
+        "text": "It recognizes fake crash screens, blaring autoplay audio, blocked mouse input and fake install-protection buttons."
+      },
+      {
+        "title": "Pause",
+        "text": "A full-screen safety pause asks the user to call their trusted contact before continuing."
+      },
+      {
+        "title": "Choose",
+        "text": "The user returns to safety, marks the page as safe, or proceeds with caution. Trusted government sites are never interrupted."
+      }
+    ],
+    "capabilities": [
+      "121 scam-detection rules across page text, web addresses and typed input",
+      "Detection of tech-support scam tactics",
+      "Full-screen safety pause with a trusted-contact prompt",
+      "Safe-site memory and always-safe government sites",
+      "Simple on and off control"
+    ],
+    "integrations": [
+      "Chrome browser",
+      "Account and subscription service"
+    ],
+    "stack": [
+      "Chrome Manifest V3 extension",
+      "PHP and MySQL service"
+    ],
+    "outcome_kind": "designed",
+    "outcome_text": "Designed to put a human pause between a scammer's pressure and the payment.",
+    "evidence": [
+      "Version 1.0 Chrome extension",
+      "Detection is rule-based today; on-device AI detection is planned research"
+    ]
+  },
+  {
+    "slug": "contract-scanner",
+    "card": "contract-scanner",
+    "name": "Contract Scanner",
+    "kicker": "Growth & sales · Government contracts",
+    "lede": "An AI analyst that reads every open federal solicitation and surfaces the few a small software team could realistically build and win.",
+    "meta_description": "Contract Scanner case study: a two-stage AI pipeline that reads SAM.gov solicitations and scores software fit, buildability and access for small teams.",
+    "built_for": "Small software teams pursuing government work",
+    "system_type": "AI research pipeline",
+    "problem": [
+      "Thousands of federal opportunities are posted, and keyword searches return mostly noise: hardware buys, cleared work, facility contracts.",
+      "Deciding whether a two-person team can actually deliver a contract requires reading the problem, not matching words."
+    ],
+    "steps": [
+      {
+        "title": "Set the search",
+        "text": "Choose the AI model, opportunity type, time window and how many solicitations to review."
+      },
+      {
+        "title": "Pull the solicitations",
+        "text": "Opportunities are fetched page by page from the SAM.gov API, with automatic retries."
+      },
+      {
+        "title": "Filter the obvious",
+        "text": "Rules remove non-technology categories, clearance and facility requirements, and expired deadlines."
+      },
+      {
+        "title": "Triage, then score",
+        "text": "The AI quickly screens batches, then fully scores the survivors for software fit, buildability and access."
+      },
+      {
+        "title": "Brief the winners",
+        "text": "Only opportunities that clear all three thresholds are shown, each with a build idea, risks, stack and timeline, ready to copy."
+      }
+    ],
+    "capabilities": [
+      "Two-stage AI triage and scoring",
+      "Three scores: software fit, buildability and access",
+      "Build idea, risk flags and MVP timeline for each match",
+      "Choice of Claude, GPT or Gemini",
+      "Score caching to avoid repeat costs",
+      "Demo mode with sample opportunities"
+    ],
+    "ai": [
+      "Anthropic Claude",
+      "OpenAI GPT",
+      "Google Gemini"
+    ],
+    "integrations": [
+      "SAM.gov Opportunities API"
+    ],
+    "stack": [
+      "Python (standard library only)",
+      "Single-file web interface",
+      "Local score cache"
+    ],
+    "outcome_kind": "capability",
+    "outcome_text": "Hundreds of solicitations become a short list of realistic opportunities, each with a reason and a plan.",
+    "evidence": [
+      "Working internal tool",
+      "Built for a specific team profile; thresholds are adjustable"
+    ]
+  }
+]
