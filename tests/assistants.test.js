@@ -254,3 +254,50 @@ test('receptionist registry: unknown business is refused; Stone Supply Co. has i
   assert.match(prompt, /UNCLEAR AUDIO/);
   assert.doesNotMatch(prompt, /Chamber/);
 });
+
+function captureMail() {
+  const sent = [];
+  const mail = require('../lib/sign-mail');
+  const original = mail.sendMail;
+  mail.sendMail = async m => { sent.push(m); };
+  return { sent, restore: () => { mail.sendMail = original; } };
+}
+
+test('each receptionist call is emailed to Social Gear with details and transcript', async () => {
+  process.env.OPENAI_API_KEY = 'test';
+  const mail = captureMail();
+  try {
+    const api = require('../api/receptionist');
+    global.fetch = async () => Response.json({ choices: [{ message: { content: JSON.stringify({ caller_name: 'Maria', email: 'maria@studiom.com', stones: 'Taj Mahal', message: 'Hi Maria!' }) } }] });
+    const r = await call(api, { action: 'summary', business: 'stone-supply-co', messages: [{ role: 'user', content: 'Hi, I need Taj Mahal quartzite.' }] });
+    assert.equal(r.status, 200);
+    assert.equal(mail.sent.length, 1);
+    const m = mail.sent[0];
+    assert.equal(m.to[0], 'riz@social-gear.com');
+    assert.equal(m.replyTo, 'maria@studiom.com');
+    assert.match(m.subject, /New call to Sofia \(Stone Supply Co\. demo\): Maria/);
+    assert.match(m.text, /Stones of interest: Taj Mahal/);
+    assert.match(m.text, /Caller: Hi, I need Taj Mahal quartzite\./);
+    assert.match(m.text, /Hi Maria!/);
+  } finally { mail.restore(); }
+});
+
+test('audit leads are emailed for started and completed audits; a mail failure never breaks the request', async () => {
+  process.env.OPENAI_API_KEY = 'test'; process.env.LEADS_EMAIL = 'leads@example.com';
+  const mail = captureMail();
+  const orig = console.log; console.log = () => {};
+  try {
+    const audit = require('../api/audit');
+    await call(audit, { action: 'lead', status: 'started', sessionId: 's1', mode: 'voice', website: 'oakdental.com', business: 'Oak Dental' });
+    assert.equal(mail.sent[0].to[0], 'leads@example.com');
+    assert.match(mail.sent[0].subject, /AI audit started: Oak Dental/);
+    assert.match(mail.sent[0].text, /Website: oakdental\.com/);
+    // If sending fails, the visitor still gets their response.
+    require('../lib/sign-mail').sendMail = async () => { throw new Error('SMTP down'); };
+    const errs = []; const oe = console.error; console.error = (...a) => errs.push(a.join(' '));
+    const r = await call(audit, { action: 'lead', status: 'started', sessionId: 's2' });
+    console.error = oe;
+    assert.equal(r.status, 200);
+    assert.match(errs.join(' '), /Lead email failed: SMTP down/);
+  } finally { console.log = orig; mail.restore(); delete process.env.LEADS_EMAIL; }
+});

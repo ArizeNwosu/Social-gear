@@ -1,8 +1,9 @@
 // AI phone receptionist demos (Grace for the Conejo Chamber, Sofia for Stone Supply Co., ...): a live Realtime voice
-// call plus the follow-up text summary. Nothing is stored: the call transcript lives only in the caller's browser.
+// call plus the follow-up text summary. Each completed call's details and transcript are emailed to Social Gear.
 const RECEPTIONISTS = require('../lib/receptionists');
 const { END_CALL_TOOL } = require('../lib/receptionists/common');
 const { HttpError, cleanMessages, chatJson, realtimeSecret, endpoint } = require('../lib/openai');
+const { notifyLead } = require('../lib/lead-mail');
 
 const MAX_TURNS = 60;
 const VOICES = ['alloy', 'ash', 'ballad', 'coral', 'echo', 'sage', 'shimmer', 'verse', 'marin', 'cedar'];
@@ -27,6 +28,14 @@ module.exports = endpoint({
     const transcript = [`${r.receptionist}: ${r.greeting}`, ...messages.map(m => `${m.role === 'user' ? 'Caller' : r.receptionist}: ${m.content}`)].join('\n');
     const out = await chatJson([{ role: 'system', content: r.summaryPrompt }, { role: 'user', content: `Call transcript:\n${transcript}` }]);
     const val = k => String(out[k] || '').trim().slice(0, 600);
-    return { message: val('message'), fields: r.summaryFields.map(f => ({ label: f.label, value: val(f.key) })).filter(f => f.value) };
+    const result = { message: val('message'), fields: r.summaryFields.map(f => ({ label: f.label, value: val(f.key) })).filter(f => f.value) };
+    const caller = val('caller_name') || 'a caller';
+    await notifyLead({
+      subject: `New call to ${r.receptionist} (${r.business} demo): ${caller}`, replyTo: val('email'),
+      heading: `Someone just called ${r.receptionist}, the AI receptionist demo for ${r.business}.`,
+      fields: result.fields.map(f => [f.label, f.value]),
+      sections: [['Text message they received', result.message], ['Call transcript', transcript]]
+    });
+    return result;
   }
 });
