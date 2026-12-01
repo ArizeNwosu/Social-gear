@@ -1,0 +1,205 @@
+// Shared browser client for OpenAI Realtime over WebRTC (used by the Grace call and the voice audit).
+// The server mints a short-lived secret; audio streams directly between the browser and OpenAI.
+(() => {
+  const CALLS_URL = 'https://api.openai.com/v1/realtime/calls';
+
+  // `audio` must be an <audio> element created/played inside a user gesture (iOS autoplay rules).
+  async function connect({ endpoint, body = {}, stream, audio, onEvent }) {
+    const tokenRes = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...body, action: 'session' }) });
+    if (!tokenRes.ok) { let msg = 'The line is busy right now. Please try again.'; try { msg = (await tokenRes.json()).error || msg; } catch {} throw new Error(msg); }
+    const token = await tokenRes.json();
+
+    const pc = new RTCPeerConnection();
+    pc.ontrack = e => {
+      // A small playback buffer smooths network jitter, which otherwise sounds like crackle or static.
+      try { if ('jitterBufferTarget' in e.receiver) e.receiver.jitterBufferTarget = 120; else e.receiver.playoutDelayHint = 0.12; } catch {}
+      audio.volume = 0.85; // headroom so laptop speakers don't distort
+      audio.srcObject = e.streams[0]; audio.play().catch(() => {});
+    };
+    const track = stream.getAudioTracks()[0];
+    pc.addTrack(track, stream);
+    const dc = pc.createDataChannel('oai-events');
+    dc.onmessage = e => { let ev; try { ev = JSON.parse(e.data); } catch { return; } onEvent(ev); };
+    const opened = new Promise((resolve, reject) => { dc.onopen = resolve; setTimeout(() => reject(new Error('Could not connect. Please try again.')), 15000); });
+
+    const offer = await pc.createOffer();
+    await pc.setLocalDescription(offer);
+    const sdp = await fetch(CALLS_URL, { method: 'POST', body: offer.sdp, headers: { Authorization: `Bearer ${token.secret}`, 'Content-Type': 'application/sdp' } });
+    if (!sdp.ok) { pc.close(); throw new Error('Could not connect. Please try again.'); }
+    await pc.setRemoteDescription({ type: 'answer', sdp: await sdp.text() });
+    await opened;
+
+    let closed = false;
+    return {
+      token, track,
+      send(event) { if (dc.readyState === 'open') dc.send(JSON.stringify(event)); },
+      // While the AI is talking, require louder speech to interrupt, so its own voice leaking from laptop
+      // speakers into the microphone can't cut it off (heard as crackle) or be mistaken for the person.
+      setInterruptThreshold(threshold) {
+        const vad = token.vad || { threshold: 0.6, silenceMs: 500 };
+        this.send({ type: 'session.update', session: { type: 'realtime', audio: { input: { turn_detection: { type: 'server_vad', threshold, prefix_padding_ms: 300, silence_duration_ms: vad.silenceMs, interrupt_response: true, create_response: true } } } } });
+      },
+      say(line) { this.send({ type: 'response.create', response: { instructions: `Say exactly this, warmly and naturally, and nothing else: "${line}"` } }); },
+      // Resolves once the AI's incoming audio has been quiet for `quietMs` (measured from what this browser
+      // actually receives), plus a margin for the playback buffer and speakers. Used so goodbyes aren't cut off.
+      async waitForSilence({ quietMs = 800, marginMs = 600, maxMs = 8000 } = {}) {
+        const start = Date.now(); let quietSince = null;
+        while (Date.now() - start < maxMs) {
+          let level = 0;
+          try { (await pc.getStats()).forEach(r => { if (r.type === 'inbound-rtp' && r.kind === 'audio') level = r.audioLevel || 0; }); } catch { break; }
+          if (level < 0.01) { quietSince = quietSince || Date.now(); if (Date.now() - quietSince >= quietMs) break; }
+          else quietSince = null;
+          await new Promise(r => setTimeout(r, 100));
+        }
+        await new Promise(r => setTimeout(r, marginMs));
+      },
+      // Audio quality of the call so far, for diagnosing static (packet loss and concealed audio = network trouble).
+      async quality() {
+        try {
+          const stats = await pc.getStats(); let q = null;
+          stats.forEach(r => { if (r.type === 'inbound-rtp' && r.kind === 'audio') q = { packetsReceived: r.packetsReceived, packetsLost: r.packetsLost, jitterMs: Math.round((r.jitter || 0) * 1000), concealedPct: r.totalSamplesReceived ? +(100 * (r.concealedSamples || 0) / r.totalSamplesReceived).toFixed(2) : 0 }; });
+          return q;
+        } catch { return null; }
+      },
+      close() {
+        if (closed) return; closed = true;
+        try { dc.close(); } catch {}
+        pc.getSenders().forEach(s => s.track && s.track.stop());
+        pc.close(); audio.srcObject = null;
+      }
+    };
+  }
+
+  // Keeps user/assistant turns in conversation order, even though user transcripts arrive asynchronously.
+  function transcript() {
+    const order = [], items = new Map();
+    const ensure = (id, role) => { if (!items.has(id)) { items.set(id, { id, role, content: '' }); order.push(id); } return items.get(id); };
+    return {
+      handle(ev) {
+        if ((ev.type === 'conversation.item.created' || ev.type === 'conversation.item.added') && ev.item && ev.item.type === 'message' && ['user', 'assistant'].includes(ev.item.role)) {
+          const m = ensure(ev.item.id, ev.item.role);
+          const typed = (ev.item.content || []).filter(c => c.type === 'input_text').map(c => c.text).join(' ').trim();
+          if (typed) m.content = typed; // typed turns (no audio transcript) still count
+          return m;
+        }
+        if (ev.type === 'conversation.item.input_audio_transcription.completed') { const m = ensure(ev.item_id, 'user'); m.content = String(ev.transcript || '').trim(); return m; }
+        if (ev.type === 'response.output_audio_transcript.done') { const m = ensure(ev.item_id, 'assistant'); m.content = String(ev.transcript || '').trim(); return m; }
+        return null;
+      },
+      remove(id) { items.delete(id); const i = order.indexOf(id); if (i >= 0) order.splice(i, 1); },
+      messages() { return order.map(id => items.get(id)).filter(m => m.content).map(({ role, content }) => ({ role, content })); }
+    };
+  }
+
+  // Whisper's typical inventions on silence/noise, and anything with no real words.
+  const PHANTOM = /^(thank you|thanks for watching|thank you for watching|thank you so much for watching|you|uh+|um+|hmm+|mm+|ah+|oh)[.!?…\s]*$/i;
+  function isNoise(transcript, ms) {
+    const text = String(transcript || '').trim();
+    if (!/[a-z0-9]/i.test(text)) return true;
+    if (ms != null && ms < 200) return true;
+    return PHANTOM.test(text) && (ms == null || ms < 1200);
+  }
+
+  // Replies start instantly. If Whisper then shows the "speech" was noise, cancel that reply and erase the
+  // exchange from the conversation, so the AI never responds to (or builds on) words nobody said.
+  function noiseGuard(getCall, log, { onErase } = {}) {
+    const spans = new Map(), replyTo = new Map(); let lastUser = null, interrupted = false, cancellingNoise = false;
+    return ev => {
+      const call = getCall(); if (!call) return;
+      switch (ev.type) {
+        case 'input_audio_buffer.speech_started': spans.set(ev.item_id, { start: ev.audio_start_ms }); break;
+        case 'response.done':
+          if (ev.response?.status === 'cancelled' && !cancellingNoise) interrupted = true;
+          else if (ev.response?.status === 'completed') interrupted = false;
+          cancellingNoise = false;
+          break;
+        case 'input_audio_buffer.speech_stopped': { const sp = spans.get(ev.item_id); if (sp) sp.end = ev.audio_end_ms; break; }
+        case 'conversation.item.created': case 'conversation.item.added':
+          if (ev.item?.type === 'message' && ev.item.role === 'user') lastUser = ev.item.id;
+          else if (ev.item?.type === 'message' && ev.item.role === 'assistant' && lastUser && !replyTo.has(lastUser)) replyTo.set(lastUser, ev.item.id);
+          break;
+        case 'conversation.item.input_audio_transcription.completed': {
+          const sp = spans.get(ev.item_id), ms = sp && sp.end != null && sp.start != null ? sp.end - sp.start : null;
+          if (!isNoise(ev.transcript, ms)) break;
+          const reply = replyTo.get(ev.item_id);
+          if (reply) {
+            cancellingNoise = true;
+            call.send({ type: 'response.cancel' });
+            call.send({ type: 'output_audio_buffer.clear' });
+            call.send({ type: 'conversation.item.delete', item_id: reply });
+            log.remove(reply);
+          }
+          call.send({ type: 'conversation.item.delete', item_id: ev.item_id });
+          log.remove(ev.item_id);
+          if (onErase) onErase([ev.item_id, reply].filter(Boolean));
+          // Noise cut the AI off mid-sentence: let it pick up where it left off.
+          if (interrupted) { interrupted = false; call.send({ type: 'response.create', response: { instructions: 'You were cut off by background noise, not by the person. Briefly finish your previous point naturally, without repeating all of it.' } }); }
+          break;
+        }
+      }
+    };
+  }
+
+  const isPhone = () => /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent);
+  // Auto-gain off: it pumps up background hiss between words (heard as static, and mistaken for speech).
+  const micConstraints = { audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: false } };
+
+  // Makes sure the AI never ends the conversation in silence. If it uses the closing tool (end_call /
+  // finish_interview) without speaking in that response, it's told to reply to the person's last words and say
+  // goodbye first. Returns 'spoken' when it's safe to end after the audio finishes, 'asked' when a spoken goodbye
+  // was requested (end after that next response), otherwise null.
+  function closingGuard(getCall, toolName, goodbyeInstructions, closingPattern = /\b(bye|goodbye|good night|goodnight|have a (great|good|wonderful|lovely|nice)|take care|talk soon)\b/i) {
+    let spoke = false, said = '', waitingForGoodbye = false;
+    return ev => {
+      if (ev.type === 'response.created') { spoke = false; said = ''; return null; }
+      if (ev.type === 'response.output_audio_transcript.delta') { said += ev.delta || ''; if (said.trim()) spoke = true; return null; }
+      if (ev.type !== 'response.done') return null;
+      const out = ev.response?.output || [];
+      const fn = out.find(o => o.type === 'function_call' && o.name === toolName);
+      const text = said + ' ' + out.flatMap(o => (o.content || []).map(c => c.transcript || c.text || '')).join(' ');
+      const spokeAny = spoke || text.trim().length > 0;
+      if (waitingForGoodbye && ev.response?.status === 'completed' && spokeAny) { waitingForGoodbye = false; return 'spoken'; }
+      if (!fn) return null;
+      // Only end if what it actually said is a real closing (a goodbye), not narration like "I'll wrap this up".
+      if (spokeAny && closingPattern.test(text)) return 'spoken';
+      const call = getCall(); if (!call) return null;
+      call.send({ type: 'conversation.item.create', item: { type: 'function_call_output', call_id: fn.call_id, output: JSON.stringify({ ended: false, reason: 'The call is still open. Say a proper spoken closing first.' }) } });
+      call.send({ type: 'response.create', response: { tool_choice: 'none', instructions: goodbyeInstructions } });
+      waitingForGoodbye = true;
+      return 'asked';
+    };
+  }
+
+  // Raises the interrupt threshold while the AI speaks and restores it when it stops.
+  function echoGuard(getCall, boost = 0.25) {
+    let raised = false;
+    return ev => {
+      const call = getCall(); if (!call) return;
+      const base = (call.token.vad && call.token.vad.threshold) || 0.6;
+      if (ev.type === 'output_audio_buffer.started' && !raised) { raised = true; call.setInterruptThreshold(Math.min(0.92, base + boost)); }
+      if ((ev.type === 'output_audio_buffer.stopped' || ev.type === 'output_audio_buffer.cleared') && raised) { raised = false; call.setInterruptThreshold(base); }
+    };
+  }
+
+  // ?debug=1 shows live audio stats during a call, to tell network trouble from echo or device problems.
+  function debugPanel(getCall) {
+    if (!/[?&]debug=1\b/.test(location.search)) return () => {};
+    const el = document.createElement('pre');
+    el.style.cssText = 'position:fixed;left:8px;bottom:8px;z-index:99;margin:0;padding:10px 12px;background:#000c;color:#d9fa62;font:12px/1.5 ui-monospace,monospace;border-radius:8px;pointer-events:none;white-space:pre';
+    document.body.append(el);
+    let cutOffs = 0, turns = 0, noise = 0;
+    setInterval(async () => {
+      const call = getCall(); if (!call) return;
+      const q = await call.quality(); if (!q) return;
+      el.textContent = `packets lost  ${q.packetsLost} / ${q.packetsReceived}\njitter        ${q.jitterMs} ms\naudio patched ${q.concealedPct}%\nAI cut off    ${cutOffs}\nyour turns    ${turns}\nnoise dropped ${noise}`;
+    }, 1000);
+    return ev => {
+      if (ev.type === 'response.done' && ev.response?.status === 'cancelled') cutOffs++;
+      if (ev.type === 'conversation.item.input_audio_transcription.completed') { turns++; if (isNoise(ev.transcript)) noise++; }
+    };
+  }
+
+  const functionCalls = ev => ev.type === 'response.done' ? (ev.response?.output || []).filter(o => o.type === 'function_call').map(o => o.name) : [];
+
+  window.Realtime = { connect, transcript, functionCalls, noiseGuard, closingGuard, echoGuard, debugPanel, isNoise, isPhone, micConstraints };
+})();
