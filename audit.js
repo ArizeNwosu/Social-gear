@@ -193,9 +193,7 @@
     try {
       const r = await api({ action: 'scan', url });
       profile = r.profile; opening = r.opening || OPENING; host = r.host || ''; business = r.business || '';
-      const obs = (r.profile.split('Website observations:\n')[1] || '').split('\n').map(l => l.replace(/^- /, '')).filter(Boolean).slice(0, 3);
-      $('site-found').innerHTML = `<b>✓ I’ve read ${esc(r.host)}${r.business ? ` · ${esc(r.business)}` : ''}</b>Your questions will be tailored to what I found.${obs.length ? `<ul>${obs.map(o => `<li>${esc(o)}</li>`).join('')}</ul>` : ''}`;
-      $('site-found').hidden = false; status.textContent = '';
+      foundNote(r); status.textContent = '';
       show('step-mode');
     } catch (err) {
       status.className = 'site-status error'; status.textContent = err.message;
@@ -203,6 +201,22 @@
     } finally { clearInterval(t); $('site-go').disabled = false; }
   };
   $('no-site').onclick = () => { resetSite(); show('step-mode'); };
+
+  // Arriving from the homepage console: reuse its scan, or prefill the address it was given.
+  function foundNote(r) {
+    const obs = (String(r.profile || '').split('Website observations:\n')[1] || '').split('\n').map(l => l.replace(/^- /, '')).filter(Boolean).slice(0, 3);
+    $('site-found').innerHTML = `<b>✓ I’ve read ${esc(r.host)}${r.business ? ` · ${esc(r.business)}` : ''}</b>Your questions will be tailored to what I found.${obs.length ? `<ul>${obs.map(o => `<li>${esc(o)}</li>`).join('')}</ul>` : ''}`;
+    $('site-found').hidden = false;
+  }
+  try {
+    const saved = JSON.parse(sessionStorage.getItem('sg-audit-scan') || 'null');
+    sessionStorage.removeItem('sg-audit-scan');
+    const site = new URLSearchParams(location.search).get('site');
+    if (saved && saved.profile && Date.now() - saved.at < 30 * 60 * 1000) {
+      profile = String(saved.profile); opening = saved.opening || OPENING; host = saved.host || ''; business = saved.business || '';
+      foundNote({ profile, host, business }); show('step-mode');
+    } else if (site) $('site-url').value = site.slice(0, 200);
+  } catch {}
 
   // ---------- Wiring ----------
   document.querySelectorAll('.mode-card').forEach(b => { b.onclick = () => start(b.dataset.mode); });
