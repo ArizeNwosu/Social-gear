@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>More Money More Music</title>
+<meta name="description" content="A step-by-step crash course for singing teachers who want to add beginner piano lessons. Join the founding list for first access.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;700&display=swap">
+<style>
+/* Layout idea: a dark studio-wall hero with the vertical video beside the form; cream sections below, split by a piano-key strip. */
+:root{
+  --wall:#000000;        /* the black of the logo, so the logo sits on it with no edge */
+  --wall-deep:#000000;
+  --felt:#9AF711;        /* the neon green of the logo and of her captions */
+  --paper:#F6F6F1;
+  --ink:#111411;
+  --ink-soft:#4E554C;
+  --hot:#9AF711;         /* buttons: logo green with black text */
+  --hot-ink:#000000;
+  --hot-text:#2A6A00;    /* the same green, darkened so it can be read as text on a light page */
+  --line:#DADBD2;
+  --display:'Bricolage Grotesque','Trebuchet MS',Arial,sans-serif;
+  --body:'Figtree',Arial,Helvetica,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.6;-webkit-text-size-adjust:100%}
+img,video{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:var(--display);font-weight:800;line-height:1.05;margin:0;text-wrap:balance;letter-spacing:-0.01em}
+h1{font-size:clamp(38px,6.4vw,68px)}
+h2{font-size:clamp(30px,4.6vw,46px)}
+h3{font-size:22px;font-weight:600;line-height:1.2}
+p{margin:0}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.eyebrow{font-size:14px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+:focus-visible{outline:3px solid #2A6A00;outline-offset:3px}
+
+.draft{background:#FFE9A8;color:#3B2F00;font-size:14px;padding:8px 20px;text-align:center}
+
+/* Hero */
+.hero{background:var(--wall);color:var(--paper);padding:20px 0 64px}
+.hero :focus-visible,.final :focus-visible{outline-color:var(--felt)}
+.brand{margin-bottom:28px}
+.brand img{width:190px;height:auto}
+.brand .note{width:30px;height:30px;border-radius:50%;background:var(--felt);color:var(--wall-deep);display:grid;place-items:center;font-size:17px}
+.hero-grid{display:grid;gap:28px;align-items:start}
+.hero .card{margin-top:0;width:100%;justify-self:center}
+.hero .eyebrow{color:var(--felt);margin-bottom:16px}
+.hero h1 em{font-style:normal;color:var(--felt)}
+.lede{font-size:clamp(18px,2.2vw,21px);color:#DDE3E3;margin-top:20px;max-width:34em}
+.stat{display:flex;gap:14px;align-items:center;margin-top:24px;font-size:16px;color:#DDE3E3}
+.stat b{font-family:var(--display);font-size:40px;line-height:1;color:var(--felt)}
+.player{position:relative;border-radius:22px;overflow:hidden;background:#000;box-shadow:0 24px 60px rgba(0,0,0,.35);aspect-ratio:9/16;max-width:340px;width:100%;margin:0 auto}
+.player video{width:100%;height:100%;object-fit:cover}
+
+/* Form card */
+.card{background:var(--paper);color:var(--ink);border-radius:18px;padding:22px;margin-top:28px;max-width:460px}
+.card h3{margin-bottom:6px}
+.card p.small{font-size:15px;color:var(--ink-soft)}
+label{display:block;font-size:14px;font-weight:700;margin:14px 0 6px}
+input[type=text],input[type=email],textarea{width:100%;font:inherit;font-size:17px;padding:13px 14px;border:2px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+textarea{min-height:92px;resize:vertical}
+.btn{display:block;width:100%;margin-top:16px;background:var(--hot);color:var(--hot-ink);font:inherit;font-weight:700;font-size:18px;border:0;border-radius:999px;padding:16px 22px;cursor:pointer;text-align:center;text-decoration:none}
+.btn:hover{filter:brightness(1.08)}
+.fine{font-size:13px;color:var(--ink-soft);margin-top:10px}
+.err{font-size:14px;font-weight:700;color:#A01313;margin-top:10px;min-height:1.2em}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.done h3{color:var(--hot-text)}
+
+/* Piano-key strip: 2 and 3 black keys per octave, as on a real keyboard */
+.keys{height:34px;background:
+  linear-gradient(90deg,transparent 0 calc(100% - 2px),var(--ink) 0) 0 0/calc(100%/21) 100%,#fff;position:relative;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}
+.keys::before{content:"";position:absolute;inset:0 0 40% 0;background:
+  linear-gradient(90deg,
+   transparent 0 9.5%,var(--ink) 0 18.5%,transparent 0 23.8%,var(--ink) 0 32.8%,transparent 0 52.4%,
+   var(--ink) 0 61.4%,transparent 0 66.7%,var(--ink) 0 75.7%,transparent 0 81%,var(--ink) 0 90%,transparent 0) 0 0/calc(100%/3) 100%}
+
+section{padding:64px 0}
+.two{display:grid;gap:36px;align-items:center}
+.muted{color:var(--ink-soft)}
+.list{display:grid;gap:14px;list-style:none;padding:0;margin:28px 0 0}
+.list li{display:flex;gap:14px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.list b{display:block}
+.num{flex:none;font-family:var(--display);font-weight:800;font-size:22px;color:var(--hot-text);width:28px}
+.problem{background:var(--felt)}
+.problem p+p{margin-top:16px}
+.problem .big{font-family:var(--display);font-weight:600;font-size:clamp(22px,3vw,30px);line-height:1.25}
+.photo{border-radius:20px;max-width:min(100%,360px);height:auto;justify-self:center}
+.site{font-weight:700;color:var(--hot-text);text-underline-offset:4px}
+.player.small{max-width:300px}
+.recital{margin:24px 0 0}
+.recital img{border-radius:16px;width:100%;height:auto}
+.recital figcaption{font-size:14px;color:var(--ink-soft);margin-top:8px}
+.proof{display:flex;gap:18px;align-items:flex-start;margin-top:20px}
+.proof img{flex:none;width:132px;height:auto;border-radius:14px}
+.proof .credits{margin-top:10px}
+.problem h2{font-size:clamp(26px,3.6vw,38px)}
+.problem .muted{color:var(--ink)}
+section.contact{padding:56px 0;background:var(--paper)}
+.face{width:120px;height:120px;border-radius:50%;border:3px solid var(--felt);margin-bottom:18px}
+.credits{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px;padding:0;list-style:none}
+.credits li{font-size:14px;font-weight:500;border:1px solid var(--line);border-radius:999px;padding:6px 12px;background:#fff}
+.modules{display:grid;gap:14px;margin-top:28px}
+.mod{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px}
+.mod span{font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft)}
+.mod h3{margin-top:6px}
+.tag{display:inline-block;font-size:12px;font-weight:700;background:#FFE9A8;color:#3B2F00;border-radius:6px;padding:2px 8px;margin-left:8px;vertical-align:middle;letter-spacing:0;text-transform:none}
+.insta{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:24px}
+.insta div{aspect-ratio:1;border-radius:12px;background:repeating-linear-gradient(45deg,#EAE2D2 0 12px,#F1EADC 12px 24px);display:grid;place-items:center;font-size:13px;color:var(--ink-soft);text-align:center;padding:8px}
+.final{background:var(--wall);color:var(--paper)}
+.final .card{margin-left:auto;margin-right:auto}
+.final h2{max-width:16em}
+.final .lede{margin-top:14px}
+footer{background:var(--wall-deep);color:#C9D0D0;font-size:14px;padding:28px 0}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+
+@media (min-width:860px){
+  .hero-grid{grid-template-columns:1.25fr .75fr;gap:0 56px}
+  .hero-text{grid-column:1;grid-row:1}
+  .hero .player{grid-column:2;grid-row:1 / span 2}
+  .hero .card{grid-column:1;grid-row:2}
+  .two{grid-template-columns:1fr 1fr;gap:64px}
+  .list{grid-template-columns:repeat(3,1fr)}
+  .modules{grid-template-columns:repeat(3,1fr)}
+  .insta{grid-template-columns:repeat(4,1fr)}
+  .player{max-width:360px}
+  .hero .card{margin-top:28px;justify-self:start}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<div class="draft">Draft preview. The form is not connected yet.</div>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="brand"><img src="media/logo.png" alt="More Money More Music" width="900" height="482"></div>
+    <div class="hero-grid">
+      <div class="hero-text">
+        <p class="eyebrow">For singing teachers and vocal coaches</p>
+        <h1>You don’t need to be a great pianist to be a <em>great beginning piano teacher.</em></h1>
+        <p class="lede">Add beginner piano lessons to the voice studio you already have. A step-by-step crash course from a working singer who did it herself.</p>
+        <p class="stat"><b>40+</b> <span>singing and piano lessons a week in Angela’s own studio</span></p>
+
+      </div>
+
+      <div class="player">
+        <video controls playsinline preload="metadata" poster="media/poster.jpg" aria-label="Angela Michael explains how singing teachers can add beginner piano lessons">
+          <source src="media/vsl-720.mp4" type="video/mp4">
+        </video>
+      </div>
+      <form class="card" id="form-top" data-signup novalidate>
+        <h3>Join the founding list</h3>
+        <p class="small">First access when the course opens, at founding-member pricing.</p>
+        <label for="top-name">First name</label>
+        <input type="text" id="top-name" name="first_name" autocomplete="given-name" maxlength="60" required>
+        <label for="top-email">Email</label>
+        <input type="email" id="top-email" name="email" autocomplete="email" maxlength="254" required>
+        <div class="hp" aria-hidden="true"><label for="top-web">Website</label><input type="text" id="top-web" name="website" tabindex="-1" autocomplete="off"></div>
+        <button class="btn" type="submit">Get first access</button>
+        <p class="err" role="alert"></p>
+        <p class="fine">No spam. Unsubscribe at any time. <a href="privacy.html">Privacy</a></p>
+      </form>
+    </div>
+  </div>
+</header>
+
+<div class="keys" role="presentation"></div>
+
+<section aria-labelledby="h-list">
+  <div class="wrap">
+    <p class="eyebrow muted">The founding list</p>
+    <h2 id="h-list">What you get for signing up now</h2>
+    <ul class="list">
+      <li><span class="num">1</span><span><b>First access</b>You hear before anyone else when the course opens.</span></li>
+      <li><span class="num">2</span><span><b>Founding-member pricing</b>A lower price for the first group of teachers.</span></li>
+      <li><span class="num">3</span><span><b>Teaching tips by email</b>Creative teaching ideas and time-saving resources from Angela.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="problem" aria-labelledby="h-problem">
+  <div class="wrap two">
+    <div>
+      <p class="eyebrow">Sound familiar?</p>
+      <h2 id="h-problem">Singing teachers, ever look at the gaps in your calendar and wonder how you’re going to find more students and make more money?</h2>
+    </div>
+    <div>
+      <p class="eyebrow">The solution</p>
+      <p class="big">Start with the students you already teach.</p>
+      <p>“When a singer is having trouble matching pitch, I have them sit at the piano with me. They play a note, hear it, and sing it back. Now they can see the key that goes with the note they’re singing. That little moment often opens the door to piano.”</p>
+      <p class="muted" style="font-size:15px">Angela Michael</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-angela">
+  <div class="wrap two">
+    <img class="photo" src="media/angela-piano.jpg" alt="Angela Michael playing a keyboard" width="803" height="1415" loading="lazy">
+    <div>
+      <p class="eyebrow muted">Meet Angela</p>
+      <h2 id="h-angela">“I’m a mediocre pianist, and a pretty darn good beginning piano teacher.”</h2>
+      <p style="margin-top:20px">Angela Michael is a working singer and voice teacher in Los Angeles. Adding piano lessons to her studio significantly increased her income. She spent six years making the process simple enough to teach, and she is now putting it into a step-by-step course.</p>
+      <div class="proof">
+        <img src="media/angela-stage.jpg" alt="Angela Michael singing on stage under purple lights" width="720" height="960" loading="lazy">
+        <div>
+          <p class="muted" style="font-size:15px">She has worked with:</p>
+          <ul class="credits" style="margin-top:10px" aria-label="Credits">
+            <li>Rod Stewart</li><li>Stevie Wonder</li><li>Smashing Pumpkins</li><li>Imagine Dragons</li><li>Little Big Town</li><li>Eric Church</li><li>Jamie Foxx</li><li>American Idol</li><li>The X Factor</li><li>Dancing with the Stars</li><li>American Music Awards</li><li>Get Him to the Greek</li><li>Kim Possible</li><li>Phineas and Ferb</li><li>The Muppets</li>
+          </ul>
+        </div>
+      </div>
+      <p style="margin-top:22px"><a class="site" href="https://angelamichael.com" target="_blank" rel="noopener">angelamichael.com <span aria-hidden="true">→</span></a></p>
+    </div>
+  </div>
+</section>
+
+<section class="studio" style="padding-top:0" aria-labelledby="h-studio">
+  <div class="wrap two">
+    <div class="player small">
+      <video controls playsinline preload="none" poster="media/studio-poster.jpg" aria-label="Short video of Angela Michael teaching beginner piano to children and an adult">
+        <source src="media/studio-720.mp4" type="video/mp4">
+      </video>
+    </div>
+    <div>
+      <p class="eyebrow muted">Inside Angela’s studio</p>
+      <h2 id="h-studio">This is what beginner piano lessons look like.</h2>
+      <p style="margin-top:20px">Angela teaches beginner piano to children and adults in her own studio: how to identify the notes, how to understand rhythm, and how to enjoy it. The course shows you how she does it.</p>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0" aria-labelledby="h-course">
+  <div class="wrap">
+    <p class="eyebrow muted">What is coming</p>
+    <h2 id="h-course">A step-by-step crash course</h2>
+    <div class="modules">
+      <div class="mod"><span>Part 1</span><h3>Learn what you need to know</h3><p class="muted">This is not scary! Basic rhythm, basic theory, basic sight reading, and fun games to incorporate.</p></div>
+      <div class="mod"><span>Part 2</span><h3>Watch real lessons</h3><p class="muted">Video examples of real-time teaching in Angela’s studio, so you can see her exact approach.</p></div>
+      <div class="mod"><span>Part 3</span><h3>Putting it all together</h3><p class="muted">Step-by-step tools and guides, so you know exactly how to teach your first lessons.</p></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0" aria-labelledby="h-insta">
+  <div class="wrap">
+    <p class="eyebrow muted">From Angela’s feed</p>
+    <h2 id="h-insta">Teaching tips from Angela</h2>
+    <div class="insta" aria-label="Instagram feed placeholder">
+      <div>Instagram post</div><div>Instagram post</div><div>Instagram post</div><div>Instagram post</div>
+    </div>
+  </div>
+</section>
+
+<div class="keys" role="presentation"></div>
+
+<section class="final" aria-labelledby="h-final">
+  <div class="wrap two">
+    <div>
+      <img class="face" src="media/angela-face.jpg" alt="Angela Michael" width="480" height="480" loading="lazy">
+      <h2 id="h-final">Think you’re not good enough to teach beginning piano? Think again.</h2>
+      <p class="lede">Join the founding list. You get first access and founding-member pricing.</p>
+    </div>
+    <form class="card" id="form-bottom" data-signup novalidate>
+      <h3>Join the founding list</h3>
+      <label for="bot-name">First name</label>
+      <input type="text" id="bot-name" name="first_name" autocomplete="given-name" maxlength="60" required>
+      <label for="bot-email">Email</label>
+      <input type="email" id="bot-email" name="email" autocomplete="email" maxlength="254" required>
+      <div class="hp" aria-hidden="true"><label for="bot-web">Website</label><input type="text" id="bot-web" name="website" tabindex="-1" autocomplete="off"></div>
+      <button class="btn" type="submit">Get first access</button>
+      <p class="err" role="alert"></p>
+      <p class="fine">No spam. Unsubscribe at any time. <a href="privacy.html">Privacy</a></p>
+    </form>
+  </div>
+</section>
+
+<section class="contact" aria-labelledby="h-contact">
+  <div class="wrap" style="text-align:center">
+    <p class="eyebrow muted">Contact</p>
+    <h2 id="h-contact">A question for Angela?</h2>
+    <p style="margin-top:14px">Send an email to <a class="site" href="mailto:info@moremoneymoremusic.com">info@moremoneymoremusic.com</a></p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 More Money More Music · Angela Michael</span>
+    <span><a href="mailto:info@moremoneymoremusic.com">info@moremoneymoremusic.com</a> · <a href="privacy.html">Privacy policy</a></span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  // DRAFT: the sign-up is not connected to Klaviyo yet. submitSignup() is the one place to wire it in.
+  function submitSignup(data){ return Promise.resolve({ok:true}); }
+
+  function utm(){
+    var p=new URLSearchParams(location.search),o={};
+    ['utm_source','utm_medium','utm_campaign'].forEach(function(k){ if(p.get(k)) o[k]=p.get(k).slice(0,100); });
+    return o;
+  }
+  function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;return e;}
+
+  function thanks(form,name){
+    var id=form.id;
+    form.classList.add('done');
+    form.textContent='';
+    form.appendChild(el('h3',null,'You are on the list'+(name?', '+name:'')+'.'));
+    form.appendChild(el('p','small','You will hear from Angela first when the course opens.'));
+    var lab=el('label',null,'One question: what is your biggest struggle with earning from teaching?');
+    lab.setAttribute('for',id+'-q'); form.appendChild(lab);
+    var ta=el('textarea'); ta.id=id+'-q'; ta.maxLength=600; form.appendChild(ta);
+    var b=el('button','btn','Send my answer'); b.type='submit'; form.appendChild(b);
+    form.appendChild(el('p','fine','Draft preview: sign-ups and answers are not saved yet.'));
+    form.onsubmit=function(e){
+      e.preventDefault();
+      form.textContent='';
+      form.appendChild(el('h3',null,'Thank you.'));
+      form.appendChild(el('p','small','Your answer helps Angela build the course.'));
+    };
+    form.querySelector('h3').setAttribute('tabindex','-1'); form.querySelector('h3').focus();
+  }
+
+  document.querySelectorAll('form[data-signup]').forEach(function(form){
+    form.addEventListener('submit',function(e){
+      e.preventDefault();
+      var name=form.elements.first_name.value.trim(), email=form.elements.email.value.trim(), err=form.querySelector('.err');
+      if(form.elements.website.value) return;            // honeypot: a bot filled the hidden field
+      if(!name){ err.textContent='Enter your first name.'; form.elements.first_name.focus(); return; }
+      if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){ err.textContent='Enter a valid email address.'; form.elements.email.focus(); return; }
+      err.textContent='';
+      var btn=form.querySelector('.btn'); btn.disabled=true; btn.textContent='One moment…';
+      submitSignup(Object.assign({first_name:name,email:email,form:form.id},utm())).then(function(r){
+        if(!r||!r.ok) throw new Error('failed');
+        thanks(form,name);
+      }).catch(function(){
+        btn.disabled=false; btn.textContent='Get first access';
+        err.textContent='That did not go through. Check your connection and try again.';
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>

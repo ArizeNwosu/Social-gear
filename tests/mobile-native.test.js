@@ -7,7 +7,7 @@ const root=path.resolve(__dirname,'..');
 
 function htmlFiles(dir=root){
   return fs.readdirSync(dir,{withFileTypes:true}).flatMap(entry=>{
-    if(entry.name==='.git'||entry.name==='node_modules')return [];
+    if(entry.name==='.git'||entry.name==='.worktrees'||entry.name==='node_modules')return [];
     const target=path.join(dir,entry.name);
     return entry.isDirectory()?htmlFiles(target):entry.name.endsWith('.html')?[target]:[];
   });
@@ -51,4 +51,22 @@ test('work atlas keeps filters cards and motion native on small screens',()=>{
   assert.match(css,/@media\s*\(max-width:\s*768px\)[\s\S]*?\.filter-row\s*\{[^}]*overflow-x:\s*auto/);
   assert.match(css,/@media\s*\(hover:\s*none\),\s*\(pointer:\s*coarse\)[\s\S]*?transition:\s*none/);
   assert.match(css,/@media\s*\(prefers-reduced-motion:\s*reduce\)[\s\S]*?animation:\s*none\s*!important[\s\S]*?opacity:\s*1/);
+});
+
+test('every page footer presents both partner badges together',()=>{
+  const failures=[];
+  for(const file of htmlFiles()){
+    const html=fs.readFileSync(file,'utf8');
+    if(!/<footer\b/.test(html))continue;
+    if(!/class="footer-partners"/.test(html)||!/openai-badge\.svg/.test(html)||!/microsoft-partner\.png/.test(html)){
+      failures.push(path.relative(root,file));
+    }
+  }
+  assert.deepEqual(failures,[]);
+  assert.ok(fs.existsSync(path.join(root,'microsoft-partner.png')));
+});
+
+test('homepage hero presents Microsoft beside OpenAI',()=>{
+  const html=fs.readFileSync(path.join(root,'index.html'),'utf8');
+  assert.match(html,/class="hero-partners[^"]*"[\s\S]*openai-badge\.svg[\s\S]*microsoft-partner\.png/);
 });

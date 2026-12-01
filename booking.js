@@ -66,3 +66,6 @@
   };
   render();
 })();
+
+// Prefill booking notes from ?notes= (e.g. coming from the free AI audit).
+(()=>{const n=new URLSearchParams(location.search).get('notes'),f=document.querySelector('textarea[name="notes"]');if(n&&f&&!f.value)f.value=n.slice(0,1000)})();

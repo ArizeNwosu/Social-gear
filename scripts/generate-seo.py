@@ -7,6 +7,7 @@ import json, re
 ROOT=Path(__file__).resolve().parent.parent
 ORIGIN='https://www.social-gear.com/'
 EXCLUDE={'joined.html','hero-video-preview.html'}
+PROSPECT_PREFIX='prospects/'
 REDIRECTS={'index.previous.html':'', 'examples.html':'case-studies.html','examples/manufacturing-radar.html':'case-studies/manufacturing-radar.html'}
 DESCRIPTIONS={
 'services.html':'AI strategy, workflow implementation, team training, and ongoing support for small businesses. Find the right starting point with Social Gear AI.',
@@ -31,7 +32,7 @@ for p in sorted(ROOT.rglob('*.html')):
  dm=re.search(r'<meta name="description" content="([^"]*)"',s);description=unescape(dm.group(1)) if dm else title
  isblog=rel.startswith('blog/')
  block=f'\n<!-- SEO:START -->\n<link rel="canonical" href="{canonical}">\n'
- if rel in EXCLUDE:block+='<meta name="robots" content="noindex, follow">\n'
+ if rel in EXCLUDE or rel.startswith(PROSPECT_PREFIX):block+='<meta name="robots" content="noindex, nofollow">\n'
  elif rel not in REDIRECTS:
   urls.append(canonical)
   block+='<meta name="robots" content="index, follow, max-image-preview:large">\n'
@@ -49,9 +50,11 @@ for p in sorted(ROOT.rglob('*.html')):
  block+='<!-- SEO:END -->\n'
  s=s.replace('</head>',block+'</head>')
  # Prefer the actual root canonical for homepage navigation.
- s=re.sub(r'href="(?:\.\./)?index.html"','href="/"',s)
+ # Do not rewrite relative index.html links inside /prospects/.
+ if not rel.startswith(PROSPECT_PREFIX):
+  s=re.sub(r'href="(?:\.\./)?index.html"','href="/"',s)
  p.write_text(s)
 xml='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'  <url><loc>{escape(url)}</loc></url>\n' for url in urls)+'</urlset>\n'
 (ROOT/'sitemap.xml').write_text(xml)
-(ROOT/'robots.txt').write_text('User-agent: *\nAllow: /\n\nSitemap: '+ORIGIN+'sitemap.xml\n')
+(ROOT/'robots.txt').write_text('User-agent: *\nAllow: /\nDisallow: /prospects/\n\nSitemap: '+ORIGIN+'sitemap.xml\n')
 print(f'Generated canonical metadata and sitemap for {len(urls)} indexable pages.')

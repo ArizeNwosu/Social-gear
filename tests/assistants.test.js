@@ -1,0 +1,303 @@
+const { test } = require('node:test');
+const assert = require('node:assert/strict');
+const lib = require('../lib/openai');
+
+function call(handler, body, headers = {}) {
+  return new Promise(resolve => {
+    const res = { headers: {}, statusCode: 0, headersSent: false, writableEnded: false,
+      setHeader(k, v) { this.headers[k] = v; }, status(c) { this.statusCode = c; return this; },
+      json(o) { this.writableEnded = true; resolve({ status: this.statusCode, body: o }); return this; },
+      send(b) { this.writableEnded = true; resolve({ status: this.statusCode, body: b, type: this.headers['Content-Type'] }); return this; } };
+    handler({ method: 'POST', headers: { 'x-forwarded-for': `ip-${Math.random()}`, ...headers }, body }, res);
+  });
+}
+
+function mockOpenAI(content) {
+  global.fetch = async (url, init) => {
+    if (url.endsWith('/audio/speech')) return new Response(Buffer.from('ID3'), { status: 200 });
+    if (url.endsWith('/audio/transcriptions')) return Response.json({ text: ' hello there ' });
+    return Response.json({ choices: [{ message: { content: JSON.stringify(typeof content === 'function' ? content(JSON.parse(init.body)) : content) } }] });
+  };
+}
+
+test('origin allowlist accepts the site and local dev, rejects others', () => {
+  assert.equal(lib.allowedOrigin('https://www.social-gear.com'), true);
+  assert.equal(lib.allowedOrigin('http://localhost:5173'), true);
+  assert.equal(lib.allowedOrigin(undefined), true);
+  assert.equal(lib.allowedOrigin('https://evil.example'), false);
+  assert.equal(lib.allowedOrigin('https://social-gear.com.evil.example'), false);
+});
+
+test('rate limiter blocks after the limit within the window', () => {
+  lib.hits.clear();
+  let blocked = false;
+  for (let i = 0; i < 151; i++) blocked = lib.rateLimited('1.2.3.4', 1000 + i);
+  assert.equal(blocked, true);
+  assert.equal(lib.rateLimited('1.2.3.4', 1000 + 11 * 60 * 1000), false);
+});
+
+test('conversation validation rejects bad roles and trims long content', () => {
+  assert.throws(() => lib.cleanMessages([{ role: 'system', content: 'x' }], 10));
+  assert.throws(() => lib.cleanMessages('nope', 10));
+  assert.throws(() => lib.cleanMessages(new Array(11).fill({ role: 'user', content: 'a' }), 10));
+  assert.equal(lib.cleanMessages([{ role: 'user', content: 'a'.repeat(5000) }], 10)[0].content.length, 1200);
+});
+
+test('endpoints refuse without a key, unknown actions and foreign origins', async () => {
+  delete process.env.OPENAI_API_KEY;
+  const chamber = require('../api/receptionist');
+  assert.equal((await call(chamber, { action: 'reply', messages: [] })).status, 503);
+  process.env.OPENAI_API_KEY = 'test';
+  assert.equal((await call(chamber, { action: 'constructor' })).status, 400);
+  assert.equal((await call(chamber, { action: 'reply', messages: [] }, { origin: 'https://evil.example' })).status, 403);
+});
+
+test('chamber summary keeps only known fields; session mints a short-lived Realtime secret', async () => {
+  process.env.OPENAI_API_KEY = 'test';
+  const chamber = require('../api/receptionist');
+  let secretReq;
+  global.fetch = async (url, init) => {
+    if (url.endsWith('/realtime/client_secrets')) { secretReq = JSON.parse(init.body); return Response.json({ value: 'ek_test', expires_at: 123 }); }
+    return Response.json({ choices: [{ message: { content: JSON.stringify({ caller_name: 'Riz', message: 'Hi Riz!', invented: 'x' }) } }] });
+  };
+  const s = await call(chamber, { action: 'summary', business: 'conejo-chamber', messages: [{ role: 'user', content: 'Riz here' }] });
+  assert.equal(s.body.message, 'Hi Riz!'); assert.deepEqual(s.body.fields, [{ label: 'Name', value: 'Riz' }]); assert.equal(JSON.stringify(s.body).includes('invented'), false);
+  const t = await call(chamber, { action: 'session', business: 'conejo-chamber' });
+  assert.equal(t.body.secret, 'ek_test'); assert.match(t.body.greeting, /this is Grace/);
+  assert.equal(secretReq.session.type, 'realtime');
+  assert.equal(secretReq.session.tools[0].name, 'end_call');
+  assert.equal(secretReq.expires_after.seconds, 60);
+  assert.match(secretReq.session.instructions, /end_call/);
+  assert.doesNotMatch(secretReq.session.instructions, /JSON object/);
+  assert.equal((await call(chamber, { action: 'reply', messages: [] })).status, 400); // typed reply no longer exposed
+});
+
+test('lead rows neutralize spreadsheet formulas and fall back to logs without a sheet', async () => {
+  const { toRow, saveLead } = require('../lib/leads');
+  const row = toRow({ name: '=HYPERLINK("http://evil")', business: '+1', email: 'a@b.com' });
+  assert.equal(row[5], `'=HYPERLINK("http://evil")`); assert.equal(row[6], "'+1"); assert.equal(row[7], 'a@b.com');
+  delete process.env.AUDIT_LEADS_SHEET_ID;
+  const logs = []; const orig = console.log; console.log = (...a) => logs.push(a.join(' '));
+  try { assert.equal(await saveLead({ status: 'completed', name: 'Maria' }), false); } finally { console.log = orig; }
+  assert.match(logs[0], /AUDIT_LEAD .*Maria/);
+});
+
+test('audit session includes website profile and finish tool; lead action validates status', async () => {
+  process.env.OPENAI_API_KEY = 'test';
+  const audit = require('../api/audit');
+  let secretReq;
+  global.fetch = async (url, init) => { secretReq = JSON.parse(init.body); return Response.json({ value: 'ek_test' }); };
+  const r = await call(audit, { action: 'session', profile: 'Website: oak.com', opening: 'Hi Maria' });
+  assert.equal(r.body.secret, 'ek_test');
+  assert.match(secretReq.session.instructions, /WEBSITE PROFILE[\s\S]*oak\.com/);
+  assert.match(secretReq.session.instructions, /Hi Maria/);
+  assert.equal(secretReq.session.tools[0].name, 'finish_interview');
+  assert.equal(secretReq.session.audio.input.turn_detection.type, 'server_vad');
+  assert.equal(secretReq.session.audio.input.turn_detection.create_response, true);
+  assert.equal(secretReq.session.audio.input.noise_reduction.type, 'far_field');
+  const orig = console.log; console.log = () => {};
+  try {
+    assert.equal((await call(audit, { action: 'lead', status: 'hacked' })).status, 400);
+    assert.deepEqual((await call(audit, { action: 'lead', status: 'started', sessionId: 'abc', mode: 'voice' })).body, { saved: true });
+    assert.deepEqual((await call(audit, { action: 'lead', status: 'abandoned', messages: [] })).body, { saved: false });
+  } finally { console.log = orig; }
+});
+
+test('audit report is normalized to known builds, offers and score range', async () => {
+  process.env.OPENAI_API_KEY = 'test';
+  const audit = require('../api/audit');
+  mockOpenAI({ score: 140, business: 'Oak Dental', opportunities: new Array(7).fill({ title: 'x', build: 'Blockchain', impact: 'Huge' }), quick_wins: ['a', 'b', 'c', 'd'], recommended_start: { offer: 'Free yacht' } });
+  const orig = console.log; console.log = () => {};
+  const r = await call(audit, { action: 'report', messages: [{ role: 'user', content: 'We are a dental office' }] });
+  console.log = orig;
+  assert.equal(r.status, 200);
+  assert.equal(r.body.score, 100);
+  assert.equal(r.body.opportunities.length, 5);
+  assert.equal(r.body.opportunities[0].build, 'Workflow automation');
+  assert.equal(r.body.opportunities[0].impact, 'Medium');
+  assert.equal(r.body.quick_wins.length, 3);
+  assert.equal(r.body.recommended_start.offer, 'Free inbox map');
+  assert.equal((await call(audit, { action: 'report', messages: [] })).status, 400);
+});
+
+test('audit finish forces done', async () => {
+  process.env.OPENAI_API_KEY = 'test';
+  const audit = require('../api/audit');
+  mockOpenAI({ reply: 'Thanks!', progress: 40, done: false });
+  const r = await call(audit, { action: 'reply', messages: [{ role: 'user', content: 'hi' }], finish: true });
+  assert.deepEqual(r.body, { reply: 'Thanks!', progress: 40, done: true });
+});
+
+test('site scan only allows public http(s) sites on standard ports', () => {
+  const { normalizeUrl, privateIp } = require('../lib/site-scan');
+  assert.equal(normalizeUrl('oakdental.com').href, 'https://oakdental.com/');
+  for (const bad of ['', 'localhost', '127.0.0.1', 'http://[::1]/', 'file:///etc/passwd', 'ftp://a.com', 'https://a.com:8080', 'https://user:pw@a.com']) assert.equal(normalizeUrl(bad), null, bad);
+  for (const ip of ['10.1.2.3', '127.0.0.1', '169.254.169.254', '172.20.0.1', '192.168.1.1', '100.64.0.1', '::1', 'fd00::1', '::ffff:10.0.0.1']) assert.equal(privateIp(ip), true, ip);
+  for (const ip of ['93.184.216.34', '8.8.8.8', '2606:4700::1111']) assert.equal(privateIp(ip), false, ip);
+});
+
+test('site extraction strips scripts and detects booking, chat and platform signals', () => {
+  const { extract } = require('../lib/site-scan');
+  const html = '<title>Oak Dental</title><meta name="description" content="Family dentist"><script>evil()</script><p>Call (805) 555-0100</p><a href="/about-us">About</a><a href="https://calendly.com/oak">Book</a><link href="/wp-content/x.css"><script src="https://widget.intercom.io"></script>';
+  const r = extract(html, new URL('https://oakdental.com/'));
+  assert.equal(r.title, 'Oak Dental'); assert.equal(r.description, 'Family dentist');
+  assert.doesNotMatch(r.text, /evil/);
+  assert.equal(r.signals.online_booking, true); assert.equal(r.signals.chat_widget, true);
+  assert.equal(r.signals.platform, 'WordPress'); assert.equal(r.signals.phone_listed, true);
+});
+
+test('audit reply carries the website profile and personalized opening to the model', async () => {
+  process.env.OPENAI_API_KEY = 'test';
+  const audit = require('../api/audit');
+  let sent;
+  global.fetch = async (url, init) => { sent = JSON.parse(init.body); return Response.json({ choices: [{ message: { content: JSON.stringify({ reply: 'So how do bookings happen today?', progress: 20, done: false }) } }] }); };
+  await call(audit, { action: 'reply', profile: 'Website: oak.com\nWebsite observations:\n- No online booking found', opening: 'Hi from the Sherpa', messages: [{ role: 'user', content: 'Maria, owner' }] });
+  assert.match(sent.messages[0].content, /WEBSITE PROFILE[\s\S]*No online booking found/);
+  assert.equal(sent.messages[1].content, 'Hi from the Sherpa');
+  assert.equal((await call(audit, { action: 'scan', url: 'localhost' })).status, 422);
+});
+
+function loadRealtime() {
+  global.window = {}; global.navigator = { userAgent: 'Mac' };
+  delete require.cache[require.resolve('../realtime.js')];
+  require('../realtime.js');
+  return global.window.Realtime;
+}
+
+test('noise guard cancels and erases a reply to phantom speech, then resumes an interrupted answer', () => {
+  const R = loadRealtime();
+  const sent = [], log = R.transcript(), erased = [];
+  const call = { send: e => sent.push(e) };
+  const guard = R.noiseGuard(() => call, log, { onErase: ids => erased.push(...ids) });
+  const feed = ev => { log.handle(ev); guard(ev); };
+  // Grace is answering, then gets cut off by a noise burst that Whisper turns into "Thank you."
+  feed({ type: 'conversation.item.added', item: { id: 'a1', type: 'message', role: 'assistant' } });
+  feed({ type: 'response.done', response: { status: 'cancelled' } });
+  feed({ type: 'input_audio_buffer.speech_started', item_id: 'u1', audio_start_ms: 1000 });
+  feed({ type: 'input_audio_buffer.speech_stopped', item_id: 'u1', audio_end_ms: 1600 });
+  feed({ type: 'conversation.item.added', item: { id: 'u1', type: 'message', role: 'user' } });
+  feed({ type: 'conversation.item.added', item: { id: 'a2', type: 'message', role: 'assistant' } });
+  feed({ type: 'conversation.item.input_audio_transcription.completed', item_id: 'u1', transcript: 'Thank you.' });
+  assert.deepEqual(sent.map(e => e.type), ['response.cancel', 'output_audio_buffer.clear', 'conversation.item.delete', 'conversation.item.delete', 'response.create']);
+  assert.deepEqual(erased, ['u1', 'a2']);
+  assert.match(sent[4].response.instructions, /cut off by background noise/);
+  assert.equal(log.messages().some(m => m.role === 'user'), false);
+});
+
+test('noise guard leaves real speech alone', () => {
+  const R = loadRealtime();
+  const sent = [], log = R.transcript();
+  const guard = R.noiseGuard(() => ({ send: e => sent.push(e) }), log);
+  const feed = ev => { log.handle(ev); guard(ev); };
+  feed({ type: 'input_audio_buffer.speech_started', item_id: 'u1', audio_start_ms: 0 });
+  feed({ type: 'input_audio_buffer.speech_stopped', item_id: 'u1', audio_end_ms: 1400 });
+  feed({ type: 'conversation.item.added', item: { id: 'u1', type: 'message', role: 'user' } });
+  feed({ type: 'conversation.item.input_audio_transcription.completed', item_id: 'u1', transcript: 'How do I join the Chamber?' });
+  assert.equal(sent.length, 0);
+  assert.deepEqual(log.messages(), [{ role: 'user', content: 'How do I join the Chamber?' }]);
+  assert.equal(R.isNoise('Yes', 250), false);
+  assert.equal(R.isNoise('Thank you.', 600), true);
+});
+
+test('closing guard: a silent hang-up is turned into a spoken goodbye first', () => {
+  const R = loadRealtime();
+  const sent = [];
+  const closer = R.closingGuard(() => ({ send: e => sent.push(e) }), 'end_call', 'Say goodbye.');
+  // The AI calls end_call without saying anything.
+  assert.equal(closer({ type: 'response.created' }), null);
+  assert.equal(closer({ type: 'response.done', response: { status: 'completed', output: [{ type: 'function_call', name: 'end_call', call_id: 'c1' }] } }), 'asked');
+  assert.deepEqual(sent.map(e => e.type), ['conversation.item.create', 'response.create']);
+  assert.equal(sent[0].item.call_id, 'c1');
+  assert.equal(sent[1].response.tool_choice, 'none');
+  // Its spoken goodbye then completes: now it's safe to hang up after the audio.
+  closer({ type: 'response.created' });
+  closer({ type: 'response.output_audio_transcript.delta', delta: 'So glad to have you! Goodbye.' });
+  assert.equal(closer({ type: 'response.done', response: { status: 'completed', output: [{ type: 'message' }] } }), 'spoken');
+});
+
+test('closing guard: a spoken goodbye with the tool call ends normally; ordinary replies do not end', () => {
+  const R = loadRealtime();
+  const sent = [];
+  const closer = R.closingGuard(() => ({ send: e => sent.push(e) }), 'end_call', 'Say goodbye.');
+  closer({ type: 'response.created' });
+  closer({ type: 'response.output_audio_transcript.delta', delta: 'Thanks so much!' });
+  assert.equal(closer({ type: 'response.done', response: { status: 'completed', output: [{ type: 'message' }] } }), null);
+  closer({ type: 'response.created' });
+  closer({ type: 'response.output_audio_transcript.delta', delta: 'Wonderful, welcome aboard. Goodbye!' });
+  assert.equal(closer({ type: 'response.done', response: { status: 'completed', output: [{ type: 'message' }, { type: 'function_call', name: 'end_call', call_id: 'c2' }] } }), 'spoken');
+  assert.equal(sent.length, 0);
+});
+
+test('closing guard: narrating instead of saying goodbye does not hang up', () => {
+  const R = loadRealtime();
+  const sent = [];
+  const closer = R.closingGuard(() => ({ send: e => sent.push(e) }), 'end_call', 'Say goodbye.');
+  closer({ type: 'response.created' });
+  closer({ type: 'response.output_audio_transcript.delta', delta: "Got it. I'll send a summary and then we can wrap up." });
+  assert.equal(closer({ type: 'response.done', response: { status: 'completed', output: [{ type: 'message' }, { type: 'function_call', name: 'end_call', call_id: 'c3' }] } }), 'asked');
+  assert.equal(sent[1].type, 'response.create');
+});
+
+test('receptionist registry: unknown business is refused; Stone Supply Co. has its own grounded persona', async () => {
+  process.env.OPENAI_API_KEY = 'test';
+  const api = require('../api/receptionist');
+  let secretReq;
+  global.fetch = async (url, init) => { secretReq = JSON.parse(init.body); return Response.json({ value: 'ek_test' }); };
+  assert.equal((await call(api, { action: 'session', business: 'nope' })).status, 400);
+  assert.equal((await call(api, { action: 'session', business: '__proto__' })).status, 400);
+  const r = await call(api, { action: 'session', business: 'stone-supply-co' });
+  assert.equal(r.body.receptionist, 'Sofia'); assert.match(r.body.greeting, /Stone Supply Co\., this is Sofia/);
+  const prompt = secretReq.session.instructions;
+  assert.match(prompt, /^WEBSITE FACTS/);
+  assert.match(prompt, /9036 Winnetka Ave/);
+  assert.match(prompt, /Never quote prices/);
+  assert.match(prompt, /UNCLEAR AUDIO/);
+  assert.doesNotMatch(prompt, /Chamber/);
+});
+
+function captureMail() {
+  const sent = [];
+  const mail = require('../lib/sign-mail');
+  const original = mail.sendMail;
+  mail.sendMail = async m => { sent.push(m); };
+  return { sent, restore: () => { mail.sendMail = original; } };
+}
+
+test('each receptionist call is emailed to Social Gear with details and transcript', async () => {
+  process.env.OPENAI_API_KEY = 'test';
+  const mail = captureMail();
+  try {
+    const api = require('../api/receptionist');
+    global.fetch = async () => Response.json({ choices: [{ message: { content: JSON.stringify({ caller_name: 'Maria', email: 'maria@studiom.com', stones: 'Taj Mahal', message: 'Hi Maria!' }) } }] });
+    const r = await call(api, { action: 'summary', business: 'stone-supply-co', messages: [{ role: 'user', content: 'Hi, I need Taj Mahal quartzite.' }] });
+    assert.equal(r.status, 200);
+    assert.equal(mail.sent.length, 1);
+    const m = mail.sent[0];
+    assert.equal(m.to[0], 'riz@social-gear.com');
+    assert.equal(m.replyTo, 'maria@studiom.com');
+    assert.match(m.subject, /New call to Sofia \(Stone Supply Co\. demo\): Maria/);
+    assert.match(m.text, /Stones of interest: Taj Mahal/);
+    assert.match(m.text, /Caller: Hi, I need Taj Mahal quartzite\./);
+    assert.match(m.text, /Hi Maria!/);
+  } finally { mail.restore(); }
+});
+
+test('audit leads are emailed for started and completed audits; a mail failure never breaks the request', async () => {
+  process.env.OPENAI_API_KEY = 'test'; process.env.LEADS_EMAIL = 'leads@example.com';
+  const mail = captureMail();
+  const orig = console.log; console.log = () => {};
+  try {
+    const audit = require('../api/audit');
+    await call(audit, { action: 'lead', status: 'started', sessionId: 's1', mode: 'voice', website: 'oakdental.com', business: 'Oak Dental' });
+    assert.equal(mail.sent[0].to[0], 'leads@example.com');
+    assert.match(mail.sent[0].subject, /AI audit started: Oak Dental/);
+    assert.match(mail.sent[0].text, /Website: oakdental\.com/);
+    // If sending fails, the visitor still gets their response.
+    require('../lib/sign-mail').sendMail = async () => { throw new Error('SMTP down'); };
+    const errs = []; const oe = console.error; console.error = (...a) => errs.push(a.join(' '));
+    const r = await call(audit, { action: 'lead', status: 'started', sessionId: 's2' });
+    console.error = oe;
+    assert.equal(r.status, 200);
+    assert.match(errs.join(' '), /Lead email failed: SMTP down/);
+  } finally { console.log = orig; mail.restore(); delete process.env.LEADS_EMAIL; }
+});
