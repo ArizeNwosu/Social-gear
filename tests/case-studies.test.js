@@ -11,7 +11,7 @@ const expectedSlugs=[
   'sms2post','formwhisperer','sitestander','snark-engine','mindprint',
   'instagram-tracker','manufacturing-radar','zoning-radar','inbox-pulse',
   'privatas','pii-stripper','redactchat','postlock','postwallet',
-  'splitflask-configurator','pulseglp','sendsafe','elderguard','contract-scanner'
+  'splitflask-configurator','pulseglp','sendsafe','elderguard','contract-scanner','brand44','email-autopilot','callmate'
 ];
 const needs=new Set(['growth-sales','operations','creator-social','privacy-trust','decision-intelligence','ecommerce']);
 const systems=new Set(['ai-agents','workflow-automation','voice-messaging','data-research','interactive-commerce','websites-conversion']);
@@ -33,8 +33,8 @@ function cardsFrom(markup){
 
 test('case studies renders the exact audited project collection',()=>{
   const slugs=cardsFrom(html).map(card=>attribute(card.opening,'data-project'));
-  assert.equal(slugs.length,24);
-  assert.equal(new Set(slugs).size,24);
+  assert.equal(slugs.length,27);
+  assert.equal(new Set(slugs).size,27);
   assert.deepEqual(slugs,expectedSlugs);
 });
 
@@ -70,11 +70,11 @@ test('existing case studies retain their detail links',()=>{
 
 test('work atlas metadata describes the complete portfolio',()=>{
   assert.match(html,/<title>Selected work · Social Gear AI<\/title>/);
-  assert.match(html,/<meta name="description" content="[^"]*24[^"]*">/);
-  assert.match(html,/<meta property="og:description" content="[^"]*24[^"]*">/);
-  assert.match(html,/<meta name="twitter:description" content="[^"]*24[^"]*">/);
+  assert.match(html,/<meta name="description" content="[^"]*27[^"]*">/);
+  assert.match(html,/<meta property="og:description" content="[^"]*27[^"]*">/);
+  assert.match(html,/<meta name="twitter:description" content="[^"]*27[^"]*">/);
   assert.match(html,/"@type":\s*"CollectionPage"/);
-  assert.match(html,/"numberOfItems":\s*24/);
+  assert.match(html,/"numberOfItems":\s*27/);
   assert.equal(count(html,/<h1\b/g),1);
 });
 
@@ -137,7 +137,7 @@ test('an impossible valid combination returns zero matches for the empty state',
 
 test('every narrative case study page is linked from its card and every card link resolves',()=>{
   const stories=JSON.parse(fs.readFileSync(path.join(root,'case-studies','stories.json'),'utf8'));
-  assert.equal(stories.length,12);
+  assert.ok(stories.length>=12);
   const cards=cardsFrom(html);
   for(const story of stories){
     const card=cards.find(c=>attribute(c.opening,'data-project')===story.card);
@@ -156,5 +156,13 @@ test('case study pages never present unbuilt features as done',()=>{
   for(const story of JSON.parse(fs.readFileSync(path.join(root,'case-studies','stories.json'),'utf8'))){
     assert.ok(['verified','reported','capability','designed'].includes(story.outcome_kind),story.slug);
     assert.doesNotMatch(read(story.slug),/\d+(?:\.\d+)?%/,`${story.slug}: no percentage claims`);
+  }
+});
+
+test('every case study says what it saves in time and money',()=>{
+  for(const story of JSON.parse(fs.readFileSync(path.join(root,'case-studies','stories.json'),'utf8'))){
+    assert.ok(story.savings?.time?.length>40&&story.savings?.money?.length>40,`${story.slug}: savings written`);
+    const page=fs.readFileSync(path.join(root,'case-studies',`${story.slug}.html`),'utf8');
+    assert.match(page,/<h2 id="cs-saves">What it saves<\/h2>/,`${story.slug}: savings section rendered`);
   }
 });

@@ -59,6 +59,9 @@ def page(story, prev_story, next_story, parts):
         ('Built for', e(story['built_for'])), ('System', e(story['system_type'])),
         ('Status', f'<span class="cs-outcome-badge" data-kind="{kind}">{OUTCOME_LABELS[kind]}</span>')])
     problem = ''.join(f'<p>{e(p)}</p>' for p in story['problem'])
+    sv = story['savings']
+    savings = (f'<div class="cs-savings"><div><h3>Time saved</h3><p>{e(sv["time"])}</p></div><div><h3>Money saved</h3><p>{e(sv["money"])}</p></div></div>'
+               '<p class="cs-note">Savings describe the work each system removes. We publish hour and dollar figures only when they are measured.</p>')
     steps = ''.join(f'<li><span><b>{e(s["title"])}</b>{e(s["text"])}</span></li>' for s in story['steps'])
     caps = ''.join(f'<li>{e(c)}</li>' for c in story['capabilities'])
     stack = ''.join(f'<div><h3>{e(label)}</h3><ul class="cs-chips">{"".join(f"<li>{e(x)}</li>" for x in items)}</ul></div>'
@@ -70,7 +73,8 @@ def page(story, prev_story, next_story, parts):
     main = f'''<main id="main">
 <div class="shell"><a class="cs-back" href="../case-studies.html">← All work</a></div>
 <section class="shell cs-hero" aria-labelledby="cs-title"><div><p class="cs-kicker">{e(story["kicker"])}</p><h1 id="cs-title">{e(name)}</h1><p class="cs-lede">{e(story["lede"])}</p></div><dl class="cs-facts">{facts}</dl></section>
-<section class="shell cs-section" aria-labelledby="cs-problem"><h2 id="cs-problem">The problem</h2><div>{problem}</div></section>
+<section class="shell cs-section" aria-labelledby="cs-problem"><h2 id="cs-problem">The business problem</h2><div>{problem}</div></section>
+<section class="shell cs-section" aria-labelledby="cs-saves"><h2 id="cs-saves">What it saves</h2><div>{savings}</div></section>
 <section class="shell cs-section" aria-labelledby="cs-how"><h2 id="cs-how">How it works</h2><ol class="cs-steps">{steps}</ol></section>
 <section class="shell cs-section" aria-labelledby="cs-does"><h2 id="cs-does">What it does</h2><ul class="cs-list">{caps}</ul></section>
 <section class="shell cs-section" aria-labelledby="cs-under"><h2 id="cs-under">Under the hood</h2><div class="cs-stack">{stack}</div></section>
