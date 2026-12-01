@@ -45,7 +45,7 @@ test('conversation validation rejects bad roles and trims long content', () => {
 
 test('endpoints refuse without a key, unknown actions and foreign origins', async () => {
   delete process.env.OPENAI_API_KEY;
-  const chamber = require('../api/chamber');
+  const chamber = require('../api/receptionist');
   assert.equal((await call(chamber, { action: 'reply', messages: [] })).status, 503);
   process.env.OPENAI_API_KEY = 'test';
   assert.equal((await call(chamber, { action: 'constructor' })).status, 400);
@@ -54,15 +54,15 @@ test('endpoints refuse without a key, unknown actions and foreign origins', asyn
 
 test('chamber summary keeps only known fields; session mints a short-lived Realtime secret', async () => {
   process.env.OPENAI_API_KEY = 'test';
-  const chamber = require('../api/chamber');
+  const chamber = require('../api/receptionist');
   let secretReq;
   global.fetch = async (url, init) => {
     if (url.endsWith('/realtime/client_secrets')) { secretReq = JSON.parse(init.body); return Response.json({ value: 'ek_test', expires_at: 123 }); }
     return Response.json({ choices: [{ message: { content: JSON.stringify({ caller_name: 'Riz', message: 'Hi Riz!', invented: 'x' }) } }] });
   };
-  const s = await call(chamber, { action: 'summary', messages: [{ role: 'user', content: 'Riz here' }] });
-  assert.equal(s.body.caller_name, 'Riz'); assert.equal(s.body.message, 'Hi Riz!'); assert.equal('invented' in s.body, false);
-  const t = await call(chamber, { action: 'session' });
+  const s = await call(chamber, { action: 'summary', business: 'conejo-chamber', messages: [{ role: 'user', content: 'Riz here' }] });
+  assert.equal(s.body.message, 'Hi Riz!'); assert.deepEqual(s.body.fields, [{ label: 'Name', value: 'Riz' }]); assert.equal(JSON.stringify(s.body).includes('invented'), false);
+  const t = await call(chamber, { action: 'session', business: 'conejo-chamber' });
   assert.equal(t.body.secret, 'ek_test'); assert.match(t.body.greeting, /this is Grace/);
   assert.equal(secretReq.session.type, 'realtime');
   assert.equal(secretReq.session.tools[0].name, 'end_call');
@@ -236,4 +236,21 @@ test('closing guard: narrating instead of saying goodbye does not hang up', () =
   closer({ type: 'response.output_audio_transcript.delta', delta: "Got it. I'll send a summary and then we can wrap up." });
   assert.equal(closer({ type: 'response.done', response: { status: 'completed', output: [{ type: 'message' }, { type: 'function_call', name: 'end_call', call_id: 'c3' }] } }), 'asked');
   assert.equal(sent[1].type, 'response.create');
+});
+
+test('receptionist registry: unknown business is refused; Stone Supply Co. has its own grounded persona', async () => {
+  process.env.OPENAI_API_KEY = 'test';
+  const api = require('../api/receptionist');
+  let secretReq;
+  global.fetch = async (url, init) => { secretReq = JSON.parse(init.body); return Response.json({ value: 'ek_test' }); };
+  assert.equal((await call(api, { action: 'session', business: 'nope' })).status, 400);
+  assert.equal((await call(api, { action: 'session', business: '__proto__' })).status, 400);
+  const r = await call(api, { action: 'session', business: 'stone-supply-co' });
+  assert.equal(r.body.receptionist, 'Sofia'); assert.match(r.body.greeting, /Stone Supply Co\., this is Sofia/);
+  const prompt = secretReq.session.instructions;
+  assert.match(prompt, /^WEBSITE FACTS/);
+  assert.match(prompt, /9036 Winnetka Ave/);
+  assert.match(prompt, /Never quote prices/);
+  assert.match(prompt, /UNCLEAR AUDIO/);
+  assert.doesNotMatch(prompt, /Chamber/);
 });

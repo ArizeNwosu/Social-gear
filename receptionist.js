@@ -1,4 +1,7 @@
 (() => {
+  // Page config: <body data-business="stone-supply-co" data-receptionist="Sofia" data-caller-id="Stone Supply Co." data-site="stonesupplyco.la">
+  const PAGE = document.body.dataset;
+  const BUSINESS = PAGE.business, NAME = PAGE.receptionist || 'the receptionist', CALLER_ID = PAGE.callerId || '', SITE = PAGE.site || '';
   const $ = id => document.getElementById(id);
   const screens = { idle: $('screen-idle'), call: $('screen-call'), messages: $('screen-messages') };
   const show = name => Object.entries(screens).forEach(([k, el]) => { el.hidden = k !== name; });
@@ -11,7 +14,7 @@
   tick(); setInterval(tick, 20000);
 
   async function api(body) {
-    const res = await fetch('/api/chamber', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+    const res = await fetch('/api/receptionist', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...body, business: BUSINESS }) });
     if (!res.ok) { let msg = 'The line dropped.'; try { msg = (await res.json()).error || msg; } catch {} throw new Error(msg); }
     return res.json();
   }
@@ -57,7 +60,7 @@
       case 'response.output_audio_transcript.delta':
         if (ev.item_id !== captionItem) { captionItem = ev.item_id; liveCaption = ''; }
         liveCaption += ev.delta || ''; caption(liveCaption); break;
-      case 'output_audio_buffer.started': setState('speaking', 'Grace is speaking'); break;
+      case 'output_audio_buffer.started': setState('speaking', `${NAME} is speaking`); break;
       case 'output_audio_buffer.stopped':
         // 'stopped' means OpenAI finished sending; the last words are still in the playback buffer and speakers.
         if (endingAfterGoodbye) { clearTimeout(hangupTimer); const c = call; hangupTimer = setTimeout(endCall, 9000); c.waitForSilence().then(() => { if (endingAfterGoodbye) endCall(); }); }
@@ -76,18 +79,18 @@
     try {
       stream = await navigator.mediaDevices.getUserMedia(Realtime.micConstraints);
     } catch {
-      $('idle-hint').textContent = 'Microphone access is needed to talk to Grace. Allow it in your browser settings and try again.';
+      $('idle-hint').textContent = `Microphone access is needed to talk to ${NAME}. Allow it in your browser settings and try again.`;
       $('call').disabled = false; return;
     }
-    stream.getAudioTracks()[0].enabled = false; // stay muted until Grace has answered
+    stream.getAudioTracks()[0].enabled = false; // stay muted until the receptionist has answered
     log = Realtime.transcript(); guard = Realtime.noiseGuard(() => call, log, { onErase: () => { caption(''); setState('listening', 'Listening…'); } });
     echo = Realtime.echoGuard(() => call); debug = debug || Realtime.debugPanel(() => call);
     closer = Realtime.closingGuard(() => call, 'end_call', "Reply warmly and specifically to what the caller just said, tell them their summary text is on its way, and say a friendly goodbye such as 'Have a wonderful night!'. Two short sentences, spoken naturally, no narration."); active = true; endingAfterGoodbye = false; liveCaption = ''; startedAt = 0;
-    show('call'); $('hangup').hidden = false; $('call-name').textContent = 'Conejo Valley Chamber'; $('call-status').textContent = 'calling…'; caption(''); setState(null);
+    show('call'); $('hangup').hidden = false; $('call-name').textContent = CALLER_ID; $('call-status').textContent = 'calling…'; caption(''); setState(null);
     screens.call.classList.add('ringing');
 
-    // Connect while the phone rings, so Grace answers the moment the second ring ends.
-    const connecting = Realtime.connect({ endpoint: '/api/chamber', body: { device: Realtime.isPhone() ? 'phone' : 'computer', voice: new URLSearchParams(location.search).get('voice') || undefined }, stream, audio, onEvent }).then(c => { call = c; return c; });
+    // Connect while the phone rings, so the receptionist answers the moment the second ring ends.
+    const connecting = Realtime.connect({ endpoint: '/api/receptionist', body: { business: BUSINESS, device: Realtime.isPhone() ? 'phone' : 'computer', voice: new URLSearchParams(location.search).get('voice') || undefined }, stream, audio, onEvent }).then(c => { call = c; return c; });
     connecting.catch(() => {});
     await ringOnce(); if (!active) return; await sleep(2500); if (!active) return; await ringOnce(); if (!active) return;
     let c;
@@ -95,7 +98,7 @@
     if (!active) { c.close(); return; }
     greeting = c.token.greeting || '';
     screens.call.classList.remove('ringing');
-    $('call-name').textContent = 'Grace'; startTimer();
+    $('call-name').textContent = c.token.receptionist || NAME; startTimer();
     c.say(greeting);
     ctx.suspend().catch(() => {}); // pause the ring-tone engine during the call (avoids crackle alongside the voice stream)
     setTimeout(() => { if (active) c.track.enabled = true; }, 1200);
@@ -133,15 +136,19 @@
 
   function linkify(text) {
     const esc = text.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-    return esc.replace(/\b((?:https?:\/\/)?(?:www\.)?conejochamber\.org[^\s,)]*)/g, m => `<a href="${m.startsWith('http') ? m : 'https://' + m}" target="_blank" rel="noopener">${m}</a>`);
+    if (!SITE) return esc;
+    const re = new RegExp(String.raw`\b((?:https?:\/\/)?(?:www\.)?` + SITE.replace(/\./g, '\\.') + String.raw`[^\s,)]*)`, 'g');
+    return esc.replace(re, m => {
+      const tail = (m.match(/[.!?;:]+$/) || [''])[0], url = m.slice(0, m.length - tail.length); // keep sentence punctuation out of the link
+      return `<a href="${url.startsWith('http') ? url : 'https://' + url}" target="_blank" rel="noopener">${url}</a>${tail}`;
+    });
   }
   function renderMessage(sum, messages) {
     $('thread').innerHTML = `<div class="bubble">${linkify(sum.message)}</div>`;
-    const labels = { caller_name: 'Name', business: 'Business', employees: 'Employees', phone: 'Mobile', email: 'Email', interest: 'Interested in', dues: 'Annual dues', notes: 'Notes' };
     const dl = $('details'); dl.innerHTML = '';
-    Object.entries(labels).forEach(([k, label]) => { if (!sum[k]) return; const dt = document.createElement('dt'); dt.textContent = label; const dd = document.createElement('dd'); dd.textContent = sum[k]; dl.append(dt, dd); });
+    (sum.fields || []).forEach(({ label, value }) => { const dt = document.createElement('dt'); dt.textContent = label; const dd = document.createElement('dd'); dd.textContent = value; dl.append(dt, dd); });
     const ol = $('transcript'); ol.innerHTML = '';
-    [{ role: 'assistant', content: greeting }, ...messages].forEach(m => { const li = document.createElement('li'); const b = document.createElement('b'); b.textContent = m.role === 'user' ? 'You: ' : 'Grace: '; li.append(b, m.content); ol.append(li); });
+    [{ role: 'assistant', content: greeting }, ...messages].forEach(m => { const li = document.createElement('li'); const b = document.createElement('b'); b.textContent = m.role === 'user' ? 'You: ' : `${NAME}: `; li.append(b, m.content); ol.append(li); });
   }
 
   $('call').onclick = () => startCall();
