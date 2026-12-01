@@ -1,5 +1,83 @@
 [
  {
+  "slug": "ai-receptionist",
+  "card": "ai-receptionist",
+  "name": "AI Voice Receptionist",
+  "kicker": "Operations · Voice AI",
+  "lede": "A friendly AI receptionist answers every call after hours and when the front desk is busy. It answers questions from the business's own website, takes the caller's details, sends them a summary and emails the business the full call.",
+  "meta_description": "AI Voice Receptionist case study: a natural-sounding AI phone receptionist that answers after-hours and overflow calls, answers only from the business's own facts, takes intake details, and sends a summary to the caller and a full transcript to the business.",
+  "built_for": "Local businesses that miss calls after hours or when the front desk is busy",
+  "system_type": "AI voice agent",
+  "problem": [
+   "Calls do not stop at 5pm. Prospects call in the evening, early in the morning and on weekends, and during the day the front desk is often on another line. A missed call is usually a lost one: the caller tries the next business on the list.",
+   "Covering those hours with people means night shifts, an answering service that can only take messages, or an owner answering the phone at dinner."
+  ],
+  "steps": [
+   {
+    "title": "The phone rings",
+    "text": "After two rings a named receptionist answers with the business's greeting, in a natural voice."
+   },
+   {
+    "title": "Real conversation",
+    "text": "The caller talks normally and can interrupt. Replies come back in about half a second."
+   },
+   {
+    "title": "Answers from the business's facts",
+    "text": "Hours, location, services, prices and policies come only from the business's own website. If something is not there, she says so and offers to have someone follow up."
+   },
+   {
+    "title": "Takes the details",
+    "text": "She asks the business's intake questions one at a time: name, need, timing and the best number and email."
+   },
+   {
+    "title": "A clean goodbye",
+    "text": "She checks whether there is anything else, says goodbye and only then ends the call."
+   },
+   {
+    "title": "Everyone gets the summary",
+    "text": "The caller gets a text-style summary of the call, and the business gets an email with the caller's details and the full transcript."
+   }
+  ],
+  "capabilities": [
+   "Answers after hours, on weekends and when every line is busy",
+   "Natural voice with interruptions and fast replies",
+   "Grounded answers: nothing invented beyond the business's own facts",
+   "Intake questions tailored to each business",
+   "Caller summary message and business email with the full transcript",
+   "Noise and echo guards so background sound is not mistaken for speech",
+   "A new business set up from its website and a short list of intake questions"
+  ],
+  "ai": [
+   "OpenAI Realtime voice",
+   "Whisper transcription",
+   "GPT-4.1 mini call summaries"
+  ],
+  "integrations": [
+   "Business website facts",
+   "Email notifications"
+  ],
+  "stack": [
+   "WebRTC voice",
+   "Node serverless API",
+   "Vercel"
+  ],
+  "outcome_kind": "capability",
+  "outcome_text": "Every call gets answered by a receptionist who knows the business, and every caller's details land in the inbox before the morning.",
+  "evidence": [
+   "Live demos built for a business association and a building-materials supplier",
+   "Every completed call is emailed with the caller's details and transcript",
+   "In the demos the caller's summary text is shown on screen rather than sent by SMS"
+  ],
+  "savings": {
+   "time": "Nobody has to answer the phone at night or on weekends, return voicemails the next morning or take notes during the call. During business hours she picks up the overflow, so the front desk can stay with the customer in front of them.",
+   "money": "Calls that would have gone to voicemail, or to a competitor, become captured leads with full details. It covers the hours an answering service or night receptionist would otherwise be paid for."
+  },
+  "estimate": {
+   "figure": "About 550 extra hours answered and 10 front-desk hours saved a month",
+   "basis": "Answering from 5pm to 9am on weekdays and all weekend, about 128 hours a week, plus picking up 4 to 5 of a 25-call business day at about 6 minutes per call. Staffing those after-hours shifts with a $20-an-hour receptionist would cost about $11,000 a month."
+  }
+ },
+ {
   "slug": "autofbo",
   "card": "autofbo",
   "name": "AutoFBO",
@@ -69,9 +147,11 @@
    "money": "Each trip's round of quote calls runs without tying up a dispatcher, so the same team can handle more trips without adding staff."
   },
   "estimate": {
-   "hours": 15,
+   "hours": 100,
+   "rate": 40,
+   "role": "dispatcher",
    "per": "a month",
-   "basis": "15 trips a month, about 10 quote calls per trip at 6 minutes each, including notes."
+   "basis": "A dispatcher handling 40 trips a month, with about 15 calls and call-backs per trip at 10 minutes each, plus writing up and comparing the quotes."
   }
  },
  {
@@ -146,9 +226,11 @@
    "money": "Weak spots in a plan, pitch or launch are found while they are still cheap to fix, not after money and months are committed."
   },
   "estimate": {
-   "hours": 8,
+   "hours": 40,
+   "rate": 75,
+   "role": "founder or manager",
    "per": "a month",
-   "basis": "Two major decisions a month, each needing about 4 hours of gathering and comparing outside feedback."
+   "basis": "Four major decisions a month, each taking about 10 hours of briefing advisors, researching risks and writing up the case."
   }
  },
  {
@@ -217,9 +299,11 @@
    "money": "Sales time goes to the companies most likely to buy now, not cold lists, so fewer hours are spent per closed order."
   },
   "estimate": {
-   "hours": 20,
+   "hours": 40,
+   "rate": 40,
+   "role": "sales rep",
    "per": "a month",
-   "basis": "One rep spending about 5 hours a week searching news, job posts and events for buying moments."
+   "basis": "A sales rep spending about 2 hours every working day researching news, job posts and events for buying moments, then writing outreach."
   }
  },
  {
@@ -289,9 +373,11 @@
    "money": "Owners keep a steady posting schedule themselves, without paying someone to handle routine uploads."
   },
   "estimate": {
-   "hours": 3,
+   "hours": 10,
+   "rate": 30,
+   "role": "staff member",
    "per": "a month",
-   "basis": "12 posts a month, each taking about 15 minutes to open the app, log in, upload and post."
+   "basis": "20 posts a month, each taking about 30 minutes to edit, log in, upload, write up and publish."
   }
  },
  {
@@ -359,9 +445,11 @@
    "money": "Less staff time goes into keying in form data and fixing entry mistakes, the hidden cost of every paper-style form."
   },
   "estimate": {
-   "hours": 5,
+   "hours": 33,
+   "rate": 30,
+   "role": "office staff",
    "per": "a month",
-   "basis": "20 forms a month, each about 15 minutes faster than typing field by field."
+   "basis": "An office handling 100 forms a month, each about 20 minutes faster than typing field by field and fixing mistakes."
   }
  },
  {
@@ -432,9 +520,11 @@
    "money": "Buyer questions get answered while the buyer is still interested, without hiring a community manager to watch the feed."
   },
   "estimate": {
-   "hours": 15,
+   "hours": 45,
+   "rate": 30,
+   "role": "social media assistant",
    "per": "a month",
-   "basis": "About 30 minutes a day saved on sorting comments and writing replies."
+   "basis": "About 1.5 hours a day saved on reading, sorting and replying to comments."
   }
  },
  {
@@ -504,9 +594,11 @@
    "money": "Expert-level help with life admin, without exposing the private details that make a data leak expensive."
   },
   "estimate": {
-   "hours": 2.5,
+   "hours": 10,
+   "rate": 60,
+   "role": "executive or family-office assistant",
    "per": "a month",
-   "basis": "10 sensitive documents a month, each taking about 15 minutes to clean by hand before asking an AI."
+   "basis": "30 sensitive documents a month, each taking about 20 minutes to clean by hand before asking an AI for help."
   }
  },
  {
@@ -576,9 +668,11 @@
    "money": "Reduces the chance of a privacy incident, and the legal, notification and reputation costs that follow one."
   },
   "estimate": {
-   "hours": 3,
+   "hours": 17,
+   "rate": 50,
+   "role": "professional",
    "per": "a month",
-   "basis": "20 documents a month, each needing about 10 minutes of manual checking before upload."
+   "basis": "A team of five, each checking about 20 documents a month for personal data before upload, at 10 minutes each."
   }
  },
  {
@@ -653,9 +747,11 @@
    "money": "Compliance risks in ads and websites can be caught before launch, when a fix is cheap, not after a warning letter."
   },
   "estimate": {
-   "hours": 16,
+   "hours": 56,
+   "rate": 60,
+   "role": "analyst",
    "per": "a month",
-   "basis": "About 4 hours a week spent checking forums, ad libraries and FDA letters by hand."
+   "basis": "An analyst spending about 2 hours a day monitoring forums, ad libraries and FDA letters, plus 4 hours a week writing the brief."
   }
  },
  {
@@ -721,9 +817,11 @@
    "money": "Fewer bounces protect sender reputation, and list providers that charge per contact are not paid for dead addresses."
   },
   "estimate": {
-   "hours": 4,
+   "hours": 16,
+   "rate": 35,
+   "role": "marketing coordinator",
    "per": "a month",
-   "basis": "One list of about 5,000 contacts a month, cleaned by sorting and spot-checking in a spreadsheet."
+   "basis": "Four lists of about 5,000 contacts a month, each taking about 4 hours to clean by sorting and spot-checking in a spreadsheet."
   }
  },
  {
@@ -854,9 +952,11 @@
    "money": "Bid effort goes only to contracts the team can realistically win. Cached scores avoid paying the AI twice for the same listing."
   },
   "estimate": {
-   "hours": 24,
+   "hours": 40,
+   "rate": 75,
+   "role": "founder or bid lead",
    "per": "a month",
-   "basis": "About 6 hours a week spent reading solicitations to find the few worth bidding on."
+   "basis": "About 2 hours every working day spent reading solicitations and judging which ones a small team could win."
   }
  },
  {
@@ -933,9 +1033,11 @@
    "money": "Covers routine social creatives and emails without an agency retainer. The project's own notes show that drawing overlays in code cut the AI image cost from about $0.16 per campaign to zero, and generation from 10–15 seconds per image to under a second."
   },
   "estimate": {
-   "hours": 20,
+   "hours": 34,
+   "rate": 50,
+   "role": "designer or marketer",
    "per": "a month",
-   "basis": "About 5 hours a week making social creatives and one marketing email by hand."
+   "basis": "12 social creatives a month at about 1.5 hours each, plus 4 marketing emails at about 4 hours each, made by hand."
   }
  },
  {
@@ -1010,9 +1112,11 @@
    "money": "Covers the routine work of a part-time email marketer or agency retainer, and the safety stop protects the sender reputation that every future email depends on."
   },
   "estimate": {
-   "hours": 36,
+   "hours": 68,
+   "rate": 50,
+   "role": "email marketer",
    "per": "a month",
-   "basis": "Three campaigns a week, each taking about 3 hours to research, write, build, test and schedule."
+   "basis": "12 campaigns a month, each taking about 5 hours to research, write, design, test and schedule, plus 2 hours a week of reporting."
   }
  },
  {
@@ -1083,9 +1187,11 @@
    "money": "Calls that bring money in, like payment reminders, renewals and callbacks, happen sooner, so less revenue waits on a postponed conversation."
   },
   "estimate": {
-   "hours": 7,
+   "hours": 15,
+   "rate": 35,
+   "role": "employee",
    "per": "a month per employee",
-   "basis": "About 20 minutes a working day spent preparing for, putting off or redoing difficult calls."
+   "basis": "About 45 minutes a working day spent preparing for, putting off or redoing difficult calls."
   }
  }
 ]

@@ -7,7 +7,7 @@ const work=require('../case-studies.js');
 const root=path.resolve(__dirname,'..');
 const html=fs.readFileSync(path.join(root,'case-studies.html'),'utf8');
 const expectedSlugs=[
-  'autofbo','redteam-ai','stop-at-two','promosignal','tripsheet-ai',
+  'ai-receptionist','autofbo','redteam-ai','stop-at-two','promosignal','tripsheet-ai',
   'sms2post','formwhisperer','sitestander','snark-engine','mindprint',
   'instagram-tracker','manufacturing-radar','zoning-radar','inbox-pulse',
   'privatas','pii-stripper','redactchat','postlock','postwallet',
@@ -33,15 +33,15 @@ function cardsFrom(markup){
 
 test('case studies renders the exact audited project collection',()=>{
   const slugs=cardsFrom(html).map(card=>attribute(card.opening,'data-project'));
-  assert.equal(slugs.length,27);
-  assert.equal(new Set(slugs).size,27);
+  assert.equal(slugs.length,28);
+  assert.equal(new Set(slugs).size,28);
   assert.deepEqual(slugs,expectedSlugs);
 });
 
 test('featured work is one filterable collection rather than duplicated cards',()=>{
   const slugs=cardsFrom(html).map(card=>attribute(card.opening,'data-project'));
-  assert.deepEqual(slugs.slice(0,4),['autofbo','redteam-ai','stop-at-two','promosignal']);
-  for(const slug of slugs.slice(0,4))assert.equal(slugs.filter(value=>value===slug).length,1,slug);
+  assert.deepEqual(slugs.slice(0,5),['ai-receptionist','autofbo','redteam-ai','stop-at-two','promosignal']);
+  for(const slug of slugs.slice(0,5))assert.equal(slugs.filter(value=>value===slug).length,1,slug);
 });
 
 test('every project has evidence-safe narrative anatomy',()=>{
@@ -70,11 +70,11 @@ test('existing case studies retain their detail links',()=>{
 
 test('work atlas metadata describes the complete portfolio',()=>{
   assert.match(html,/<title>Selected work · Social Gear AI<\/title>/);
-  assert.match(html,/<meta name="description" content="[^"]*27[^"]*">/);
-  assert.match(html,/<meta property="og:description" content="[^"]*27[^"]*">/);
-  assert.match(html,/<meta name="twitter:description" content="[^"]*27[^"]*">/);
+  assert.match(html,/<meta name="description" content="[^"]*28[^"]*">/);
+  assert.match(html,/<meta property="og:description" content="[^"]*28[^"]*">/);
+  assert.match(html,/<meta name="twitter:description" content="[^"]*28[^"]*">/);
   assert.match(html,/"@type":\s*"CollectionPage"/);
-  assert.match(html,/"numberOfItems":\s*27/);
+  assert.match(html,/"numberOfItems":\s*28/);
   assert.equal(count(html,/<h1\b/g),1);
 });
 

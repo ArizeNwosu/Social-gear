@@ -32,12 +32,17 @@ def estimate_block(est):
     """Labeled estimate (not a measured result): hours saved and their staff-time value, with the assumption shown."""
     if not est:
         return '<p class="cs-note">This system is not built to save staff hours, so no time or cost estimate is given.</p>'
+    if est.get('figure'):
+        return (f'<div class="cs-estimate"><span class="cs-estimate-tag">Estimate</span>'
+                f'<p class="cs-estimate-figure">{e(est["figure"])}</p><p class="cs-estimate-basis"><b>Assumes:</b> {e(est["basis"])}</p></div>'
+                '<p class="cs-note">Estimates are illustrations built from the stated assumptions, not measured client results. Your numbers will depend on your volume and costs.</p>')
     hours = est['hours']
-    dollars = round(hours * STAFF_RATE / 5) * 5
+    rate = est.get('rate', STAFF_RATE)
+    dollars = int(hours * rate / 10 + 0.5) * 10
     shown = f'{hours:g}'
     return (f'<div class="cs-estimate"><span class="cs-estimate-tag">Estimate</span>'
             f'<p class="cs-estimate-figure">About {shown} hours and ${dollars:,} {e(est["per"])} in staff time</p>'
-            f'<p class="cs-estimate-basis"><b>Assumes:</b> {e(est["basis"])} Staff time valued at ${STAFF_RATE} an hour.</p></div>'
+            f'<p class="cs-estimate-basis"><b>Assumes:</b> {e(est["basis"])} {e(est.get("role", "Staff")).capitalize()} time valued at ${rate} an hour.</p></div>'
             '<p class="cs-note">Estimates are illustrations built from the stated assumptions, not measured client results. Your numbers will depend on your volume and costs.</p>')
 
 
