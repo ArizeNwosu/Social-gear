@@ -301,3 +301,41 @@ test('audit leads are emailed for started and completed audits; a mail failure n
     assert.match(errs.join(' '), /Lead email failed: SMTP down/);
   } finally { console.log = orig; mail.restore(); delete process.env.LEADS_EMAIL; }
 });
+
+test('contact check: name, mobile and email come from what the caller actually said', () => {
+  const R = loadRealtime();
+  const user = content => ({ role: 'user', content });
+  // The failing live call: a tangent, a goodbye, and no contact details at all.
+  assert.deepEqual(R.missingContact([user('Do you do installs?'), user("No that's all, thanks.")], {}), ['name', 'mobile number', 'email']);
+  assert.deepEqual(R.missingContact([user("It's 818-555-0142")], { caller_name: 'Riz' }), ['email']);
+  assert.deepEqual(R.missingContact([user('eight one eight five five five zero one four two'), user('riz at gmail dot com')], { caller_name: 'Riz' }), []);
+  assert.deepEqual(R.missingContact([user('riz@example.com')], { caller_name: 'Riz' }), ['mobile number']);
+  // The AI saying it has a number does not count; only a refusal (asked twice) lets the call end without them.
+  assert.deepEqual(R.missingContact([user('no thanks')], { contact_declined: true }), []);
+});
+
+test('closing guard: a goodbye without contact details keeps the call open, but never forever', () => {
+  const R = loadRealtime();
+  const sent = [];
+  const closer = R.closingGuard(() => ({ send: e => sent.push(e) }), 'end_call', 'Say goodbye.', undefined, { beforeEnd: () => 'Ask for their mobile number.' });
+  const goodbye = id => { closer({ type: 'response.created' }); closer({ type: 'response.output_audio_transcript.delta', delta: 'Your summary text is on its way. Goodbye!' });
+    return closer({ type: 'response.done', response: { status: 'completed', output: [{ type: 'message' }, { type: 'function_call', name: 'end_call', call_id: id, arguments: '{}' }] } }); };
+  assert.equal(goodbye('c1'), 'blocked');
+  assert.equal(JSON.parse(sent[0].item.output).ended, false);
+  assert.equal(sent[1].response.instructions, 'Ask for their mobile number.');
+  assert.equal(sent[1].response.tool_choice, undefined);
+  assert.equal(goodbye('c2'), 'blocked');
+  assert.equal(goodbye('c3'), 'spoken'); // after two blocks it may end, so a call can never get stuck
+});
+
+test('every receptionist requires name, mobile and email on every call', async () => {
+  const RECEPTIONISTS = require('../lib/receptionists');
+  const { END_CALL_TOOL } = require('../lib/receptionists/common');
+  for (const r of Object.values(RECEPTIONISTS)) {
+    const prompt = r.systemPrompt(new Date(), { voice: true });
+    assert.match(prompt, /CONTACT DETAILS \(required on EVERY call/, r.slug);
+    assert.match(prompt, /Never say a summary text is on its way unless they gave you a mobile number/, r.slug);
+    assert.doesNotMatch(prompt, /When (they are working on a project|the caller is interested in joining), (help them|collect)/, r.slug);
+  }
+  assert.deepEqual(Object.keys(END_CALL_TOOL.parameters.properties), ['caller_name', 'contact_declined']);
+});

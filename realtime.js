@@ -148,8 +148,10 @@
   // finish_interview) without speaking in that response, it's told to reply to the person's last words and say
   // goodbye first. Returns 'spoken' when it's safe to end after the audio finishes, 'asked' when a spoken goodbye
   // was requested (end after that next response), otherwise null.
-  function closingGuard(getCall, toolName, goodbyeInstructions, closingPattern = /\b(bye|goodbye|good night|goodnight|have a (great|good|wonderful|lovely|nice)|take care|talk soon)\b/i) {
-    let spoke = false, said = '', waitingForGoodbye = false;
+  // `beforeEnd(args)` may return a reason the call must not end yet (e.g. contact details still missing); the AI is
+  // then told why and keeps the call going. It can block at most `maxBlocks` times so a call can never get stuck.
+  function closingGuard(getCall, toolName, goodbyeInstructions, closingPattern = /\b(bye|goodbye|good night|goodnight|have a (great|good|wonderful|lovely|nice)|take care|talk soon)\b/i, { beforeEnd, maxBlocks = 2 } = {}) {
+    let spoke = false, said = '', waitingForGoodbye = false, blocks = 0;
     return ev => {
       if (ev.type === 'response.created') { spoke = false; said = ''; return null; }
       if (ev.type === 'response.output_audio_transcript.delta') { said += ev.delta || ''; if (said.trim()) spoke = true; return null; }
@@ -160,6 +162,17 @@
       const spokeAny = spoke || text.trim().length > 0;
       if (waitingForGoodbye && ev.response?.status === 'completed' && spokeAny) { waitingForGoodbye = false; return 'spoken'; }
       if (!fn) return null;
+      if (beforeEnd && blocks < maxBlocks) {
+        let args = {}; try { args = JSON.parse(fn.arguments || '{}'); } catch {}
+        const reason = beforeEnd(args);
+        const call = reason && getCall();
+        if (call) {
+          blocks++; waitingForGoodbye = false;
+          call.send({ type: 'conversation.item.create', item: { type: 'function_call_output', call_id: fn.call_id, output: JSON.stringify({ ended: false, reason }) } });
+          call.send({ type: 'response.create', response: { instructions: reason } });
+          return 'blocked';
+        }
+      }
       // Only end if what it actually said is a real closing (a goodbye), not narration like "I'll wrap this up".
       if (spokeAny && closingPattern.test(text)) return 'spoken';
       const call = getCall(); if (!call) return null;
@@ -168,6 +181,20 @@
       waitingForGoodbye = true;
       return 'asked';
     };
+  }
+
+  // Which contact details the caller has not given yet, judged from what the caller actually said (not what the AI
+  // claims). `args` are the end_call arguments: caller_name, and contact_declined when they refused twice.
+  const DIGIT_WORDS = /\b(zero|oh|one|two|three|four|five|six|seven|eight|nine)\b/gi;
+  function missingContact(messages, args = {}) {
+    if (args.contact_declined === true) return [];
+    const said = (messages || []).filter(m => m.role === 'user').map(m => String(m.content || ''));
+    const digits = t => (t.match(/\d/g) || []).length + (t.match(DIGIT_WORDS) || []).length;
+    const missing = [];
+    if (!String(args.caller_name || '').trim()) missing.push('name');
+    if (!said.some(t => digits(t) >= 7) && said.reduce((n, t) => n + digits(t), 0) < 10) missing.push('mobile number');
+    if (!said.some(t => /@|\bat\b[^.?!]{0,40}\bdot\b|\b(gmail|yahoo|hotmail|outlook|icloud|aol|proton)\b|\.(com|net|org|io|co)\b/i.test(t))) missing.push('email');
+    return missing;
   }
 
   // Raises the interrupt threshold while the AI speaks and restores it when it stops.
@@ -201,5 +228,5 @@
 
   const functionCalls = ev => ev.type === 'response.done' ? (ev.response?.output || []).filter(o => o.type === 'function_call').map(o => o.name) : [];
 
-  window.Realtime = { connect, transcript, functionCalls, noiseGuard, closingGuard, echoGuard, debugPanel, isNoise, isPhone, micConstraints };
+  window.Realtime = { connect, transcript, functionCalls, noiseGuard, closingGuard, missingContact, echoGuard, debugPanel, isNoise, isPhone, micConstraints };
 })();

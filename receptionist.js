@@ -85,7 +85,7 @@
     stream.getAudioTracks()[0].enabled = false; // stay muted until the receptionist has answered
     log = Realtime.transcript(); guard = Realtime.noiseGuard(() => call, log, { onErase: () => { caption(''); setState('listening', 'Listening…'); } });
     echo = Realtime.echoGuard(() => call); debug = debug || Realtime.debugPanel(() => call);
-    closer = Realtime.closingGuard(() => call, 'end_call', "Reply warmly and specifically to what the caller just said, tell them their summary text is on its way, and say a friendly goodbye such as 'Have a wonderful night!'. Two short sentences, spoken naturally, no narration."); active = true; endingAfterGoodbye = false; liveCaption = ''; startedAt = 0;
+    closer = Realtime.closingGuard(() => call, 'end_call', "Reply warmly and specifically to what the caller just said. Only if they gave you a mobile number, tell them their summary text is on its way; otherwise tell them how to reach the team. Then say a friendly goodbye such as 'Have a wonderful night!'. Two short sentences, spoken naturally, no narration.", undefined, { beforeEnd: contactCheck }); active = true; endingAfterGoodbye = false; liveCaption = ''; startedAt = 0;
     show('call'); $('hangup').hidden = false; $('call-name').textContent = CALLER_ID; $('call-status').textContent = 'calling…'; caption(''); setState(null);
     screens.call.classList.add('ringing');
 
@@ -103,6 +103,13 @@
     ctx.suspend().catch(() => {}); // pause the ring-tone engine during the call (avoids crackle alongside the voice stream)
     setTimeout(() => { if (active) c.track.enabled = true; }, 1200);
     maxTimer = setTimeout(endCall, MAX_CALL_MS);
+  }
+
+  // No call ends without the caller's name, mobile number and email (unless they refused twice).
+  function contactCheck(args) {
+    const missing = Realtime.missingContact(log.messages(), args);
+    if (!missing.length) return null;
+    return `The call is NOT over: you still need the caller's ${missing.join(', ')}. Do not say goodbye. In one short, warm sentence ask only for their ${missing[0]} (for example "Before I let you go, what's the best mobile number for the team to text your summary to?"), then wait for their answer. If you already have it, confirm it back to them. Only if they have refused twice, call end_call with contact_declined set to true.`;
   }
 
   async function failCall(message) {
