@@ -30,11 +30,15 @@
 
   function done(r) {
     const observations = (String(r.profile || '').split('Website observations:\n')[1] || '').split('\n').map(l => l.replace(/^- /, '')).filter(Boolean).slice(0, 3);
-    try { sessionStorage.setItem('sg-audit-scan', JSON.stringify({ profile: r.profile, opening: r.opening, host: r.host, business: r.business, at: Date.now() })); } catch {}
+    try { sessionStorage.setItem('sg-audit-scan', JSON.stringify({ profile: r.profile, opening: r.opening, host: r.host, business: r.business, fixes: r.fixes, fixes_total: r.fixes_total, links_checked: r.links_checked, pages_checked: r.pages_checked, at: Date.now() })); } catch {}
     const box = el('div', 'lx-result');
     box.append(el('h3', '', `✓ I’ve read ${r.host || 'your site'}${r.business ? ' · ' + r.business : ''}`));
     if (observations.length) { const ul = el('ul'); observations.forEach(o => ul.append(el('li', '', o))); box.append(ul); }
-    box.append(el('p', '', 'Next: a few questions, by voice or typing, then your written audit.'));
+    const fixes = Array.isArray(r.fixes) ? r.fixes : [];
+    if (fixes.length) {
+      box.append(el('p', 'lx-fixes', `Quick wins: ${fixes.length === 1 ? 'one fix' : fixes.length + ' fixes'} you can make today, starting with “${fixes[0].title}”.`));
+    } else if (Array.isArray(r.fixes)) box.append(el('p', 'lx-fixes', 'Quick check: no broken links or missing basics found.'));
+    box.append(el('p', '', fixes.length ? 'Continue to see every fix, then a few questions and your written audit.' : 'Next: a few questions, by voice or typing, then your written audit.'));
     const link = el('a', 'lx-continue', 'Continue my audit →'); link.href = 'audit.html';
     box.append(link);
     out.replaceChildren(box);

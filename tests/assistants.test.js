@@ -339,3 +339,40 @@ test('every receptionist requires name, mobile and email on every call', async (
   }
   assert.deepEqual(Object.keys(END_CALL_TOOL.parameters.properties), ['caller_name', 'contact_declined']);
 });
+
+test('site quick fixes: only verified problems, worded for owners, broken links confirmed', async () => {
+  const { checkSite } = require('../lib/site-checks');
+  const status = { '/gone': 404, '/blocked': 403, '/ok': 200, '/moved': 301 };
+  const fetchImpl = async (url, init) => {
+    const s = status[new URL(url).pathname] ?? 200;
+    return { status: s, headers: new Headers(s === 301 ? { location: '/gone' } : {}), body: null, method: init.method };
+  };
+  const assertHost = async host => { if (host === 'nowhere.example') { const e = new Error('dns'); e.code = 'ENOTFOUND'; throw e; } };
+  const bare = `<html><head><title>Home</title></head><body><p>Bare Co has served Ventura County families for twenty years with honest, fast plumbing repairs, water heater installs and drain cleaning. Our licensed team shows up on time, explains every option and cleans up after the job. Call (805) 555-0100</p>
+    <a href="/gone">Our menu</a><a href="/blocked">Members</a><a href="/ok">About</a><a href="/moved">Old page</a><a href="https://nowhere.example/x">Partner</a>
+    <img src=a.jpg><img src=b.jpg><img src=c.jpg><footer>© 2019 Bare Co</footer></body></html>`;
+  const r = await checkSite({ pages: [{ url: new URL('http://bare.example/'), html: bare }], signals: { phone_listed: true, platform: 'unknown' }, now: new Date('2026-12-01'), fetchImpl, assertHost });
+  const ids = r.findings.map(f => f.id);
+  assert.equal(r.linksChecked, 5);
+  assert.equal(ids[0], 'broken-links');
+  assert.match(r.findings[0].title, /^3 broken links/); // 404, a redirect to a 404, and a domain that doesn't exist; never the 403
+  assert.doesNotMatch(r.findings[0].why, /Members/);
+  for (const id of ['no-https', 'no-viewport', 'no-tap-to-call', 'weak-title']) assert.ok(ids.includes(id), id);
+  assert.equal(r.findings.length, 6); assert.ok(r.total > 6); // capped, most important first
+  for (const f of r.findings) { assert.ok(f.why.length > 30 && f.fix.length > 20, f.id); assert.doesNotMatch(f.title + f.why, /\d+(\.\d+)?%/); }
+
+  const good = `<html><head><title>Oak Dental · Family Dentist in Thousand Oaks</title><meta name="viewport" content="width=device-width"><meta name="description" content="Gentle family dentistry in Thousand Oaks.">
+    <meta property="og:image" content="/og.jpg"><script type="application/ld+json">{}</script><script src="https://www.googletagmanager.com/gtag/js"></script></head>
+    <body><h1>Oak Dental</h1><p>Oak Dental offers gentle family dentistry in Thousand Oaks, from cleanings and fillings to crowns and whitening. New patients are always welcome, and we accept most insurance plans. Our friendly team makes every visit calm and easy for kids and adults alike.</p><a href="tel:8055550100">(805) 555-0100</a><a href="/ok">About</a><img src=a.jpg alt="Our office"><footer>© 2026</footer></body></html>`;
+  const g = await checkSite({ pages: [{ url: new URL('https://oak.example/'), html: good }], signals: { phone_listed: true }, now: new Date('2026-12-01'), fetchImpl, assertHost });
+  assert.deepEqual(g.findings, []);
+});
+
+test('site quick fixes: a bot wall or a JavaScript-only page is skipped, never reported as missing everything', async () => {
+  const { checkSite } = require('../lib/site-checks');
+  const opts = { signals: {}, fetchImpl: async () => ({ status: 200, headers: new Headers() }), assertHost: async () => {} };
+  for (const html of ['<html><head><title>Just a moment...</title></head><body>Checking your browser</body></html>', '<html><body><div id="root"></div><script src="/app.js"></script></body></html>']) {
+    const r = await checkSite({ pages: [{ url: new URL('https://x.example/'), html }], ...opts });
+    assert.equal(r.skipped, true); assert.deepEqual(r.findings, []);
+  }
+});

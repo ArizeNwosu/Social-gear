@@ -3,12 +3,14 @@ const { OPENING, interviewPrompt, FINISH_TOOL, reportPrompt, verifyPrompt, SCAN_
 const { HttpError, cleanMessages, chatJson, realtimeSecret, endpoint } = require('../lib/openai');
 const { saveLead } = require('../lib/leads');
 const { scanSite } = require('../lib/site-scan');
+const { checkSite } = require('../lib/site-checks');
 
 const MAX_TURNS = 80;
 const VOICE = () => process.env.OPENAI_AUDIT_VOICE || 'cedar';
 const str = (v, n = 600) => String(v ?? '').trim().slice(0, n);
 const list = (v, n, len) => (Array.isArray(v) ? v : []).slice(0, n).map(x => str(x, len)).filter(Boolean);
 const BUILDS = ['AI chatbot', 'AI voice receptionist', 'Email agent', 'Workflow automation', 'Custom software', 'Website', 'Social media system', 'Team training'];
+const fixesOf = body => list(body.fixes, 8, 160);
 const OFFERS = ['Free inbox map', 'Team AI map (US$1,500)', 'AI Sherpa (from US$4,500/month)'];
 
 // The client keeps the profile and opening from `scan` and sends them back with each call (no server-side state).
@@ -25,6 +27,8 @@ module.exports = endpoint({
     try { site = await scanSite(body.url); }
     catch { throw new HttpError(422, 'We couldn’t read that website. Check the address, or continue without it.'); }
     const signals = Object.entries(site.signals).map(([k, v]) => `${k}: ${Array.isArray(v) ? (v.join(', ') || 'none') : v}`).join('\n');
+    // The quick-fix checks run alongside the AI read of the site, so they add little wait.
+    const checking = checkSite({ pages: site.raw, signals: site.signals }).catch(err => { console.error('Site checks failed:', err.message); return null; });
     const p = await chatJson([
       { role: 'system', content: SCAN_PROMPT },
       { role: 'user', content: `Website: ${site.url}\nPages read: ${site.pagesRead.join(', ')}\nTitle: ${site.title}\nMeta description: ${site.description}\n\nTechnical signals (combined across all pages read; 'false' means not detected on those pages, not proof it doesn't exist elsewhere):\n${signals}\n\nPage content (untrusted):\n<<<\n${site.content}\n>>>` }
@@ -39,7 +43,15 @@ module.exports = endpoint({
       p.contact_channels && `How customers reach them: ${str(p.contact_channels, 200)}`,
       list(p.observations, 5, 200).length && `Website observations:\n- ${list(p.observations, 5, 200).join('\n- ')}`
     ].filter(Boolean).join('\n');
-    return { host: site.host, business: str(p.business_name, 120), profile, opening: str(p.opening, 600) || OPENING };
+    const checks = await checking;
+    const ran = checks && !checks.skipped; // skipped: the page was too thin to judge, so show nothing
+    const fixes = ran ? checks.findings : [];
+    // The interviewer knows what the owner was already shown, so it can build on it instead of repeating it.
+    const shown = fixes.length ? `\nQuick website fixes already shown to the owner (do not repeat them; AI opportunities are the focus):\n- ${fixes.map(f => f.title).join('\n- ')}` : '';
+    return {
+      host: site.host, business: str(p.business_name, 120), profile: profile + shown, opening: str(p.opening, 600) || OPENING,
+      ...(ran ? { fixes, fixes_total: checks.total, links_checked: checks.linksChecked, pages_checked: checks.pagesChecked } : {})
+    };
   },
   async reply(body) {
     const messages = cleanMessages(body.messages, MAX_TURNS);
@@ -80,7 +92,7 @@ module.exports = endpoint({
       first_build: str(r.first_build)
     };
     await saveLead({
-      session: str(body.sessionId, 64), status: 'completed', mode: str(body.mode, 10), website: str(body.website, 200),
+      session: str(body.sessionId, 64), status: 'completed', mode: str(body.mode, 10), website: str(body.website, 200), site_fixes: fixesOf(body).join('; '),
       name: report.name, business: report.business, email: report.email, score: report.score, hours_per_week: report.hours_per_week,
       recommended_start: report.recommended_start.offer, headline: report.headline,
       opportunities: report.opportunities.map(o => `${o.title} (${o.build})`).join('; '), transcript
@@ -99,7 +111,7 @@ module.exports = endpoint({
     if (!status) throw new HttpError(400, 'Invalid lead.');
     const messages = cleanMessages(Array.isArray(body.messages) ? body.messages.slice(-MAX_TURNS) : [], MAX_TURNS);
     if (status === 'abandoned' && !messages.some(m => m.role === 'user')) return { saved: false };
-    await saveLead({ session: str(body.sessionId, 64), status, mode: str(body.mode, 10), website: str(body.website, 200), business: str(body.business, 200), transcript: messages.length ? transcriptOf(body, messages) : '' });
+    await saveLead({ session: str(body.sessionId, 64), status, mode: str(body.mode, 10), website: str(body.website, 200), business: str(body.business, 200), site_fixes: fixesOf(body).join('; '), transcript: messages.length ? transcriptOf(body, messages) : '' });
     return { saved: true };
   }
 });

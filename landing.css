@@ -102,3 +102,4 @@
 }
 @media(max-width:420px){.lx-field{flex-direction:column}.lx-go{width:100%}.lx-console-body{padding:22px 16px 18px}.lx-console-top,.lx-foot{padding-inline:16px}.homepage .lx-hero .hero-partners .partner-badge{height:34px}}
 @media(prefers-reduced-motion:reduce){.lx-live i,.lx-steps li.is-now>i,.lx-result,.lx-result li{animation:none}.lx-build,.lx-go{transition:none}}
+.lx-result p.lx-fixes{color:#e6ff86;font-weight:600}

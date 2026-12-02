@@ -7,12 +7,14 @@
 
   let mode = 'type', messages = [], busy = false, done = false, profile = '', opening = OPENING;
   let host = '', business = '', sessionId = newId(), started = false, reported = false;
+  let fixes = [], fixInfo = null; // verified website quick fixes from the scan (lib/site-checks.js)
+  const fixTitles = () => fixes.map(f => f.title);
   let call, log, guard, closer, echo, debug, bubbles = new Map(), openingItem = null, finishing = false, finishTimer;
 
   function newId() { return (crypto.randomUUID && crypto.randomUUID()) || String(Date.now()) + Math.random().toString(16).slice(2); }
 
   async function api(body) {
-    if (body.action === 'reply' || body.action === 'report') body = { ...body, profile, opening, sessionId, mode: mode.startsWith('voice') ? 'voice' : mode, website: host };
+    if (body.action === 'reply' || body.action === 'report') body = { ...body, profile, opening, sessionId, mode: mode.startsWith('voice') ? 'voice' : mode, website: host, fixes: fixTitles() };
     const res = await fetch('/api/audit', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
     if (!res.ok) { let msg = 'Something went wrong. Please try again.'; try { msg = (await res.json()).error || msg; } catch {} throw new Error(msg); }
     return res.json();
@@ -21,14 +23,14 @@
   // ---------- Leads: every audit is recorded, finished or not ----------
   function recordStart() {
     if (started) return; started = true;
-    fetch('/api/audit', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'lead', status: 'started', sessionId, mode, website: host, business }) }).catch(() => {});
+    fetch('/api/audit', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'lead', status: 'started', sessionId, mode, website: host, business, fixes: fixTitles() }) }).catch(() => {});
   }
   function recordAbandon() {
     if (!started || reported) return;
     const msgs = currentMessages();
     if (!msgs.some(m => m.role === 'user')) return;
     reported = true;
-    const payload = JSON.stringify({ action: 'lead', status: 'abandoned', sessionId, mode, website: host, business, opening, messages: msgs.slice(-60) });
+    const payload = JSON.stringify({ action: 'lead', status: 'abandoned', sessionId, mode, website: host, business, fixes: fixTitles(), opening, messages: msgs.slice(-60) });
     navigator.sendBeacon('/api/audit', new Blob([payload], { type: 'application/json' }));
   }
   window.addEventListener('pagehide', recordAbandon);
@@ -172,6 +174,7 @@
       <div class="score" style="--s:${r.score}" role="img" aria-label="AI opportunity score ${r.score} out of 100"><div><b>${r.score}</b><small>AI opportunity</small></div></div></div>
       <div class="stats"><div class="stat"><b>${esc(r.hours_per_week || '–')}</b><span>hours a week AI could give back</span></div><div class="stat"><b>${r.opportunities.length}</b><span>opportunities identified</span></div><div class="stat"><b>${esc(r.opportunities[0]?.build || '–')}</b><span>where we’d start</span></div></div>
       <h3>Where AI can help ${esc(r.business || 'your business')}</h3><div class="opps">${opps}</div>
+      ${fixes.length ? `<h3>Website fixes you can make today</h3><ol class="fix-list">${fixItems()}</ol>` : ''}
       ${wins ? `<h3>Quick wins you can try this week</h3><ul class="wins">${wins}</ul>` : ''}
       <div class="next"><div><p class="eyebrow">OUR RECOMMENDATION</p><h3>Start with: ${esc(r.recommended_start.offer)}</h3><p>${esc(r.recommended_start.why)}</p>${r.first_build ? `<p><b>First build:</b> ${esc(r.first_build)}</p>` : ''}</div>
       <div class="next-actions"><a class="button" href="book.html?notes=${notes}">Book a free review of my audit ↗</a><button type="button" class="link-button" id="print-report">Save as PDF</button><button type="button" class="link-button" id="restart">Start a new audit</button></div></div>
@@ -181,7 +184,7 @@
   }
 
   // ---------- Website step ----------
-  function resetSite() { profile = ''; opening = OPENING; host = ''; business = ''; $('site-found').hidden = true; $('site-status').textContent = ''; $('site-status').className = 'site-status'; }
+  function resetSite() { profile = ''; opening = OPENING; host = ''; business = ''; fixes = []; fixInfo = null; $('site-found').hidden = true; $('site-status').textContent = ''; $('site-status').className = 'site-status'; }
   $('site-form').onsubmit = async e => {
     e.preventDefault();
     const url = $('site-url').value.trim(), status = $('site-status');
@@ -193,7 +196,7 @@
     try {
       const r = await api({ action: 'scan', url });
       profile = r.profile; opening = r.opening || OPENING; host = r.host || ''; business = r.business || '';
-      foundNote(r); status.textContent = '';
+      setFixes(r); foundNote(r); status.textContent = '';
       show('step-mode');
     } catch (err) {
       status.className = 'site-status error'; status.textContent = err.message;
@@ -205,8 +208,21 @@
   // Arriving from the homepage console: reuse its scan, or prefill the address it was given.
   function foundNote(r) {
     const obs = (String(r.profile || '').split('Website observations:\n')[1] || '').split('\n').map(l => l.replace(/^- /, '')).filter(Boolean).slice(0, 3);
-    $('site-found').innerHTML = `<b>✓ I’ve read ${esc(r.host)}${r.business ? ` · ${esc(r.business)}` : ''}</b>Your questions will be tailored to what I found.${obs.length ? `<ul>${obs.map(o => `<li>${esc(o)}</li>`).join('')}</ul>` : ''}`;
+    $('site-found').innerHTML = `<b>✓ I’ve read ${esc(r.host)}${r.business ? ` · ${esc(r.business)}` : ''}</b>Your questions will be tailored to what I found.${obs.length ? `<ul>${obs.map(o => `<li>${esc(o)}</li>`).join('')}</ul>` : ''}${fixCard()}`;
     $('site-found').hidden = false;
+  }
+  function setFixes(r) {
+    fixes = (Array.isArray(r.fixes) ? r.fixes : []).filter(f => f && f.title).slice(0, 6);
+    fixInfo = Array.isArray(r.fixes) ? { total: Number(r.fixes_total) || fixes.length, links: Number(r.links_checked) || 0, pages: (r.pages_checked || []).length } : null;
+  }
+  const fixItems = () => fixes.map(f => `<li><b>${esc(f.title)}</b><span>${esc(f.why)}</span><span class="fix-how"><b>Fix:</b> ${esc(f.fix)}</span></li>`).join('');
+  // Immediate value before the interview: verified quick fixes for their site.
+  function fixCard() {
+    if (!fixInfo) return '';
+    const checked = `We checked ${fixInfo.pages} page${fixInfo.pages === 1 ? '' : 's'}${fixInfo.links ? ` and ${fixInfo.links} links` : ''}.`;
+    if (!fixes.length) return `<div class="quick-fixes ok"><p class="eyebrow">QUICK WINS ON YOUR SITE</p><h3>No quick fixes needed. Nice work.</h3><p class="fix-note">${checked} Next, a few questions about how your business runs, so we can show where AI fits.</p></div>`;
+    const more = fixInfo.total > fixes.length ? ` Showing the top ${fixes.length} of ${fixInfo.total}.` : '';
+    return `<div class="quick-fixes"><p class="eyebrow">QUICK WINS ON YOUR SITE</p><h3>${fixes.length === 1 ? 'One quick fix' : `${fixes.length} quick fixes`} you can make today</h3><ol class="fix-list">${fixItems()}</ol><p class="fix-note">${checked}${more} These will also be in your written audit. Next, a few questions about how your business runs, so we can show where AI fits.</p></div>`;
   }
   try {
     const saved = JSON.parse(sessionStorage.getItem('sg-audit-scan') || 'null');
@@ -214,7 +230,7 @@
     const site = new URLSearchParams(location.search).get('site');
     if (saved && saved.profile && Date.now() - saved.at < 30 * 60 * 1000) {
       profile = String(saved.profile); opening = saved.opening || OPENING; host = saved.host || ''; business = saved.business || '';
-      foundNote({ profile, host, business }); show('step-mode');
+      setFixes(saved); foundNote({ profile, host, business }); show('step-mode');
     } else if (site) $('site-url').value = site.slice(0, 200);
   } catch {}
 

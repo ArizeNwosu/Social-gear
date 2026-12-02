@@ -66,3 +66,14 @@
 .sherpa-label{font-size:13px;font-weight:700;color:#244d3d;white-space:nowrap}
 @media(max-width:600px){.site-form{flex-direction:column}.panel-title{font-size:25px}}
 .msg.me.pending{opacity:.55}
+
+.quick-fixes{margin-top:18px;padding:18px 20px;background:#fffefa;border:1px solid #d9ded1;border-left:4px solid #65834e;border-radius:12px}
+.quick-fixes .eyebrow{margin:0 0 6px}.quick-fixes h3{font:600 20px/1.3 Manrope;margin:0 0 12px;color:#203b30}
+.fix-list{margin:0;padding-left:22px;display:grid;gap:12px}.fix-list li{line-height:1.55;color:#25392e}
+.fix-list li>b{display:block;font:600 16px Manrope;margin:0}.fix-list li>span{display:block;font-size:14px;color:#4f5a4a}
+.fix-list .fix-how{margin-top:2px;color:#244d3d}.fix-list .fix-how b{display:inline;font:inherit;font-weight:700}
+.site-found .fix-list{color:#25392e;font-size:15px;padding-left:22px}
+.fix-note{margin:12px 0 0;font-size:14px;color:#5f6a59}
+.report .fix-list{margin:0 0 28px}
+@media print{.fix-list li{break-inside:avoid}}
+@media(max-width:600px){.site-found{padding:14px}.quick-fixes{padding:14px 12px 14px 14px;margin-left:-4px;margin-right:-4px}.fix-list{padding-left:18px}}
