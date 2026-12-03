@@ -9,6 +9,9 @@ function htmlFiles(dir=root){
   return fs.readdirSync(dir,{withFileTypes:true}).flatMap(entry=>{
     if(entry.name==='.git'||entry.name==='.worktrees'||entry.name==='node_modules')return [];
     const target=path.join(dir,entry.name);
+    // A client's own site, staged for review under proposals/<client>/draft, is not a Social Gear page:
+    // it carries its own mobile layer and must not load ours or show our partner badges.
+    if(entry.isDirectory()&&entry.name==='draft'&&path.basename(path.dirname(dir))==='proposals')return [];
     return entry.isDirectory()?htmlFiles(target):entry.name.endsWith('.html')?[target]:[];
   });
 }

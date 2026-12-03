@@ -2,7 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#000000">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000000">
 <meta name="robots" content="noindex, nofollow">
 <title>More Money More Music</title>
 <meta name="description" content="A step-by-step crash course for singing teachers who want to add beginner piano lessons. Join the founding list for first access.">
@@ -69,7 +71,8 @@ label{display:block;font-size:14px;font-weight:700;margin:14px 0 6px}
 input[type=text],input[type=email],textarea{width:100%;font:inherit;font-size:17px;padding:13px 14px;border:2px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
 textarea{min-height:92px;resize:vertical}
 .btn{display:block;width:100%;margin-top:16px;background:var(--hot);color:var(--hot-ink);font:inherit;font-weight:700;font-size:18px;border:0;border-radius:999px;padding:16px 22px;cursor:pointer;text-align:center;text-decoration:none}
-.btn:hover{filter:brightness(1.08)}
+/* Hover only where a real hover pointer exists; on touch, a tap leaves :hover stuck. */
+@media (hover:hover) and (pointer:fine){.btn:hover{filter:brightness(1.08)}}
 .fine{font-size:13px;color:var(--ink-soft);margin-top:10px}
 .err{font-size:14px;font-weight:700;color:#A01313;margin-top:10px;min-height:1.2em}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
@@ -101,7 +104,28 @@ section{padding:64px 0}
 .recital figcaption{font-size:14px;color:var(--ink-soft);margin-top:8px}
 .proof{display:flex;gap:18px;align-items:flex-start;margin-top:20px}
 .proof img{flex:none;width:132px;height:auto;border-radius:14px}
-.proof .credits{margin-top:10px}
+.proof .tagline{font-family:var(--display);font-weight:800;font-size:clamp(20px,3vw,26px);color:var(--hot-text);margin-top:6px}
+h3.sub{font-family:var(--display);font-size:22px;margin:34px 0 0}
+.offer{background:var(--wall);color:var(--paper);border-radius:22px;padding:26px 24px;margin-top:34px;max-width:640px}
+.offer .eyebrow{color:var(--felt)}
+.offer .price{margin:8px 0 12px;display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.offer .price b{font-family:var(--display);font-weight:800;font-size:56px;line-height:1;color:var(--felt)}
+.offer .price s{color:#A9B0A6;font-size:17px}
+.offer p{color:#DDE3E3}
+.offer p b{color:#fff}
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;margin:10px 0 18px;border:1px solid var(--line);border-radius:14px;background:#fff}
+table{border-collapse:collapse;width:100%;font-size:16px}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line)}
+th{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft)}
+tr:last-child td{border-bottom:0}
+td:nth-child(n+2),th:nth-child(n+2){text-align:right;white-space:nowrap}
+.numbers p+p{margin-top:14px}
+.social{display:grid;gap:12px;margin-top:22px;max-width:640px}
+.social a{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:16px 18px;text-decoration:none;color:var(--ink);min-height:60px}
+.social a b{font-family:var(--display);font-size:19px}
+.social a span{color:var(--hot-text);font-weight:700}
+@media (min-width:700px){.social{grid-template-columns:1fr 1fr}}
+.credits{margin-top:10px}
 .problem h2{font-size:clamp(26px,3.6vw,38px)}
 .problem .muted{color:var(--ink)}
 section.contact{padding:56px 0;background:var(--paper)}
@@ -135,6 +159,46 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
   .hero .card{margin-top:28px;justify-self:start}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* ---- Mobile layer: touch, safe areas, keyboard, and a sticky sign-up bar on phones ---- */
+html{-webkit-tap-highlight-color:transparent;scroll-padding-top:16px}
+body{overflow-wrap:break-word}
+a,button,input,textarea,summary{touch-action:manipulation}
+p,li{text-wrap:pretty}
+.wrap{padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.draft{padding-top:calc(8px + env(safe-area-inset-top,0px));padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+footer{padding-bottom:calc(28px + env(safe-area-inset-bottom,0px))}
+input[type=text],input[type=email]{min-height:52px}
+.btn{min-height:54px;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;transition:transform .12s ease-out,filter .12s ease-out}
+.btn:active{transform:scale(.97);filter:brightness(.9)}  /* feedback on press, not on release */
+a:not(.btn):active{opacity:.6}
+.btn:disabled{opacity:.7}
+.fine a,footer a,.site{display:inline-block;padding:12px 0;margin:-12px 0}
+.player video{background:#000}
+.cta-bar{display:none}
+@media (max-width:859px){
+  .hero{padding-bottom:48px}
+  section{padding:52px 0}
+  .brand{margin-bottom:16px}
+  .brand img{width:150px}
+  .hero .eyebrow{font-size:12px;margin-bottom:10px}
+  h1{font-size:clamp(31px,8.6vw,40px)}
+  .lede{font-size:17px;margin-top:12px}
+  .stats{grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+  .stat{flex-direction:column;align-items:flex-start;gap:4px;font-size:14px;line-height:1.35}
+  .stat b{font-size:34px;min-width:0}
+  .hero-grid{gap:22px}
+  .player{max-width:min(100%,400px);max-height:78svh}  /* svh: stable while the address bar shows and hides */
+  .cta-bar{display:block;position:fixed;left:0;right:0;bottom:0;z-index:20;
+    padding:10px max(16px,env(safe-area-inset-left,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-right,0px));
+    background:rgba(0,0,0,.86);-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px);
+    border-top:1px solid rgba(255,255,255,.14);
+    transform:translateY(110%);visibility:hidden;transition:transform .22s ease,visibility 0s linear .22s}
+  .cta-bar.show{transform:none;visibility:visible;transition:transform .22s ease}
+  .cta-bar .btn{margin:0;min-height:50px;padding:13px 20px}
+  body.has-bar footer{padding-bottom:calc(98px + env(safe-area-inset-bottom,0px))}
+}
+@media (prefers-reduced-motion:reduce){.cta-bar,.cta-bar.show,.btn{transition:none}}
 </style>
 </head>
 <body>
@@ -143,15 +207,15 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 
 <header class="hero">
   <div class="wrap">
-    <div class="brand"><img src="media/logo.png" alt="More Money More Music" width="900" height="482"></div>
+    <div class="brand"><img src="media/logo.png" alt="More Money More Music" width="420" height="225" fetchpriority="high"></div>
     <div class="hero-grid">
       <div class="hero-text">
         <p class="eyebrow">For singing teachers and vocal coaches</p>
         <h1>You don’t need to be a great pianist to be a <em>great beginning piano teacher.</em></h1>
-        <p class="lede">Add beginner piano lessons to the voice studio you already have. A step-by-step crash course from a working singer who did it herself.</p>
+        <p class="lede">The <b>Beginning Piano Crash Course</b>: a 3-hour, self-paced course for singing teachers who play a little piano and want to start teaching beginners.</p>
         <div class="stats">
           <p class="stat"><b>$650</b> <span>a week from beginner piano lessons in Angela’s own voice studio</span></p>
-          <p class="stat"><b>40+</b> <span>singing and piano lessons a week</span></p>
+          <p class="stat"><b>$2,600</b> <span>over four teaching weeks, before expenses</span></p>
         </div>
         <p class="stat-note">Angela’s own numbers. They are not a promise of what you will earn.</p>
 
@@ -163,14 +227,14 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
         </video>
       </div>
       <form class="card" id="form-top" data-signup novalidate>
-        <h3>Join the founding list</h3>
-        <p class="small">First access when the course opens, at founding-member pricing.</p>
+        <h3>Join the Founding List</h3>
+        <p class="small">Get first access to the Beginning Piano Crash Course for <b>$49 at launch</b>. Regular price is $59. Both are one-time payments.</p>
         <label for="top-name">First name</label>
-        <input type="text" id="top-name" name="first_name" autocomplete="given-name" maxlength="60" required>
+        <input type="text" id="top-name" name="first_name" autocomplete="given-name" autocapitalize="words" autocorrect="off" spellcheck="false" enterkeyhint="next" maxlength="60" required>
         <label for="top-email">Email</label>
-        <input type="email" id="top-email" name="email" autocomplete="email" maxlength="254" required>
+        <input type="email" id="top-email" name="email" autocomplete="email" inputmode="email" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go" maxlength="254" required>
         <div class="hp" aria-hidden="true"><label for="top-web">Website</label><input type="text" id="top-web" name="website" tabindex="-1" autocomplete="off"></div>
-        <button class="btn" type="submit">Get first access</button>
+        <button class="btn" type="submit">Join the Founding List</button>
         <p class="err" role="alert"></p>
         <p class="fine">No spam. Unsubscribe at any time. <a href="privacy.html">Privacy</a></p>
       </form>
@@ -182,27 +246,35 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 
 <section aria-labelledby="h-list">
   <div class="wrap">
-    <p class="eyebrow muted">The founding list</p>
-    <h2 id="h-list">What you get for signing up now</h2>
+    <p class="eyebrow muted">The course</p>
+    <h2 id="h-list">Beginning Piano Crash Course</h2>
+    <p class="tagline">Make That Money, Honey!</p>
+    <p class="big" style="margin-top:18px">A 3-hour, self-paced course for singing teachers who play a little piano and want to start teaching beginners.</p>
+    <p style="margin-top:14px">Know what to teach in your first four piano lessons, how to explain note reading and rhythm, and how to offer beginning piano to families who already know your studio.</p>
+    <h3 class="sub">What’s included</h3>
     <ul class="list">
-      <li><span class="num">1</span><span><b>First access</b>You hear before anyone else when the course opens.</span></li>
-      <li><span class="num">2</span><span><b>Founding-member pricing</b>A lower price for the first group of teachers.</span></li>
-      <li><span class="num">3</span><span><b>Teaching tips by email</b>Creative teaching ideas and time-saving resources from Angela.</span></li>
+      <li><span class="num">1</span><span><b>The full video course</b>Learn how to teach note names, rhythm, basic theory, and simple songs. See how to structure standalone piano lessons and voice-and-piano combo lessons.</span></li>
+      <li><span class="num">2</span><span><b>Your first four lesson plans</b>Walk into your first lesson knowing what to teach, what activities to use, and what to assign for practice.</span></li>
+      <li><span class="num">3</span><span><b>A digital copy of Get Those Fingers Dancing!</b>Use Angela’s beginner piano workbook alongside the course.</span></li>
+      <li><span class="num">4</span><span><b>Pricing and parent communication guidance</b>Decide how to price your new lessons and use a ready-to-edit email to announce them to your studio families.</span></li>
     </ul>
+    <div class="offer">
+      <p class="eyebrow">Founding offer</p>
+      <p class="price"><b>$49</b> <s>$59 regular price</s></p>
+      <p>One-time payment. Early enrollees also get <b>one live group Q&amp;A with Angela</b>. Bring your questions about what to teach your first student, how to split time in a combo lesson, or what to charge.</p>
+      <p style="margin-top:16px"><a class="btn" href="#form-top" style="margin-top:0">Join the Founding List</a></p>
+    </div>
   </div>
 </section>
 
 <section class="problem" aria-labelledby="h-problem">
   <div class="wrap two">
     <div>
-      <p class="eyebrow">Sound familiar?</p>
-      <h2 id="h-problem">Singing teachers, ever look at the gaps in your calendar and wonder how you’re going to find more students and make more money?</h2>
+      <h2 id="h-problem">“Starving musician...” Sound familiar?</h2>
     </div>
     <div>
-      <p class="eyebrow">The solution</p>
-      <p class="big">Start with the students you already teach.</p>
-      <p>“When a singer is having trouble matching pitch, I have them sit at the piano with me. They play a note, hear it, and sing it back. Now they can see the key that goes with the note they’re singing. That little moment often opens the door to piano.”</p>
-      <p class="muted" style="font-size:15px">Angela Michael</p>
+      <p>You already teach singing. Adding beginning piano gives you another way to earn money doing what you love. Offer it to your current singers as a voice-and-piano combo or as an add-on, give siblings a chance to try lessons, and open the door to new clients who are looking for beginning piano.</p>
+      <p class="big">You can start with the families who already know and trust you.</p>
     </div>
   </div>
 </section>
@@ -212,12 +284,14 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
     <img class="photo" src="media/angela-piano.jpg" alt="Angela Michael playing a keyboard" width="803" height="1415" loading="lazy">
     <div>
       <p class="eyebrow muted">Meet Angela</p>
-      <h2 id="h-angela">“I’m a mediocre pianist, and a pretty darn good beginning piano teacher.”</h2>
-      <p style="margin-top:20px">Angela Michael is a working singer and voice teacher in Los Angeles. Adding piano lessons to her studio significantly increased her income. She spent six years making the process simple enough to teach, and she is now putting it into a step-by-step course.</p>
+      <h2 id="h-angela">“I’m a kick-ass voice instructor, a mediocre pianist, and a pretty darn good beginning piano teacher.”</h2>
+      <p style="margin-top:20px">I’m Angela Michael, a working singer and voice teacher in the Los Angeles area. Voice is my specialty. I teach singers of all ages and skill levels, and when I started teaching beginning piano, I discovered I had a knack for making the basics fun, creative, and easy to understand.</p>
+      <p class="big" style="margin-top:14px">Today, beginning piano brings in $2,600/month to my studio.</p>
+      <p style="margin-top:14px">I’ve spent six years figuring out how to teach beginning piano in a way that feels doable for teachers and fun for students. I put what’s worked in my studio into the <b>Beginning Piano Crash Course</b>, so you can walk into your first lesson knowing what to teach and how to teach it.</p>
       <div class="proof">
         <img src="media/angela-stage.jpg" alt="Angela Michael singing on stage under purple lights" width="720" height="960" loading="lazy">
         <div>
-          <p class="muted" style="font-size:15px">She has worked with:</p>
+          <p class="muted" style="font-size:15px">I have worked with:</p>
           <ul class="credits" style="margin-top:10px" aria-label="Credits">
             <li>Rod Stewart</li><li>Stevie Wonder</li><li>Smashing Pumpkins</li><li>Imagine Dragons</li><li>Little Big Town</li><li>Eric Church</li><li>Jamie Foxx</li><li>American Idol</li><li>The X Factor</li><li>Dancing with the Stars</li><li>American Music Awards</li><li>Get Him to the Greek</li><li>Kim Possible</li><li>Phineas and Ferb</li><li>The Muppets</li>
           </ul>
@@ -228,6 +302,32 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
   </div>
 </section>
 
+<section class="numbers" style="padding-top:0" aria-labelledby="h-numbers">
+  <div class="wrap">
+    <p class="eyebrow muted">The numbers</p>
+    <h2 id="h-numbers">How I’m making $2,600 a month just on piano lessons</h2>
+    <div class="two" style="margin-top:24px;align-items:start">
+      <div>
+        <p>When I talk to potential clients, I’m very intentional in calling it <b>“beginning piano lessons”</b>. I tell them, “My job is to give a strong start and make learning piano fun, creative, and interactive. Someday you might outgrow what I teach, and I’ll be excited for you to keep going with another teacher.” And you know what I usually hear? “Awww… I don’t want to take lessons from anyone else!”</p>
+        <p>There’s freedom in knowing what I’m excellent at and where my limits are. I can give a beginner a really good start, and I feel comfortable telling families exactly what they can expect from me.</p>
+      </div>
+      <div>
+        <p class="muted" style="font-size:15px;margin-top:0">A typical week of piano on my schedule (students per week):</p>
+        <div class="tbl"><table>
+          <thead><tr><th scope="col">Lesson</th><th scope="col">Rate</th><th scope="col">Students</th></tr></thead>
+          <tbody>
+            <tr><td>30-minute beginning piano</td><td>$50</td><td>10</td></tr>
+            <tr><td>30-minute voice and piano combo</td><td>$70</td><td>2</td></tr>
+            <tr><td>60-minute voice and piano combo</td><td>$120</td><td>3</td></tr>
+          </tbody>
+        </table></div>
+        <p>My ten standalone piano lessons bring in <b>$500 a week</b>. When I count $50 of each hour-long combo toward piano, that adds <b>another $150 a week</b>. Together, that’s <b>$650 a week, or $2,600 over four teaching weeks</b>, before expenses.</p>
+        <p class="muted" style="font-size:15px">My 30-minute combos are usually for kids 10 and under: 15 minutes on piano and 15 minutes on singing. I charge the same $70 I’d charge for a 30-minute voice lesson, so I leave those out of the piano total.</p>
+      </div>
+    </div>
+    <p class="big" style="margin-top:8px">Not bad, considering I never in a million years would’ve believed you if you told me I’d be teaching piano lessons!</p>
+  </div>
+</section>
 <section class="studio" style="padding-top:0" aria-labelledby="h-studio">
   <div class="wrap two">
     <div class="player small">
@@ -245,7 +345,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 
 <section style="padding-top:0" aria-labelledby="h-course">
   <div class="wrap">
-    <p class="eyebrow muted">What is coming</p>
+    <p class="eyebrow muted">Inside the course</p>
     <h2 id="h-course">A step-by-step crash course</h2>
     <div class="modules">
       <div class="mod"><span>Part 1</span><h3>Learn what you need to know</h3><p class="muted">This is not scary! Basic rhythm, basic theory, basic sight reading, and fun games to incorporate.</p></div>
@@ -257,10 +357,11 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 
 <section style="padding-top:0" aria-labelledby="h-insta">
   <div class="wrap">
-    <p class="eyebrow muted">From Angela’s feed</p>
+    <p class="eyebrow muted">Follow Angela</p>
     <h2 id="h-insta">Teaching tips from Angela</h2>
-    <div class="insta" aria-label="Instagram feed placeholder">
-      <div>Instagram post</div><div>Instagram post</div><div>Instagram post</div><div>Instagram post</div>
+    <div class="social">
+      <a href="https://www.tiktok.com/@moremoneymoremusic" target="_blank" rel="noopener"><b>TikTok</b><span>@moremoneymoremusic</span></a>
+      <a href="https://www.instagram.com/moremoney_moremusic/" target="_blank" rel="noopener"><b>Instagram</b><span>@moremoney_moremusic</span></a>
     </div>
   </div>
 </section>
@@ -271,17 +372,18 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
   <div class="wrap two">
     <div>
       <img class="face" src="media/angela-face.jpg" alt="Angela Michael" width="480" height="480" loading="lazy">
-      <h2 id="h-final">Think you’re not good enough to teach beginning piano? Think again.</h2>
-      <p class="lede">Join the founding list. You get first access and founding-member pricing.</p>
+      <h2 id="h-final">Starving musician no more!</h2>
+      <p class="lede">I was just like you. I taught voice and played a little piano. Now I earn extra income teaching beginners, and I love it. I’ll show you how to do it with the skills you already have.</p>
+      <p class="lede">Get first access to the <b>Beginning Piano Crash Course</b> for <b>$49 at launch</b>. Regular price is $59. Both are one-time payments.</p>
     </div>
     <form class="card" id="form-bottom" data-signup novalidate>
-      <h3>Join the founding list</h3>
+      <h3>Join the Founding List</h3>
       <label for="bot-name">First name</label>
-      <input type="text" id="bot-name" name="first_name" autocomplete="given-name" maxlength="60" required>
+      <input type="text" id="bot-name" name="first_name" autocomplete="given-name" autocapitalize="words" autocorrect="off" spellcheck="false" enterkeyhint="next" maxlength="60" required>
       <label for="bot-email">Email</label>
-      <input type="email" id="bot-email" name="email" autocomplete="email" maxlength="254" required>
+      <input type="email" id="bot-email" name="email" autocomplete="email" inputmode="email" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go" maxlength="254" required>
       <div class="hp" aria-hidden="true"><label for="bot-web">Website</label><input type="text" id="bot-web" name="website" tabindex="-1" autocomplete="off"></div>
-      <button class="btn" type="submit">Get first access</button>
+      <button class="btn" type="submit">Join the Founding List</button>
       <p class="err" role="alert"></p>
       <p class="fine">No spam. Unsubscribe at any time. <a href="privacy.html">Privacy</a></p>
     </form>
@@ -295,6 +397,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
     <p style="margin-top:14px">Send an email to <a class="site" href="mailto:info@moremoneymoremusic.com">info@moremoneymoremusic.com</a></p>
   </div>
 </section>
+
+<div class="cta-bar" id="cta-bar"><a class="btn" href="#form-top">Join the Founding List</a></div>
 
 <footer>
   <div class="wrap">
@@ -332,7 +436,9 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
       form.appendChild(el('h3',null,'Thank you.'));
       form.appendChild(el('p','small','Your answer helps Angela build the course.'));
     };
-    form.querySelector('h3').setAttribute('tabindex','-1'); form.querySelector('h3').focus();
+    form.querySelector('h3').setAttribute('tabindex','-1'); form.querySelector('h3').focus({preventScroll:true});
+    form.scrollIntoView({block:'center'});
+    document.dispatchEvent(new Event('signup:done'));
   }
 
   document.querySelectorAll('form[data-signup]').forEach(function(form){
@@ -353,6 +459,30 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
       });
     });
   });
+
+  // Sticky sign-up bar on phones: it shows only while no sign-up form is on screen, and never after a sign-up.
+  (function(){
+    var bar=document.getElementById('cta-bar'); if(!bar||!('IntersectionObserver' in window)) return;
+    var forms=[].slice.call(document.querySelectorAll('form[data-signup]')), seen={}, signed=false;
+    function update(){
+      var any=forms.some(function(f){return seen[f.id];});
+      var on=!signed && !any && window.scrollY>200;
+      bar.classList.toggle('show',on); document.body.classList.toggle('has-bar',on);
+    }
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){seen[e.target.id]=e.isIntersecting;});update();},{threshold:0.15});
+    forms.forEach(function(f){io.observe(f);});
+    window.addEventListener('scroll',update,{passive:true});
+    document.addEventListener('signup:done',function(){signed=true;update();});
+    bar.querySelector('a').addEventListener('click',function(e){
+      e.preventDefault();
+      // Go to the nearer form, then put the cursor in the first field so the keyboard opens.
+      var target=forms.slice().sort(function(a,b){return Math.abs(a.getBoundingClientRect().top)-Math.abs(b.getBoundingClientRect().top);})[0];
+      if(!target) return;
+      var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      target.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});
+      var field=target.querySelector('input[name=first_name]'); if(field) field.focus({preventScroll:true});
+    });
+  })();
 })();
 </script>
 </body>

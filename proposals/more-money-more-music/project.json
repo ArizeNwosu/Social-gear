@@ -2,8 +2,8 @@
   "client": "Angela Michael",
   "project": "More Money More Music",
   "summary": "Your landing page, video and email list. This page shows where the project is, what comes next, and what we need from you.",
-  "updated": "November 30, 2026",
-  "needsIntro": "Thank you for the fast reply. These are the open items now.",
+  "updated": "December 3, 2026",
+  "needsIntro": "Thank you for the words and the offer. These are the open items now.",
   "timelineIntro": "A green check means the step is done. Steps marked \"Waiting on you\" cannot move until we have your items.",
   "tracks": [
     {
@@ -46,8 +46,8 @@
         {
           "title": "First draft of the page",
           "status": "done",
-          "when": "First draft November 29 · Second draft November 30",
-          "note": "The second draft has your changes: your logo and its colors, your new video, your new piano photo, your words for the problem and the solution, your credits, the three course parts, and a contact section. The sign-up form does not save emails yet.",
+          "when": "First draft November 29 · Second draft November 30 · Third draft December 3",
+          "note": "The third draft has your December 3 changes: the course name, what is included, the $49 founding offer, your new words for the problem, Meet Angela and the sign-up sections, your numbers, and your TikTok and Instagram accounts. It also works better on phones. The sign-up form does not save emails yet.",
           "links": [
             {
               "label": "Open the draft",
@@ -113,22 +113,27 @@
             {
               "text": "Permission for the recital photo",
               "detail": "We took the recital photo out of the draft. Tell us when the permission is confirmed, where you would like us to put it, and we will put it back."
+            },
+            {
+              "text": "The new logo color file",
+              "detail": "Your message said the new green was attached, but the file did not arrive. Please send it again.",
+              "first": true
             }
           ]
         },
         {
           "title": "Your words and your offer",
-          "status": "waiting",
-          "note": "We publish only the statements that you confirm.",
+          "status": "done",
+          "note": "You confirmed the course name, the founding offer, your numbers and your accounts on December 3.",
           "needs": [
             {
               "text": "The name of the course",
-              "first": true
+              "done": true
             },
             {
               "text": "What the founding list gets",
               "detail": "For example: first access, and a lower price for the first group. Confirm or change this.",
-              "first": true
+              "done": true
             },
             {
               "text": "The main parts of the course",
@@ -138,11 +143,11 @@
             {
               "text": "The numbers we can state",
               "detail": "For example: \"over 40 singing and piano lessons a week\".",
-              "first": true
+              "done": true
             },
             {
               "text": "The Instagram or TikTok account to show on the page",
-              "first": true
+              "done": true
             },
             {
               "text": "The contact email for the privacy page",
