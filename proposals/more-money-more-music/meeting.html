@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#1B1712">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1B1712">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<title>Meeting, December 3 — More Money More Music | Social Gear</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=DM+Sans:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="../../mobile.css">
+<style>
+:root{--ink:#1B1712;--cream:#FAF6EC;--card:#F1EADB;--gold:#E8B11C;--golddk:#7A5900;--soft:#4A4338;--line:#DDD2BA;--ok:#2F6B3A;--okbg:#DCEBD9}
+*{box-sizing:border-box}
+html{-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:'DM Sans',Arial,sans-serif;font-size:18px;line-height:1.45;-webkit-text-size-adjust:100%}
+.wrap{max-width:760px;margin:0 auto;padding:0 max(20px,env(safe-area-inset-left,0px)) 0 max(20px,env(safe-area-inset-right,0px))}
+.hero{background:var(--ink);color:var(--cream);padding:calc(28px + env(safe-area-inset-top,0px)) 0 30px;position:sticky;top:0;z-index:5}
+.eyebrow{font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--gold);margin:0 0 8px}
+h1{font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;font-size:clamp(30px,6vw,44px);line-height:1.05;margin:0}
+.bar{margin-top:16px;height:10px;border-radius:999px;background:#3A332A;overflow:hidden}
+.fill{height:100%;width:0;background:var(--gold);border-radius:999px;transition:width .2s ease-out}
+.count{display:flex;justify-content:space-between;gap:12px;font-size:15px;color:#D9CFBD;margin-top:8px}
+main{padding:22px 0 calc(60px + env(safe-area-inset-bottom,0px))}
+section{background:#fff;border:1px solid var(--line);border-radius:18px;margin-bottom:14px;overflow:hidden}
+section.done{border-color:var(--ok)}
+h2{display:flex;align-items:center;gap:12px;font-size:20px;line-height:1.2;margin:0;padding:16px 18px;background:var(--card)}
+section.done h2{background:var(--okbg);color:var(--ok)}
+.num{flex:none;width:32px;height:32px;border-radius:50%;background:var(--ink);color:var(--cream);display:grid;place-items:center;font-size:15px;font-weight:700}
+section.done .num{background:var(--ok)}
+.mins{margin-left:auto;font-size:14px;font-weight:500;color:var(--soft);white-space:nowrap}
+ul{list-style:none;margin:0;padding:0}
+li+li{border-top:1px solid var(--line)}
+label{display:flex;gap:14px;align-items:flex-start;padding:15px 18px;cursor:pointer;min-height:56px;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+label:active{background:var(--cream)}
+input[type=checkbox]{position:absolute;opacity:0;width:1px;height:1px}
+.box{flex:none;width:28px;height:28px;border:2.5px solid var(--golddk);border-radius:8px;display:grid;place-items:center;margin-top:-1px;transition:background .12s ease-out,border-color .12s ease-out}
+.box svg{width:18px;height:18px;opacity:0;transition:opacity .12s ease-out}
+input:checked+.box{background:var(--ok);border-color:var(--ok)}
+input:checked+.box svg{opacity:1}
+input:focus-visible+.box{outline:3px solid var(--gold);outline-offset:3px}
+input:checked~.txt{text-decoration:line-through;text-decoration-thickness:2px;color:#8A8274}
+.reset{display:block;margin:22px auto 0;background:none;border:2px solid var(--line);border-radius:999px;padding:12px 22px;font:inherit;font-size:15px;font-weight:700;color:var(--soft);cursor:pointer;min-height:48px;touch-action:manipulation}
+.reset:active{background:var(--card)}
+.back{display:block;text-align:center;margin-top:18px;font-size:15px;color:var(--golddk);padding:12px}
+@media (prefers-reduced-motion:reduce){.fill,.box,.box svg{transition:none}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Meeting · Thursday, December 3</p>
+    <h1>More Money More Music</h1>
+    <div class="bar" role="img" aria-label="Meeting progress"><div class="fill" id="fill"></div></div>
+    <div class="count"><span id="count">0 of 0 done</span><span>11:00 am · about 2 hours 15 minutes</span></div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap" id="list"></div>
+  <div class="wrap">
+    <button class="reset" id="reset" type="button">Clear all checks</button>
+    <a class="back" href="/proposals/more-money-more-music/">Back to the project dashboard</a>
+  </div>
+</main>
+
+<script>
+(function(){
+  'use strict';
+  var AGENDA=[
+    ['Second draft review','15 min',[
+      'Your notes on the second draft, as one list (round 1 of 2)',
+      'Credits: do the new names add to the first list, or replace it?',
+      'Recital photo: the permission, and where it goes on the page']],
+    ['Words and offer','15 min',[
+      'The name of the course',
+      'What the founding list gets',
+      'The numbers we can state: $650 a week, over 40 lessons a week',
+      'The Instagram or TikTok account to show']],
+    ['Vercel account','20 min',[
+      'Create the account with your own email and password',
+      'Choose the Pro plan: $20 per month, on your card',
+      'Invite riz@social-gear.com']],
+    ['Domain','10 min',[
+      'Sign in where you bought moremoneymoremusic.com',
+      'Add the domain in Vercel, then add the records at the registrar']],
+    ['Klaviyo account','20 min',[
+      'Create the account on the free plan, and invite Riz',
+      'Choose the postal address for the email footer (it is public)',
+      'Add the sending records for your domain',
+      'Agree on the words of the welcome email']],
+    ['The info@ mailbox','5 min',[
+      'Does info@moremoneymoremusic.com exist? Decide who creates it, and where']],
+    ['Social Starter session','45 min',[
+      'Profile setup: name, photo, bio and link',
+      'The 15 video ideas',
+      'How and when to post, and the posting checklist']],
+    ['Close','5 min',[
+      'Agree on the launch date',
+      'Next step for each of us']]
+  ];
+  var KEY='mmmm-meeting-2026-12-03', state={};
+  try{ state=JSON.parse(localStorage.getItem(KEY)||'{}')||{}; }catch(e){ state={}; }
+  function save(){ try{ localStorage.setItem(KEY,JSON.stringify(state)); }catch(e){} }
+
+  var list=document.getElementById('list'), boxes=[], total=0;
+  var TICK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  AGENDA.forEach(function(sec,si){
+    var s=document.createElement('section'), h=document.createElement('h2');
+    var n=document.createElement('span'); n.className='num'; n.textContent=si+1;
+    var t=document.createElement('span'); t.textContent=sec[0];
+    var m=document.createElement('span'); m.className='mins'; m.textContent=sec[1];
+    h.appendChild(n); h.appendChild(t); h.appendChild(m); s.appendChild(h);
+    var ul=document.createElement('ul');
+    sec[2].forEach(function(text,ii){
+      var id=si+'-'+ii, li=document.createElement('li'), lab=document.createElement('label');
+      var cb=document.createElement('input'); cb.type='checkbox'; cb.checked=!!state[id];
+      var box=document.createElement('span'); box.className='box'; box.innerHTML=TICK;   // fixed markup, not agenda text
+      var tx=document.createElement('span'); tx.className='txt'; tx.textContent=text;
+      cb.addEventListener('change',function(){ if(cb.checked) state[id]=1; else delete state[id]; save(); update(); });
+      lab.appendChild(cb); lab.appendChild(box); lab.appendChild(tx); li.appendChild(lab); ul.appendChild(li);
+      boxes.push({cb:cb,section:s}); total++;
+    });
+    s.appendChild(ul); list.appendChild(s);
+  });
+  function update(){
+    var done=0, by=new Map();
+    boxes.forEach(function(b){ var a=by.get(b.section)||[0,0]; a[1]++; if(b.cb.checked){a[0]++;done++;} by.set(b.section,a); });
+    by.forEach(function(a,sec){ sec.classList.toggle('done',a[0]===a[1]); });
+    document.getElementById('count').textContent=done+' of '+total+' done';
+    document.getElementById('fill').style.width=(total?done/total*100:0)+'%';
+  }
+  document.getElementById('reset').addEventListener('click',function(){
+    state={}; save(); boxes.forEach(function(b){ b.cb.checked=false; }); update();
+  });
+  update();
+})();
+</script>
+</body>
+</html>
