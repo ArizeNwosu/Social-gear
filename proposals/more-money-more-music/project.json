@@ -47,7 +47,7 @@
           "title": "First draft of the page",
           "status": "done",
           "when": "First draft November 29 · Second draft November 30 · Third draft December 3",
-          "note": "The third draft has your December 3 changes: the course name, what is included, the $49 founding offer, your new words for the problem, Meet Angela and the sign-up sections, your numbers, and your TikTok and Instagram accounts. It also works better on phones. The sign-up form does not save emails yet.",
+          "note": "The third draft has your December 3 changes: the course name, what is included, the $49 founding offer, your new words for the problem, Meet Angela and the sign-up sections, your numbers, and your TikTok and Instagram accounts. It uses your new logo and its green, and it works better on phones. The sign-up form does not save emails yet.",
           "links": [
             {
               "label": "Open the draft",
@@ -117,7 +117,7 @@
             {
               "text": "The new logo color file",
               "detail": "Your message said the new green was attached, but the file did not arrive. Please send it again.",
-              "first": true
+              "done": true
             }
           ]
         },
