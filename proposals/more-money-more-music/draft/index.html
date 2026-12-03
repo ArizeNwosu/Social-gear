@@ -71,7 +71,8 @@ label{display:block;font-size:14px;font-weight:700;margin:14px 0 6px}
 input[type=text],input[type=email],textarea{width:100%;font:inherit;font-size:17px;padding:13px 14px;border:2px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
 textarea{min-height:92px;resize:vertical}
 .btn{display:block;width:100%;margin-top:16px;background:var(--hot);color:var(--hot-ink);font:inherit;font-weight:700;font-size:18px;border:0;border-radius:999px;padding:16px 22px;cursor:pointer;text-align:center;text-decoration:none}
-.btn:hover{filter:brightness(1.08)}
+/* Hover only where a real hover pointer exists; on touch, a tap leaves :hover stuck. */
+@media (hover:hover) and (pointer:fine){.btn:hover{filter:brightness(1.08)}}
 .fine{font-size:13px;color:var(--ink-soft);margin-top:10px}
 .err{font-size:14px;font-weight:700;color:#A01313;margin-top:10px;min-height:1.2em}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
@@ -147,13 +148,13 @@ p,li{text-wrap:pretty}
 .draft{padding-top:calc(8px + env(safe-area-inset-top,0px));padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
 footer{padding-bottom:calc(28px + env(safe-area-inset-bottom,0px))}
 input[type=text],input[type=email]{min-height:52px}
-.btn{min-height:54px;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;transition:transform .08s ease,filter .08s ease}
-.btn:active{transform:scale(.98);filter:brightness(.9)}
+.btn{min-height:54px;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;transition:transform .12s ease-out,filter .12s ease-out}
+.btn:active{transform:scale(.97);filter:brightness(.9)}  /* feedback on press, not on release */
+a:not(.btn):active{opacity:.6}
 .btn:disabled{opacity:.7}
 .fine a,footer a,.site{display:inline-block;padding:12px 0;margin:-12px 0}
 .player video{background:#000}
 .cta-bar{display:none}
-@media (hover:none),(pointer:coarse){.btn:hover{filter:none}}
 @media (max-width:859px){
   .hero{padding-bottom:48px}
   section{padding:52px 0}
@@ -166,7 +167,7 @@ input[type=text],input[type=email]{min-height:52px}
   .stat{flex-direction:column;align-items:flex-start;gap:4px;font-size:14px;line-height:1.35}
   .stat b{font-size:34px;min-width:0}
   .hero-grid{gap:22px}
-  .player{max-width:min(100%,400px);max-height:78dvh}
+  .player{max-width:min(100%,400px);max-height:78svh}  /* svh: stable while the address bar shows and hides */
   .cta-bar{display:block;position:fixed;left:0;right:0;bottom:0;z-index:20;
     padding:10px max(16px,env(safe-area-inset-left,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-right,0px));
     background:rgba(0,0,0,.86);-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px);
@@ -210,7 +211,7 @@ input[type=text],input[type=email]{min-height:52px}
         <label for="top-name">First name</label>
         <input type="text" id="top-name" name="first_name" autocomplete="given-name" autocapitalize="words" autocorrect="off" spellcheck="false" enterkeyhint="next" maxlength="60" required>
         <label for="top-email">Email</label>
-        <input type="email" id="top-email" name="email" autocomplete="email" inputmode="email" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" maxlength="254" required>
+        <input type="email" id="top-email" name="email" autocomplete="email" inputmode="email" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go" maxlength="254" required>
         <div class="hp" aria-hidden="true"><label for="top-web">Website</label><input type="text" id="top-web" name="website" tabindex="-1" autocomplete="off"></div>
         <button class="btn" type="submit">Get first access</button>
         <p class="err" role="alert"></p>
@@ -321,7 +322,7 @@ input[type=text],input[type=email]{min-height:52px}
       <label for="bot-name">First name</label>
       <input type="text" id="bot-name" name="first_name" autocomplete="given-name" autocapitalize="words" autocorrect="off" spellcheck="false" enterkeyhint="next" maxlength="60" required>
       <label for="bot-email">Email</label>
-      <input type="email" id="bot-email" name="email" autocomplete="email" inputmode="email" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" maxlength="254" required>
+      <input type="email" id="bot-email" name="email" autocomplete="email" inputmode="email" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go" maxlength="254" required>
       <div class="hp" aria-hidden="true"><label for="bot-web">Website</label><input type="text" id="bot-web" name="website" tabindex="-1" autocomplete="off"></div>
       <button class="btn" type="submit">Get first access</button>
       <p class="err" role="alert"></p>
