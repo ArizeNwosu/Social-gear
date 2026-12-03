@@ -77,3 +77,6 @@
 .report .fix-list{margin:0 0 28px}
 @media print{.fix-list li{break-inside:avoid}}
 @media(max-width:600px){.site-found{padding:14px}.quick-fixes{padding:14px 12px 14px 14px;margin-left:-4px;margin-right:-4px}.fix-list{padding-left:18px}}
+
+/* Contact details, collected before the report */
+.contact-form{display:grid;gap:0;max-width:460px}.contact-form label{font-size:14px;font-weight:700;color:#244d3d;margin:16px 0 6px}.contact-form label:first-child{margin-top:4px}.contact-form input{margin:0;font-size:17px}.contact-form .site-status{margin:6px 0 2px}.contact-form .button{justify-self:start}

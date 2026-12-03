@@ -11,6 +11,14 @@ const str = (v, n = 600) => String(v ?? '').trim().slice(0, n);
 const list = (v, n, len) => (Array.isArray(v) ? v : []).slice(0, n).map(x => str(x, len)).filter(Boolean);
 const BUILDS = ['AI chatbot', 'AI voice receptionist', 'Email agent', 'Workflow automation', 'Custom software', 'Website', 'Social media system', 'Team training'];
 const fixesOf = body => list(body.fixes, 8, 160);
+// Contact details come from the form shown before the report (audit.js), never from the AI. The report needs all three,
+// so every completed audit reaches Social Gear with a way to follow up.
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+function contactOf(body) {
+  const c = body.contact && typeof body.contact === 'object' ? body.contact : {};
+  const name = str(c.name, 80), email = str(c.email, 254).toLowerCase(), phone = str(c.phone, 30), digits = phone.replace(/\D/g, '').length;
+  return { name: name.length >= 2 ? name : '', email: EMAIL_RE.test(email) ? email : '', phone: digits >= 10 && digits <= 15 ? phone : '' };
+}
 const OFFERS = ['Free inbox map', 'Team AI map (US$1,500)', 'AI Sherpa (from US$4,500/month)'];
 
 // The client keeps the profile and opening from `scan` and sends them back with each call (no server-side state).
@@ -66,6 +74,8 @@ module.exports = endpoint({
   async report(body) {
     const messages = cleanMessages(body.messages, MAX_TURNS);
     if (!messages.some(m => m.role === 'user')) throw new HttpError(400, 'Answer a few questions first.');
+    const contact = contactOf(body);
+    if (!contact.name || !contact.email || !contact.phone) throw new HttpError(400, 'Add your name, email and mobile number to see your audit.');
     const profile = profileOf(body), transcript = transcriptOf(body, messages);
     const reportModel = process.env.OPENAI_REPORT_MODEL ? { model: process.env.OPENAI_REPORT_MODEL } : {};
     const draft = await chatJson([{ role: 'system', content: reportPrompt(profile) }, { role: 'user', content: `Interview transcript:\n${transcript}` }], { temperature: 0.3, ...reportModel });
@@ -78,7 +88,7 @@ module.exports = endpoint({
     } catch (err) { console.error('Audit fact-check failed, using draft:', err.message); }
     const start = r.recommended_start || {};
     const report = {
-      name: str(r.name, 80), business: str(r.business, 160), email: str(r.email, 254),
+      name: contact.name, business: str(r.business, 160), email: contact.email,
       headline: str(r.headline, 300), summary: str(r.summary, 900),
       score: Math.max(0, Math.min(100, Math.round(Number(r.score) || 0))),
       hours_per_week: str(r.hours_per_week, 30),
@@ -93,7 +103,7 @@ module.exports = endpoint({
     };
     await saveLead({
       session: str(body.sessionId, 64), status: 'completed', mode: str(body.mode, 10), website: str(body.website, 200), site_fixes: fixesOf(body).join('; '),
-      name: report.name, business: report.business, email: report.email, score: report.score, hours_per_week: report.hours_per_week,
+      name: report.name, business: report.business, email: report.email, phone: contact.phone, score: report.score, hours_per_week: report.hours_per_week,
       recommended_start: report.recommended_start.offer, headline: report.headline,
       opportunities: report.opportunities.map(o => `${o.title} (${o.build})`).join('; '), transcript
     });
@@ -111,7 +121,7 @@ module.exports = endpoint({
     if (!status) throw new HttpError(400, 'Invalid lead.');
     const messages = cleanMessages(Array.isArray(body.messages) ? body.messages.slice(-MAX_TURNS) : [], MAX_TURNS);
     if (status === 'abandoned' && !messages.some(m => m.role === 'user')) return { saved: false };
-    await saveLead({ session: str(body.sessionId, 64), status, mode: str(body.mode, 10), website: str(body.website, 200), business: str(body.business, 200), site_fixes: fixesOf(body).join('; '), transcript: messages.length ? transcriptOf(body, messages) : '' });
+    await saveLead({ session: str(body.sessionId, 64), status, mode: str(body.mode, 10), website: str(body.website, 200), business: str(body.business, 200), ...contactOf(body), site_fixes: fixesOf(body).join('; '), transcript: messages.length ? transcriptOf(body, messages) : '' });
     return { saved: true };
   }
 });

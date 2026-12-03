@@ -108,8 +108,17 @@ test('audit report is normalized to known builds, offers and score range', async
   const audit = require('../api/audit');
   mockOpenAI({ score: 140, business: 'Oak Dental', opportunities: new Array(7).fill({ title: 'x', build: 'Blockchain', impact: 'Huge' }), quick_wins: ['a', 'b', 'c', 'd'], recommended_start: { offer: 'Free yacht' } });
   const orig = console.log; console.log = () => {};
-  const r = await call(audit, { action: 'report', messages: [{ role: 'user', content: 'We are a dental office' }] });
+  const contact = { name: 'Maria', email: 'Maria@OakDental.com', phone: '(805) 555-0142' };
+  const r = await call(audit, { action: 'report', contact, messages: [{ role: 'user', content: 'We are a dental office' }] });
+  // No report without a name, email and mobile number.
+  const noPhone = await call(audit, { action: 'report', contact: { ...contact, phone: '555' }, messages: [{ role: 'user', content: 'hi' }] });
+  const noContact = await call(audit, { action: 'report', messages: [{ role: 'user', content: 'hi' }] });
   console.log = orig;
+  assert.equal(noPhone.status, 400);
+  assert.match(noPhone.body.error, /name, email and mobile number/);
+  assert.equal(noContact.status, 400);
+  assert.equal(r.body.name, 'Maria');
+  assert.equal(r.body.email, 'maria@oakdental.com');
   assert.equal(r.status, 200);
   assert.equal(r.body.score, 100);
   assert.equal(r.body.opportunities.length, 5);
@@ -292,6 +301,9 @@ test('audit leads are emailed for started and completed audits; a mail failure n
     assert.equal(mail.sent[0].to[0], 'leads@example.com');
     assert.match(mail.sent[0].subject, /AI audit started: Oak Dental/);
     assert.match(mail.sent[0].text, /Website: oakdental\.com/);
+    await call(audit, { action: 'lead', status: 'abandoned', sessionId: 's1', contact: { name: 'Maria', email: 'maria@oakdental.com', phone: '805-555-0142' }, messages: [{ role: 'user', content: 'We are a dental office' }] });
+    assert.match(mail.sent[1].text, /Mobile: 805-555-0142/);
+    assert.match(mail.sent[1].text, /Email: maria@oakdental\.com/);
     // If sending fails, the visitor still gets their response.
     require('../lib/sign-mail').sendMail = async () => { throw new Error('SMTP down'); };
     const errs = []; const oe = console.error; console.error = (...a) => errs.push(a.join(' '));
@@ -375,4 +387,14 @@ test('site quick fixes: a bot wall or a JavaScript-only page is skipped, never r
     const r = await checkSite({ pages: [{ url: new URL('https://x.example/'), html }], ...opts });
     assert.equal(r.skipped, true); assert.deepEqual(r.findings, []);
   }
+});
+
+test('the audit interview leaves contact details to the form, and the page requires them before the report', () => {
+  const { INTERVIEW_PROMPT } = require('../lib/audit-prompts');
+  assert.match(INTERVIEW_PROMPT, /Do NOT ask for their email or phone number/);
+  const fs = require('node:fs'), path = require('node:path');
+  const html = fs.readFileSync(path.join(__dirname, '..', 'audit.html'), 'utf8');
+  for (const id of ['c-name', 'c-email', 'c-phone']) assert.match(html, new RegExp(`id="${id}"`));
+  const js = fs.readFileSync(path.join(__dirname, '..', 'audit.js'), 'utf8');
+  assert.match(js, /if \(!contact\) return askContact\(\);/);
 });

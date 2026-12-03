@@ -1,12 +1,13 @@
 (() => {
   const OPENING = "Hi, I'm the Social Gear AI Sherpa. In about five minutes I'll learn how your business runs, then show you exactly where AI can save time and win more customers. To start, what's your name, and what does your business do?";
   const $ = id => document.getElementById(id);
-  const steps = ['step-site', 'step-mode', 'step-interview', 'step-building', 'step-report'];
+  const steps = ['step-site', 'step-mode', 'step-interview', 'step-contact', 'step-building', 'step-report'];
   const show = id => steps.forEach(s => { $(s).hidden = s !== id; });
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
   let mode = 'type', messages = [], busy = false, done = false, profile = '', opening = OPENING;
   let host = '', business = '', sessionId = newId(), started = false, reported = false;
+  let contact = null; // { name, email, phone } from the form before the report; required to see it
   let fixes = [], fixInfo = null; // verified website quick fixes from the scan (lib/site-checks.js)
   const fixTitles = () => fixes.map(f => f.title);
   let call, log, guard, closer, echo, debug, bubbles = new Map(), openingItem = null, finishing = false, finishTimer;
@@ -14,7 +15,7 @@
   function newId() { return (crypto.randomUUID && crypto.randomUUID()) || String(Date.now()) + Math.random().toString(16).slice(2); }
 
   async function api(body) {
-    if (body.action === 'reply' || body.action === 'report') body = { ...body, profile, opening, sessionId, mode: mode.startsWith('voice') ? 'voice' : mode, website: host, fixes: fixTitles() };
+    if (body.action === 'reply' || body.action === 'report') body = { ...body, profile, opening, sessionId, mode: mode.startsWith('voice') ? 'voice' : mode, website: host, fixes: fixTitles(), contact };
     const res = await fetch('/api/audit', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
     if (!res.ok) { let msg = 'Something went wrong. Please try again.'; try { msg = (await res.json()).error || msg; } catch {} throw new Error(msg); }
     return res.json();
@@ -30,7 +31,7 @@
     const msgs = currentMessages();
     if (!msgs.some(m => m.role === 'user')) return;
     reported = true;
-    const payload = JSON.stringify({ action: 'lead', status: 'abandoned', sessionId, mode, website: host, business, fixes: fixTitles(), opening, messages: msgs.slice(-60) });
+    const payload = JSON.stringify({ action: 'lead', status: 'abandoned', sessionId, mode, website: host, business, fixes: fixTitles(), contact: contact || { name: $('c-name').value, email: $('c-email').value, phone: $('c-phone').value }, opening, messages: msgs.slice(-60) });
     navigator.sendBeacon('/api/audit', new Blob([payload], { type: 'application/json' }));
   }
   window.addEventListener('pagehide', recordAbandon);
@@ -150,7 +151,29 @@
   }
 
   // ---------- Report ----------
+  // Nobody sees the report without leaving a name, email and mobile number, so every audit can be followed up.
+  const digits = v => v.replace(/\D/g, '').length;
+  function contactProblem(c) {
+    if (c.name.length < 2) return ['c-name', 'Add your name.'];
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(c.email)) return ['c-email', 'Add a valid email, like you@yourbusiness.com.'];
+    if (digits(c.phone) < 10 || digits(c.phone) > 15) return ['c-phone', 'Add your mobile number with area code.'];
+    return null;
+  }
+  function askContact() {
+    show('step-contact'); $('contact-error').textContent = '';
+    $('step-contact').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    setTimeout(() => $('c-name').focus({ preventScroll: true }), 300);
+  }
+  $('contact-form').onsubmit = e => {
+    e.preventDefault();
+    const c = { name: $('c-name').value.trim(), email: $('c-email').value.trim(), phone: $('c-phone').value.trim() };
+    const problem = contactProblem(c);
+    if (problem) { $('contact-error').textContent = problem[1]; $(problem[0]).focus(); return; }
+    contact = c; buildReport();
+  };
+
   async function buildReport() {
+    if (!contact) return askContact();
     show('step-building');
     const lines = ['Reviewing your answers', 'Mapping where your time goes', 'Matching AI tools to your workflows', 'Estimating hours saved', 'Writing your recommendations'];
     let i = 0; const t = setInterval(() => { $('building-text').textContent = lines[++i % lines.length]; }, 1800);
@@ -159,6 +182,7 @@
       reported = true; renderReport(r); show('step-report');
       $('step-report').scrollIntoView({ behavior: 'smooth', block: 'start' });
     } catch (e) {
+      if (/mobile number/.test(e.message)) { contact = null; askContact(); $('contact-error').textContent = e.message; return; }
       show('step-interview'); mode = 'type'; $('composer').hidden = false; $('switch-mode').hidden = true;
       bubble(`${e.message} Tap “Finish and get my audit” to try again.`, 'ai'); done = false; $('finish').hidden = false;
     } finally { clearInterval(t); }
@@ -180,7 +204,7 @@
       <div class="next-actions"><a class="button" href="book.html?notes=${notes}">Book a free review of my audit ↗</a><button type="button" class="link-button" id="print-report">Save as PDF</button><button type="button" class="link-button" id="restart">Start a new audit</button></div></div>
       <p class="quiet">Estimates are directional and based only on your answers. We’ll confirm scope, costs, data access and security in writing before any work begins.</p>`;
     $('print-report').onclick = () => window.print();
-    $('restart').onclick = () => { resetSite(); sessionId = newId(); started = false; reported = false; show('step-site'); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+    $('restart').onclick = () => { resetSite(); contact = null; ['c-name', 'c-email', 'c-phone'].forEach(id => { $(id).value = ''; }); sessionId = newId(); started = false; reported = false; show('step-site'); window.scrollTo({ top: 0, behavior: 'smooth' }); };
   }
 
   // ---------- Website step ----------
