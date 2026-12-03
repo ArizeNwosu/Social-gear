@@ -99,3 +99,12 @@ footer a{color:var(--gold)}
 .err{background:var(--waitbg);color:var(--wait);border-radius:12px;padding:14px 16px;margin-top:24px}
 @media (min-width:700px){.grid{grid-template-columns:1fr 1fr}.now{padding:28px}}
 @media print{.top{display:none}details{break-inside:avoid}}
+
+/* Phones: safe areas and touch */
+.wrap,.top{padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.top{padding-top:calc(16px + env(safe-area-inset-top,0px))}
+footer{padding-bottom:calc(28px + env(safe-area-inset-bottom,0px))}
+summary{min-height:48px;align-items:center}
+.step .go,.more a,.contact a,.top a{display:inline-block;padding:10px 0}
+.tile:active,summary:active{opacity:.8}
+footer .footer-partners{margin:14px 0 0}

@@ -2,7 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#000000">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000000">
 <meta name="robots" content="noindex, nofollow">
 <title>More Money More Music</title>
 <meta name="description" content="A step-by-step crash course for singing teachers who want to add beginner piano lessons. Join the founding list for first access.">
@@ -135,6 +137,46 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
   .hero .card{margin-top:28px;justify-self:start}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* ---- Mobile layer: touch, safe areas, keyboard, and a sticky sign-up bar on phones ---- */
+html{-webkit-tap-highlight-color:transparent;scroll-padding-top:16px}
+body{overflow-wrap:break-word}
+a,button,input,textarea,summary{touch-action:manipulation}
+p,li{text-wrap:pretty}
+.wrap{padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.draft{padding-top:calc(8px + env(safe-area-inset-top,0px));padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+footer{padding-bottom:calc(28px + env(safe-area-inset-bottom,0px))}
+input[type=text],input[type=email]{min-height:52px}
+.btn{min-height:54px;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;transition:transform .08s ease,filter .08s ease}
+.btn:active{transform:scale(.98);filter:brightness(.9)}
+.btn:disabled{opacity:.7}
+.fine a,footer a,.site{display:inline-block;padding:12px 0;margin:-12px 0}
+.player video{background:#000}
+.cta-bar{display:none}
+@media (hover:none),(pointer:coarse){.btn:hover{filter:none}}
+@media (max-width:859px){
+  .hero{padding-bottom:48px}
+  section{padding:52px 0}
+  .brand{margin-bottom:16px}
+  .brand img{width:150px}
+  .hero .eyebrow{font-size:12px;margin-bottom:10px}
+  h1{font-size:clamp(31px,8.6vw,40px)}
+  .lede{font-size:17px;margin-top:12px}
+  .stats{grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+  .stat{flex-direction:column;align-items:flex-start;gap:4px;font-size:14px;line-height:1.35}
+  .stat b{font-size:34px;min-width:0}
+  .hero-grid{gap:22px}
+  .player{max-width:min(100%,400px);max-height:78dvh}
+  .cta-bar{display:block;position:fixed;left:0;right:0;bottom:0;z-index:20;
+    padding:10px max(16px,env(safe-area-inset-left,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-right,0px));
+    background:rgba(0,0,0,.86);-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px);
+    border-top:1px solid rgba(255,255,255,.14);
+    transform:translateY(110%);visibility:hidden;transition:transform .22s ease,visibility 0s linear .22s}
+  .cta-bar.show{transform:none;visibility:visible;transition:transform .22s ease}
+  .cta-bar .btn{margin:0;min-height:50px;padding:13px 20px}
+  body.has-bar footer{padding-bottom:calc(98px + env(safe-area-inset-bottom,0px))}
+}
+@media (prefers-reduced-motion:reduce){.cta-bar,.cta-bar.show,.btn{transition:none}}
 </style>
 </head>
 <body>
@@ -143,7 +185,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 
 <header class="hero">
   <div class="wrap">
-    <div class="brand"><img src="media/logo.png" alt="More Money More Music" width="900" height="482"></div>
+    <div class="brand"><img src="media/logo.png" alt="More Money More Music" width="420" height="225" fetchpriority="high"></div>
     <div class="hero-grid">
       <div class="hero-text">
         <p class="eyebrow">For singing teachers and vocal coaches</p>
@@ -166,9 +208,9 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
         <h3>Join the founding list</h3>
         <p class="small">First access when the course opens, at founding-member pricing.</p>
         <label for="top-name">First name</label>
-        <input type="text" id="top-name" name="first_name" autocomplete="given-name" maxlength="60" required>
+        <input type="text" id="top-name" name="first_name" autocomplete="given-name" autocapitalize="words" autocorrect="off" spellcheck="false" enterkeyhint="next" maxlength="60" required>
         <label for="top-email">Email</label>
-        <input type="email" id="top-email" name="email" autocomplete="email" maxlength="254" required>
+        <input type="email" id="top-email" name="email" autocomplete="email" inputmode="email" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" maxlength="254" required>
         <div class="hp" aria-hidden="true"><label for="top-web">Website</label><input type="text" id="top-web" name="website" tabindex="-1" autocomplete="off"></div>
         <button class="btn" type="submit">Get first access</button>
         <p class="err" role="alert"></p>
@@ -277,9 +319,9 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
     <form class="card" id="form-bottom" data-signup novalidate>
       <h3>Join the founding list</h3>
       <label for="bot-name">First name</label>
-      <input type="text" id="bot-name" name="first_name" autocomplete="given-name" maxlength="60" required>
+      <input type="text" id="bot-name" name="first_name" autocomplete="given-name" autocapitalize="words" autocorrect="off" spellcheck="false" enterkeyhint="next" maxlength="60" required>
       <label for="bot-email">Email</label>
-      <input type="email" id="bot-email" name="email" autocomplete="email" maxlength="254" required>
+      <input type="email" id="bot-email" name="email" autocomplete="email" inputmode="email" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" maxlength="254" required>
       <div class="hp" aria-hidden="true"><label for="bot-web">Website</label><input type="text" id="bot-web" name="website" tabindex="-1" autocomplete="off"></div>
       <button class="btn" type="submit">Get first access</button>
       <p class="err" role="alert"></p>
@@ -295,6 +337,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
     <p style="margin-top:14px">Send an email to <a class="site" href="mailto:info@moremoneymoremusic.com">info@moremoneymoremusic.com</a></p>
   </div>
 </section>
+
+<div class="cta-bar" id="cta-bar"><a class="btn" href="#form-top">Get first access</a></div>
 
 <footer>
   <div class="wrap">
@@ -332,7 +376,9 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
       form.appendChild(el('h3',null,'Thank you.'));
       form.appendChild(el('p','small','Your answer helps Angela build the course.'));
     };
-    form.querySelector('h3').setAttribute('tabindex','-1'); form.querySelector('h3').focus();
+    form.querySelector('h3').setAttribute('tabindex','-1'); form.querySelector('h3').focus({preventScroll:true});
+    form.scrollIntoView({block:'center'});
+    document.dispatchEvent(new Event('signup:done'));
   }
 
   document.querySelectorAll('form[data-signup]').forEach(function(form){
@@ -353,6 +399,30 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
       });
     });
   });
+
+  // Sticky sign-up bar on phones: it shows only while no sign-up form is on screen, and never after a sign-up.
+  (function(){
+    var bar=document.getElementById('cta-bar'); if(!bar||!('IntersectionObserver' in window)) return;
+    var forms=[].slice.call(document.querySelectorAll('form[data-signup]')), seen={}, signed=false;
+    function update(){
+      var any=forms.some(function(f){return seen[f.id];});
+      var on=!signed && !any && window.scrollY>200;
+      bar.classList.toggle('show',on); document.body.classList.toggle('has-bar',on);
+    }
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){seen[e.target.id]=e.isIntersecting;});update();},{threshold:0.15});
+    forms.forEach(function(f){io.observe(f);});
+    window.addEventListener('scroll',update,{passive:true});
+    document.addEventListener('signup:done',function(){signed=true;update();});
+    bar.querySelector('a').addEventListener('click',function(e){
+      e.preventDefault();
+      // Go to the nearer form, then put the cursor in the first field so the keyboard opens.
+      var target=forms.slice().sort(function(a,b){return Math.abs(a.getBoundingClientRect().top)-Math.abs(b.getBoundingClientRect().top);})[0];
+      if(!target) return;
+      var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      target.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});
+      var field=target.querySelector('input[name=first_name]'); if(field) field.focus({preventScroll:true});
+    });
+  })();
 })();
 </script>
 </body>
