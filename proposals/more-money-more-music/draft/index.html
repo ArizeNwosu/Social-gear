@@ -203,7 +203,7 @@ a:not(.btn):active{opacity:.6}
 </head>
 <body>
 
-<div class="draft">Draft preview. The form is not connected yet.</div>
+<div class="draft">Draft preview. The sign-up form is live: it adds people to the Founding List in Klaviyo.</div>
 
 <header class="hero">
   <div class="wrap">
@@ -409,8 +409,31 @@ a:not(.btn):active{opacity:.6}
 
 <script>
 (function(){
-  // DRAFT: the sign-up is not connected to Klaviyo yet. submitSignup() is the one place to wire it in.
-  function submitSignup(data){ return Promise.resolve({ok:true}); }
+  // Klaviyo: client-side API with the account's PUBLIC site key (it is meant to be in web pages; never put a private key here).
+  var KLAVIYO={site:'Tj2jpf', list:'RSvWpD', revision:'2026-10-15'};
+  function klaviyo(path,body){
+    return fetch('https://a.klaviyo.com/client/'+path+'?company_id='+KLAVIYO.site,{
+      method:'POST',
+      headers:{'accept':'application/vnd.api+json','content-type':'application/vnd.api+json','revision':KLAVIYO.revision},
+      body:JSON.stringify(body)
+    }).then(function(r){ return {ok:r.status===202||r.ok, status:r.status}; });
+  }
+  function submitSignup(d){
+    var props={signup_form:d.form, signup_page:location.hostname+location.pathname};
+    ['utm_source','utm_medium','utm_campaign'].forEach(function(k){ if(d[k]) props[k]=d[k]; });
+    return klaviyo('subscriptions',{data:{type:'subscription',attributes:{
+      custom_source:'Landing page: '+(d.form==='form-top'?'top form':'bottom form'),
+      profile:{data:{type:'profile',attributes:{email:d.email, first_name:d.first_name, properties:props,
+        subscriptions:{email:{marketing:{consent:'SUBSCRIBED'}}}}}}},
+      relationships:{list:{data:{type:'list',id:KLAVIYO.list}}}}});
+  }
+  // The answer to the thank-you question goes to Klaviyo as an event on the same profile.
+  function sendAnswer(email,answer){
+    return klaviyo('events',{data:{type:'event',attributes:{
+      properties:{answer:answer},
+      metric:{data:{type:'metric',attributes:{name:'Founding List Answer'}}},
+      profile:{data:{type:'profile',attributes:{email:email}}}}}});
+  }
 
   function utm(){
     var p=new URLSearchParams(location.search),o={};
@@ -419,7 +442,7 @@ a:not(.btn):active{opacity:.6}
   }
   function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;return e;}
 
-  function thanks(form,name){
+  function thanks(form,name,email){
     var id=form.id;
     form.classList.add('done');
     form.textContent='';
@@ -429,9 +452,9 @@ a:not(.btn):active{opacity:.6}
     lab.setAttribute('for',id+'-q'); form.appendChild(lab);
     var ta=el('textarea'); ta.id=id+'-q'; ta.maxLength=600; form.appendChild(ta);
     var b=el('button','btn','Send my answer'); b.type='submit'; form.appendChild(b);
-    form.appendChild(el('p','fine','Draft preview: sign-ups and answers are not saved yet.'));
     form.onsubmit=function(e){
       e.preventDefault();
+      var a=ta.value.trim(); if(a) sendAnswer(email,a.slice(0,600)).catch(function(){});
       form.textContent='';
       form.appendChild(el('h3',null,'Thank you.'));
       form.appendChild(el('p','small','Your answer helps Angela build the course.'));
@@ -452,9 +475,9 @@ a:not(.btn):active{opacity:.6}
       var btn=form.querySelector('.btn'); btn.disabled=true; btn.textContent='One moment…';
       submitSignup(Object.assign({first_name:name,email:email,form:form.id},utm())).then(function(r){
         if(!r||!r.ok) throw new Error('failed');
-        thanks(form,name);
+        thanks(form,name,email);
       }).catch(function(){
-        btn.disabled=false; btn.textContent='Get first access';
+        btn.disabled=false; btn.textContent='Join the Founding List';
         err.textContent='That did not go through. Check your connection and try again.';
       });
     });
