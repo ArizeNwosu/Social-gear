@@ -398,3 +398,15 @@ test('the audit interview leaves contact details to the form, and the page requi
   const js = fs.readFileSync(path.join(__dirname, '..', 'audit.js'), 'utf8');
   assert.match(js, /if \(!contact\) return askContact\(\);/);
 });
+
+test('receptionist call: her audio starts after the ringing and before the greeting; pages load the current scripts', () => {
+  const fs = require('node:fs'), path = require('node:path');
+  const js = fs.readFileSync(path.join(__dirname, '..', 'receptionist.js'), 'utf8');
+  assert.match(js, /holdAudio: true/);
+  const start = js.indexOf('await c.startAudio()'), say = js.indexOf('c.say(greeting)'), suspend = js.indexOf('await ctx.suspend()');
+  assert.ok(suspend > 0 && suspend < start && start < say, 'ring engine stops, then audio starts, then she speaks');
+  for (const page of ['proposals/conejo-chamber.html', 'proposals/stone-supply-co.html', 'audit.html']) {
+    const html = fs.readFileSync(path.join(__dirname, '..', page), 'utf8');
+    assert.match(html, /realtime\.js\?v=7/, page);
+  }
+});

@@ -54,6 +54,7 @@
     if (closing === 'spoken') { endingAfterGoodbye = true; clearTimeout(hangupTimer); hangupTimer = setTimeout(endCall, 15000); } // safety net; normally ends when her audio stops
     switch (ev.type) {
       case 'input_audio_buffer.speech_started':
+        heard = true;
         if (endingAfterGoodbye) { endingAfterGoodbye = false; clearTimeout(hangupTimer); } // caller kept talking: don't hang up on them
         setState('listening', 'Listening…'); break;
       case 'response.created': liveCaption = ''; break;
@@ -90,7 +91,7 @@
     screens.call.classList.add('ringing');
 
     // Connect while the phone rings, so the receptionist answers the moment the second ring ends.
-    const connecting = Realtime.connect({ endpoint: '/api/receptionist', body: { business: BUSINESS, device: Realtime.isPhone() ? 'phone' : 'computer', voice: new URLSearchParams(location.search).get('voice') || undefined }, stream, audio, onEvent }).then(c => { call = c; return c; });
+    const connecting = Realtime.connect({ endpoint: '/api/receptionist', body: { business: BUSINESS, device: Realtime.isPhone() ? 'phone' : 'computer', voice: new URLSearchParams(location.search).get('voice') || undefined }, stream, audio, onEvent, holdAudio: true }).then(c => { call = c; return c; });
     connecting.catch(() => {});
     await ringOnce(); if (!active) return; await sleep(2500); if (!active) return; await ringOnce(); if (!active) return;
     let c;
@@ -99,10 +100,27 @@
     greeting = c.token.greeting || '';
     screens.call.classList.remove('ringing');
     $('call-name').textContent = c.token.receptionist || NAME; startTimer();
+    // Stop the ring-tone engine and start her audio BEFORE she speaks. Switching audio over mid-greeting stalled
+    // playback, and the browser then played the backlog sped up to catch up.
+    await ctx.suspend().catch(() => {});
+    await c.startAudio(); if (!active) return;
+    await sleep(150);
     c.say(greeting);
-    ctx.suspend().catch(() => {}); // pause the ring-tone engine during the call (avoids crackle alongside the voice stream)
-    setTimeout(() => { if (active) c.track.enabled = true; }, 1200);
+    setTimeout(() => { if (active) { c.track.enabled = true; watchMic(c); } }, 1200);
     maxTimer = setTimeout(endCall, MAX_CALL_MS);
+  }
+
+  // If the caller's microphone sends no sound at all, tell them on screen instead of leaving them in silence.
+  let heard = false;
+  function watchMic(c) {
+    heard = false; let loudest = 0, checks = 0;
+    const id = setInterval(async () => {
+      if (!active || call !== c || heard) return clearInterval(id);
+      const level = await c.micLevel();
+      if (level == null) return clearInterval(id); // this browser can't tell us; don't guess
+      loudest = Math.max(loudest, level);
+      if (++checks >= 16 && loudest < 0.0005) { clearInterval(id); setState('warning', 'We can’t hear your microphone. Check it’s on and allowed for this site, then call again.'); }
+    }, 500);
   }
 
   // No call ends without the caller's name, mobile number and email (unless they refused twice).

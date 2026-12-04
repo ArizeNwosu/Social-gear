@@ -23,6 +23,7 @@ button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}a{col
 .caption.user{color:#d9fa62}
 .state{margin:18px 0 0;display:flex;align-items:center;gap:10px;font-size:14px;color:#b8c9ad;min-height:22px}
 .state[hidden]{display:flex;visibility:hidden}
+.state.warning{color:#ffd38a;font-weight:600;line-height:1.4;max-width:300px;margin-left:auto;margin-right:auto;text-align:center}
 .meter{display:flex;gap:3px;align-items:center;height:18px}.meter i{width:4px;height:4px;border-radius:2px;background:#d9fa62;transition:height .08s}
 .speaking .meter i{animation:talk .9s ease-in-out infinite}.speaking .meter i:nth-child(2){animation-delay:.15s}.speaking .meter i:nth-child(3){animation-delay:.3s}.speaking .meter i:nth-child(4){animation-delay:.45s}.speaking .meter i:nth-child(5){animation-delay:.6s}
 @keyframes talk{0%,100%{height:4px}50%{height:16px}}

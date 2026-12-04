@@ -4,17 +4,22 @@
   const CALLS_URL = 'https://api.openai.com/v1/realtime/calls';
 
   // `audio` must be an <audio> element created/played inside a user gesture (iOS autoplay rules).
-  async function connect({ endpoint, body = {}, stream, audio, onEvent }) {
+  // holdAudio: connect now but don't start playing the AI's audio until startAudio() is called. Used when the page
+  // plays its own sounds first (the ringing phone), so the two never compete for the speakers.
+  async function connect({ endpoint, body = {}, stream, audio, onEvent, holdAudio = false }) {
     const tokenRes = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...body, action: 'session' }) });
     if (!tokenRes.ok) { let msg = 'The line is busy right now. Please try again.'; try { msg = (await tokenRes.json()).error || msg; } catch {} throw new Error(msg); }
     const token = await tokenRes.json();
 
     const pc = new RTCPeerConnection();
+    let remote = null, attached = false;
+    const attach = () => { if (attached || !remote) return Promise.resolve(); attached = true; audio.volume = 0.85; audio.srcObject = remote; return audio.play().catch(() => {}); }; // volume: headroom so laptop speakers don't distort
+    let gotTrack; const trackReady = new Promise(r => { gotTrack = r; });
     pc.ontrack = e => {
       // A small playback buffer smooths network jitter, which otherwise sounds like crackle or static.
       try { if ('jitterBufferTarget' in e.receiver) e.receiver.jitterBufferTarget = 120; else e.receiver.playoutDelayHint = 0.12; } catch {}
-      audio.volume = 0.85; // headroom so laptop speakers don't distort
-      audio.srcObject = e.streams[0]; audio.play().catch(() => {});
+      remote = e.streams[0]; gotTrack();
+      if (!holdAudio) attach();
     };
     const track = stream.getAudioTracks()[0];
     pc.addTrack(track, stream);
@@ -32,6 +37,13 @@
     let closed = false;
     return {
       token, track,
+      // Starts playing the AI's audio (see holdAudio). Waits for playback to begin so nothing said is lost.
+      async startAudio() { await Promise.race([trackReady, new Promise(r => setTimeout(r, 2000))]); await attach(); },
+      // Loudest level the microphone has sent recently (0–1), or null if this browser doesn't report it.
+      async micLevel() {
+        try { let level = null; (await pc.getStats()).forEach(r => { if (r.type === 'media-source' && r.kind === 'audio' && typeof r.audioLevel === 'number') level = r.audioLevel; }); return level; }
+        catch { return null; }
+      },
       send(event) { if (dc.readyState === 'open') dc.send(JSON.stringify(event)); },
       // While the AI is talking, require louder speech to interrupt, so its own voice leaking from laptop
       // speakers into the microphone can't cut it off (heard as crackle) or be mistaken for the person.
