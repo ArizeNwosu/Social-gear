@@ -85,7 +85,7 @@
     }
     stream.getAudioTracks()[0].enabled = false; // stay muted until the receptionist has answered
     log = Realtime.transcript(); guard = Realtime.noiseGuard(() => call, log, { onErase: () => { caption(''); setState('listening', 'Listening…'); } });
-    echo = Realtime.echoGuard(() => call); debug = debug || Realtime.debugPanel(() => call);
+    echo = Realtime.echoGuard(() => call, undefined, { holdFloor: true, log, onErase: () => setState('listening', 'Listening…') }); debug = debug || Realtime.debugPanel(() => call);
     closer = Realtime.closingGuard(() => call, 'end_call', "Reply warmly and specifically to what the caller just said. Only if they gave you a mobile number, tell them their summary text is on its way; otherwise tell them how to reach the team. Then say a friendly goodbye such as 'Have a wonderful night!'. Two short sentences, spoken naturally, no narration.", undefined, { beforeEnd: contactCheck }); active = true; endingAfterGoodbye = false; liveCaption = ''; startedAt = 0;
     show('call'); $('hangup').hidden = false; $('call-name').textContent = CALLER_ID; $('call-status').textContent = 'calling…'; caption(''); setState(null);
     screens.call.classList.add('ringing');

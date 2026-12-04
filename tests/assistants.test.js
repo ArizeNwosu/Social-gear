@@ -407,6 +407,46 @@ test('receptionist call: her audio starts after the ringing and before the greet
   assert.ok(suspend > 0 && suspend < start && start < say, 'ring engine stops, then audio starts, then she speaks');
   for (const page of ['proposals/conejo-chamber.html', 'proposals/stone-supply-co.html', 'audit.html']) {
     const html = fs.readFileSync(path.join(__dirname, '..', page), 'utf8');
-    assert.match(html, /realtime\.js\?v=7/, page);
+    assert.match(html, /realtime\.js\?v=8/, page);
   }
+});
+
+test('hold the floor: nothing cuts the receptionist off; real speech is answered after, echo and noise are dropped', () => {
+  const R = loadRealtime();
+  const sent = [];
+  const call = { token: { vad: { threshold: 0.6, silenceMs: 500 } }, send: e => sent.push(e), setInterruptThreshold(t, i = true) { sent.push({ type: 'threshold', t, interrupt: i }); } };
+  const log = R.transcript();
+  const g = R.echoGuard(() => call, undefined, { holdFloor: true, log });
+  const speak = text => { g({ type: 'response.created' }); g({ type: 'response.output_audio_transcript.delta', delta: text }); g({ type: 'output_audio_buffer.started' }); };
+  const finish = () => { g({ type: 'response.done', response: { status: 'completed' } }); g({ type: 'output_audio_buffer.stopped' }); };
+  const creates = () => sent.filter(e => e.type === 'response.create').length;
+
+  // While she talks, speech can't interrupt her.
+  speak('Thanks for calling the Chamber, this is Grace, how can I help you today');
+  assert.deepEqual(sent.find(e => e.type === 'threshold'), { type: 'threshold', t: 0.85, interrupt: false });
+  // Her own voice leaks back into the mic: erased, and she doesn't answer herself.
+  g({ type: 'input_audio_buffer.committed', item_id: 'u1' });
+  g({ type: 'conversation.item.input_audio_transcription.completed', item_id: 'u1', transcript: 'this is Grace how can I help you' });
+  finish();
+  assert.ok(sent.some(e => e.type === 'conversation.item.delete' && e.item_id === 'u1'));
+  assert.equal(creates(), 0);
+  assert.deepEqual(sent.filter(e => e.type === "threshold").at(-1), { type: "threshold", t: 0.6, interrupt: true }); // restored, interruptions back on
+
+  // The caller really talks over her: once she finishes, she answers it.
+  speak('Our breakfast is on Friday at seven thirty');
+  g({ type: 'input_audio_buffer.committed', item_id: 'u2' });
+  g({ type: 'conversation.item.input_audio_transcription.completed', item_id: 'u2', transcript: 'Do I need to be a member?' });
+  assert.equal(creates(), 0, 'not while she is still talking');
+  finish();
+  assert.equal(creates(), 1);
+
+  // Noise while she talks: nothing to answer.
+  speak('Members get in free');
+  g({ type: 'input_audio_buffer.committed', item_id: 'u3' });
+  g({ type: 'conversation.item.input_audio_transcription.completed', item_id: 'u3', transcript: 'um' });
+  finish();
+  assert.equal(creates(), 1);
+
+  // Short answers that repeat her words are never mistaken for echo.
+  assert.equal(R.isEcho("yes that's right", "is that right? yes"), false);
 });

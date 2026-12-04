@@ -47,9 +47,10 @@
       send(event) { if (dc.readyState === 'open') dc.send(JSON.stringify(event)); },
       // While the AI is talking, require louder speech to interrupt, so its own voice leaking from laptop
       // speakers into the microphone can't cut it off (heard as crackle) or be mistaken for the person.
-      setInterruptThreshold(threshold) {
+      // interrupt=false: speech no longer stops the AI mid-sentence (it is still heard and answered afterwards).
+      setInterruptThreshold(threshold, interrupt = true) {
         const vad = token.vad || { threshold: 0.6, silenceMs: 500 };
-        this.send({ type: 'session.update', session: { type: 'realtime', audio: { input: { turn_detection: { type: 'server_vad', threshold, prefix_padding_ms: 300, silence_duration_ms: vad.silenceMs, interrupt_response: true, create_response: true } } } } });
+        this.send({ type: 'session.update', session: { type: 'realtime', audio: { input: { turn_detection: { type: 'server_vad', threshold, prefix_padding_ms: 300, silence_duration_ms: vad.silenceMs, interrupt_response: interrupt, create_response: true } } } } });
       },
       say(line) { this.send({ type: 'response.create', response: { instructions: `Say exactly this, warmly and naturally, and nothing else: "${line}"` } }); },
       // Resolves once the AI's incoming audio has been quiet for `quietMs` (measured from what this browser
@@ -209,14 +210,67 @@
     return missing;
   }
 
+  // True when what the "person" said is really the AI's own voice leaking from the speakers back into the mic:
+  // at least four words, nearly all of them words the AI just said (short replies like "yes that's right" never count).
+  function isEcho(transcript, aiSaid) {
+    const words = t => (String(t || '').toLowerCase().match(/[a-z0-9']+/g) || []);
+    const heard = words(transcript); if (heard.length < 4) return false;
+    const said = new Set(words(aiSaid));
+    return heard.filter(w => said.has(w)).length / heard.length >= 0.9;
+  }
+
   // Raises the interrupt threshold while the AI speaks and restores it when it stops.
-  function echoGuard(getCall, boost = 0.25) {
-    let raised = false;
+  // holdFloor (with `log`): while the AI is speaking nothing can cut it off, so room noise or its own echo never
+  // makes it stop mid-sentence and restart. Anything the person says meanwhile is still heard: once the AI finishes,
+  // it answers that (unless it was only noise, or its own voice echoed back, which is erased).
+  function echoGuard(getCall, boost = 0.25, { holdFloor = false, log, onErase } = {}) {
+    let raised = false, responding = false, said = '', lastSaid = '';
+    const pending = new Map(); // user turns heard while the AI was talking: item_id -> transcript (null until known)
+    const busy = () => raised || responding;
+    let waitTimer;
+    function flush(call) {
+      if (!holdFloor || busy() || !pending.size) return;
+      // Still waiting for a transcript: give it a few seconds, then answer anyway rather than leave them in silence.
+      if ([...pending.values()].some(t => t === null)) { clearTimeout(waitTimer); waitTimer = setTimeout(() => { pending.forEach((t, id) => { if (t === null) pending.set(id, '?'); }); flush(call); }, 3000); return; }
+      clearTimeout(waitTimer);
+      const real = [...pending.values()].some(Boolean); pending.clear();
+      if (real) call.send({ type: 'response.create' });
+    }
     return ev => {
       const call = getCall(); if (!call) return;
       const base = (call.token.vad && call.token.vad.threshold) || 0.6;
-      if (ev.type === 'output_audio_buffer.started' && !raised) { raised = true; call.setInterruptThreshold(Math.min(0.92, base + boost)); }
-      if ((ev.type === 'output_audio_buffer.stopped' || ev.type === 'output_audio_buffer.cleared') && raised) { raised = false; call.setInterruptThreshold(base); }
+      switch (ev.type) {
+        case 'output_audio_buffer.started':
+          if (!raised) { raised = true; call.setInterruptThreshold(Math.min(0.92, base + boost), !holdFloor); }
+          break;
+        case 'output_audio_buffer.stopped': case 'output_audio_buffer.cleared':
+          if (raised) { raised = false; call.setInterruptThreshold(base); }
+          flush(call); break;
+        case 'response.created':
+          responding = true; said = '';
+          pending.clear(); clearTimeout(waitTimer); // the server is answering already
+          break;
+        case 'response.output_audio_transcript.delta': said += ev.delta || ''; break;
+        case 'response.done': responding = false; lastSaid = said || lastSaid; flush(call); break;
+        case 'input_audio_buffer.committed':
+          if (holdFloor && busy()) pending.set(ev.item_id, null);
+          break;
+        case 'conversation.item.input_audio_transcription.failed':
+          if (pending.has(ev.item_id)) { pending.set(ev.item_id, '?'); flush(call); }
+          break;
+        case 'conversation.item.input_audio_transcription.completed': {
+          if (!pending.has(ev.item_id)) break;
+          const text = String(ev.transcript || '').trim();
+          if (isNoise(text)) { pending.set(ev.item_id, ''); } // the noise guard erases it
+          else if (isEcho(text, `${lastSaid} ${said}`)) {
+            pending.set(ev.item_id, '');
+            call.send({ type: 'conversation.item.delete', item_id: ev.item_id });
+            if (log) log.remove(ev.item_id);
+            if (onErase) onErase([ev.item_id]);
+          } else pending.set(ev.item_id, text);
+          flush(call); break;
+        }
+      }
     };
   }
 
@@ -240,5 +294,5 @@
 
   const functionCalls = ev => ev.type === 'response.done' ? (ev.response?.output || []).filter(o => o.type === 'function_call').map(o => o.name) : [];
 
-  window.Realtime = { connect, transcript, functionCalls, noiseGuard, closingGuard, missingContact, echoGuard, debugPanel, isNoise, isPhone, micConstraints };
+  window.Realtime = { connect, transcript, functionCalls, noiseGuard, closingGuard, missingContact, echoGuard, isEcho, debugPanel, isNoise, isPhone, micConstraints };
 })();
