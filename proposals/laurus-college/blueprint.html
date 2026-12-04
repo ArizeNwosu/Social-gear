@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#0e1a33"><meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0e1a33">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://www.social-gear.com/proposals/laurus-college/blueprint.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<title>Laurus College — Website Redesign Blueprint | Social Gear</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=DM+Sans:wght@400;500;700&display=swap">
+<style>
+:root{--ink:#14213d;--paper:#f7f6f2;--card:#fff;--navy:#0e1a33;--gold:#e7b34a;--golddk:#8a5d00;--soft:#4b5875;--line:#dfe2ea;--red:#b4232c;--green:#1f7a4d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:'DM Sans',Arial,sans-serif;font-size:18px;line-height:1.6;-webkit-text-size-adjust:100%}
+a{color:#2c5fb0}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 24px;border-bottom:1px solid var(--line);font-size:15px;background:#fff}
+.top a{text-decoration:none;color:var(--ink);font-weight:700}
+.top .mark{color:var(--golddk)}
+.hero{background:var(--navy);color:#fff;padding:64px 24px 72px}
+.wrap{max-width:900px;margin:0 auto}
+.eyebrow{font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--gold);margin:0 0 14px}
+h1{font-family:Fraunces,Georgia,serif;font-weight:700;font-size:clamp(40px,7.5vw,72px);line-height:1.03;margin:0 0 18px}
+.hero p.sub{font-size:clamp(18px,2.6vw,23px);color:#d6deef;margin:0 0 28px;max-width:680px}
+.hero p.meta{font-size:15px;color:#b8c3da;margin:20px 0 0}
+.hero p.meta a{color:var(--gold)}
+.btn{display:inline-block;background:var(--gold);color:var(--navy);font-weight:700;text-decoration:none;padding:14px 24px;border-radius:999px;margin:0 8px 8px 0}
+.btn.alt{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.4)}
+main{padding:16px 24px 80px}
+h2{font-family:Fraunces,Georgia,serif;font-weight:700;font-size:clamp(28px,4.5vw,40px);line-height:1.12;margin:60px 0 16px;padding-top:22px;border-top:3px solid var(--gold)}
+h3{font-size:20px;margin:28px 0 8px}
+p{margin:0 0 16px}
+ol,ul{padding-left:1.3em;margin:0 0 20px}
+li{margin:0 0 10px}
+.tw{overflow-x:auto;margin:0 0 24px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;font-size:16px;min-width:520px}
+th,td{text-align:left;vertical-align:top;padding:12px 16px;border-bottom:1px solid var(--line)}
+th{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
+tr:last-child td{border-bottom:none}
+.summary{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 24px}
+.summary div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.summary b{display:block;font-family:Fraunces,Georgia,serif;font-size:30px;line-height:1.1;color:var(--navy)}
+.summary span{font-size:15px;color:var(--soft)}
+.finding{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px;margin:0 0 16px}
+.finding h3{margin:0 0 6px;font-size:19px}
+.finding .where{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--golddk);margin:0 0 6px}
+.finding p{margin:0 0 8px;font-size:17px}
+.finding .fix{color:var(--green);font-weight:500}
+.finding .fix:before{content:"Fix → ";font-weight:700}
+.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:0 0 24px}
+.shots.two{grid-template-columns:repeat(2,1fr)}
+figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+figure img{display:block;width:100%;height:auto;border-bottom:1px solid var(--line)}
+figcaption{font-size:14px;color:var(--soft);padding:10px 12px}
+.good{background:#eef7f1;border:1px solid #cfe7d8;border-radius:14px;padding:16px 20px;margin:0 0 20px}
+.navcompare{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:0 0 20px}
+.navcompare div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.navcompare h3{margin:0 0 8px;font-size:16px;text-transform:uppercase;letter-spacing:.08em;color:var(--soft)}
+.pill{display:inline-block;border-radius:8px;padding:6px 10px;margin:0 6px 6px 0;font-size:15px;font-weight:700;background:#eef2fa}
+.pill.cta{background:#2c5fb0;color:#fff}.pill.muted{background:#f0f0f0;color:#4a4a4a;font-weight:500}
+.sitemap{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 20px}
+.sitemap div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.sitemap b{display:block;color:var(--navy);margin:0 0 6px}
+.sitemap ul{margin:0;padding-left:1.1em;font-size:15px}.sitemap li{margin:0 0 4px}
+.sitemap .job{font-size:13px;color:var(--golddk);font-weight:700;display:block;margin-bottom:6px}
+.mock{display:block;background:var(--navy);color:#fff;border-radius:18px;padding:26px;text-decoration:none;margin:0 0 20px}
+.mock b{font-family:Fraunces,Georgia,serif;font-size:26px;display:block;margin:0 0 6px}
+.mock span{color:#d6deef}
+.phase{display:grid;grid-template-columns:150px 1fr;gap:16px;border-bottom:1px solid var(--line);padding:16px 0}
+.phase .when{font-weight:700;color:var(--golddk)}
+.phase h3{margin:0 0 4px;font-size:19px}
+.phase p{margin:0;font-size:17px}
+.next{background:var(--navy);color:#fff;border-radius:18px;padding:30px;margin-top:40px}
+.next h2{color:#fff;border:0;margin:0 0 10px;padding:0}
+.next p{color:#d6deef}
+.note{font-size:14px;color:var(--soft)}
+footer{background:var(--navy);color:#b8c3da;padding:36px 24px;font-size:15px}
+footer a{color:var(--gold)}
+@media (max-width:720px){.summary,.shots,.shots.two,.sitemap,.navcompare{grid-template-columns:1fr}.phase{grid-template-columns:1fr;gap:4px}}
+@media print{.top,.btn{display:none}h2{break-after:avoid}.finding,figure{break-inside:avoid}}
+</style>
+<link rel="stylesheet" href="../../mobile.css">
+</head>
+<body>
+<div class="top"><a href="https://social-gear.com"><span class="mark">✳</span> Social Gear</a><a href="draft/">Open the clickable mockup →</a></div>
+<header class="hero"><div class="wrap">
+<p class="eyebrow">Website redesign blueprint · Laurus College</p>
+<h1>Same great content.<br>Fewer clicks to say yes.</h1>
+<p class="sub">Laurus has done the hard part: the facts a future student needs are already on the site. The problem is finding them. This plan reorganizes lauruscollege.edu around what a prospective student is trying to do, so more visitors become inquiries.</p>
+<a class="btn" href="draft/">Try the clickable mockup</a><a class="btn alt" href="summary.pdf">One-page summary (PDF)</a>
+<p class="meta">Prepared for PJ Pangilinan, Laurus College, after the Conejo Valley Chamber breakfast · December 4, 2026 · by Social Gear · <a href="mailto:riz@social-gear.com">riz@social-gear.com</a></p>
+</div></header>
+<main><div class="wrap">
+
+<h2 id="problem">The problem, in your words</h2>
+<p>At the breakfast you told us the site is “loaded with info,” that even you have trouble navigating it, and that you want better UX, a clearer flow of information, and more prospective-student inquiries and applications.</p>
+<p>We reviewed the live site on December 4, 2026 on desktop and on a phone-sized screen (375 px), page by page. We agree, and the cause is specific: <strong>the information is there, but it is organized the way the college is organized, not the way a future student decides.</strong> A future student asks four questions in order:</p>
+<ol>
+<li>Which program fits me?</li>
+<li>What will it cost, and how do I pay for it?</li>
+<li>How does online + on-site work, and when can I start?</li>
+<li>How do I talk to someone or apply?</li>
+</ol>
+<p>Today each answer lives in a different place, and two of them (cost and admissions) have no menu item at all.</p>
+
+<div class="summary">
+<div><b>13</b><span>separate pages hold the 13 program prices. No page shows them together.</span></div>
+<div><b>0</b><span>menu items for Tuition, Admissions or Apply. <code>/apply</code>, <code>/admissions</code> and <code>/tuition</code> all return “page not found.”</span></div>
+<div><b>9</b><span>required questions on the request-info form before the consent box, repeated with small differences on 5 pages.</span></div>
+</div>
+
+<h2 id="findings">What we found</h2>
+<p>Every item below names the page and what we saw. Counts and positions were measured in the browser on December 4, 2026. We have not seen your analytics, so we make no claims about traffic or conversion rates.</p>
+
+<div class="good"><strong>What is already working (keep it):</strong> the site is modern and fast to load (about 2.2 s to full load in our one test run, not a formal benchmark). Images have alt text, form fields have labels and autofill, there is a skip link, and the program pages carry strong detail: credits, length, careers, full course descriptions and an itemized cost table. This is a reorganization project, not a rewrite.</div>
+
+<div class="shots">
+<figure><img src="shots/home-desktop.jpg" alt="Laurus homepage on desktop: request-information form beside the headline, with the cookie banner and 360-degree tour bubble covering the lower left" loading="lazy" width="800" height="609"><figcaption>Homepage, desktop: cookie banner and 360° bubble cover the headline on first load.</figcaption></figure>
+<figure><img src="shots/tuition-desktop.jpg" alt="BS Business Administration tuition table near the bottom of the page, with chat and 360 bubbles overlapping text" loading="lazy" width="800" height="600"><figcaption>BS Business Administration: the cost table sits about 9.5 screens down. The 360° bubble covers the footnote.</figcaption></figure>
+<figure><img src="shots/tour-popup.jpg" alt="Full-screen 'Customize Your Tour' popup over the program page" loading="lazy" width="800" height="600"><figcaption>Program page: a full-screen “Customize Your Tour!” popup opened while we scrolled to the price.</figcaption></figure>
+</div>
+
+<div class="finding"><p class="where">Navigation · every page</p><h3>No path for cost, admissions or applying</h3><p>The top menu is Programs, About, Financial Aid, Military &amp; Veterans, Alumni, Partner. Alumni and Partner (employer TalentBridge) take two of six slots, but nothing says Tuition, Admissions or Apply. We tried <code>/apply/</code>, <code>/admissions/</code> and <code>/tuition/</code>: all three return 404.</p><p class="fix">A top menu built on the four student questions (see the new structure below). Alumni, Partner and Graduation move to the footer and a “Current students” area.</p></div>
+
+<div class="finding"><p class="where">Program pages · all 13 programs</p><h3>The price is the last thing on a long page</h3><p>On BS Business Administration the “Tuition &amp; fees” table starts about 9.5 desktop screens down and 12.7 phone screens down (page is ~4,900 words, mostly course descriptions). Financial Aid (<code>/funding/</code>) shows no dollar amounts at all, so there is no single place to compare. Totals range from $25,050 (certificates) to $90,000 (BS Audio Video Production).</p><p class="fix">A key-facts strip at the top of every program page (length, credits, format, estimated total), an “On this page” bar, and one Cost &amp; Aid page with every program’s total side by side.</p></div>
+
+<div class="finding"><p class="where">Program pages · “Start your application” box</p><h3>“Start your application” leads to a request-info form</h3><p>The box beside the cost table is titled “Start your application,” but its button is “Request information.” We found no online application anywhere on the site. Admissions requirements are inside the 3,800-word Academic Policies page.</p><p class="fix">A short Admissions page: steps, requirements and start dates in plain language. If Laurus enrolls only through an advisor, we say so honestly (“Talk to admissions to enroll”) instead of “apply.” To confirm on our call.</p></div>
+
+<div class="finding"><p class="where">Homepage, /inquire, /contact, /tour, /military-veterans</p><h3>One long form, five slightly different copies</h3><p>The request-info form asks for first name, last name, email, phone, state (a list of 56 options), ZIP, nearest location, program and veteran status (all required), plus best time to call and a consent checkbox. On a phone it runs about two full screens, and the submit button sits about 3.2 screens down the homepage. The same form appears on five pages with different required fields (for example, Program is required on /inquire but optional on /contact).</p><p class="fix">One shared form: program, first name, email, mobile (4 fields). ZIP, location and veteran status become an optional second step <em>after</em> the request is already sent. Your current consent wording stays word for word.</p></div>
+
+<div class="finding"><p class="where">Mobile menu · every page</p><h3>24 links, and “Request Info” is 21st</h3><p>On a phone the menu opens straight into eight program names. “Request Info” is link 21 of 24, about 1.5 screen-heights down, so you have to scroll the menu to find it. On the first phone screen of the homepage there is no request-info or call button (the phone number is not in the phone header).</p><p class="fix">A 5-item mobile menu plus a sticky bottom bar with <em>Call</em> and <em>Request info</em> on every page.</p></div>
+
+<div class="shots">
+<figure><img src="shots/home-mobile.jpg" alt="Laurus homepage on a 375 pixel phone screen: headline and paragraph, no request-info or call button visible" loading="lazy" width="750" height="1624"><figcaption>Homepage, phone: the first screen has no way to call or request info.</figcaption></figure>
+<figure><img src="shots/menu-mobile.jpg" alt="Mobile menu open, showing a long list of program names" loading="lazy" width="750" height="1624"><figcaption>Mobile menu: opens on a list of 8 programs. Request Info is 21st.</figcaption></figure>
+<figure><img src="shots/form-mobile.jpg" alt="Second screen of the request-information form on a phone, still not at the submit button" loading="lazy" width="750" height="1624"><figcaption>Request-info form, phone: two screens of fields before the button.</figcaption></figure>
+</div>
+
+<div class="finding"><p class="where">Programs menu, homepage, Programs page</p><h3>Five certificate programs are hard to find</h3><p>VIBE Coding, Help Desk and Support, Hospitality Management, Agricultural Business Management and Casino &amp; Gaming Management ($25,050 each, 1 year) are in the form’s program list and on <code>/programs/</code>, but not in the Programs menu or the homepage program grid. Meanwhile four phased-out programs (“no longer enrolling”) share the Programs page with current ones.</p><p class="fix">Certificates get their own filter and menu entry, with the Nevada / financial aid / VA note right on the card. Teach-out programs move to the Current Students area.</p></div>
+
+<div class="finding"><p class="where">Every page</p><h3>Three floating layers compete with the content</h3><p>On first load a cookie banner, a 360° virtual-tour bubble (CampusReel) and a chat bubble (Birdeye) all sit over the page. The 360° bubble covers text on the program page, and scrolling a program page opened a full-screen tour popup in our test.</p><p class="fix">One assistant button, no popups that open on their own. The virtual tour stays, opened from a “See a location” link when the student chooses.</p></div>
+
+<div class="finding"><p class="where">Accessibility basics</p><h3>Mostly good, a few small items</h3><p>Labels, alt text, a skip link and a language tag are in place. On the homepage the search control measures 15 × 15 px and the footer links about 18 px tall, under the 24 px minimum tap target in WCAG 2.2.</p><p class="fix">Larger tap targets in the new templates, and a full WCAG 2.2 AA check before launch.</p></div>
+
+<h2 id="structure">The new structure</h2>
+<p>Built around what a prospective student is trying to do. Current students, alumni and employers still have a clear home; they just stop competing with “choose a program” for the top of the page.</p>
+<div class="navcompare">
+<div><h3>Today</h3><span class="pill">Programs ▾</span><span class="pill">About ▾</span><span class="pill">Financial Aid</span><span class="pill">Military &amp; Veterans</span><span class="pill">Alumni</span><span class="pill">Partner</span><span class="pill cta">Request Info</span><br><span class="pill muted">+ Search · Campus Safety · Phone · Catalog · Portal</span></div>
+<div><h3>Proposed</h3><span class="pill">Programs</span><span class="pill">Cost &amp; Aid</span><span class="pill">Admissions</span><span class="pill">Online &amp; Locations</span><span class="pill">About</span><span class="pill cta">Request info</span><br><span class="pill muted">Utility: Current students (Portal) · Catalog · Phone · Search</span></div>
+</div>
+
+<div class="sitemap">
+<div><span class="job">“Which program fits me?”</span><b>Programs</b><ul><li>Find a program (filter: Technology, Business, Healthcare, Audio &amp; Video, Certificates)</li><li>Each program page: key facts → careers → cost → courses → how to start</li><li>Compare programs</li></ul></div>
+<div><span class="job">“What will it cost?”</span><b>Cost &amp; Aid</b><ul><li>Every program’s estimated total in one table</li><li>Financial aid &amp; FAFSA (code 041414)</li><li>Military &amp; veteran benefits</li><li>Net price calculator, STRF</li></ul></div>
+<div><span class="job">“How do I start?”</span><b>Admissions</b><ul><li>How to enroll, step by step</li><li>Requirements &amp; transfer credit</li><li>Start dates / academic calendar</li><li>Request info · Book a tour</li></ul></div>
+<div><span class="job">“How does it work?”</span><b>Online &amp; Locations</b><ul><li>How online learning works</li><li>6 on-site locations</li><li>Virtual tour (on request)</li></ul></div>
+<div><span class="job">“Can I trust them?”</span><b>About</b><ul><li>Mission &amp; accreditation (DEAC, BPPE)</li><li>Faculty</li><li>Student stories &amp; news</li></ul></div>
+<div><span class="job">Footer &amp; Current students</span><b>Everyone else</b><ul><li>My Laurus Portal, Graduation, Policies, teach-out programs</li><li>Alumni · Employers (TalentBridge)</li><li>Consumer information, Campus Safety &amp; Title IX, Contact</li></ul></div>
+</div>
+<p class="note">Required disclosures (Student Consumer Information, STRF, School Performance Fact Sheets, Title IX) keep their current pages and stay one click from every page via the footer.</p>
+
+<h2 id="mockup">The mockup</h2>
+<p>We sketched the two pages that matter most for inquiries: the homepage and a program page (BS Business Administration). Every fact and price in it comes from your current site.</p>
+<a class="mock" href="draft/"><b>Open the clickable mockup →</b><span>Try the program filter, open a program, request info in 4 fields, and ask the program assistant a question. Works on a phone too.</span></a>
+<ul>
+<li><strong>Homepage:</strong> “What do you want to study?” filter first, then every program as a card with length, credits and estimated total. Cost &amp; aid, admissions steps and locations each get one short section.</li>
+<li><strong>Program page:</strong> key facts in the first screen (including cost), a sticky “On this page” bar, course lists folded away, and a request-info card that follows you down the page.</li>
+<li><strong>Phone:</strong> a 5-item menu and a sticky Call / Request info bar.</li>
+</ul>
+
+<h2 id="conversion">The conversion plan</h2>
+<h3>1. Fewer clicks to request info</h3>
+<p>Request info is one tap from every screen (header on desktop, sticky bar on phones), and the form is 4 fields with the rest optional afterward. From the homepage, a student can pick a program, see its cost and send a request in 3 clicks.</p>
+<h3>2. A lead form that emails admissions instantly</h3>
+<p>Each request goes straight to the admissions inbox (or several, routed by program or location) with the program, page and time it came from, plus a confirmation email to the student. Your current inquiry system keeps receiving every lead too; we connect to it rather than replace it. To confirm on our call: where leads go today and who answers them.</p>
+<h3>3. Optional: a program assistant that never makes things up</h3>
+<p>A chat assistant that answers questions about programs, cost, aid and locations <strong>only from lauruscollege.edu and your catalog</strong>, and shows the page each answer came from. If the answer is not on your site (a start date, a personal aid question), it says so and offers to connect the student with admissions, passing the question along. It replaces the current chat bubble rather than adding another layer. Try the demo questions in the mockup, including one it refuses to guess.</p>
+<h3>How we will measure it</h3>
+<p>Before launch we record your current baseline (inquiries per week and where they come from) from your own analytics and inquiry system, then compare after launch. We will not quote a percentage lift before we have seen that baseline.</p>
+
+<h2 id="phases">Phases and timeline</h2>
+<p class="note">Estimated durations, assuming one point person at Laurus and content approvals within a week of each review. We will confirm them after the scoping call, once we know your website platform and inquiry system.</p>
+<div class="phase"><div class="when">Weeks 1–2</div><div><h3>Discovery &amp; structure</h3><p>Analytics and inquiry baseline, a short admissions interview, final sitemap and page-by-page content map, compliance pages listed so nothing required is lost.</p></div></div>
+<div class="phase"><div class="when">Weeks 3–5</div><div><h3>Design</h3><p>Homepage, program, Cost &amp; Aid, Admissions and form templates, desktop and phone, in your brand. Two rounds of revisions.</p></div></div>
+<div class="phase"><div class="when">Weeks 6–10</div><div><h3>Build &amp; content move</h3><p>Templates built, all 13 programs and supporting pages moved, redirects for every old URL, new lead form wired to admissions email and your inquiry system, accessibility check (WCAG 2.2 AA).</p></div></div>
+<div class="phase"><div class="when">Weeks 11–12</div><div><h3>Launch &amp; measure</h3><p>Staging review with your team, launch, conversion tracking, and a 30-day check-in comparing inquiries with the baseline.</p></div></div>
+<div class="phase"><div class="when">Optional, +2 weeks</div><div><h3>Program assistant</h3><p>Trained on your site and catalog only, tested with your admissions team before it goes live, with every conversation available to them.</p></div></div>
+
+<h2 id="confirm">What we need to confirm with you</h2>
+<ul>
+<li>Is there an online application, or does every student enroll through an advisor?</li>
+<li>Where do inquiries go today (the <code>inquiry.lauruscollege.edu</code> form endpoint), and who follows up?</li>
+<li>Which fields does admissions truly need at first contact (for example, state for compliance)?</li>
+<li>What platform runs the site, and who updates it?</li>
+<li>Do you have analytics access we can review for the baseline?</li>
+</ul>
+
+<div class="next">
+<h2>Next step: a 20-minute call</h2>
+<p>We walk through the mockup together, answer the five questions above, and you leave with a fixed quote and start date. No commitment.</p>
+<a class="btn" href="mailto:riz@social-gear.com?subject=Laurus%20College%20website%20call">Book the call</a><a class="btn alt" href="draft/">See the mockup again</a>
+</div>
+
+</div></main>
+<footer><div class="wrap"><span class="footer-partners" aria-label="Technology partnerships" style="display:flex;gap:16px;align-items:center;margin-bottom:14px"><img class="footer-partner-badge footer-partner-badge-openai" src="../../openai-badge.svg" alt="OpenAI Select Partner" width="120" height="57" loading="lazy" decoding="async"><img class="footer-partner-badge footer-partner-badge-microsoft" src="../../microsoft-partner.png" alt="Microsoft Partner" width="190" height="49" loading="lazy" decoding="async"></span>Social Gear · custom software, automations and AI tools for local businesses · <a href="https://social-gear.com">social-gear.com</a> · <a href="mailto:riz@social-gear.com">riz@social-gear.com</a><br><span style="font-size:13px">Independent review of the public website lauruscollege.edu as of December 4, 2026. Not affiliated with Laurus College. Screenshots are of the public site for discussion only.</span></div></footer>
+</body>
+</html>
