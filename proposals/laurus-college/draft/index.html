@@ -160,9 +160,12 @@ footer.site a{color:#cdd6ea;display:block;text-decoration:none;padding:3px 0}
 input,select{caret-color:var(--blue)}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:6px}
 img{max-width:100%;height:auto;display:block}
+picture{display:block}
+.tour-photo{margin:-24px -24px 18px;border-radius:16px 16px 0 0;overflow:hidden}
+.tour-photo img{width:100%;aspect-ratio:2/1;object-fit:cover;object-position:50% 100%}
 .hero-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px;align-items:center}
 .hero-photo{margin:0;grid-column:2;grid-row:1;align-self:stretch;position:relative;min-height:420px}
-.hero-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:42% 60%;border-radius:20px;box-shadow:0 24px 48px rgba(0,0,0,.35)}
+.hero-photo img{position:absolute;top:0;left:0;inset:0;width:100%;height:100%;object-fit:cover;object-position:42% 60%;border-radius:20px;box-shadow:0 24px 48px rgba(0,0,0,.35)}
 .hero-photo figcaption{position:absolute;left:14px;bottom:14px;background:rgba(14,26,51,.82);color:#fff;font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px}
 .hero-copy{grid-column:1;grid-row:1;min-width:0}
 .where-photo{margin:0;position:relative}
@@ -171,7 +174,7 @@ img{max-width:100%;height:auto;display:block}
 blockquote.mission{margin:24px 0 0;padding:20px 22px;background:#fff;border:1px solid var(--line);border-radius:16px}
 blockquote.mission h3{font-family:Inter;font-size:15px;font-weight:700;color:var(--blue);margin:0 0 8px}
 blockquote.mission p{font-family:Fraunces,Georgia,serif;font-size:20px;line-height:1.4;margin:0}
-.cta-band{position:relative;overflow:hidden;padding:56px 0 0;background:linear-gradient(90deg,rgba(14,26,51,.96) 0%,rgba(14,26,51,.88) 50%,rgba(14,26,51,.55) 100%),url(img/grad-band-1200.webp) center 35%/cover no-repeat var(--navy)}
+.cta-band{position:relative;overflow:hidden;padding:56px 0 0;background:linear-gradient(90deg,rgba(14,26,51,.96) 0%,rgba(14,26,51,.88) 50%,rgba(14,26,51,.55) 100%),url(img/grad-band-1200.jpg) center 35%/cover no-repeat var(--navy)}
 .cta-band .wrap{align-items:flex-end;flex-wrap:nowrap}
 .cta-band .cta-copy{padding-bottom:56px;max-width:600px}
 .cta-band h2{font-size:clamp(28px,3.4vw,38px);margin:0 0 10px}
@@ -179,7 +182,7 @@ blockquote.mission p{font-family:Fraunces,Georgia,serif;font-size:20px;line-heig
 .cta-band .leo{width:200px;height:auto;flex:none;margin-right:12px;filter:drop-shadow(0 14px 22px rgba(0,0,0,.4))}
 .p-hero{position:relative}
 @media (min-width:901px){
- .p-hero{background:linear-gradient(90deg,var(--navy) 0%,var(--navy) 46%,rgba(14,26,51,.7) 70%,rgba(14,26,51,.35) 100%),url(img/about-hero-1200.webp) right 18%/56% auto no-repeat var(--navy)}
+ .p-hero{background:linear-gradient(90deg,var(--navy) 0%,var(--navy) 46%,rgba(14,26,51,.7) 70%,rgba(14,26,51,.35) 100%),url(img/about-hero-1200.jpg) right 18%/56% auto no-repeat var(--navy)}
 }
 .guide-photo{margin:-24px -24px 18px;border-radius:16px 16px 0 0;overflow:hidden}
 .guide-photo img{width:100%;aspect-ratio:3/2;object-fit:cover}
@@ -205,13 +208,14 @@ blockquote.mission p{font-family:Fraunces,Georgia,serif;font-size:20px;line-heig
  .hero h1{font-size:clamp(32px,8.6vw,44px)}
  .hero p.lead{font-size:17px}
  .finder{padding:16px;margin:0 -4px}
- .chips{flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x proximity;margin:0 -16px;padding:0 16px 4px;scrollbar-width:none}
+ .chips{flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-inline:16px;margin:0 -16px;padding:2px 16px 6px;scrollbar-width:none}
+ .chips::after{content:"";flex:0 0 4px}
  .chips::-webkit-scrollbar{display:none}
  .chip{flex:none;scroll-snap-align:start}
  .trust{font-size:13px;gap:8px 16px}
  section.block{padding:40px 0}
  .where-photo{margin-top:8px}
- .cta-band{padding-top:40px;background:linear-gradient(180deg,rgba(14,26,51,.9),rgba(14,26,51,.97)),url(img/grad-band-800.webp) center/cover no-repeat var(--navy)}
+ .cta-band{padding-top:40px;background:linear-gradient(180deg,rgba(14,26,51,.9),rgba(14,26,51,.97)),url(img/grad-band-800.jpg) center/cover no-repeat var(--navy)}
  .cta-band .wrap{flex-direction:column;align-items:flex-start;position:relative}
  .cta-band .cta-copy{padding-bottom:40px;padding-right:96px}
  .cta-band .leo{position:absolute;right:8px;top:-8px;width:96px;margin:0}
@@ -264,7 +268,7 @@ blockquote.mission p{font-family:Fraunces,Georgia,serif;font-size:20px;line-heig
 <main class="view on" id="home">
  <section class="hero"><div class="wrap hero-grid">
   <figure class="hero-photo">
-   <img src="img/home-hero-800.webp" srcset="img/home-hero-800.webp 800w, img/home-hero-1200.webp 1200w, img/home-hero-1920.webp 1920w" sizes="(min-width:901px) 44vw, 100vw" width="800" height="450" fetchpriority="high" decoding="async" alt="Three Laurus College students working together on a laptop outdoors">
+   <picture><source type="image/webp" srcset="img/home-hero-800.webp 800w, img/home-hero-1200.webp 1200w, img/home-hero-1920.webp 1920w" sizes="(min-width:901px) 44vw, 100vw"><img src="img/home-hero-800.jpg" srcset="img/home-hero-800.jpg 800w, img/home-hero-1200.jpg 1200w, img/home-hero-1920.jpg 1920w" sizes="(min-width:901px) 44vw, 100vw" width="800" height="450" fetchpriority="high" decoding="async" alt="Three Laurus College students working together on a laptop outdoors"></picture>
    <figcaption>Laurus students, on campus and online</figcaption>
   </figure>
   <div class="hero-copy">
@@ -339,6 +343,7 @@ blockquote.mission p{font-family:Fraunces,Georgia,serif;font-size:20px;line-heig
    <p class="note">Steps summarized from the Laurus Academic Policies and Financial Aid pages. Laurus admissions to confirm the exact order.</p>
   </div>
   <div class="panel" id="tour">
+   <figure class="tour-photo"><picture><source type="image/webp" srcset="img/programs-hero-800.webp 800w, img/programs-hero-1200.webp 1200w" sizes="(min-width:901px) 460px, 100vw"><img src="img/programs-hero-800.jpg" srcset="img/programs-hero-800.jpg 800w, img/programs-hero-1200.jpg 1200w" sizes="(min-width:901px) 460px, 100vw" width="800" height="450" loading="lazy" decoding="async" alt="Laurus College students collaborating on coursework"></picture></figure>
    <h3 style="font-family:Inter;font-size:19px">Prefer to see it in person?</h3>
    <p>Book a visit to any on-site location, or take the 360° virtual tour when <em>you</em> choose to open it.</p>
    <a class="btn ghost" href="#request">Book a tour</a>
@@ -356,7 +361,7 @@ blockquote.mission p{font-family:Fraunces,Georgia,serif;font-size:20px;line-heig
    </blockquote>
   </div>
   <figure class="where-photo">
-   <img src="img/home-support-800.webp" srcset="img/home-support-480.webp 480w, img/home-support-800.webp 800w" sizes="(min-width:901px) 40vw, 100vw" width="800" height="1000" loading="lazy" decoding="async" alt="A Laurus College student in a Laurus T-shirt smiling while studying outdoors">
+   <picture><source type="image/webp" srcset="img/home-support-480.webp 480w, img/home-support-800.webp 800w" sizes="(min-width:901px) 40vw, 100vw"><img src="img/home-support-800.jpg" srcset="img/home-support-480.jpg 480w, img/home-support-800.jpg 800w" sizes="(min-width:901px) 40vw, 100vw" width="800" height="1000" loading="lazy" decoding="async" alt="A Laurus College student in a Laurus T-shirt smiling while studying outdoors"></picture>
    <figcaption>Study online, with an advisor who knows your name.</figcaption>
   </figure>
  </div></section>
@@ -416,7 +421,7 @@ blockquote.mission p{font-family:Fraunces,Georgia,serif;font-size:20px;line-heig
    </section>
   </div>
   <aside><div class="sticky-card"><div class="panel">
-   <figure class="guide-photo"><img src="img/grad-faces-480.webp" srcset="img/grad-faces-480.webp 480w, img/grad-faces-800.webp 800w" sizes="(min-width:901px) 340px, 100vw" width="480" height="320" loading="lazy" decoding="async" alt="Two Laurus College graduates smiling in caps and gowns at commencement"></figure>
+   <figure class="guide-photo"><picture><source type="image/webp" srcset="img/grad-faces-480.webp 480w, img/grad-faces-800.webp 800w" sizes="(min-width:901px) 340px, 100vw"><img src="img/grad-faces-480.jpg" srcset="img/grad-faces-480.jpg 480w, img/grad-faces-800.jpg 800w" sizes="(min-width:901px) 340px, 100vw" width="480" height="320" loading="lazy" decoding="async" alt="Two Laurus College graduates smiling in caps and gowns at commencement"></picture></figure>
    <h3>Get the BS Business Administration guide</h3>
    <p class="note">Cost, courses and next steps, plus a call from an advisor.</p>
    <a class="btn primary" style="width:100%" href="#request">Request info</a>
