@@ -2,7 +2,11 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0e1a33">
+<meta name="format-detection" content="telephone=no">
+<link rel="preload" as="image" href="img/home-hero-800.webp" imagesrcset="img/home-hero-800.webp 800w, img/home-hero-1200.webp 1200w, img/home-hero-1920.webp 1920w" imagesizes="(min-width:901px) 44vw, 100vw" fetchpriority="high">
 <meta name="robots" content="noindex, nofollow">
 <title>Laurus College redesign concept · clickable mockup · Social Gear</title>
 <link rel="canonical" href="https://www.social-gear.com/proposals/laurus-college/draft/">
@@ -54,7 +58,6 @@ section.block h2{font-size:clamp(28px,3.5vw,38px)}
 .sub{color:var(--soft);max-width:680px;margin:0 0 24px}
 .tasks{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
 .task{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;text-decoration:none;color:var(--ink);display:block;transition:transform .15s}
-.task:hover{transform:translateY(-2px);border-color:var(--blue)}
 .task .n{font-size:13px;font-weight:700;color:var(--blue)}
 .task h3{font-family:Inter;font-size:18px;margin:6px 0}
 .task p{margin:0;color:var(--soft);font-size:14px}
@@ -152,6 +155,88 @@ footer.site a{color:#cdd6ea;display:block;text-decoration:none;padding:3px 0}
 }
 @media (max-width:480px){.tasks{grid-template-columns:1fr}form .row{grid-template-columns:1fr}}
 .call-m{display:none!important}
+/* ---------- photos + Leo ---------- */
+::selection{background:var(--gold);color:var(--navy)}
+input,select{caret-color:var(--blue)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:6px}
+img{max-width:100%;height:auto;display:block}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px;align-items:center}
+.hero-photo{margin:0;grid-column:2;grid-row:1;align-self:stretch;position:relative;min-height:420px}
+.hero-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:42% 60%;border-radius:20px;box-shadow:0 24px 48px rgba(0,0,0,.35)}
+.hero-photo figcaption{position:absolute;left:14px;bottom:14px;background:rgba(14,26,51,.82);color:#fff;font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px}
+.hero-copy{grid-column:1;grid-row:1;min-width:0}
+.where-photo{margin:0;position:relative}
+.where-photo img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 22%;border-radius:20px}
+.where-photo figcaption{font-size:13px;color:var(--soft);margin-top:8px}
+blockquote.mission{margin:24px 0 0;padding:20px 22px;background:#fff;border:1px solid var(--line);border-radius:16px}
+blockquote.mission h3{font-family:Inter;font-size:15px;font-weight:700;color:var(--blue);margin:0 0 8px}
+blockquote.mission p{font-family:Fraunces,Georgia,serif;font-size:20px;line-height:1.4;margin:0}
+.cta-band{position:relative;overflow:hidden;padding:56px 0 0;background:linear-gradient(90deg,rgba(14,26,51,.96) 0%,rgba(14,26,51,.88) 50%,rgba(14,26,51,.55) 100%),url(img/grad-band-1200.webp) center 35%/cover no-repeat var(--navy)}
+.cta-band .wrap{align-items:flex-end;flex-wrap:nowrap}
+.cta-band .cta-copy{padding-bottom:56px;max-width:600px}
+.cta-band h2{font-size:clamp(28px,3.4vw,38px);margin:0 0 10px}
+.cta-band p{color:#d6deef;margin:0 0 20px;font-size:17px}
+.cta-band .leo{width:200px;height:auto;flex:none;margin-right:12px;filter:drop-shadow(0 14px 22px rgba(0,0,0,.4))}
+.p-hero{position:relative}
+@media (min-width:901px){
+ .p-hero{background:linear-gradient(90deg,var(--navy) 0%,var(--navy) 46%,rgba(14,26,51,.7) 70%,rgba(14,26,51,.35) 100%),url(img/about-hero-1200.webp) right 18%/56% auto no-repeat var(--navy)}
+}
+.guide-photo{margin:-24px -24px 18px;border-radius:16px 16px 0 0;overflow:hidden}
+.guide-photo img{width:100%;aspect-ratio:3/2;object-fit:cover}
+.form-head{display:flex;gap:14px;align-items:center;margin-bottom:4px}
+.form-head img{width:64px;height:64px;flex:none}
+.form-head h2{margin:0}
+.done .leo{width:150px;height:auto;margin:0 auto 8px}
+.avatar{width:40px;height:40px;border-radius:50%;background:#fff;flex:none;object-fit:cover}
+.ask header .who{display:flex;gap:10px;align-items:center}
+.ask-fab{padding:8px 18px 8px 8px}
+.ask-fab .avatar{width:36px;height:36px;background:#fff7e3}
+@media (hover:hover){.task:hover{transform:translateY(-2px);border-color:var(--blue)}}
+@media (hover:none){.task:hover{transform:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media (max-width:900px){
+ html{-webkit-text-size-adjust:100%}
+ a,button{-webkit-tap-highlight-color:rgba(58,111,196,.15)}
+ .hero{padding:0 0 32px}
+ .hero-grid{grid-template-columns:1fr;gap:0}
+ .hero-photo{grid-column:1;grid-row:auto;min-height:0;margin:0 -20px 24px}
+ .hero-photo img{position:static;aspect-ratio:16/10;border-radius:0;box-shadow:none;object-position:42% 55%}
+ .hero-copy{grid-row:auto}
+ .hero h1{font-size:clamp(32px,8.6vw,44px)}
+ .hero p.lead{font-size:17px}
+ .finder{padding:16px;margin:0 -4px}
+ .chips{flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x proximity;margin:0 -16px;padding:0 16px 4px;scrollbar-width:none}
+ .chips::-webkit-scrollbar{display:none}
+ .chip{flex:none;scroll-snap-align:start}
+ .trust{font-size:13px;gap:8px 16px}
+ section.block{padding:40px 0}
+ .where-photo{margin-top:8px}
+ .cta-band{padding-top:40px;background:linear-gradient(180deg,rgba(14,26,51,.9),rgba(14,26,51,.97)),url(img/grad-band-800.webp) center/cover no-repeat var(--navy)}
+ .cta-band .wrap{flex-direction:column;align-items:flex-start;position:relative}
+ .cta-band .cta-copy{padding-bottom:40px;padding-right:96px}
+ .cta-band .leo{position:absolute;right:8px;top:-8px;width:96px;margin:0}
+ .keyfacts div:last-child{grid-column:1/-1}
+ .p-body{padding:24px 20px 40px;gap:8px}
+ .p-body h2{font-size:24px}
+ .tabs a{padding:14px 12px;min-height:48px;display:flex;align-items:center}
+ .actions{padding:10px 12px max(10px,env(safe-area-inset-bottom))}
+ body{padding-bottom:calc(70px + env(safe-area-inset-bottom))}
+ .ask-fab{bottom:calc(84px + env(safe-area-inset-bottom));right:12px;width:56px;height:56px;padding:0;border-radius:50%;background:#fff7e3;border:2px solid var(--gold)}
+ .ask-fab .avatar{width:48px;height:48px;background:transparent}
+ .ask{left:0;right:0;bottom:0;width:100%;max-height:82dvh;border-radius:20px 20px 0 0;padding-bottom:env(safe-area-inset-bottom)}
+ .ask header{border-radius:20px 20px 0 0}
+ .form-wrap{margin:20px auto}
+ .form-head img{width:52px;height:52px}
+ footer.site{padding-bottom:24px}
+}
+@media (max-width:480px){
+ td,th{padding:10px 12px;font-size:14px}
+ #cost table thead{display:none}
+ #cost table tr{display:grid;grid-template-columns:1fr auto;border-bottom:1px solid var(--line);padding:10px 12px}
+ #cost table td{border:0;padding:2px 0}
+ #cost table td:first-child{grid-column:1/-1;font-weight:700}
+ #cost table td:nth-child(2){color:var(--soft);text-align:left}
+}
 </style>
 </head>
 <body>
@@ -177,8 +262,12 @@ footer.site a{color:#cdd6ea;display:block;text-decoration:none;padding:3px 0}
 
 <!-- ================= HOME ================= -->
 <main class="view on" id="home">
- <section class="hero"><div class="wrap">
-  <p class="eyebrow">Accredited online college · Est. 2006</p>
+ <section class="hero"><div class="wrap hero-grid">
+  <figure class="hero-photo">
+   <img src="img/home-hero-800.webp" srcset="img/home-hero-800.webp 800w, img/home-hero-1200.webp 1200w, img/home-hero-1920.webp 1920w" sizes="(min-width:901px) 44vw, 100vw" width="800" height="450" fetchpriority="high" decoding="async" alt="Three Laurus College students working together on a laptop outdoors">
+   <figcaption>Laurus students, on campus and online</figcaption>
+  </figure>
+  <div class="hero-copy">
   <h1>Earn your degree online, with people in your corner.</h1>
   <p class="lead">Associate and Bachelor’s degrees and one-year certificates, 100% online, with in-person help at six locations in California and Nevada.</p>
   <div class="finder" role="group" aria-labelledby="finder-h">
@@ -192,7 +281,8 @@ footer.site a{color:#cdd6ea;display:block;text-decoration:none;padding:3px 0}
     <button class="chip" aria-pressed="false" data-area="Certificate">1-year certificates</button>
    </div>
   </div>
-  <div class="trust"><span><b>DEAC</b> accredited</span><span><b>BPPE</b> approved</span><span><b>6</b> on-site locations</span><span><b>100%</b> online coursework</span><span>Military &amp; veteran benefits supported</span></div>
+  <div class="trust"><span><b>DEAC</b> accredited</span><span><b>BPPE</b> approved</span><span><b>6</b> on-site locations</span><span><b>100%</b> online coursework</span><span>Est. <b>2006</b></span><span>Military &amp; veteran benefits supported</span></div>
+  </div>
  </div></section>
 
  <section class="block" id="programs-list"><div class="wrap">
@@ -260,21 +350,31 @@ footer.site a{color:#cdd6ea;display:block;text-decoration:none;padding:3px 0}
    <h2>100% online. Real people nearby.</h2>
    <p class="sub">Study on your schedule. When you want face-to-face help, use computer labs, high-speed internet and in-person advising.</p>
    <div class="locs"><span>San Luis Obispo, CA</span><span>Atascadero, CA</span><span>Santa Maria, CA</span><span>Oxnard, CA</span><span>Chula Vista, CA</span><span>Las Vegas, NV</span></div>
+   <blockquote class="mission" id="about">
+    <h3>Our mission</h3>
+    <p>“Laurus College provides high-quality, flexible online learning through guided pathways that equip students with knowledge and skills aligned with evolving workforce needs.”</p>
+   </blockquote>
   </div>
-  <div class="panel" id="about">
-   <p class="eyebrow" style="color:var(--blue)">Our mission</p>
-   <p style="font-family:Fraunces,Georgia,serif;font-size:20px;line-height:1.35;margin:0">“Laurus College provides high-quality, flexible online learning through guided pathways that equip students with knowledge and skills aligned with evolving workforce needs.”</p>
-  </div>
+  <figure class="where-photo">
+   <img src="img/home-support-800.webp" srcset="img/home-support-480.webp 480w, img/home-support-800.webp 800w" sizes="(min-width:901px) 40vw, 100vw" width="800" height="1000" loading="lazy" decoding="async" alt="A Laurus College student in a Laurus T-shirt smiling while studying outdoors">
+   <figcaption>Study online, with an advisor who knows your name.</figcaption>
+  </figure>
  </div></section>
 
- <section class="cta-band"><div class="wrap"><h2>Questions? Ask us, or ask the assistant.</h2><div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn gold" href="#request">Request info</a><a class="btn ghost-dark" href="tel:+18052671690">(805) 267-1690</a></div></div></section>
+ <section class="cta-band" aria-labelledby="cta-h"><div class="wrap">
+  <div class="cta-copy">
+   <h2 id="cta-h">Graduation is the goal. Let’s plan yours.</h2>
+   <p>Talk to an admissions advisor, or ask Leo anything about programs, cost and locations.</p>
+   <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn gold" href="#request">Request info</a><a class="btn ghost-dark" href="tel:+18052671690">(805) 267-1690</a></div>
+  </div>
+  <img class="leo" src="img/leo-cutout.png" srcset="img/leo-cutout.png 1x, img/leo-cutout@2x.png 2x" width="300" height="347" loading="lazy" decoding="async" alt="Leo, the Laurus College lion mascot, giving a thumbs up">
+ </div></section>
 </main>
 
 <!-- ================= PROGRAM PAGE ================= -->
 <main class="view" id="program" style="scroll-margin-top:200px">
  <section class="p-hero"><div class="wrap">
   <div class="crumbs"><a href="#home">Home</a> / <a href="#programs-list">Programs</a> / BS Business Administration</div>
-  <p class="eyebrow">Bachelor of Science · Business</p>
   <h1 style="font-size:clamp(32px,5vw,52px)">BS Business Administration</h1>
   <p class="lead" style="color:#d6deef;max-width:640px;font-size:18px">Develop the leadership, finance, marketing and strategy skills employers look for, for professional and management roles across industries.</p>
   <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn gold" href="#request">Request info</a><a class="btn ghost-dark" href="#p-cost">See cost</a></div>
@@ -316,6 +416,7 @@ footer.site a{color:#cdd6ea;display:block;text-decoration:none;padding:3px 0}
    </section>
   </div>
   <aside><div class="sticky-card"><div class="panel">
+   <figure class="guide-photo"><img src="img/grad-faces-480.webp" srcset="img/grad-faces-480.webp 480w, img/grad-faces-800.webp 800w" sizes="(min-width:901px) 340px, 100vw" width="480" height="320" loading="lazy" decoding="async" alt="Two Laurus College graduates smiling in caps and gowns at commencement"></figure>
    <h3>Get the BS Business Administration guide</h3>
    <p class="note">Cost, courses and next steps, plus a call from an advisor.</p>
    <a class="btn primary" style="width:100%" href="#request">Request info</a>
@@ -331,7 +432,7 @@ footer.site a{color:#cdd6ea;display:block;text-decoration:none;padding:3px 0}
  <div class="form-wrap"><div class="panel">
   <div id="step1">
    <div class="progress"><i class="on"></i><i></i></div>
-   <h2 style="font-size:28px">Request information</h2>
+   <div class="form-head"><img src="img/leo-head.png" width="160" height="160" alt="" class="avatar" style="background:#fff7e3"><h2 style="font-size:28px">Request information</h2></div>
    <p class="note">Four fields. An admissions advisor gets your request by email right away and follows up.</p>
    <form id="f1">
     <label for="prog">Program of interest</label>
@@ -354,7 +455,7 @@ footer.site a{color:#cdd6ea;display:block;text-decoration:none;padding:3px 0}
    </form>
   </div>
   <div id="step3" class="done" hidden>
-   <div class="big">✓</div><h2 style="font-size:26px">You’re all set</h2>
+   <img class="leo" src="img/leo-cutout.png" srcset="img/leo-cutout.png 1x, img/leo-cutout@2x.png 2x" width="300" height="347" loading="lazy" decoding="async" alt="Leo, the Laurus College lion mascot, giving a thumbs up"><h2 style="font-size:26px">You’re all set</h2>
    <p>An admissions advisor will reach out. Want to keep exploring?</p>
    <a class="btn ghost" href="#program">Back to your program</a>
   </div>
@@ -368,10 +469,10 @@ footer.site a{color:#cdd6ea;display:block;text-decoration:none;padding:3px 0}
  <div><b>Laurus College</b><a href="#about">About &amp; accreditation</a><a href="#home">Employers (TalentBridge)</a><a href="#home">Contact</a><a href="tel:+18052671690">(805) 267-1690</a></div>
 </div></footer>
 
-<button class="btn gold ask-fab" data-open-ask aria-controls="ask" aria-label="Ask about programs">💬<span class="fab-label"> Ask about programs</span></button>
-<div class="ask" id="ask" role="dialog" aria-label="Program assistant">
- <header><div><b>Laurus program assistant</b><br><small style="opacity:.8">Answers only from lauruscollege.edu</small></div><button aria-label="Close" id="askClose">×</button></header>
- <div class="msgs" id="msgs"><div class="m b">Hi! Ask me about programs, cost, aid or locations. If the website doesn’t say, I’ll tell you and connect you with an advisor.</div></div>
+<button class="btn gold ask-fab" data-open-ask aria-controls="ask" aria-label="Ask Leo about programs"><img class="avatar" src="img/leo-head.png" width="160" height="160" alt=""><span class="fab-label">Ask Leo</span></button>
+<div class="ask" id="ask" role="dialog" aria-label="Ask Leo, the program assistant">
+ <header><div class="who"><img class="avatar" src="img/leo-head.png" width="160" height="160" alt=""><div><b>Ask Leo</b><br><small style="opacity:.8">Program assistant · answers only from lauruscollege.edu</small></div></div><button aria-label="Close" id="askClose">×</button></header>
+ <div class="msgs" id="msgs"><div class="m b">Hi, I’m Leo! Ask me about programs, cost, aid or locations. If the website doesn’t say, I’ll tell you and connect you with an advisor.</div></div>
  <div class="qs" id="qs"></div>
 </div>
 
