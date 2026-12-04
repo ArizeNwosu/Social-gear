@@ -450,3 +450,14 @@ test('hold the floor: nothing cuts the receptionist off; real speech is answered
   // Short answers that repeat her words are never mistaken for echo.
   assert.equal(R.isEcho("yes that's right", "is that right? yes"), false);
 });
+
+test('receptionist never sits in silence after a goodbye', () => {
+  const fs = require('node:fs'), path = require('node:path');
+  const js = fs.readFileSync(path.join(__dirname, '..', 'receptionist.js'), 'utf8');
+  // Goodbye with no end_call: hang up after 5 quiet seconds (or ask for missing contact details first).
+  assert.match(js, /function goodbyeWithoutHangUp/);
+  assert.match(js, /else if \(closing === null\) goodbyeWithoutHangUp\(ev\)/);
+  // end_call after her audio already finished: hang up now instead of waiting for an event that already happened.
+  assert.match(js, /if \(!playing\) hangUpWhenQuiet\(\)/);
+  for (const page of ['proposals/conejo-chamber.html', 'proposals/stone-supply-co.html']) assert.match(fs.readFileSync(path.join(__dirname, '..', page), 'utf8'), /receptionist\.js\?v=10/);
+});

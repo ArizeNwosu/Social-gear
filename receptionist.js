@@ -8,7 +8,7 @@
   const sleep = ms => new Promise(r => setTimeout(r, ms));
   const MAX_CALL_MS = 8 * 60 * 1000;
 
-  let ctx, stream, call, log, guard, closer, echo, debug, active = false, timerId, startedAt, greeting = '', hangupTimer, endingAfterGoodbye = false, maxTimer, liveCaption = '', captionItem = null;
+  let playing = false, ctx, stream, call, log, guard, closer, echo, debug, active = false, timerId, startedAt, greeting = '', hangupTimer, endingAfterGoodbye = false, maxTimer, liveCaption = '', captionItem = null;
 
   const tick = () => { $('clock').textContent = new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }).replace(/\s?[AP]M/, ''); };
   tick(); setInterval(tick, 20000);
@@ -51,24 +51,55 @@
     if (echo) echo(ev);
     if (debug) debug(ev);
     const closing = closer ? closer(ev) : null;
-    if (closing === 'spoken') { endingAfterGoodbye = true; clearTimeout(hangupTimer); hangupTimer = setTimeout(endCall, 15000); } // safety net; normally ends when her audio stops
+    if (closing === 'spoken') { endingAfterGoodbye = true; clearTimeout(hangupTimer); hangupTimer = setTimeout(endCall, 15000); if (!playing) hangUpWhenQuiet(); } // safety net; normally ends when her audio stops
+    else if (closing === null) goodbyeWithoutHangUp(ev);
     switch (ev.type) {
       case 'input_audio_buffer.speech_started':
         heard = true;
-        if (endingAfterGoodbye) { endingAfterGoodbye = false; clearTimeout(hangupTimer); } // caller kept talking: don't hang up on them
+        if (endingAfterGoodbye || saidGoodbye) { endingAfterGoodbye = false; saidGoodbye = false; clearTimeout(hangupTimer); } // caller kept talking: don't hang up on them
         setState('listening', 'Listening…'); break;
       case 'response.created': liveCaption = ''; break;
       case 'response.output_audio_transcript.delta':
         if (ev.item_id !== captionItem) { captionItem = ev.item_id; liveCaption = ''; }
         liveCaption += ev.delta || ''; caption(liveCaption); break;
-      case 'output_audio_buffer.started': setState('speaking', `${NAME} is speaking`); break;
-      case 'output_audio_buffer.stopped':
+      case 'output_audio_buffer.started': playing = true; setState('speaking', `${NAME} is speaking`); break;
+      case 'output_audio_buffer.stopped': case 'output_audio_buffer.cleared':
+        playing = false;
         // 'stopped' means OpenAI finished sending; the last words are still in the playback buffer and speakers.
-        if (endingAfterGoodbye) { clearTimeout(hangupTimer); const c = call; hangupTimer = setTimeout(endCall, 9000); c.waitForSilence().then(() => { if (endingAfterGoodbye) endCall(); }); }
+        if (endingAfterGoodbye) hangUpWhenQuiet();
+        else if (saidGoodbye) { clearTimeout(hangupTimer); hangupTimer = setTimeout(() => { if (saidGoodbye) { endingAfterGoodbye = true; endCall(); } }, 5000); setState('listening', 'Listening…'); }
         else setState('listening', 'Listening…');
         break;
       case 'error': console.warn('Realtime error', ev.error); break;
     }
+  }
+
+  // Hang up once her last words have finished playing.
+  function hangUpWhenQuiet() {
+    clearTimeout(hangupTimer); const c = call; if (!c) return;
+    hangupTimer = setTimeout(endCall, 9000);
+    c.waitForSilence().then(() => { if (endingAfterGoodbye) endCall(); });
+  }
+
+  // She said goodbye but forgot to hang up (no end_call): rather than sit in silence, hang up if the caller says
+  // nothing for 5 seconds after she finishes. If contact details are still missing, she asks for them instead.
+  const GOODBYE = /\b(bye|goodbye|good night|goodnight|have a (great|good|wonderful|lovely|nice)|take care|talk soon)\b/i;
+  let saidGoodbye = false, goodbyeNudges = 0;
+  function goodbyeWithoutHangUp(ev) {
+    if (ev.type === 'response.created') { saidGoodbye = false; return; }
+    if (ev.type !== 'response.done' || ev.response?.status !== 'completed' || endingAfterGoodbye || !active) return;
+    const out = ev.response.output || [];
+    if (out.some(o => o.type === 'function_call')) return;
+    const text = out.flatMap(o => (o.content || []).map(c => c.transcript || c.text || '')).join(' ').trim();
+    if (!GOODBYE.test(text) || /\?\s*$/.test(text)) return; // a question means she's waiting for an answer
+    const missing = Realtime.missingContact(log.messages(), { caller_name: 'known' }); // her name check needs end_call
+    if (missing.length && goodbyeNudges < 2) {
+      goodbyeNudges++;
+      call.send({ type: 'response.create', response: { instructions: `The call is NOT over: you still need the caller's ${missing.join(' and ')}. In one short, warm sentence ask only for their ${missing[0]}, then wait for their answer.` } });
+      return;
+    }
+    saidGoodbye = true;
+    if (!playing) { clearTimeout(hangupTimer); hangupTimer = setTimeout(() => { if (saidGoodbye) { endingAfterGoodbye = true; endCall(); } }, 5000); }
   }
 
   // ---------- The call ----------
@@ -86,7 +117,7 @@
     stream.getAudioTracks()[0].enabled = false; // stay muted until the receptionist has answered
     log = Realtime.transcript(); guard = Realtime.noiseGuard(() => call, log, { onErase: () => { caption(''); setState('listening', 'Listening…'); } });
     echo = Realtime.echoGuard(() => call, undefined, { holdFloor: true, log, onErase: () => setState('listening', 'Listening…') }); debug = debug || Realtime.debugPanel(() => call);
-    closer = Realtime.closingGuard(() => call, 'end_call', "Reply warmly and specifically to what the caller just said. Only if they gave you a mobile number, tell them their summary text is on its way; otherwise tell them how to reach the team. Then say a friendly goodbye such as 'Have a wonderful night!'. Two short sentences, spoken naturally, no narration.", undefined, { beforeEnd: contactCheck }); active = true; endingAfterGoodbye = false; liveCaption = ''; startedAt = 0;
+    closer = Realtime.closingGuard(() => call, 'end_call', "Reply warmly and specifically to what the caller just said. Only if they gave you a mobile number, tell them their summary text is on its way; otherwise tell them how to reach the team. Then say a friendly goodbye such as 'Have a wonderful night!'. Two short sentences, spoken naturally, no narration.", undefined, { beforeEnd: contactCheck }); active = true; endingAfterGoodbye = false; saidGoodbye = false; goodbyeNudges = 0; playing = false; liveCaption = ''; startedAt = 0;
     show('call'); $('hangup').hidden = false; $('call-name').textContent = CALLER_ID; $('call-status').textContent = 'calling…'; caption(''); setState(null);
     screens.call.classList.add('ringing');
 
