@@ -407,7 +407,7 @@ test('receptionist call: her audio starts after the ringing and before the greet
   assert.ok(suspend > 0 && suspend < start && start < say, 'ring engine stops, then audio starts, then she speaks');
   for (const page of ['proposals/conejo-chamber.html', 'proposals/stone-supply-co.html', 'audit.html']) {
     const html = fs.readFileSync(path.join(__dirname, '..', page), 'utf8');
-    assert.match(html, /realtime\.js\?v=8/, page);
+    assert.match(html, /realtime\.js\?v=9/, page);
   }
 });
 
@@ -458,8 +458,8 @@ test('receptionist never sits in silence after a goodbye', () => {
   assert.match(js, /function goodbyeWithoutHangUp/);
   assert.match(js, /else if \(closing === null\) goodbyeWithoutHangUp\(ev\)/);
   // end_call after her audio already finished: hang up now instead of waiting for an event that already happened.
-  assert.match(js, /if \(!playing\) hangUpWhenQuiet\(\)/);
-  for (const page of ['proposals/conejo-chamber.html', 'proposals/stone-supply-co.html']) assert.match(fs.readFileSync(path.join(__dirname, '..', page), 'utf8'), /receptionist\.js\?v=10/);
+  assert.match(js, /if \(endingAfterGoodbye && !playing && !callerTalking\) hangUpWhenQuiet\(\)/);
+  for (const page of ['proposals/conejo-chamber.html', 'proposals/stone-supply-co.html']) assert.match(fs.readFileSync(path.join(__dirname, '..', page), 'utf8'), /receptionist\.js\?v=11/);
 });
 
 test('every registered receptionist has a noindex call page wired to it', () => {
@@ -472,7 +472,68 @@ test('every registered receptionist has a noindex call page wired to it', () => 
     const html = fs.readFileSync(path.join(__dirname, '..', 'proposals', `${slug}.html`), 'utf8');
     assert.match(html, new RegExp(`data-business="${slug}"`), slug);
     assert.match(html, /<meta name="robots" content="noindex, nofollow">/, slug);
-    assert.match(html, /realtime\.js\?v=8/, slug); assert.match(html, /receptionist\.js\?v=10/, slug);
+    assert.match(html, /realtime\.js\?v=9/, slug); assert.match(html, /receptionist\.js\?v=11/, slug);
     assert.match(html, /Not an official/i, slug);
   }
+});
+
+test('her own voice echoed back is erased and never answered, even just after she stops talking', () => {
+  const R = loadRealtime();
+  const sent = []; const call = { token: {}, send: e => sent.push(e) }; const log = R.transcript();
+  const g = R.noiseGuard(() => call, log);
+  g({ type: 'response.created' });
+  g({ type: 'response.output_audio_transcript.delta', delta: 'Thank you for calling Royalty Tree Services, this is Rosa. How can I help you today?' });
+  g({ type: 'output_audio_buffer.started' }); g({ type: 'output_audio_buffer.stopped' });
+  g({ type: 'input_audio_buffer.speech_started', item_id: 'u1', audio_start_ms: 0 });
+  g({ type: 'conversation.item.added', item: { type: 'message', role: 'user', id: 'u1' } });
+  g({ type: 'response.created' });
+  g({ type: 'conversation.item.added', item: { type: 'message', role: 'assistant', id: 'a2' } });
+  g({ type: 'input_audio_buffer.speech_stopped', item_id: 'u1', audio_end_ms: 900 });
+  g({ type: 'conversation.item.input_audio_transcription.completed', item_id: 'u1', transcript: 'help you today' });
+  assert.ok(sent.some(e => e.type === 'response.cancel'), 'her reply to herself is cancelled');
+  assert.ok(sent.some(e => e.type === 'conversation.item.delete' && e.item_id === 'a2'));
+  assert.ok(sent.some(e => e.type === 'conversation.item.delete' && e.item_id === 'u1'));
+
+  // A real answer that shares a word with her is kept.
+  sent.length = 0;
+  g({ type: 'input_audio_buffer.speech_started', item_id: 'u3', audio_start_ms: 2000 });
+  g({ type: 'input_audio_buffer.speech_stopped', item_id: 'u3', audio_end_ms: 3500 });
+  g({ type: 'conversation.item.input_audio_transcription.completed', item_id: 'u3', transcript: 'I need a tree removed today' });
+  assert.equal(sent.length, 0);
+});
+
+test('after her goodbye nothing answers on its own, so she never repeats her last line', () => {
+  const R = loadRealtime();
+  const src = require('node:fs').readFileSync(require('node:path').join(__dirname, '..', 'realtime.js'), 'utf8');
+  assert.match(src, /create_response: this\.autoReply !== false/);
+  const sent = [];
+  const call = { token: { vad: { threshold: 0.6, silenceMs: 500 } }, autoReply: false, send: e => sent.push(e), setInterruptThreshold() {} };
+  const g = R.echoGuard(() => call, undefined, { holdFloor: true, log: R.transcript() });
+  g({ type: 'response.created' }); g({ type: 'output_audio_buffer.started' });
+  g({ type: 'input_audio_buffer.committed', item_id: 'u1' });
+  g({ type: 'conversation.item.input_audio_transcription.completed', item_id: 'u1', transcript: 'okay great thanks so much' });
+  g({ type: 'response.done', response: { status: 'completed' } }); g({ type: 'output_audio_buffer.stopped' });
+  assert.equal(sent.filter(e => e.type === 'response.create').length, 0);
+
+  const js = require('node:fs').readFileSync(require('node:path').join(__dirname, '..', 'receptionist.js'), 'utf8');
+  assert.match(js, /function enterClosing/); assert.match(js, /call\.setAutoReply\(false\)/);
+  assert.match(js, /reopened < 1/); // a real new question is answered once, then the call closes
+  // The mic stays off until her greeting has finished playing, so her greeting can't interrupt itself.
+  assert.match(js, /const greetingDone = new Promise/);
+  assert.ok(js.indexOf('c.say(greeting)') < js.indexOf('c.track.enabled = true'));
+  assert.doesNotMatch(js, /wonderful night/);
+});
+
+test('receptionists use female American voices and greet for the time of day in California', () => {
+  const RECEPTIONISTS = require('../lib/receptionists');
+  for (const r of Object.values(RECEPTIONISTS)) {
+    assert.ok(['marin', 'coral', 'sage', 'shimmer'].includes(r.voice), `${r.slug}: ${r.voice}`);
+    const morning = r.systemPrompt(new Date('2026-12-05T17:00:00Z'), { voice: true }); // 9 AM in California
+    assert.match(morning, /9:00 AM \(morning\) in California/, r.slug);
+    assert.match(morning, /never "good night"/, r.slug);
+    assert.match(morning, /standard American accent/, r.slug);
+  }
+  const { partOfDay } = require('../lib/receptionists/common');
+  assert.equal(partOfDay(new Date('2026-12-06T06:00:00Z')), 'night'); // 10 PM
+  assert.equal(partOfDay(new Date('2026-12-06T01:00:00Z')), 'evening'); // 5 PM
 });

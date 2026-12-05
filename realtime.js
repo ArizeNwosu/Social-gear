@@ -37,6 +37,9 @@
     let closed = false;
     return {
       token, track,
+      // autoReply false: the caller's speech is still heard and transcribed, but the server no longer answers it on
+      // its own. Used once she has said goodbye, so a cough, an echo or "thanks, bye" can't start her talking again.
+      autoReply: true,
       // Starts playing the AI's audio (see holdAudio). Waits for playback to begin so nothing said is lost.
       async startAudio() { await Promise.race([trackReady, new Promise(r => setTimeout(r, 2000))]); await attach(); },
       // Loudest level the microphone has sent recently (0–1), or null if this browser doesn't report it.
@@ -50,8 +53,9 @@
       // interrupt=false: speech no longer stops the AI mid-sentence (it is still heard and answered afterwards).
       setInterruptThreshold(threshold, interrupt = true) {
         const vad = token.vad || { threshold: 0.6, silenceMs: 500 };
-        this.send({ type: 'session.update', session: { type: 'realtime', audio: { input: { turn_detection: { type: 'server_vad', threshold, prefix_padding_ms: 300, silence_duration_ms: vad.silenceMs, interrupt_response: interrupt, create_response: true } } } } });
+        this.send({ type: 'session.update', session: { type: 'realtime', audio: { input: { turn_detection: { type: 'server_vad', threshold, prefix_padding_ms: 300, silence_duration_ms: vad.silenceMs, interrupt_response: interrupt && this.autoReply !== false, create_response: this.autoReply !== false } } } } });
       },
+      setAutoReply(on) { this.autoReply = !!on; const vad = token.vad || { threshold: 0.6 }; this.setInterruptThreshold(vad.threshold, !!on); },
       say(line) { this.send({ type: 'response.create', response: { instructions: `Say exactly this, warmly and naturally, and nothing else: "${line}"` } }); },
       // Resolves once the AI's incoming audio has been quiet for `quietMs` (measured from what this browser
       // actually receives), plus a margin for the playback buffer and speakers. Used so goodbyes aren't cut off.
@@ -117,10 +121,17 @@
   // exchange from the conversation, so the AI never responds to (or builds on) words nobody said.
   function noiseGuard(getCall, log, { onErase } = {}) {
     const spans = new Map(), replyTo = new Map(); let lastUser = null, interrupted = false, cancellingNoise = false;
+    // Her own voice leaking from the speakers back into the mic is erased the same way, so she never answers herself.
+    // Speech that starts while she is talking or just after (1.5s) is checked more strictly: two echoed words are enough.
+    let aiSaid = '', prevSaid = '', aiPlaying = false, aiStoppedAt = 0;
     return ev => {
       const call = getCall(); if (!call) return;
       switch (ev.type) {
-        case 'input_audio_buffer.speech_started': spans.set(ev.item_id, { start: ev.audio_start_ms }); break;
+        case 'response.created': prevSaid = aiSaid || prevSaid; aiSaid = ''; break;
+        case 'response.output_audio_transcript.delta': aiSaid += ev.delta || ''; break;
+        case 'output_audio_buffer.started': aiPlaying = true; break;
+        case 'output_audio_buffer.stopped': case 'output_audio_buffer.cleared': aiPlaying = false; aiStoppedAt = Date.now(); break;
+        case 'input_audio_buffer.speech_started': spans.set(ev.item_id, { start: ev.audio_start_ms, nearAi: aiPlaying || Date.now() - aiStoppedAt < 1500 }); break;
         case 'response.done':
           if (ev.response?.status === 'cancelled' && !cancellingNoise) interrupted = true;
           else if (ev.response?.status === 'completed') interrupted = false;
@@ -133,7 +144,8 @@
           break;
         case 'conversation.item.input_audio_transcription.completed': {
           const sp = spans.get(ev.item_id), ms = sp && sp.end != null && sp.start != null ? sp.end - sp.start : null;
-          if (!isNoise(ev.transcript, ms)) break;
+          const echoed = isEcho(ev.transcript, `${prevSaid} ${aiSaid}`, sp && sp.nearAi ? 2 : 4);
+          if (!isNoise(ev.transcript, ms) && !echoed) break;
           const reply = replyTo.get(ev.item_id);
           if (reply) {
             cancellingNoise = true;
@@ -144,9 +156,9 @@
           }
           call.send({ type: 'conversation.item.delete', item_id: ev.item_id });
           log.remove(ev.item_id);
-          if (onErase) onErase([ev.item_id, reply].filter(Boolean));
+          if (onErase) onErase([ev.item_id, reply].filter(Boolean), { echo: echoed });
           // Noise cut the AI off mid-sentence: let it pick up where it left off.
-          if (interrupted) { interrupted = false; call.send({ type: 'response.create', response: { instructions: 'You were cut off by background noise, not by the person. Briefly finish your previous point naturally, without repeating all of it.' } }); }
+          if (interrupted && call.autoReply !== false) { interrupted = false; call.send({ type: 'response.create', response: { instructions: 'You were cut off by background noise, not by the person. Briefly finish your previous point naturally, without repeating all of it.' } }); }
           break;
         }
       }
@@ -212,9 +224,9 @@
 
   // True when what the "person" said is really the AI's own voice leaking from the speakers back into the mic:
   // at least four words, nearly all of them words the AI just said (short replies like "yes that's right" never count).
-  function isEcho(transcript, aiSaid) {
+  function isEcho(transcript, aiSaid, minWords = 4) {
     const words = t => (String(t || '').toLowerCase().match(/[a-z0-9']+/g) || []);
-    const heard = words(transcript); if (heard.length < 4) return false;
+    const heard = words(transcript); if (heard.length < minWords) return false;
     const said = new Set(words(aiSaid));
     return heard.filter(w => said.has(w)).length / heard.length >= 0.9;
   }
@@ -234,7 +246,7 @@
       if ([...pending.values()].some(t => t === null)) { clearTimeout(waitTimer); waitTimer = setTimeout(() => { pending.forEach((t, id) => { if (t === null) pending.set(id, '?'); }); flush(call); }, 3000); return; }
       clearTimeout(waitTimer);
       const real = [...pending.values()].some(Boolean); pending.clear();
-      if (real) call.send({ type: 'response.create' });
+      if (real && call.autoReply !== false) call.send({ type: 'response.create' });
     }
     return ev => {
       const call = getCall(); if (!call) return;
@@ -244,7 +256,7 @@
           if (!raised) { raised = true; call.setInterruptThreshold(Math.min(0.92, base + boost), !holdFloor); }
           break;
         case 'output_audio_buffer.stopped': case 'output_audio_buffer.cleared':
-          if (raised) { raised = false; call.setInterruptThreshold(base); }
+          if (raised) { raised = false; call.setInterruptThreshold(base, call.autoReply !== false); }
           flush(call); break;
         case 'response.created':
           responding = true; said = '';
@@ -294,5 +306,11 @@
 
   const functionCalls = ev => ev.type === 'response.done' ? (ev.response?.output || []).filter(o => o.type === 'function_call').map(o => o.name) : [];
 
-  window.Realtime = { connect, transcript, functionCalls, noiseGuard, closingGuard, missingContact, echoGuard, isEcho, debugPanel, isNoise, isPhone, micConstraints };
+    // Part of the day where the business is, so greetings and goodbyes fit ("good night" only late in the evening).
+  function partOfDay(now = new Date(), timeZone = 'America/Los_Angeles') {
+    const h = +new Intl.DateTimeFormat('en-US', { hour: 'numeric', hourCycle: 'h23', timeZone }).format(now);
+    return h < 12 ? 'morning' : h < 17 ? 'afternoon' : h < 21 ? 'evening' : 'night';
+  }
+
+  window.Realtime = { connect, transcript, functionCalls, noiseGuard, closingGuard, missingContact, echoGuard, isEcho, debugPanel, isNoise, isPhone, micConstraints, partOfDay };
 })();
