@@ -1,0 +1,48 @@
+<!doctype html>
+<!-- Facts from https://www.we-vino.com/ (home, /about-us/, /contact-us/, /reservations/, /menu/, /large-party-booking-and-preset-menu-selection/, /events/, /experiences/, /sommelier-sundays/, /live-music-in-westlake-village/, /enomatic-wine-system/, /vino-vault/), read 2026-12-04. -->
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content"><meta name="theme-color" media="(prefers-color-scheme: light)" content="#1c1512"><meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1c1512"><title>Call Chiara · WeVINO AI Receptionist Demo · Social Gear AI</title><meta name="description" content="A live AI receptionist demo built by Social Gear AI from WeVINO's public website."><link rel="canonical" href="https://www.social-gear.com/proposals/wevino.html"><meta name="robots" content="noindex, nofollow"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet"><link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../mobile.css"><link rel="stylesheet" href="../receptionist.css?v=7"></head>
+<body data-business="wevino" data-receptionist="Chiara" data-caller-id="WeVINO" data-site="we-vino.com">
+<main class="stage">
+ <section class="phone" aria-live="polite">
+  <div class="statusbar" aria-hidden="true"><span id="clock">9:41</span><span>●●●● 5G ▮</span></div>
+
+  <div class="notification" id="notification" hidden>
+   <button type="button" id="open-message"><span class="n-app"><b>💬 MESSAGES</b><small>now</small></span><strong>Chiara · WeVINO</strong><span id="notification-text"></span></button>
+  </div>
+
+  <div class="screen" id="screen-idle">
+   <div class="idle-top"><h1>WeVINO</h1><p class="sub">Westlake Village · (747) 293-8466</p></div>
+   <div class="avatar large" aria-hidden="true">C</div>
+   <button class="call-button" id="call" type="button"><span aria-hidden="true">✆</span> Call WeVINO</button>
+   <p class="hint" id="idle-hint">Tap to call. Allow the microphone, then talk to Chiara like a normal phone call. Interrupt her any time.</p>
+  </div>
+
+  <div class="screen" id="screen-call" hidden>
+   <div class="call-top"><div class="avatar" id="avatar" aria-hidden="true">C</div><h2 id="call-name">WeVINO</h2><p id="call-status">calling…</p></div>
+   <p class="caption" id="caption"></p>
+   <div class="state" id="state" hidden><span class="meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span id="state-text"></span></div>
+   <div class="call-controls">
+    <button type="button" class="hangup" id="hangup" aria-label="End call">✆</button>
+   </div>
+  </div>
+
+  <div class="screen messages" id="screen-messages" hidden>
+   <header class="thread-head"><div class="avatar small" aria-hidden="true">C</div><div><b>Chiara · WeVINO</b><small>Text message · now</small></div></header>
+   <div class="thread" id="thread"></div>
+   <details class="card"><summary>Details Chiara took down</summary><dl id="details"></dl></details>
+   <details class="card"><summary>Full call transcript</summary><ol class="transcript" id="transcript"></ol></details>
+   <div class="again"><button type="button" class="ctl" id="call-again">Call again</button></div>
+  </div>
+ </section>
+
+ <aside class="about">
+  <p class="eyebrow">✳ Social Gear AI · Live demo</p>
+  <h2>A host who picks up every call, even mid-service.</h2>
+  <p>Chiara answers questions about hours, the menu, the Enomatic wines and Sommelier Sundays, takes down table, large-party and private event requests (date, time, party size, occasion and dietary notes), and texts each caller a summary the moment they hang up. She never confirms a booking herself; she points guests to online reservations and hands every request to your team to confirm. Built from WeVINO’s public website.</p>
+  <p><a class="button" href="../book.html">Build one for my business ↗</a></p>
+  <span class="footer-partners" aria-label="Technology partnerships"><img class="footer-partner-badge footer-partner-badge-openai" src="../openai-badge.svg" alt="OpenAI Select Partner" width="120" height="57" loading="lazy" decoding="async"><img class="footer-partner-badge footer-partner-badge-microsoft" src="../microsoft-partner.png" alt="Microsoft Partner" width="190" height="49" loading="lazy" decoding="async"></span>
+  <p class="fine">Independent demo by Social Gear AI. Not an official WeVINO service, and no real calls or texts are made. Voice is processed live by OpenAI to run the demo. When you hang up, the details you shared and the call transcript are sent to Social Gear so we can follow up. Confirm details with WeVINO at (747) 293-8466.</p>
+ </aside>
+</main>
+<script src="../realtime.js?v=8"></script><script src="../receptionist.js?v=10"></script>
+</body></html>
