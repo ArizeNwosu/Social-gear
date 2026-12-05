@@ -5,7 +5,8 @@
   - https://www.jslmasterypaving.com/ (home), /our-company, /industries, /press, /asphalt, /grading, /slurry-seal,
     /concrete, /striping, /chip-seal, /our-superior-work
   - https://www.cslb.ca.gov/1023534 (licence #1023534, C-12, active, data current 12/4/2026)
-  Photos and logo: downloaded from jslmasterypaving.com (Squarespace image CDN), resized.
+  Photos and logo: downloaded from jslmasterypaving.com (Squarespace image CDN), resized. Gallery photos come from the
+  home, industries, press and service pages (asphalt / our-superior-work, grading, concrete, striping, slurry-seal, chip-seal).
   Google Business / Yelp: could not be read, so nothing here comes from them.
 -->
 <html lang="en">
@@ -193,6 +194,34 @@ footer a{color:#e9e6dd}
   @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 }
 .hero-meta{font-weight:600;font-size:1.05rem;letter-spacing:0;text-transform:none;margin:.75rem 0 1rem;opacity:.9}
+/* project gallery */
+.work{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
+.filters button{font:600 14.5px/1.2 var(--body);border:1.5px solid var(--line);background:#faf9f5;color:var(--ink);border-radius:999px;padding:10px 16px;min-height:44px;cursor:pointer}
+.filters button:hover{border-color:var(--soft)}
+.filters button[aria-pressed="true"]{background:var(--asphalt);border-color:var(--asphalt);color:var(--gold)}
+.filters small{font-weight:500;opacity:.7;margin-left:4px}
+.gallery{list-style:none;margin:0;padding:0;display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(min-width:700px){.gallery{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}}
+@media(min-width:1000px){.gallery{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.gallery li[hidden]{display:none}
+.gallery button{display:block;width:100%;padding:0;border:0;background:var(--line);border-radius:12px;overflow:hidden;cursor:zoom-in}
+.gallery img{width:100%;aspect-ratio:1/1;object-fit:cover;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+@media(hover:hover){.gallery button:hover img{transform:scale(1.04)}}
+.more-row{display:flex;justify-content:center;margin-top:22px}
+.more-row[hidden]{display:none}
+.btn.dark{background:var(--asphalt);color:#fff}
+.btn.dark:hover{background:var(--asphalt2)}
+.lightbox{border:0;padding:0;background:transparent;max-width:min(96vw,1000px);width:auto}
+.lightbox::backdrop{background:rgba(18,19,17,.88)}
+.lightbox figure{margin:0;display:flex;flex-direction:column;align-items:center}
+.lightbox img{max-height:80vh;width:auto;max-width:100%;border-radius:10px}
+.lightbox figcaption{color:#e9e6dd;font-size:14.5px;text-align:center;padding:10px 8px 0;max-width:40rem}
+.lightbox .close{position:fixed;top:12px;right:12px;width:48px;height:48px;border-radius:50%;border:0;background:var(--gold);color:var(--tar);font:800 24px/1 var(--body);cursor:pointer}
+.about-photo{margin:22px 0 0;border-radius:12px;overflow:hidden}
+.about-photo img{width:100%;aspect-ratio:4/3;object-fit:cover}
+/* lock sideways scrolling on phones: nothing may pan the page horizontally */
+html,body{overflow-x:hidden;overflow-x:clip;max-width:100%}
 </style>
 </head>
 <body>
@@ -202,7 +231,7 @@ footer a{color:#e9e6dd}
   <div class="bar">
     <a class="brand" href="#top" aria-label="JSL Mastery Paving home"><img src="img/logo.jpg" alt="JSL Mastery Paving Inc. logo" width="74" height="36"></a>
     <nav class="main" aria-label="Main">
-      <a href="#services">Services</a><a href="#serve">Who we serve</a><a href="#about">Our company</a><a href="#contact">Contact</a>
+      <a href="#services">Services</a><a href="#work">Our work</a><a href="#serve">Who we serve</a><a href="#about">Our company</a><a href="#contact">Contact</a>
     </nav>
     <div class="hdr-actions">
       <a class="btn gold call-sm" href="tel:+18052939251" aria-label="Call the office at (805) 293-9251">
@@ -238,7 +267,7 @@ footer a{color:#e9e6dd}
       <h2 id="svc-h">Site work, start to stripe</h2>
       <p class="sub">From new construction to resurfacing and maintenance, on existing sites or new developments.</p>
       <div class="svc">
-        <article class="card"><img src="img/parking-lot.jpg" alt="Freshly paved parking lot with new white stall striping" loading="lazy" width="1200" height="1600"><div class="t"><h3>Asphalt paving &amp; resurfacing</h3><p>New paving, asphalt resurfacing and removal and replacement, with grade faults corrected for drainage and a smooth join between old and new asphalt.</p></div></article>
+        <article class="card"><img src="img/paver-church-lot.jpg" alt="Dump truck feeding an asphalt paver as the crew paves a lot beside a church" loading="lazy" decoding="async" width="600" height="800"><div class="t"><h3>Asphalt paving &amp; resurfacing</h3><p>New paving, asphalt resurfacing and removal and replacement, with grade faults corrected for drainage and a smooth join between old and new asphalt.</p></div></article>
         <article class="card"><img src="img/grading.jpg" alt="JSL grader leveling a dirt site" loading="lazy" width="1200" height="800"><div class="t"><h3>Grading &amp; excavating</h3><p>Earthwork to prepare the ground before paving or concrete.</p></div></article>
         <article class="card"><img src="img/concrete.jpg" alt="Newly poured concrete driveway apron beside a street" loading="lazy" width="1200" height="1600"><div class="t"><h3>Concrete</h3><p>Concrete work as part of pavement projects and maintenance.</p></div></article>
         <article class="card"><img src="img/striping-road.jpg" alt="Fresh double yellow lines on a newly paved curving road" loading="lazy" width="1200" height="1600"><div class="t"><h3>Striping</h3><p>Parking stalls, lane lines and court lines.</p></div></article>
@@ -247,6 +276,73 @@ footer a{color:#e9e6dd}
           <li>Paving</li><li>Grading</li><li>Concrete</li><li>Excavating</li><li>Striping</li><li>Chip seal</li><li>Seal coat</li><li>Slurry seal</li><li>New construction</li><li>Developments</li></ul></div></article>
       </div>
     </div>
+  </section>
+
+  <section class="work" id="work" aria-labelledby="work-h">
+    <div class="wrap">
+      <h2 id="work-h">Our superior work</h2>
+      <p class="sub">Photos from our job sites: paving, grading, concrete, striping, courts and seal work. Tap any photo to see it larger.</p>
+      <div class="filters" role="group" aria-label="Filter photos by type of work">
+        <button type="button" data-f="all" aria-pressed="true">All<small>45</small></button>
+        <button type="button" data-f="paving" aria-pressed="false">Paving<small>14</small></button>
+        <button type="button" data-f="grading" aria-pressed="false">Grading<small>8</small></button>
+        <button type="button" data-f="concrete" aria-pressed="false">Concrete<small>7</small></button>
+        <button type="button" data-f="striping" aria-pressed="false">Striping<small>9</small></button>
+        <button type="button" data-f="courts" aria-pressed="false">Courts &amp; seal<small>7</small></button>
+      </div>
+      <ul class="gallery" id="gallery">
+        <li data-cat="paving"><button type="button" aria-label="View larger: Asphalt paver laying a new lot between apartment buildings, with a crew member walking ahead"><img src="img/paver-apartments.jpg" alt="Asphalt paver laying a new lot between apartment buildings, with a crew member walking ahead" width="800" height="533" loading="lazy" decoding="async"></button></li>
+        <li data-cat="striping"><button type="button" aria-label="View larger: Crew member running a line-striping machine on fresh asphalt"><img src="img/striping-machine.jpg" alt="Crew member running a line-striping machine on fresh asphalt" width="800" height="600" loading="lazy" decoding="async"></button></li>
+        <li data-cat="concrete"><button type="button" aria-label="View larger: Crew screeding a concrete pour over rebar beside a basketball hoop"><img src="img/concrete-pour-crew.jpg" alt="Crew screeding a concrete pour over rebar beside a basketball hoop" width="600" height="800" loading="lazy" decoding="async"></button></li>
+        <li data-cat="paving"><button type="button" aria-label="View larger: Paving crew working along a tree-lined canyon road"><img src="img/canyon-road-crew.jpg" alt="Paving crew working along a tree-lined canyon road" width="800" height="743" loading="lazy" decoding="async"></button></li>
+        <li data-cat="striping"><button type="button" aria-label="View larger: Numbered parking stalls and a painted curbside pickup curb at dusk"><img src="img/curbside-stalls.jpg" alt="Numbered parking stalls and a painted curbside pickup curb at dusk" width="600" height="800" loading="lazy" decoding="async"></button></li>
+        <li data-cat="courts"><button type="button" aria-label="View larger: Newly striped outdoor basketball courts in front of a painted mural wall"><img src="img/mural-court.jpg" alt="Newly striped outdoor basketball courts in front of a painted mural wall" width="800" height="600" loading="lazy" decoding="async"></button></li>
+        <li data-cat="grading"><button type="button" aria-label="View larger: Operator moving soil with a loader on a dusty grading job"><img src="img/loader-operator.jpg" alt="Operator moving soil with a loader on a dusty grading job" width="800" height="533" loading="lazy" decoding="async"></button></li>
+        <li data-cat="paving"><button type="button" aria-label="View larger: Crew raking hot asphalt by hand"><img src="img/raking-asphalt.jpg" alt="Crew raking hot asphalt by hand" width="800" height="533" loading="lazy" decoding="async"></button></li>
+        <li data-cat="striping"><button type="button" aria-label="View larger: Red NO PARKING lettering and fire-lane striping between townhomes"><img src="img/no-parking-striping.jpg" alt="Red NO PARKING lettering and fire-lane striping between townhomes" width="600" height="800" loading="lazy" decoding="async"></button></li>
+        <li data-cat="concrete"><button type="button" aria-label="View larger: Concrete crew placing a pour in a trench beside a building"><img src="img/concrete-pump-crew.jpg" alt="Concrete crew placing a pour in a trench beside a building" width="600" height="800" loading="lazy" decoding="async"></button></li>
+        <li data-cat="paving"><button type="button" aria-label="View larger: Truck and roller laying a new asphalt lane on a foggy hillside road"><img src="img/foggy-road-paving.jpg" alt="Truck and roller laying a new asphalt lane on a foggy hillside road" width="600" height="800" loading="lazy" decoding="async"></button></li>
+        <li data-cat="paving"><button type="button" aria-label="View larger: Fresh asphalt drive with a cobblestone border"><img src="img/cobble-edge-drive.jpg" alt="Fresh asphalt drive with a cobblestone border" width="600" height="800" loading="lazy" decoding="async"></button></li>
+        <li data-cat="paving" data-more><button type="button" aria-label="View larger: Crew and roller finishing a newly paved residential street"><img src="img/street-crew.jpg" alt="Crew and roller finishing a newly paved residential street" width="600" height="800" loading="lazy" decoding="async"></button></li>
+        <li data-cat="paving" data-more><button type="button" aria-label="View larger: Roller compacting fresh asphalt beside an industrial building"><img src="img/roller-industrial.jpg" alt="Roller compacting fresh asphalt beside an industrial building" width="600" height="800" loading="lazy" decoding="async"></button></li>
+        <li data-cat="paving" data-more><button type="button" aria-label="View larger: Roller on a newly paved path below a hillside"><img src="img/roller-path.jpg" alt="Roller on a newly paved path below a hillside" width="600" height="800" loading="lazy" decoding="async"></button></li>
+        <li data-cat="paving" data-more><button type="button" aria-label="View larger: Freshly paved driveway curving along a hillside"><img src="img/hillside-drive.jpg" alt="Freshly paved driveway curving along a hillside" width="600" height="800" loading="lazy" decoding="async"></button></li>
+        <li data-cat="paving" data-more><button type="button" aria-label="View larger: Large freshly paved shopping center parking lot"><img src="img/shopping-center-lot.jpg" alt="Large freshly paved shopping center parking lot" width="600" height="800" loading="lazy" decoding="async"></button></li>
+        <li data-cat="paving" data-more><button type="button" aria-label="View larger: Newly paved narrow lane under trees"><img src="img/shaded-lane.jpg" alt="Newly paved narrow lane under trees" width="600" height="800" loading="lazy" decoding="async"></button></li>
+        <li data-cat="paving" data-more><button type="button" aria-label="View larger: New asphalt section between concrete and pavers at a driveway entry"><img src="img/driveway-patch.jpg" alt="New asphalt section between concrete and pavers at a driveway entry" width="600" height="800" loading="lazy" decoding="async"></button></li>
+        <li data-cat="paving" data-more><button type="button" aria-label="View larger: New asphalt alley between townhomes with a concrete center drain"><img src="img/townhome-alley.jpg" alt="New asphalt alley between townhomes with a concrete center drain" width="600" height="800" loading="lazy" decoding="async"></button></li>
+        <li data-cat="paving" data-more><button type="button" aria-label="View larger: Private road with fresh asphalt and a red fire-lane edge"><img src="img/red-curb-road.jpg" alt="Private road with fresh asphalt and a red fire-lane edge" width="600" height="800" loading="lazy" decoding="async"></button></li>
+        <li data-cat="grading" data-more><button type="button" aria-label="View larger: Backhoe cutting into a hillside"><img src="img/backhoe-hillside.jpg" alt="Backhoe cutting into a hillside" width="600" height="800" loading="lazy" decoding="async"></button></li>
+        <li data-cat="grading" data-more><button type="button" aria-label="View larger: Skid steer working at the edge of a parking lot"><img src="img/skid-steer.jpg" alt="Skid steer working at the edge of a parking lot" width="800" height="533" loading="lazy" decoding="async"></button></li>
+        <li data-cat="grading" data-more><button type="button" aria-label="View larger: Backhoe removing old pavement at an apartment complex"><img src="img/backhoe-apartments.jpg" alt="Backhoe removing old pavement at an apartment complex" width="800" height="600" loading="lazy" decoding="async"></button></li>
+        <li data-cat="grading" data-more><button type="button" aria-label="View larger: Operator pushing soil with a bladed machine on a grading job"><img src="img/dozer-grading.jpg" alt="Operator pushing soil with a bladed machine on a grading job" width="800" height="533" loading="lazy" decoding="async"></button></li>
+        <li data-cat="grading" data-more><button type="button" aria-label="View larger: Site cleared and graded ahead of paving, with equipment at the far end"><img src="img/site-prep.jpg" alt="Site cleared and graded ahead of paving, with equipment at the far end" width="600" height="800" loading="lazy" decoding="async"></button></li>
+        <li data-cat="grading" data-more><button type="button" aria-label="View larger: Graded dirt lot with a roller in the distance"><img src="img/graded-lot.jpg" alt="Graded dirt lot with a roller in the distance" width="600" height="800" loading="lazy" decoding="async"></button></li>
+        <li data-cat="grading" data-more><button type="button" aria-label="View larger: Old pavement broken out and piled for removal"><img src="img/pavement-removal.jpg" alt="Old pavement broken out and piled for removal" width="600" height="800" loading="lazy" decoding="async"></button></li>
+        <li data-cat="concrete" data-more><button type="button" aria-label="View larger: Crew finishing a fresh concrete slab at a home entry"><img src="img/concrete-finishing.jpg" alt="Crew finishing a fresh concrete slab at a home entry" width="600" height="800" loading="lazy" decoding="async"></button></li>
+        <li data-cat="concrete" data-more><button type="button" aria-label="View larger: Crew member finishing a new concrete driveway"><img src="img/driveway-finishing.jpg" alt="Crew member finishing a new concrete driveway" width="600" height="800" loading="lazy" decoding="async"></button></li>
+        <li data-cat="concrete" data-more><button type="button" aria-label="View larger: New curved concrete driveway"><img src="img/curved-concrete-drive.jpg" alt="New curved concrete driveway" width="600" height="800" loading="lazy" decoding="async"></button></li>
+        <li data-cat="concrete" data-more><button type="button" aria-label="View larger: Fresh concrete slab behind caution tape"><img src="img/fresh-slab.jpg" alt="Fresh concrete slab behind caution tape" width="630" height="800" loading="lazy" decoding="async"></button></li>
+        <li data-cat="concrete" data-more><button type="button" aria-label="View larger: New concrete walk with yellow bollards and painted curb"><img src="img/bollards-walk.jpg" alt="New concrete walk with yellow bollards and painted curb" width="800" height="600" loading="lazy" decoding="async"></button></li>
+        <li data-cat="striping" data-more><button type="button" aria-label="View larger: Blue accessible-parking striping with a tactile warning strip"><img src="img/ada-striping.jpg" alt="Blue accessible-parking striping with a tactile warning strip" width="600" height="800" loading="lazy" decoding="async"></button></li>
+        <li data-cat="striping" data-more><button type="button" aria-label="View larger: White direction arrow painted on fresh asphalt"><img src="img/arrow-striping.jpg" alt="White direction arrow painted on fresh asphalt" width="600" height="800" loading="lazy" decoding="async"></button></li>
+        <li data-cat="striping" data-more><button type="button" aria-label="View larger: Blue accessible-parking striping in front of the Green Thumb International building"><img src="img/business-lot-striping.jpg" alt="Blue accessible-parking striping in front of the Green Thumb International building" width="600" height="800" loading="lazy" decoding="async"></button></li>
+        <li data-cat="striping" data-more><button type="button" aria-label="View larger: Freshly striped parking stalls along a street at dusk"><img src="img/night-lot-striping.jpg" alt="Freshly striped parking stalls along a street at dusk" width="600" height="800" loading="lazy" decoding="async"></button></li>
+        <li data-cat="striping" data-more><button type="button" aria-label="View larger: Newly striped apartment parking lot at night"><img src="img/apartment-lot-night.jpg" alt="Newly striped apartment parking lot at night" width="800" height="600" loading="lazy" decoding="async"></button></li>
+        <li data-cat="striping" data-more><button type="button" aria-label="View larger: Red fire-lane striping along a new asphalt lot"><img src="img/red-curb-striping.jpg" alt="Red fire-lane striping along a new asphalt lot" width="600" height="800" loading="lazy" decoding="async"></button></li>
+        <li data-cat="courts" data-more><button type="button" aria-label="View larger: Newly striped basketball court"><img src="img/sports-court.jpg" alt="Newly striped basketball court" width="900" height="1200" loading="lazy" decoding="async"></button></li>
+        <li data-cat="courts" data-more><button type="button" aria-label="View larger: Fresh white basketball court lines on new asphalt"><img src="img/court-lines.jpg" alt="Fresh white basketball court lines on new asphalt" width="900" height="1200" loading="lazy" decoding="async"></button></li>
+        <li data-cat="courts" data-more><button type="button" aria-label="View larger: Playground court painted with colorful game squares"><img src="img/court-games.jpg" alt="Playground court painted with colorful game squares" width="800" height="600" loading="lazy" decoding="async"></button></li>
+        <li data-cat="courts" data-more><button type="button" aria-label="View larger: Crew spreading seal coat over a court surface"><img src="img/court-seal-crew.jpg" alt="Crew spreading seal coat over a court surface" width="600" height="800" loading="lazy" decoding="async"></button></li>
+        <li data-cat="courts" data-more><button type="button" aria-label="View larger: Chip seal stone being spread over a sprayed surface"><img src="img/chip-seal-spread.jpg" alt="Chip seal stone being spread over a sprayed surface" width="692" height="700" loading="lazy" decoding="async"></button></li>
+        <li data-cat="courts" data-more><button type="button" aria-label="View larger: Fresh seal coat being squeegeed up to a blue-painted curb"><img src="img/seal-coat-edge.jpg" alt="Fresh seal coat being squeegeed up to a blue-painted curb" width="493" height="800" loading="lazy" decoding="async"></button></li>
+      </ul>
+      <div class="more-row"><button class="btn dark" type="button" id="more">Show all 45 photos</button></div>
+    </div>
+    <dialog class="lightbox" id="lightbox" aria-label="Photo viewer">
+      <button class="close" type="button" aria-label="Close photo">&times;</button>
+      <figure id="lb-fig"><figcaption id="lb-cap"></figcaption></figure>
+    </dialog>
   </section>
 
   <section class="serve" id="serve" aria-labelledby="serve-h">
@@ -268,6 +364,7 @@ footer a{color:#e9e6dd}
       <div>
         <h2 id="about-h">Built on craftsmanship, grounded in integrity</h2>
         <blockquote>Converting any terrain into a smooth, beautiful driving surface.</blockquote>
+        <figure class="about-photo"><img src="img/crew-paving-roller.jpg" alt="JSL crew in hi-vis shirts paving a driveway with a small roller" width="750" height="1000" loading="lazy" decoding="async"></figure>
       </div>
       <div>
         <p>JSL Mastery Paving, Inc. has been delivering since 2016. J is third generation in the asphalt industry, a family line going back to 1955. S, a business graduate from CSUN, brings ethical business practices and a high standard of service to every client.</p>
@@ -375,6 +472,41 @@ document.getElementById('bidform').addEventListener('submit', function (e) {
   e.preventDefault();
   var n = document.getElementById('notice'); n.classList.add('show'); n.scrollIntoView({behavior:'smooth', block:'center'});
 });
+(function () {
+  var items = [].slice.call(document.querySelectorAll('#gallery li'));
+  var btns = [].slice.call(document.querySelectorAll('.filters button'));
+  var more = document.getElementById('more');
+  var expanded = false, current = 'all';
+  function apply() {
+    items.forEach(function (li) {
+      var show = current === 'all' ? (expanded || !li.hasAttribute('data-more')) : li.getAttribute('data-cat') === current;
+      li.hidden = !show;
+    });
+    more.parentNode.hidden = expanded || current !== 'all';
+  }
+  btns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      current = b.getAttribute('data-f');
+      btns.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      apply();
+    });
+  });
+  more.addEventListener('click', function () { expanded = true; apply(); });
+  apply();
+  var lb = document.getElementById('lightbox'), lbCap = document.getElementById('lb-cap'), lbImg = document.createElement('img');
+  document.getElementById('lb-fig').insertBefore(lbImg, lbCap);
+  if (lb && typeof lb.showModal === 'function') {
+    items.forEach(function (li) {
+      li.querySelector('button').addEventListener('click', function () {
+        var im = li.querySelector('img');
+        lbImg.src = im.getAttribute('src'); lbImg.alt = im.alt; lbCap.textContent = im.alt;
+        lb.showModal();
+      });
+    });
+    lb.querySelector('.close').addEventListener('click', function () { lb.close(); });
+    lb.addEventListener('click', function (e) { if (e.target === lb) lb.close(); });
+  }
+})();
 </script>
 </body>
 </html>

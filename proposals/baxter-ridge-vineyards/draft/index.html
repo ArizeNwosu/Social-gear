@@ -113,7 +113,7 @@ h2{font-size:clamp(34px,6vw,54px);margin:10px 0 18px;text-wrap:balance}
 .story .grid{display:grid;gap:36px;align-items:center}
 .story figure{margin:0 auto;position:relative;max-width:440px}
 .story figure img{border-radius:4px;box-shadow:0 22px 50px -24px rgba(42,15,26,.55)}
-.story figure .stamp{position:absolute;right:-14px;bottom:10px;width:120px;height:auto;box-shadow:none;border-radius:50%;mix-blend-mode:multiply;transform:rotate(-8deg)}
+.story figure .stamp{position:absolute;right:0;bottom:10px;width:120px;height:auto;box-shadow:none;border-radius:50%;mix-blend-mode:multiply;transform:rotate(-8deg)}
 figcaption{font:italic 500 15px/1.4 var(--serif);color:var(--soft);margin-top:12px}
 @media(min-width:880px){.story .grid{grid-template-columns:5fr 6fr;gap:64px}}
 
@@ -127,6 +127,10 @@ figcaption{font:italic 500 15px/1.4 var(--serif);color:var(--soft);margin-top:12
 .duo{display:grid;grid-template-columns:3fr 2fr;gap:12px}
 .duo img{width:100%;height:100%;object-fit:cover;border-radius:4px;aspect-ratio:3/4}
 .duo img:first-child{aspect-ratio:auto}
+.duo img:nth-child(3){grid-column:1/-1;aspect-ratio:16/7;height:auto}
+/* full-bleed vineyard view */
+.vista{margin:0;height:clamp(240px,46vw,560px);overflow:hidden;background:var(--ink)}
+.vista img{width:100%;height:100%;object-fit:cover;object-position:50% 55%}
 @media(min-width:880px){.approach .grid{grid-template-columns:6fr 5fr;gap:64px;align-items:center}}
 blockquote{margin:28px 0 0;padding:0 0 0 18px;border-left:2px solid var(--gold);font:italic 500 21px/1.45 var(--serif)}
 blockquote cite{display:block;font:500 13px/1.4 var(--sans);font-style:normal;color:var(--soft);margin-top:8px;letter-spacing:.04em}
@@ -159,7 +163,6 @@ blockquote cite{display:block;font:500 13px/1.4 var(--sans);font-style:normal;co
 .bottle{background:var(--card);border:1px solid var(--line);border-radius:6px;overflow:hidden;display:flex;flex-direction:column;text-decoration:none;color:inherit;transition:transform .2s ease,box-shadow .2s ease}
 .bottle:hover{transform:translateY(-3px);box-shadow:0 14px 30px -18px rgba(42,15,26,.5)}
 .bottle img{aspect-ratio:1;object-fit:cover;width:100%;height:auto;background:#fff}
-.bottle .ph{aspect-ratio:1;display:grid;place-items:center;background:radial-gradient(circle at 50% 45%,#fff 0 46%,transparent 47%),radial-gradient(circle at 50% 45%,rgba(180,47,92,.28) 0 56%,#fff 57%);font:italic 600 24px/1.1 var(--serif);text-align:center;padding:20px;color:var(--ink)}
 .bottle .b{padding:12px 14px 14px;display:flex;flex-direction:column;gap:4px;flex:1}
 .bottle .yr{font:600 11px/1 var(--sans);letter-spacing:.16em;color:var(--stain-d)}
 .bottle .nm{font:600 22px/1.05 var(--sc)}
@@ -207,6 +210,8 @@ footer small{color:#bfa9a0;display:block;margin-top:20px;font-size:12px}
 .dock .btn-ghost{color:#fff}
 @media(min-width:900px){.dock{display:none}footer{padding-bottom:48px}}
 .hero-meta{font-weight:600;font-size:1.05rem;letter-spacing:0;text-transform:none;margin:.75rem 0 1rem;opacity:.9}
+/* lock sideways scrolling on phones: nothing may pan the page horizontally */
+html,body{overflow-x:hidden;overflow-x:clip;max-width:100%}
 </style>
 </head>
 <body>
@@ -272,9 +277,12 @@ footer small{color:#bfa9a0;display:block;margin-top:20px;font-size:12px}
    <div class="duo">
     <img src="img/vineyard-bw.jpg" alt="Black-and-white view over the Baxter Ridge vine rows toward the hills" width="1400" height="1050" loading="lazy">
     <img src="img/grapes-bw.jpg" alt="Black-and-white close-up of grape clusters hanging under the leaves" width="480" height="640" loading="lazy">
+    <img src="img/crush.jpg" alt="Close-up of freshly crushed red grapes, skins and juice glistening" width="1400" height="921" loading="lazy" decoding="async">
    </div>
   </div>
  </section>
+
+ <figure class="vista"><img src="img/vineyard-view-bw.jpg" alt="Black-and-white view from the Baxter Ridge vines across the valley to the mountains under a cloudy sky" width="1800" height="1350" loading="lazy" decoding="async"></figure>
 
  <section class="club" id="club" aria-labelledby="club-h">
   <div class="wrap">
@@ -324,7 +332,7 @@ footer small{color:#bfa9a0;display:block;margin-top:20px;font-size:12px}
    <div class="shelf">
     <a class="bottle" href="https://baxterridge.com/product/2022-cinque-elimenti-coming-soon-48-sangiovese-22-cabernet-sauvignon-12-syrah-9-malbec-9-merlot/"><img src="img/2022-cinque-elementi.jpg" alt="Two bottles of 2022 Cinque Elementi" width="600" height="600" loading="lazy"><div class="b"><span class="yr">2022 · GOLD MEDAL, SF 2025</span><span class="nm">Cinque Elementi</span><span class="ds">Bold and complex: dark fruit, black pepper, clove and a hint of smoke.</span><span class="pr">$45</span></div></a>
     <a class="bottle" href="https://baxterridge.com/shop/"><img src="img/2022-il-mosaico.jpg" alt="Two bottles of 2022 Il Mosaico" width="600" height="600" loading="lazy"><div class="b"><span class="yr">2022</span><span class="nm">Il Mosaico</span><span class="ds">A bold, complex red with remarkable depth and a lingering finish.</span><span class="pr">$45</span></div></a>
-    <a class="bottle" href="https://baxterridge.com/product/2022-la-mistura-50-sangiovese-25-cabernet-sauvignon-12-5-petit-verdot-12-5-malbec/"><div class="ph" aria-hidden="true">La Mistura</div><div class="b"><span class="yr">2022</span><span class="nm">La Mistura</span><span class="ds">Elegant and richly layered: ripe cherries, blackberry, chocolate and leather.</span><span class="pr">$45</span></div></a>
+    <a class="bottle" href="https://baxterridge.com/product/2022-la-mistura-50-sangiovese-25-cabernet-sauvignon-12-5-petit-verdot-12-5-malbec/"><img src="img/2022-la-mistura.jpg" alt="Two bottles of 2022 La Mistura" width="600" height="600" loading="lazy" decoding="async"><div class="b"><span class="yr">2022</span><span class="nm">La Mistura</span><span class="ds">Elegant and richly layered: ripe cherries, blackberry, chocolate and leather.</span><span class="pr">$45</span></div></a>
    </div>
 
    <h3 class="group">The Library <small>rare and limited</small></h3>

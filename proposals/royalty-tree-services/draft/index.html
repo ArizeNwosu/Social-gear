@@ -189,6 +189,8 @@ footer a{color:#e3e9df}
   @keyframes turn{to{transform:rotate(360deg)}}
 }
 .hero-meta{font-weight:600;font-size:1.05rem;letter-spacing:0;text-transform:none;margin:.75rem 0 1rem;opacity:.9}
+/* lock sideways scrolling on phones: nothing may pan the page horizontally */
+html,body{overflow-x:hidden;overflow-x:clip;max-width:100%}
 </style>
 </head>
 <body>

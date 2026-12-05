@@ -189,6 +189,10 @@ section.block{padding:64px 0}
 .job p{margin:0;font-size:16px;color:var(--muted)}
 .perks{display:flex;flex-wrap:wrap;gap:8px 18px;list-style:none;padding:0;margin:0 0 24px;font-weight:600;font-size:16px}
 .perks li::before{content:"✓ ";color:var(--pink-d)}
+.jobs-top{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;margin-bottom:26px}
+.jobs-top .perks{margin:0}
+.jobs-img{width:100%;height:auto;aspect-ratio:1216/832;object-fit:cover;border-radius:var(--r);box-shadow:var(--shadow);max-width:520px}
+@media (min-width:900px){.jobs-top{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:center;gap:48px}.jobs-img{justify-self:end}}
 @media (min-width:720px){.job-grid{grid-template-columns:repeat(2,1fr)}}
 @media (min-width:1060px){.job-grid{grid-template-columns:repeat(4,1fr)}}
 
@@ -248,6 +252,8 @@ footer li{margin:4px 0}
   @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 }
 .hero-meta{font-weight:600;font-size:1.05rem;letter-spacing:0;text-transform:none;margin:.75rem 0 1rem;opacity:.9}
+/* lock sideways scrolling on phones: nothing may pan the page horizontally */
+html,body{overflow-x:hidden;overflow-x:clip;max-width:100%}
 </style>
 </head>
 <body>
@@ -375,8 +381,13 @@ footer li{margin:4px 0}
 
   <section class="block jobs" id="jobs" aria-labelledby="jobs-h">
     <div class="wrap">
-      <div class="head"><h2 id="jobs-h">Join the team that gives the care</h2><p>We hire caregivers and office staff in Ventura County. The application takes about 10 minutes, and we reply within a few business days.</p></div>
-      <ul class="perks"><li>Paid training from day 1</li><li>Full-time, part-time and weekends</li><li>A supervisor who backs you up</li><li>We promote from within</li></ul>
+      <div class="jobs-top">
+        <div>
+          <div class="head"><h2 id="jobs-h">Join the team that gives the care</h2><p>We hire caregivers and office staff in Ventura County. The application takes about 10 minutes, and we reply within a few business days.</p></div>
+          <ul class="perks"><li>Paid training from day 1</li><li>Full-time, part-time and weekends</li><li>A supervisor who backs you up</li><li>We promote from within</li></ul>
+        </div>
+        <img class="jobs-img" src="img/team-caregivers.jpg" alt="Illustration of five smiling caregivers in matching pink polo shirts" width="1200" height="821" loading="lazy" decoding="async">
+      </div>
       <div class="job-grid">
         <div class="job"><h3>Home Care Aide (HCA)</h3><p class="meta">Full-time / Part-time · Many locations</p><p>Help clients at home with bathing, dressing, meals, cleaning and company. Current HCA certificate required.</p></div>
         <div class="job"><h3>Care Coordinator</h3><p class="meta">Full-time / Part-time · Office</p><p>Guide families from their first call until care starts: intake, checks and care plans.</p></div>

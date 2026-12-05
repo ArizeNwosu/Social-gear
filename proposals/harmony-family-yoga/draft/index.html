@@ -18,8 +18,10 @@
     https://harmonyfamilyyoga.com/chairyoga/
     https://harmonyfamilyyoga.com/contact-us/
     https://harmonyfamilyyoga.com/policy/
-  Photos: their own studio, class and postnatal photos plus logo from harmonyfamilyyoga.com/wp-content/uploads/
-  (their iStock and illustration images were deliberately not used).
+  Photos: their own studio, class, postnatal, aerial and instructor photos plus logo, all from
+  harmonyfamilyyoga.com/wp-content/uploads/ (aerial photos cropped from their own flyers; teacher portraits from /about/).
+  Class-card images marked stock-*.jpg are the stock photos the live site already shows (iStock and similar);
+  their AI-looking 2026 program illustrations were not used.
 -->
 <html lang="en">
 <head>
@@ -137,6 +139,8 @@ nav.main a:hover{background:var(--olive-soft)}
 .card[data-type~="gentle"]{--c:var(--olive-2)}
 .card[data-type~="meditation"]{--c:var(--plum)}
 .card[data-type~="mat"]{--c:var(--olive)}
+.card .pic{display:block;width:calc(100% + 40px);max-width:none;margin:-20px -20px 4px;aspect-ratio:16/10;object-fit:cover;background:var(--paper)}
+.card .pic[data-pos="right"]{object-position:80% 85%}
 .ages{display:flex;flex-wrap:wrap;gap:6px}
 .ages span{font-size:13px;font-weight:800;background:var(--olive-soft);color:var(--olive);border-radius:999px;padding:3px 10px}
 .card h3{font-size:24px}
@@ -188,6 +192,18 @@ body:has(#t-meditation:checked) .card:not([data-type~="meditation"]){display:non
 .points li::before{content:"";flex:none;width:12px;height:12px;border-radius:50%;background:var(--gold);margin-top:8px}
 .points b{color:var(--ink)}
 @media (min-width:900px){.why-grid{grid-template-columns:.9fr 1.1fr;gap:56px}}
+
+/* teachers */
+.team{padding:8px 0 64px}
+.team h2{font-size:clamp(28px,5vw,42px)}
+.team .sub{margin:8px 0 26px;color:var(--muted);max-width:40em}
+.t-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 16px}
+.t-grid li{text-align:center}
+.t-grid img{width:100%;max-width:168px;aspect-ratio:1/1;object-fit:cover;border-radius:50%;margin:0 auto 12px;box-shadow:0 0 0 5px var(--cream),0 0 0 7px var(--olive-soft)}
+.t-grid b{display:block;font-family:Caprasimo,Georgia,serif;font-weight:400;font-size:19px;color:var(--ink);line-height:1.2}
+.t-grid span{display:block;font-size:14px;color:var(--muted);margin-top:2px}
+@media (min-width:640px){.t-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (min-width:1060px){.t-grid{grid-template-columns:repeat(7,minmax(0,1fr))}}
 
 /* parents band */
 .parents{background:var(--paper);padding:56px 0}
@@ -241,6 +257,8 @@ footer li{margin:3px 0}
   @keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 }
 .hero-meta{font-weight:600;font-size:1.05rem;letter-spacing:0;text-transform:none;margin:.75rem 0 1rem;opacity:.9}
+/* lock sideways scrolling on phones: nothing may pan the page horizontally */
+html,body{overflow-x:hidden;overflow-x:clip;max-width:100%}
 </style>
 </head>
 <body>
@@ -249,7 +267,7 @@ footer li{margin:3px 0}
 <header class="site">
   <div class="bar">
     <a class="brand" href="#top"><img src="img/logo.png" alt="" width="300" height="277"><span>Harmony<small>Family Yoga</small></span></a>
-    <nav class="main" aria-label="Main"><a href="#finder">Find a class</a><a href="#family">Family yoga</a><a href="#why">Our studio</a><a href="#visit">Visit</a></nav>
+    <nav class="main" aria-label="Main"><a href="#finder">Find a class</a><a href="#family">Family yoga</a><a href="#why">Our studio</a><a href="#teachers">Teachers</a><a href="#visit">Visit</a></nav>
     <a class="tel" href="tel:+18055583634"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>(805) 558-3634</a>
     <a class="btn btn-primary btn-sm hdr-cta" href="https://harmonyfamilyyoga.com/book-now/">Class schedule</a>
   </div>
@@ -309,6 +327,7 @@ footer li{margin:3px 0}
 
         <div class="results" id="results" aria-live="polite">
           <article class="card" data-age="a48" data-type="kids">
+            <img class="pic" src="img/stock-kids.jpg" alt="Young children sitting cross-legged with palms together during a kids yoga class" width="960" height="540" loading="lazy" decoding="async">
             <div class="ages"><span>Ages 4–8</span><span>Semester</span></div>
             <h3>Little Yogis</h3>
             <p>A playful introduction to yoga through storytelling, imagination, creative movement and mindful breathing. Beginners welcome.</p>
@@ -317,6 +336,7 @@ footer li{margin:3px 0}
           </article>
 
           <article class="card" data-age="a812" data-type="kids meditation">
+            <img class="pic" src="img/stock-tween-meditation.jpg" alt="Close-up of a student seated cross-legged on a mat with hands resting in a meditation pose" width="960" height="640" loading="lazy" decoding="async">
             <div class="ages"><span>Ages 8–12</span><span>Semester</span></div>
             <h3>Mindful Tween Yoga</h3>
             <p>Traditional yoga, breathing, meditation and life lessons that build confidence, strength and emotional awareness. Inclusive and non-religious.</p>
@@ -325,6 +345,7 @@ footer li{margin:3px 0}
           </article>
 
           <article class="card" data-age="a914" data-type="kids aerial">
+            <img class="pic" src="img/aerial-youth.jpg" alt="A young student flies forward in a green aerial hammock at the Harmony Family Yoga studio" width="520" height="465" loading="lazy" decoding="async" data-pos="right">
             <div class="ages"><span>Ages 9–14</span><span>3 per class</span></div>
             <h3>Youth Aerial Yoga</h3>
             <p>Traditional yoga, aerial hammocks and creative movement. Each child gets their own hammock and close, personal guidance.</p>
@@ -333,6 +354,7 @@ footer li{margin:3px 0}
           </article>
 
           <article class="card" data-age="fam a48 a812 a914 adult senior" data-type="family">
+            <img class="pic" src="img/stock-family.jpg" alt="Two children and two parents stretch their arms overhead together on a rug" width="960" height="788" loading="lazy" decoding="async">
             <div class="ages"><span>Kids, parents, grandparents &amp; caregivers</span></div>
             <h3>Monthly Family Yoga</h3>
             <p>Playful yoga, partner poses, mindful movement and relaxation together, with a seasonal theme each month.</p>
@@ -341,6 +363,7 @@ footer li{margin:3px 0}
           </article>
 
           <article class="card" data-age="fam a48 a812 a914" data-type="family aerial">
+            <img class="pic" src="img/aerial-partner.jpg" alt="A smiling child sits in a green aerial hammock while an instructor helps a parent at the Harmony studio" width="960" height="486" loading="lazy" decoding="async">
             <div class="ages"><span>Parent + child age 4 and up</span><span>Private</span></div>
             <h3>Partner Aerial Yoga</h3>
             <p>Individual and partner poses in aerial hammocks: inversions, balancing and stretching. No yoga experience needed.</p>
@@ -349,6 +372,7 @@ footer li{margin:3px 0}
           </article>
 
           <article class="card" data-age="parent" data-type="gentle">
+            <img class="pic" src="img/stock-prenatal.jpg" alt="Two pregnant women do a seated side stretch on yoga mats" width="960" height="640" loading="lazy" decoding="async">
             <div class="ages"><span>Moms-to-be</span><span>6-week series</span></div>
             <h3>Prenatal Yoga Series</h3>
             <p>Breathing techniques, strength, flexibility and balance to prepare for labor and motherhood, through each trimester.</p>
@@ -357,6 +381,7 @@ footer li{margin:3px 0}
           </article>
 
           <article class="card" data-age="parent" data-type="gentle">
+            <img class="pic" src="img/stock-postpartum.jpg" alt="A woman sits cross-legged on a blue mat in soft morning light" width="960" height="564" loading="lazy" decoding="async">
             <div class="ages"><span>New moms</span><span>Newborns welcome</span></div>
             <h3>Postpartum Yoga Healing</h3>
             <p>Gentle strengthening and relaxation to support recovery after birth, with time to bond with your new baby.</p>
@@ -365,6 +390,7 @@ footer li{margin:3px 0}
           </article>
 
           <article class="card" data-age="senior adult" data-type="gentle">
+            <img class="pic" src="img/stock-seniors.jpg" alt="A group of older adults sit on mats with palms together, led by an instructor" width="960" height="640" loading="lazy" decoding="async">
             <div class="ages"><span>Seniors &amp; all abilities</span><span>Max 10 people</span></div>
             <h3>Chair Yoga</h3>
             <p>Gentle yoga with a chair for support. Good for limited mobility or balance, and no mat needed.</p>
@@ -373,6 +399,7 @@ footer li{margin:3px 0}
           </article>
 
           <article class="card" data-age="senior" data-type="gentle mat meditation">
+            <img class="pic" src="img/stock-restorative.jpg" alt="A woman rests in a restorative pose on the floor beside a row of candles" width="960" height="626" loading="lazy" decoding="async">
             <div class="ages"><span>Seniors</span></div>
             <h3>Senior Classes &amp; Care Pass</h3>
             <p>Restorative, Gentle and Hatha yoga, Chair Yoga and Yoga Nidra. The Harmony Community Care Pass works with SilverSneakers, Renew Active, One Pass and Aaptiv.</p>
@@ -381,6 +408,7 @@ footer li{margin:3px 0}
           </article>
 
           <article class="card" data-age="adult" data-type="mat">
+            <img class="pic" src="img/stock-mat-class.jpg" alt="Adults hold warrior pose in a bright yoga class" width="960" height="640" loading="lazy" decoding="async">
             <div class="ages"><span>Over 14 &amp; adults</span><span>Beginner-friendly</span></div>
             <h3>Adult Mat Classes</h3>
             <p>Hatha, Harmony Flow, Hatha Vinyasa, Yin/Restorative, Lunch Flow, De-stress Yoga, Rise n Shine Morning Asana and Sculpt Yoga. Non-heated.</p>
@@ -389,6 +417,7 @@ footer li{margin:3px 0}
           </article>
 
           <article class="card" data-age="adult senior" data-type="meditation">
+            <img class="pic" src="img/stock-meditation.jpg" alt="Seen from above, a person meditates with hands pressed together over a yin-yang mosaic" width="960" height="640" loading="lazy" decoding="async">
             <div class="ages"><span>Over 14 &amp; adults</span></div>
             <h3>Meditation &amp; Yoga Nidra</h3>
             <p>Introduction to Meditation, Morning and Evening Meditation, and Candlelight Yoga Nidra. Good for newcomers and experienced meditators alike.</p>
@@ -397,6 +426,7 @@ footer li{margin:3px 0}
           </article>
 
           <article class="card" data-age="adult" data-type="aerial">
+            <img class="pic" src="img/aerial-adult.jpg" alt="A student smiles while balancing on one leg with her foot in an aerial hammock at the Harmony studio" width="740" height="480" loading="lazy" decoding="async">
             <div class="ages"><span>Adults</span><span>Private or small group</span></div>
             <h3>Aerial Suspension Yoga</h3>
             <p>A fabric sling with handles supports backbends, twists and gentle inversions that help align the spine.</p>
@@ -435,6 +465,22 @@ footer li{margin:3px 0}
           <li><span><b>Mats to lend, no charge.</b> Bring water, comfortable clothes and an open mind.</span></li>
         </ul>
       </div>
+    </div>
+  </section>
+
+  <section class="team" id="teachers" aria-labelledby="team-h">
+    <div class="wrap">
+      <h2 id="team-h">Meet the teachers</h2>
+      <p class="sub">The instructors who lead classes at Harmony Family Yoga.</p>
+      <ul class="t-grid">
+        <li><img src="img/teacher-cici-bo.jpg" alt="Portrait of Cici Bo" width="480" height="480" loading="lazy" decoding="async"><b>Cici Bo</b><span>Founder of Harmony Family Yoga</span></li>
+        <li><img src="img/teacher-kristie-covaleski.jpg" alt="Portrait of Kristie Covaleski" width="480" height="480" loading="lazy" decoding="async"><b>Kristie Covaleski</b><span>Hatha Yoga</span></li>
+        <li><img src="img/teacher-chandra-gero.jpg" alt="Portrait of Chandra Gero" width="480" height="480" loading="lazy" decoding="async"><b>Chandra Gero</b><span>Therapeutic Yoga</span></li>
+        <li><img src="img/teacher-lori-killion.jpg" alt="Portrait of Lori Killion" width="480" height="480" loading="lazy" decoding="async"><b>Lori Killion</b><span>Chair Yoga</span></li>
+        <li><img src="img/teacher-sabrina-samedi.jpg" alt="Portrait of Sabrina Samedi" width="480" height="480" loading="lazy" decoding="async"><b>Sabrina Samedi</b><span>Trauma-Informed Yoga</span></li>
+        <li><img src="img/teacher-lisa-marie.jpg" alt="Portrait of Lisa Marie" width="480" height="480" loading="lazy" decoding="async"><b>Lisa Marie</b><span>Vinyasa Flow</span></li>
+        <li><img src="img/teacher-brigid-russiff.jpg" alt="Portrait of Brigid Russiff" width="480" height="480" loading="lazy" decoding="async"><b>Brigid Russiff</b><span>Yoga Instructor, RYT-200</span></li>
+      </ul>
     </div>
   </section>
 
