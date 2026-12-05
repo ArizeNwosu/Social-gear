@@ -1,10 +1,13 @@
 <!doctype html>
 <!--
   JSL Mastery Paving estimate builder: working demo by Social Gear AI. Not a JSL service.
-  Built after JSL's manager answered the Social Gear AI audit (Dec 4 2026): custom estimates take
-  "2-3 hours" a week, done in Excel. Company facts (licence, phone, email, mailing address, services)
-  from jslmasterypaving.com and cslb.ca.gov/1023534, read 2026-12-04.
-  All rates in the price book are SAMPLE numbers for the demo, not JSL prices and not market quotes.
+  Built from the answers JSL's manager gave in the Social Gear AI audit (Dec 4 2026):
+    leads from phone, website, social, word of mouth, Google · first reply "1 day" · after hours "schedule send reply"
+    paperwork "A lot and ourselves" · most repetitive task "custom estimates 2-3 hours" · tools "excel"
+  Company facts (licence, phone, email, mailing address, services) from jslmasterypaving.com and
+  cslb.ca.gov/1023534, read 2026-12-04.
+  SAMPLE data, all labelled on the page: price-book rates, the three incoming requests, the auto-reply and
+  reminder wording, the terms. Asphalt density 145 lb/cu ft is an editable assumption for the takeoff.
   Everything stays in this browser (localStorage). Nothing is sent anywhere.
 -->
 <html lang="en">
@@ -30,26 +33,41 @@
 *{box-sizing:border-box}
 body{margin:0;font-family:var(--body);color:var(--ink);background:var(--paper);font-size:15.5px;line-height:1.5}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+[hidden]{display:none!important}
 .demo{background:var(--gold);color:var(--tar);font-size:12.5px;line-height:1.35;text-align:center;padding:7px 12px;font-weight:600}
 .demo a{color:var(--tar)}
 .top{background:var(--asphalt);color:#fff;border-bottom:3px solid var(--gold)}
-.top .in{max-width:1280px;margin:0 auto;padding:14px 16px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
+.top .in{max-width:1320px;margin:0 auto;padding:14px 16px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
 .top img{width:70px;height:auto;border-radius:4px}
 .top h1{font-family:var(--display);font-stretch:72%;font-weight:900;text-transform:uppercase;font-size:clamp(26px,6vw,36px);line-height:.95;margin:0}
 .top p{margin:2px 0 0;color:#c9c6bb;font-size:14px}
 .top .saved-btn{margin-left:auto}
-.layout{max-width:1280px;margin:0 auto;padding:18px 16px 120px;display:grid;gap:18px}
-@media(min-width:1040px){.layout{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;padding-bottom:40px}.preview-col{position:sticky;top:12px}}
+.flow{max-width:1320px;margin:0 auto;padding:14px 16px 0;display:flex;flex-wrap:wrap;gap:6px;font-size:13px;font-weight:600;color:var(--soft)}
+.flow span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 11px}
+.flow b{color:var(--green-d)}
+.layout{max-width:1320px;margin:0 auto;padding:14px 16px 120px;display:grid;gap:18px}
+.layout>*{min-width:0}
+@media(min-width:1080px){.layout{grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);align-items:start;padding-bottom:40px}.preview-col{position:sticky;top:12px;max-height:calc(100dvh - 24px);overflow:auto;padding:2px 4px 4px}}
 .panel{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;margin:0 0 14px}
 @media(min-width:640px){.panel{padding:20px}}
-.panel h2{display:flex;align-items:center;gap:10px;font-family:var(--display);font-stretch:80%;font-weight:800;font-size:20px;text-transform:uppercase;margin:0 0 12px}
-.panel h2 i{font-style:normal;display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--asphalt);color:var(--gold);font-size:14px;font-stretch:100%;flex:none}
-.panel h2 small{margin-left:auto;font:600 12px var(--body);text-transform:none;color:var(--soft)}
+.panel>h2,.panel summary.h{display:flex;align-items:center;gap:10px;font-family:var(--display);font-stretch:80%;font-weight:800;font-size:20px;text-transform:uppercase;margin:0 0 12px}
+.panel h2 i,.panel summary.h i{font-style:normal;display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--asphalt);color:var(--gold);font-size:14px;font-stretch:100%;flex:none}
+.panel h2 small,.panel summary.h small{margin-left:auto;font:600 12px var(--body);text-transform:none;color:var(--soft);text-align:right}
+.panel.private{border-style:dashed;background:#fbfaf6}
+details.panel>summary{cursor:pointer;list-style:none;margin:0}
+details.panel>summary::-webkit-details-marker{display:none}
+details.panel[open]>summary{margin-bottom:12px}
+details.panel>summary.h::after{content:"＋";margin-left:8px;font:700 18px var(--body);color:var(--soft)}
+details.panel[open]>summary.h::after{content:"−"}
+h3.sub{font:700 14px var(--body);margin:14px 0 6px;color:var(--green-d)}
 .grid2{display:grid;gap:10px}
 @media(min-width:560px){.grid2{grid-template-columns:1fr 1fr}}
+.grid4{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(min-width:700px){.grid4{grid-template-columns:repeat(4,1fr)}}
 label.l{display:block;font-weight:600;font-size:13.5px;margin:0 0 4px}
-input,select,textarea{width:100%;font:16px var(--body);padding:10px 11px;border:1.5px solid #c9c3b4;border-radius:8px;background:#fff;color:var(--ink);min-height:46px}
-textarea{min-height:110px;resize:vertical;font-size:15px}
+input,select,textarea{min-width:0;width:100%;font:16px var(--body);padding:10px 11px;border:1.5px solid #c9c3b4;border-radius:8px;background:#fff;color:var(--ink);min-height:46px}
+textarea{min-height:96px;resize:vertical;font-size:15px}
+input[type=checkbox]{width:auto;min-height:0;margin:0 6px 0 0;accent-color:var(--green)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
 .chips label{position:relative}
 .chips input{position:absolute;opacity:0;inset:0;min-height:0}
@@ -57,35 +75,64 @@ textarea{min-height:110px;resize:vertical;font-size:15px}
 .chips input:checked+span{background:var(--asphalt);border-color:var(--asphalt);color:var(--gold)}
 .chips input:focus-visible+span{outline:3px solid var(--gold);outline-offset:2px}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
-.row>div{flex:1 1 140px}
+.row>div{flex:1 1 130px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;font:700 14.5px/1 var(--body);border-radius:8px;padding:12px 15px;border:2px solid transparent;cursor:pointer;min-height:46px;white-space:nowrap;text-decoration:none;background:var(--gold);color:var(--tar)}
 .btn:hover{background:var(--gold-l)}
 .btn.dark{background:var(--asphalt);color:#fff}.btn.dark:hover{background:#33342f}
 .btn.ghost{background:transparent;border-color:var(--line);color:var(--ink)}.btn.ghost:hover{border-color:var(--ink)}
+.btn.sm{min-height:40px;padding:8px 11px;font-size:13.5px}
 .top .btn.ghost{color:#fff;border-color:#6c6d66}
 .hint{font-size:13px;color:var(--soft);margin:6px 0 0}
-.sample{display:inline-block;background:#fff1cc;color:#6b4c00;border:1px solid #f0d58a;border-radius:4px;font:700 11.5px/1.2 var(--body);letter-spacing:.06em;text-transform:uppercase;padding:2px 5px;vertical-align:middle}
+.sample{display:inline-block;background:#fff1cc;color:#6b4c00;border:1px solid #f0d58a;border-radius:4px;font:700 11.5px/1.2 var(--body);letter-spacing:.04em;text-transform:uppercase;padding:2px 5px;vertical-align:middle}
+.result{background:#eef4ec;border:1px solid #cfe0cb;border-radius:8px;padding:9px 12px;font-size:14px;margin-top:10px}
+.result b{font-variant-numeric:tabular-nums}
+/* requests */
+.reqs{display:grid;gap:10px}
+.req{border:1px solid var(--line);border-radius:10px;padding:12px;background:#faf9f5}
+.req header{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:baseline}
+.req .src{font:700 11.5px var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--green-d)}
+.req time{font-size:12.5px;color:var(--soft);margin-left:auto}
+.req p{margin:4px 0 8px;font-size:14.5px}
+.req .auto{font-size:13px;background:#fff;border-left:3px solid var(--green);padding:7px 10px;border-radius:0 6px 6px 0;margin:0 0 8px;color:var(--soft)}
+.req .auto b{color:var(--green-d)}
+.req.done{opacity:.55}
+/* measure */
+.secs{display:grid;gap:8px;margin-bottom:8px}
+.sec{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;align-items:end}
+.sec label{font-size:12px;font-weight:600;color:var(--soft);display:block;margin:0 0 3px}
+.sec .x{background:none;border:0;color:var(--red);font:600 13px var(--body);cursor:pointer;min-height:36px;padding:0 4px}
+.sec .sub-t{grid-column:1/-1;font-size:13px;display:flex;align-items:center;justify-content:space-between;min-height:24px}
+.sec [readonly]{background:#f4f1ea;color:var(--soft)}
 /* line items editor */
 .items{display:grid;gap:10px;margin:0 0 12px}
-.item{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;align-items:end;border:1px solid var(--line);border-radius:10px;padding:10px;background:#faf9f5}
-.item .desc{grid-column:1/-1}
+.item{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:end;border:1px solid var(--line);border-radius:10px;padding:10px;background:#faf9f5}
 .item label{font-size:12px;font-weight:600;color:var(--soft);display:block;margin:0 0 3px}
+.item .desc{grid-column:1/3}
 .item .amt{grid-column:1/-1;font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
 .item .del{grid-column:3;grid-row:1;justify-self:end;background:none;border:0;color:var(--red);font:600 13px var(--body);cursor:pointer;min-height:44px;padding:0 4px}
-.item .desc{grid-column:1/3}
 @media(min-width:700px){.item{grid-template-columns:minmax(0,2.4fr) .8fr .8fr .9fr auto auto}.item .desc,.item .amt{grid-column:auto}.item .amt{padding:0 0 12px;min-width:84px}.item .del{grid-column:auto;grid-row:auto}}
 .empty{border:2px dashed var(--line);border-radius:10px;padding:18px;text-align:center;color:var(--soft)}
+/* margin */
+.margin-out{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px;margin-top:10px;font-size:14px}
+.margin-out div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:12.5px;color:var(--soft)}
+.margin-out b{display:block;font-size:17px;color:var(--ink);font-variant-numeric:tabular-nums}
+.margin-out .bad b{color:var(--red)}.margin-out .good b{color:var(--green-d)}
+/* photos */
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;margin-top:10px}
+.thumbs figure{margin:0;position:relative}
+.thumbs img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px;display:block}
+.thumbs button{position:absolute;top:4px;right:4px;background:rgba(0,0,0,.7);color:#fff;border:0;border-radius:6px;font:600 12px var(--body);min-height:32px;min-width:32px;cursor:pointer}
 /* price book */
-details.book summary{cursor:pointer;font-weight:700;list-style:none;display:flex;align-items:center;gap:8px;min-height:44px}
-details.book summary::before{content:"▸";transition:transform .15s}
-details.book[open] summary::before{transform:rotate(90deg)}
-.pb{display:grid;gap:6px;margin-top:8px}
+.pb{display:grid;gap:6px;margin-top:12px}
 .pb div{display:grid;grid-template-columns:minmax(0,1fr) 92px;gap:8px;align-items:center;font-size:14px}
 .pb span small{color:var(--soft)}
 .pb input{min-height:40px;padding:6px 8px;text-align:right}
-/* quote */
+/* document */
+.doc-tabs{display:flex;gap:4px;margin:0 0 10px;background:#e9e5da;border-radius:10px;padding:4px}
+.doc-tabs button{flex:1;border:0;background:transparent;border-radius:7px;font:700 14px var(--body);min-height:42px;cursor:pointer;color:var(--soft)}
+.doc-tabs button[aria-selected=true]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
 .quote{background:#fff;border:1px solid var(--line);border-radius:4px;box-shadow:0 18px 50px rgba(0,0,0,.12);padding:22px 18px;font-size:14px;position:relative;overflow:hidden}
-@media(min-width:640px){.quote{padding:34px 36px}}
+@media(min-width:640px){.quote{padding:32px 34px}}
 .q-head{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-bottom:3px solid var(--asphalt);padding-bottom:14px}
 .q-head img{width:120px;height:auto}
 .q-co{font-size:12.5px;color:var(--soft);line-height:1.45}
@@ -94,66 +141,84 @@ details.book[open] summary::before{transform:rotate(90deg)}
 .q-title h2{font-family:var(--display);font-stretch:72%;font-weight:900;font-size:34px;line-height:1;margin:0;text-transform:uppercase;letter-spacing:.02em}
 .q-title p{margin:4px 0 0;font-size:12.5px;color:var(--soft)}
 .q-parties{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0;font-size:13px}
-.q-parties h3{margin:0 0 3px;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--green-d)}
+.q-parties h3,.q-block h3{margin:0 0 4px;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--green-d)}
 .q-parties p{margin:0;white-space:pre-line}
 table.q{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
-table.q th{text-align:left;background:var(--asphalt);color:#fff;font-weight:700;font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:7px 8px}
+table.q th{text-align:left;background:var(--asphalt);color:#fff;font-weight:700;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;padding:7px 8px}
 table.q td{padding:8px;border-bottom:1px solid #ebe7dc;vertical-align:top}
 table.q .n{text-align:right;white-space:nowrap}
+table.q .box{display:inline-block;width:16px;height:16px;border:1.5px solid var(--ink);border-radius:3px}
 table.q tfoot td{border:0;padding:5px 8px}
 table.q tfoot tr.total td{font-size:17px;font-weight:800;border-top:2px solid var(--asphalt);padding-top:9px}
-@media(max-width:520px){table.q .hide-sm{display:none}}
-.q-terms{margin-top:16px;font-size:12.5px;color:var(--soft);white-space:pre-line}
-.q-terms h3,.q-sign h3{margin:0 0 4px;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--green-d)}
+table.q tfoot tr.due td{font-size:15px;font-weight:800;color:var(--green-d)}
+.mob{display:none}
+@media(max-width:520px){table.q .hide-sm{display:none}.mob{display:block;margin-top:2px}}
+.q-block{margin-top:16px;font-size:12.5px;color:var(--soft)}
+.q-block .pre{white-space:pre-line}
+.q-photos{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:4px}
+.q-photos img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:4px}
+.takeoff{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:6px}
+.takeoff div{border:1px solid var(--line);border-radius:6px;padding:6px 8px;color:var(--ink)}
+.takeoff b{display:block;font-size:16px}
 .q-sign{margin-top:18px;border-top:1px solid var(--line);padding-top:14px}
 .sigpad{display:block;width:100%;height:120px;border:1.5px dashed #b9b3a3;border-radius:8px;background:#faf9f5;touch-action:none;cursor:crosshair}
 .q-sign .row{margin-top:8px}
 .stamp{position:absolute;bottom:70px;right:18px;transform:rotate(-12deg);border:4px solid var(--green);color:var(--green);font:900 26px/1 var(--display);font-stretch:72%;letter-spacing:.06em;padding:8px 14px;border-radius:6px;text-transform:uppercase;background:rgba(255,255,255,.85);display:none}
-.quote.accepted .stamp{display:block}
-.signed-img{max-width:240px;height:auto;display:none}
-.quote.accepted .signed-img{display:block}
+.quote.accepted.v-estimate .stamp{display:block}
 .quote.accepted .sig-live{display:none}
+.signed-img img{max-width:240px;width:100%;height:auto}
 .actions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
-.toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--tar);color:#fff;padding:10px 16px;border-radius:8px;font-weight:600;font-size:14px;z-index:60;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--tar);color:#fff;padding:10px 16px;border-radius:8px;font-weight:600;font-size:14px;z-index:60;opacity:0;pointer-events:none;transition:opacity .2s;max-width:calc(100vw - 32px);text-align:center}
 .toast.show{opacity:1}
-/* saved */
-dialog{border:0;border-radius:14px;padding:0;width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 40px)}
+/* dialogs */
+dialog{border:0;border-radius:14px;padding:0;width:min(580px,calc(100vw - 24px));max-height:calc(100dvh - 40px)}
 dialog::backdrop{background:rgba(0,0,0,.5)}
 .dlg{padding:18px}
 .dlg h3{font-family:var(--display);font-stretch:80%;font-weight:800;text-transform:uppercase;font-size:22px;margin:0 0 10px}
+.msg{white-space:pre-line;background:#f4f1ea;border-radius:10px;padding:12px;font-size:14.5px;margin:8px 0}
 .saved{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:8px}
-.saved li{border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center}
+.saved li{border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.saved .t{display:flex;justify-content:space-between;gap:10px;align-items:start}
 .saved small{color:var(--soft)}
-.tag{display:inline-block;border-radius:999px;padding:2px 8px;font-size:11.5px;font-weight:700}
-.tag.draft{background:#eee;color:#444}.tag.accepted{background:#dcefdc;color:#1f5a2a}.tag.follow{background:#fde2dc;color:#8a2a17}
+.saved .acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.tag{display:inline-block;border-radius:999px;padding:2px 8px;font-size:12px;font-weight:700;white-space:nowrap}
+.tag.draft{background:#eee;color:#444}.tag.sent{background:#e3ecf7;color:#1f3f6b}.tag.accepted{background:#dcefdc;color:#1f5a2a}.tag.follow{background:#fde2dc;color:#8a2a17}
 /* sticky total on phones */
 .totalbar{position:fixed;left:0;right:0;bottom:0;z-index:45;display:flex;align-items:center;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(18,19,17,.97);border-top:2px solid var(--gold);color:#fff}
 .totalbar b{font-size:20px;font-variant-numeric:tabular-nums}
 .totalbar small{display:block;color:#bdbab0;font-size:12px}
 .totalbar .btn{margin-left:auto}
-@media(min-width:1040px){.totalbar{display:none}}
-.about{max-width:1280px;margin:0 auto;padding:0 16px 140px;color:var(--soft);font-size:13px}
-@media(min-width:1040px){.about{padding-bottom:40px}}
+@media(min-width:1080px){.totalbar{display:none}}
+.about{max-width:1320px;margin:0 auto;padding:0 16px 140px;color:var(--soft);font-size:13px}
+@media(min-width:1080px){.about{padding-bottom:40px}}
 @media print{
   @page{size:Letter;margin:.5in}
   body{background:#fff}
-  .demo,.top,.builder,.totalbar,.actions,.about,.toast,.no-print,dialog{display:none!important}
+  .demo,.top,.flow,.builder,.totalbar,.actions,.about,.toast,.no-print,.doc-tabs,dialog,.preview-col>.hint{display:none!important}
   .layout{display:block;padding:0;max-width:none}
+  .preview-col{position:static;max-height:none;overflow:visible}
   .quote{box-shadow:none;border:0;padding:0}
   .sigpad{border-style:solid}
 }
 </style>
 </head>
 <body>
-<div class="demo">Demo by Social Gear AI for JSL Mastery Paving · rates marked <b>SAMPLE</b> are placeholders, not your prices · everything stays in this browser, nothing is sent · <a href="summary.html">Why we built this</a></div>
+<div class="demo">Demo by Social Gear AI for JSL Mastery Paving · anything marked <b>SAMPLE</b> is a placeholder, not your data · everything stays in this browser, nothing is sent · <a href="summary.html">Why we built this</a></div>
 <div class="top"><div class="in">
   <img src="draft/img/logo.jpg" alt="JSL Mastery Paving Inc. logo" width="70" height="34">
-  <div><h1>Estimate builder</h1><p>From site visit to signed estimate in one screen.</p></div>
+  <div><h1>Estimate builder</h1><p>Request in, estimate out, signed, invoiced. Typed once.</p></div>
   <button class="btn ghost saved-btn" type="button" id="open-saved">Saved estimates</button>
 </div></div>
+<div class="flow" aria-label="How a job moves through the tool"><span><b>1</b> Request arrives, auto-reply goes out</span><span><b>2</b> Measure &amp; build</span><span><b>3</b> Send, customer signs</span><span><b>4</b> Work order &amp; invoice from the same lines</span><span><b>5</b> Reminders on quiet bids</span></div>
 
 <main class="layout">
  <div class="builder">
+  <section class="panel" aria-labelledby="s0">
+   <h2 id="s0"><i>✉</i>New requests <small><span class="sample">Sample requests</span></small></h2>
+   <p class="hint" style="margin:-4px 0 10px">Phone (via Paige), your website form and social messages land in one list. Each person gets an instant reply, even after hours, so nobody waits a day to hear back.</p>
+   <div class="reqs" id="reqs"></div>
+  </section>
+
   <section class="panel" aria-labelledby="s1">
    <h2 id="s1"><i>1</i>Customer &amp; site</h2>
    <div class="grid2">
@@ -164,18 +229,26 @@ dialog::backdrop{background:rgba(0,0,0,.5)}
     <div><label class="l" for="c-site">Job site address</label><input id="c-site" autocomplete="off" placeholder="Street, city"></div>
     <div><label class="l" for="c-due">Bid due (optional)</label><input id="c-due" type="date"></div>
    </div>
+   <div style="margin-top:10px"><label class="l" for="c-notes">Site notes (crew sees these on the work order)</label><textarea id="c-notes" style="min-height:70px" placeholder="Access, gate codes, drainage problem spots, hours the lot must stay open…"></textarea></div>
   </section>
 
   <section class="panel" aria-labelledby="s2">
-   <h2 id="s2"><i>2</i>Quick start <small>fills the line items for you</small></h2>
+   <h2 id="s2"><i>2</i>Measure &amp; quick start</h2>
    <div class="chips" role="radiogroup" aria-label="Job type" id="jobtypes"></div>
-   <div class="row">
-    <div><label class="l" for="area">Area (sq ft)</label><input id="area" type="number" inputmode="numeric" min="0" step="1" placeholder="e.g. 6000"></div>
-    <div id="stalls-wrap" hidden><label class="l" for="stalls">Parking stalls</label><input id="stalls" type="number" inputmode="numeric" min="0" step="1" placeholder="e.g. 40"></div>
-    <div style="flex:0 0 auto"><label class="l"><input type="checkbox" id="traffic" style="width:auto;min-height:0;margin-right:6px">Traffic control</label></div>
+   <h3 class="sub">Measure the area</h3>
+   <div class="secs" id="secs"></div>
+   <div class="row"><div style="flex:0 0 auto"><button class="btn ghost sm" type="button" id="add-sec">Add section</button></div><div style="flex:0 0 auto"><button class="btn ghost sm" type="button" id="add-cut">Subtract an island or building</button></div></div>
+   <div class="result" id="area-out">Total area: <b>0 sq ft</b></div>
+   <h3 class="sub">Thickness &amp; extras</h3>
+   <div class="grid4">
+    <div><label class="l" for="thick">Asphalt (in)</label><input id="thick" type="number" inputmode="decimal" min="0" step="0.5" placeholder="e.g. 3"></div>
+    <div><label class="l" for="base">Base (in)</label><input id="base" type="number" inputmode="decimal" min="0" step="0.5" placeholder="e.g. 4"></div>
+    <div><label class="l" for="stalls">Parking stalls</label><input id="stalls" type="number" inputmode="numeric" min="0" step="1" placeholder="e.g. 40"></div>
+    <div style="align-self:end;padding-bottom:12px"><label class="l" style="margin:0"><input type="checkbox" id="traffic">Traffic control</label></div>
    </div>
+   <div class="result" id="takeoff-out" hidden></div>
    <div class="actions"><button class="btn dark" type="button" id="build">Build line items</button></div>
-   <p class="hint">Measured the site in Google Maps or with a wheel? Type the square footage and the builder lays out the usual steps for that job. Change anything after.</p>
+   <p class="hint">Measure sections with a wheel on site or from Google Maps. The builder adds them up, works out asphalt tons and base yards, and lays out the usual steps for the job. Change anything after.</p>
   </section>
 
   <section class="panel" aria-labelledby="s3">
@@ -185,51 +258,80 @@ dialog::backdrop{background:rgba(0,0,0,.5)}
     <div><label class="l" for="add-from">Add from your price book</label><select id="add-from"></select></div>
     <div style="flex:0 0 auto"><button class="btn ghost" type="button" id="add-line">Add line</button></div>
    </div>
-   <div class="grid2" style="margin-top:12px">
-    <div><label class="l" for="discount">Discount ($, optional)</label><input id="discount" type="number" inputmode="decimal" min="0" step="1" placeholder="0"></div>
-    <div><label class="l" for="valid">Estimate valid for (days)</label><input id="valid" type="number" inputmode="numeric" min="1" step="1" value="30"></div>
+   <div class="grid4" style="margin-top:12px">
+    <div><label class="l" for="discount">Discount ($)</label><input id="discount" type="number" inputmode="decimal" min="0" step="1" placeholder="0"></div>
+    <div><label class="l" for="deposit">Deposit (%)</label><input id="deposit" type="number" inputmode="decimal" min="0" max="100" step="1" placeholder="none"></div>
+    <div><label class="l" for="valid">Valid (days)</label><input id="valid" type="number" inputmode="numeric" min="1" step="1" value="30"></div>
    </div>
   </section>
 
-  <section class="panel" aria-labelledby="s4">
-   <h2 id="s4"><i>4</i>Scope notes &amp; terms</h2>
-   <label class="l" for="terms">Shows on the estimate <span class="sample">Sample wording</span></label>
-   <textarea id="terms"></textarea>
-   <p class="hint">Write your standard terms once. Every new estimate starts with them.</p>
+  <section class="panel private" aria-labelledby="s4">
+   <h2 id="s4"><i>$</i>Margin check <small>only you see this</small></h2>
+   <p class="hint" style="margin:-4px 0 10px">Your costs for this job. The customer never sees them.</p>
+   <div class="grid4">
+    <div><label class="l" for="k-hrs">Crew hours</label><input id="k-hrs" type="number" inputmode="decimal" min="0" step="0.5"></div>
+    <div><label class="l" for="k-rate">Crew cost $/hr</label><input id="k-rate" type="number" inputmode="decimal" min="0" step="1"></div>
+    <div><label class="l" for="k-mat">Materials $</label><input id="k-mat" type="number" inputmode="decimal" min="0" step="1"></div>
+    <div><label class="l" for="k-eq">Equipment &amp; trucking $</label><input id="k-eq" type="number" inputmode="decimal" min="0" step="1"></div>
+   </div>
+   <div class="margin-out" id="margin-out"></div>
   </section>
 
   <section class="panel" aria-labelledby="s5">
-   <details class="book">
-    <summary id="s5">Your price book <span class="sample">Sample rates</span></summary>
-    <p class="hint">These numbers are placeholders so the demo adds up. They are not JSL prices or market quotes. Put in your own rates once and every estimate uses them. Saved in this browser only.</p>
-    <div class="pb" id="pricebook"></div>
-    <div class="actions"><button class="btn ghost" type="button" id="reset-book">Reset sample rates</button></div>
-   </details>
+   <h2 id="s5"><i>▣</i>Site photos</h2>
+   <label class="btn ghost" for="photo-in" style="cursor:pointer">Add photos</label>
+   <input id="photo-in" type="file" accept="image/*" multiple hidden>
+   <p class="hint">Up to 6. They print on the estimate and the work order, so the crew sees what you saw.</p>
+   <div class="thumbs" id="thumbs"></div>
   </section>
+
+  <section class="panel" aria-labelledby="s6">
+   <h2 id="s6"><i>✎</i>Scope notes &amp; terms <small><span class="sample">Sample wording</span></small></h2>
+   <textarea id="terms" aria-label="Scope notes and terms"></textarea>
+   <p class="hint">Write your standard terms once. Every new estimate starts with them.</p>
+  </section>
+
+  <details class="panel" id="book-panel">
+   <summary class="h"><i>≡</i>Your price book <small><span class="sample">Sample rates</span></small></summary>
+   <p class="hint" style="margin-top:0">These rates are placeholders so the demo adds up. They are not JSL prices or market quotes.</p>
+   <h3 class="sub">Bring it over from Excel</h3>
+   <p class="hint" style="margin-top:0">In your spreadsheet, select three columns (description, unit, rate), copy, and paste here. Matching items are updated, new ones are added.</p>
+   <textarea id="paste" aria-label="Paste rows from Excel" style="min-height:80px;font-family:ui-monospace,Menlo,monospace;font-size:13px" placeholder="Seal coat, two coats&#9;sq ft&#9;0.30&#10;Asphalt overlay&#9;sq ft&#9;2.25"></textarea>
+   <div class="actions"><button class="btn dark sm" type="button" id="import">Import</button><button class="btn ghost sm" type="button" id="export-book">Download price book for Excel</button><button class="btn ghost sm" type="button" id="reset-book">Reset sample rates</button></div>
+   <div class="pb" id="pricebook"></div>
+  </details>
  </div>
 
  <div class="preview-col">
-  <article class="quote" id="quote" aria-label="Estimate preview">
+  <div class="doc-tabs" role="tablist" aria-label="Document">
+   <button type="button" role="tab" data-view="estimate" aria-selected="true">Estimate</button>
+   <button type="button" role="tab" data-view="work" aria-selected="false">Work order</button>
+   <button type="button" role="tab" data-view="invoice" aria-selected="false">Invoice</button>
+  </div>
+  <article class="quote v-estimate" id="quote" aria-label="Document preview">
    <div class="stamp">Accepted</div>
    <div class="q-head">
     <div>
      <img src="draft/img/logo.jpg" alt="JSL Mastery Paving Inc." width="120" height="58">
      <div class="q-co"><b>JSL Mastery Paving, Inc.</b><br>CA licence #1023534 · C-12<br>P.O. Box 4962, Ventura, CA 93007<br>(805) 293-9251 · jsllandmarkpaving@gmail.com</div>
     </div>
-    <div class="q-title"><h2>Estimate</h2><p id="q-no"></p><p id="q-date"></p><p id="q-valid"></p></div>
+    <div class="q-title"><h2 id="q-type">Estimate</h2><p id="q-no"></p><p id="q-date"></p><p id="q-valid"></p></div>
    </div>
    <div class="q-parties">
-    <div><h3>Prepared for</h3><p id="q-for">Customer name</p></div>
+    <div><h3 id="q-for-h">Prepared for</h3><p id="q-for">Customer name</p></div>
     <div><h3>Job site</h3><p id="q-site">Site address</p></div>
    </div>
    <table class="q">
-    <thead><tr><th>Description</th><th class="n hide-sm">Qty</th><th class="n hide-sm">Rate</th><th class="n">Amount</th></tr></thead>
+    <thead id="q-head"></thead>
     <tbody id="q-rows"></tbody>
     <tfoot id="q-foot"></tfoot>
    </table>
-   <div class="q-terms" id="q-terms-wrap"><h3>Scope notes &amp; terms</h3><div id="q-terms"></div></div>
-   <div class="q-sign">
-    <h3>Customer acceptance</h3>
+   <div class="q-block" id="q-takeoff-wrap" hidden><h3>Material takeoff</h3><div class="takeoff" id="q-takeoff"></div></div>
+   <div class="q-block" id="q-notes-wrap" hidden><h3>Site notes</h3><div class="pre" id="q-notes"></div></div>
+   <div class="q-block" id="q-photos-wrap" hidden><h3>Site photos</h3><div class="q-photos" id="q-photos"></div></div>
+   <div class="q-block" id="q-terms-wrap"><h3 id="q-terms-h">Scope notes &amp; terms</h3><div class="pre" id="q-terms"></div></div>
+   <div class="q-sign" id="q-sign">
+    <div class="q-block" style="margin:0 0 6px"><h3>Customer acceptance</h3></div>
     <div class="sig-live">
      <canvas class="sigpad" id="sigpad" aria-label="Signature pad: sign with your finger or mouse"></canvas>
      <div class="row">
@@ -243,12 +345,14 @@ dialog::backdrop{background:rgba(0,0,0,.5)}
    </div>
   </article>
   <div class="actions">
+   <button class="btn" type="button" id="send">Send to customer</button>
    <button class="btn dark" type="button" id="print">Print / save PDF</button>
-   <button class="btn ghost" type="button" id="copy">Copy for email or text</button>
+   <button class="btn ghost" type="button" id="csv">Download for Excel</button>
+   <button class="btn ghost" type="button" id="copy">Copy as text</button>
    <button class="btn ghost" type="button" id="save">Save</button>
-   <button class="btn ghost" type="button" id="new">New estimate</button>
+   <button class="btn ghost" type="button" id="new">New</button>
   </div>
-  <p class="hint">On the real version, “Send” emails the customer a link like this one; they sign on their phone and you get a text the moment they do.</p>
+  <p class="hint">Estimate, work order and invoice all come from the same line items, so nothing gets typed twice.</p>
  </div>
 </main>
 
@@ -260,8 +364,15 @@ dialog::backdrop{background:rgba(0,0,0,.5)}
 <dialog id="saved-dlg" aria-labelledby="saved-h"><div class="dlg">
  <h3 id="saved-h">Saved estimates</h3>
  <ul class="saved" id="saved-list"></ul>
- <p class="hint">Estimates sent more than 3 days ago without a signature are flagged <span class="tag follow">Follow up</span>. On the real version, a reminder goes out automatically.</p>
+ <p class="hint">Sent estimates with no signature after 3 days are flagged <span class="tag follow">Follow up</span>. On the real version the reminder goes out by itself; here you can preview it.</p>
  <div class="actions"><button class="btn dark" type="button" id="close-saved">Close</button></div>
+</div></dialog>
+
+<dialog id="msg-dlg" aria-labelledby="msg-h"><div class="dlg">
+ <h3 id="msg-h">Message</h3>
+ <p class="hint" id="msg-sub" style="margin-top:0"></p>
+ <div class="msg" id="msg-body"></div>
+ <div class="actions"><button class="btn" type="button" id="msg-ok">Done</button><button class="btn ghost" type="button" id="msg-copy">Copy text</button></div>
 </div></dialog>
 
 <script>
@@ -269,7 +380,10 @@ dialog::backdrop{background:rgba(0,0,0,.5)}
 'use strict';
 var $=function(id){return document.getElementById(id)};
 var money=function(n){return '$'+(Math.round(n*100)/100).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})};
+var num=function(n,d){var p=Math.pow(10,d||0);return (Math.round(n*p)/p).toLocaleString('en-US')};
 var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+var today=function(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+var DAY=864e5, DENSITY=145; /* lb per cu ft of compacted asphalt: an editable assumption, not a JSL figure */
 
 /* SAMPLE price book: placeholders so the demo adds up. Not JSL prices, not market quotes. */
 var SAMPLE_BOOK=[
@@ -296,7 +410,7 @@ var SAMPLE_BOOK=[
  {k:'slurry',d:'Slurry seal',u:'sq ft',r:0.45},
  {k:'chip',d:'Chip seal',u:'sq ft',r:0.65}
 ];
-/* Job templates: which price-book lines a job usually needs. q: 'A' = area, 'S' = stalls, number = fixed qty */
+/* Which price-book lines a job usually needs. 'A' = area, 'S' = stalls, number = fixed qty */
 var JOBS={
  'Asphalt paving':[['mob',1],['grade','A'],['base','A'],['hma','A']],
  'Resurfacing':[['mob',1],['grind','A'],['tack','A'],['overlay','A']],
@@ -308,58 +422,118 @@ var JOBS={
  'Slurry seal':[['mob',1],['clean','A'],['slurry','A']],
  'Chip seal':[['mob',1],['clean','A'],['chip','A']]
 };
+/* SAMPLE incoming requests: invented for the demo, not real customers. 555-01xx numbers are reserved fictional numbers. */
+var SAMPLE_REQS=[
+ {id:'r1',src:'Phone · taken by Paige',ago:'Yesterday, 6:52 PM',name:'Sample caller',co:'Sample retail center',phone:'(805) 555-0101',email:'',site:'Sample address, Ventura',job:'Resurfacing',secs:[{l:120,w:80}],stalls:'',note:'Parking lot behind the stores. Cracking and a few potholes. Lot has to stay open during business hours.'},
+ {id:'r2',src:'Website form',ago:'Today, 7:15 AM',name:'Sample HOA manager',co:'Sample HOA',phone:'',email:'sample@example.com',site:'Sample private roads, Camarillo',job:'Seal coat',secs:[{l:900,w:24}],stalls:'36',note:'Private roads and guest parking. Seal coat and restripe before the board meeting.'},
+ {id:'r3',src:'Instagram message',ago:'Today, 9:40 AM',name:'Sample homeowner',co:'',phone:'(805) 555-0144',email:'',site:'Sample address, Oxnard',job:'Asphalt paving',secs:[{l:60,w:12}],stalls:'',note:'Wants to replace a gravel driveway with asphalt.'}
+];
 var SAMPLE_TERMS='Price is based on the area measured at our site visit. Changes in area or scope are billed at the rates above.\nCustomer to keep vehicles off the work area during work and curing.\nNot included unless listed: permits, engineering, utility work, soil testing.\nPayment terms: [your terms here].';
 
-var LS={get:function(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+var LS={get:function(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}};
 var book=LS.get('jsl-est-book',null)||JSON.parse(JSON.stringify(SAMPLE_BOOK));
 var byKey=function(k){for(var i=0;i<book.length;i++)if(book[i].k===k)return book[i]};
+var view='estimate';
 
-var state;
 function nextNo(){var n=LS.get('jsl-est-seq',0)+1;return 'JSL-'+new Date().getFullYear()+'-'+String(n).padStart(3,'0')}
-function blank(){return {id:Date.now().toString(36),no:nextNo(),date:(function(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')})(new Date()),job:'',area:'',stalls:'',traffic:false,cust:{name:'',co:'',phone:'',email:'',site:'',due:''},items:[],discount:'',valid:30,terms:LS.get('jsl-est-terms',SAMPLE_TERMS),sig:null,sigName:'',accepted:null,saved:null}}
-state=LS.get('jsl-est-current',null)||blank();
+function blank(){return {id:Date.now().toString(36),no:nextNo(),date:today(),job:'',secs:[{l:'',w:'',cut:false}],thick:'',base:'',stalls:'',traffic:false,cust:{name:'',co:'',phone:'',email:'',site:'',due:'',notes:''},items:[],discount:'',deposit:'',valid:30,cost:{hrs:'',rate:'',mat:'',eq:''},photos:[],terms:LS.get('jsl-est-terms',SAMPLE_TERMS),sig:null,sigName:'',accepted:null,sentAt:null,saved:null,req:null}}
+var state=LS.get('jsl-est-current',null);
+if(!state||!state.secs||!state.cost)state=blank(); /* earlier demo version stored a different shape */
 
-/* ---------- builder UI ---------- */
-var jt=$('jobtypes');
-Object.keys(JOBS).forEach(function(name){
- var l=document.createElement('label');
- l.innerHTML='<input type="radio" name="job" value="'+esc(name)+'"><span>'+esc(name)+'</span>';
- jt.appendChild(l);
+/* ---------- requests ---------- */
+function autoReply(r){return 'Hi, thanks for contacting JSL Mastery Paving. We got your request'+(r.job?' for '+r.job.toLowerCase():'')+' at '+r.site+'. We’ll call you to set up a site visit. Questions? (805) 293-9251.'}
+function renderReqs(){
+ var used=LS.get('jsl-est-reqs-used',[]);
+ $('reqs').innerHTML=SAMPLE_REQS.map(function(r){
+  var done=used.indexOf(r.id)>=0;
+  return '<article class="req'+(done?' done':'')+'"><header><span class="src">'+esc(r.src)+'</span><b>'+esc(r.co||r.name)+'</b><time>'+esc(r.ago)+'</time></header>'+
+   '<p>'+esc(r.note)+'</p>'+
+   '<p class="auto"><b>Auto-reply sent within a minute:</b> “'+esc(autoReply(r))+'”</p>'+
+   '<button class="btn '+(done?'ghost':'dark')+' sm" type="button" data-req="'+r.id+'">'+(done?'Start again':'Start estimate')+'</button></article>';
+ }).join('');
+}
+$('reqs').addEventListener('click',function(e){
+ var id=e.target.getAttribute('data-req');if(!id)return;
+ var r=SAMPLE_REQS.filter(function(x){return x.id===id})[0];
+ if(state.items.length&&!state.saved&&!confirm('Start a new estimate from this request? The current one is not saved.'))return;
+ state=blank();state.req=id;
+ state.cust={name:r.name,co:r.co,phone:r.phone,email:r.email,site:r.site,due:'',notes:r.note};
+ state.job=r.job;state.secs=r.secs.map(function(s){return {l:s.l,w:s.w,cut:false}});state.stalls=r.stalls;
+ var used=LS.get('jsl-est-reqs-used',[]);if(used.indexOf(id)<0)used.push(id);LS.set('jsl-est-reqs-used',used);
+ view='estimate';setTabs();renderReqs();loadIntoForm();
+ $('s1').scrollIntoView({behavior:'smooth',block:'start'});
+ toast('Customer, site and measurements filled in from the request');
 });
-jt.addEventListener('change',function(e){state.job=e.target.value;syncStalls();persist()});
-function syncStalls(){$('stalls-wrap').hidden=!(state.job==='Striping'||state.job==='Seal coat')}
 
-var custMap={'c-name':'name','c-co':'co','c-phone':'phone','c-email':'email','c-site':'site','c-due':'due'};
+/* ---------- customer ---------- */
+var custMap={'c-name':'name','c-co':'co','c-phone':'phone','c-email':'email','c-site':'site','c-due':'due','c-notes':'notes'};
 Object.keys(custMap).forEach(function(id){$(id).addEventListener('input',function(){state.cust[custMap[id]]=this.value;render()})});
-$('area').addEventListener('input',function(){state.area=this.value;persist()});
+
+/* ---------- job type + measure ---------- */
+var jt=$('jobtypes');
+Object.keys(JOBS).forEach(function(name){var l=document.createElement('label');l.innerHTML='<input type="radio" name="job" value="'+esc(name)+'"><span>'+esc(name)+'</span>';jt.appendChild(l)});
+jt.addEventListener('change',function(e){state.job=e.target.value;persist()});
+function area(){return Math.max(0,state.secs.reduce(function(s,x){var a=(+x.l||0)*(+x.w||0);return s+(x.cut?-a:a)},0))}
+function renderSecs(){
+ $('secs').innerHTML=state.secs.map(function(s,i){
+  return '<div class="sec" data-i="'+i+'">'+
+   '<div class="sub-t"><span>'+(s.cut?'<b style="color:var(--red)">Subtract</b> island or building':'Section '+(i+1))+'</span>'+(state.secs.length>1?'<button type="button" class="x" data-x="'+i+'" aria-label="Remove section '+(i+1)+'">Remove</button>':'')+'</div>'+
+   '<div><label for="sl'+i+'">Length (ft)</label><input id="sl'+i+'" data-f="l" type="number" inputmode="decimal" min="0" step="any" value="'+esc(s.l)+'"></div>'+
+   '<div><label for="sw'+i+'">Width (ft)</label><input id="sw'+i+'" data-f="w" type="number" inputmode="decimal" min="0" step="any" value="'+esc(s.w)+'"></div>'+
+   '<div><label for="sa'+i+'">Sq ft</label><input id="sa'+i+'" readonly tabindex="-1" value="'+num((+s.l||0)*(+s.w||0))+'"></div></div>';
+ }).join('');
+ renderAreaOut();
+}
+function takeoff(){
+ var A=area(),t=+state.thick||0,b=+state.base||0,o={};
+ if(A>0&&t>0)o.tons=A*(t/12)*DENSITY/2000;
+ if(A>0&&b>0)o.yds=A*(b/12)/27;
+ return o;
+}
+function renderAreaOut(){
+ $('area-out').innerHTML='Total area: <b>'+num(area())+' sq ft</b> <span style="color:var(--soft)">('+num(area()/9,1)+' sq yd)</span>';
+ var t=takeoff(),h=[];
+ if(t.tons)h.push('Asphalt: <b>≈ '+num(t.tons,1)+' tons</b> at '+esc(state.thick)+'″');
+ if(t.yds)h.push('Base: <b>≈ '+num(t.yds,1)+' cu yd</b> at '+esc(state.base)+'″');
+ $('takeoff-out').hidden=!h.length;
+ $('takeoff-out').innerHTML=h.join(' · ')+(t.tons?'<br><span class="hint">Tons assume '+DENSITY+' lb per cu ft compacted. In the real version you set your plant’s number.</span>':'');
+}
+$('secs').addEventListener('input',function(e){
+ var f=e.target.getAttribute('data-f');if(!f)return;
+ var i=+e.target.closest('.sec').getAttribute('data-i');state.secs[i][f]=e.target.value;
+ $('sa'+i).value=num((+state.secs[i].l||0)*(+state.secs[i].w||0));
+ renderAreaOut();render();
+});
+$('secs').addEventListener('click',function(e){var x=e.target.getAttribute('data-x');if(x==null)return;state.secs.splice(+x,1);renderSecs();render()});
+$('add-sec').addEventListener('click',function(){state.secs.push({l:'',w:'',cut:false});renderSecs();$('sl'+(state.secs.length-1)).focus()});
+$('add-cut').addEventListener('click',function(){state.secs.push({l:'',w:'',cut:true});renderSecs();$('sl'+(state.secs.length-1)).focus()});
+$('thick').addEventListener('input',function(){state.thick=this.value;renderAreaOut();render()});
+$('base').addEventListener('input',function(){state.base=this.value;renderAreaOut();render()});
 $('stalls').addEventListener('input',function(){state.stalls=this.value;persist()});
 $('traffic').addEventListener('change',function(){state.traffic=this.checked;persist()});
-$('discount').addEventListener('input',function(){state.discount=this.value;render()});
-$('valid').addEventListener('input',function(){state.valid=this.value;render()});
-$('terms').addEventListener('input',function(){state.terms=this.value;LS.set('jsl-est-terms',this.value);render()});
 
 $('build').addEventListener('click',function(){
  if(!state.job){toast('Pick a job type first');return}
- var A=parseFloat(state.area)||0,S=parseFloat(state.stalls)||0;
- if(!A&&state.job!=='Striping'){toast('Add the square footage');$('area').focus();return}
- var lines=JOBS[state.job].map(function(t){var b=byKey(t[0]);return {d:b.d,q:t[1]==='A'?A:t[1]==='S'?S:t[1],u:b.u,r:b.r}});
- if(state.traffic){var tb=byKey('traffic');lines.splice(1,0,{d:tb.d,q:1,u:tb.u,r:tb.r})}
+ var A=area(),S=parseFloat(state.stalls)||0;
+ if(!A&&state.job!=='Striping'){toast('Add at least one measured section');$('sl0').focus();return}
+ var lines=JOBS[state.job].map(function(t){var b=byKey(t[0])||SAMPLE_BOOK.filter(function(x){return x.k===t[0]})[0];return {d:b.d,q:t[1]==='A'?Math.round(A):t[1]==='S'?S:t[1],u:b.u,r:b.r}});
+ if(state.traffic){var tb=byKey('traffic')||SAMPLE_BOOK[1];lines.splice(1,0,{d:tb.d,q:1,u:tb.u,r:tb.r})}
  if(state.items.length&&!confirm('Replace the current line items?'))return;
  state.items=lines;renderItems();render();
  toast(lines.length+' line items added');
 });
 
-function fillAddFrom(){$('add-from').innerHTML='<option value="">Blank line</option>'+book.map(function(b){return '<option value="'+b.k+'">'+esc(b.d)+' ('+esc(b.u)+')</option>'}).join('')}
+/* ---------- line items ---------- */
+function fillAddFrom(){$('add-from').innerHTML='<option value="">Blank line</option>'+book.map(function(b){return '<option value="'+esc(b.k)+'">'+esc(b.d)+' ('+esc(b.u)+')</option>'}).join('')}
 $('add-line').addEventListener('click',function(){
  var b=byKey($('add-from').value);
  state.items.push(b?{d:b.d,q:1,u:b.u,r:b.r}:{d:'',q:1,u:'LS',r:0});
  renderItems();render();
- var descs=document.querySelectorAll('.item .desc input');if(descs.length)descs[descs.length-1].focus();
+ var d=document.querySelectorAll('.item .desc input');if(d.length)d[d.length-1].focus();
 });
-
 function renderItems(){
  var box=$('items');
- if(!state.items.length){box.innerHTML='<div class="empty">No line items yet. Use Quick start above, or add a line.</div>';return}
+ if(!state.items.length){box.innerHTML='<div class="empty">No line items yet. Use Measure &amp; quick start above, or add a line.</div>';return}
  box.innerHTML=state.items.map(function(it,i){
   return '<div class="item" data-i="'+i+'">'+
    '<div class="desc"><label for="d'+i+'">Description</label><input id="d'+i+'" data-f="d" value="'+esc(it.d)+'"></div>'+
@@ -373,77 +547,155 @@ function renderItems(){
 $('items').addEventListener('input',function(e){
  var f=e.target.getAttribute('data-f');if(!f)return;
  var i=+e.target.closest('.item').getAttribute('data-i');
- state.items[i][f]=(f==='q'||f==='r')?e.target.value:e.target.value;
+ state.items[i][f]=e.target.value;
  $('a'+i).textContent=money((+state.items[i].q||0)*(+state.items[i].r||0));
  render();
 });
-$('items').addEventListener('click',function(e){
- var d=e.target.getAttribute('data-del');if(d==null)return;
- state.items.splice(+d,1);renderItems();render();
-});
+$('items').addEventListener('click',function(e){var d=e.target.getAttribute('data-del');if(d==null)return;state.items.splice(+d,1);renderItems();render()});
+$('discount').addEventListener('input',function(){state.discount=this.value;render()});
+$('deposit').addEventListener('input',function(){state.deposit=this.value;render()});
+$('valid').addEventListener('input',function(){state.valid=this.value;render()});
+$('terms').addEventListener('input',function(){state.terms=this.value;LS.set('jsl-est-terms',this.value);render()});
 
-/* price book */
+/* ---------- margin check ---------- */
+['hrs','rate','mat','eq'].forEach(function(k){$('k-'+k).addEventListener('input',function(){state.cost[k]=this.value;renderMargin();persist()})});
+function renderMargin(){
+ var c=state.cost,cost=(+c.hrs||0)*(+c.rate||0)+(+c.mat||0)+(+c.eq||0),price=totals().total;
+ if(!cost){$('margin-out').innerHTML='<div style="grid-column:1/-1">Add your crew hours and costs to see the margin on this job before you send it.</div>';return}
+ var m=price?(price-cost)/price*100:0;
+ $('margin-out').innerHTML='<div><b>'+money(cost)+'</b>your cost</div><div><b>'+money(price)+'</b>estimate total</div><div class="'+(m<0?'bad':'good')+'"><b>'+(price?num(m,1)+'%':'—')+'</b>margin ('+money(price-cost)+')</div>';
+}
+
+/* ---------- photos ---------- */
+$('photo-in').addEventListener('change',function(){
+ var files=[].slice.call(this.files,0,Math.max(0,6-state.photos.length));this.value='';
+ if(!files.length){toast('6 photos is the limit in this demo');return}
+ var left=files.length;
+ files.forEach(function(f){
+  var fr=new FileReader();fr.onload=function(){var im=new Image();im.onload=function(){
+   var s=Math.min(1,900/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);
+   c.getContext('2d').drawImage(im,0,0,c.width,c.height);state.photos.push(c.toDataURL('image/jpeg',.7));
+   if(--left===0){if(!persist()){state.photos.pop();persist();toast('Browser storage is full. Remove a photo or saved estimate.')}renderThumbs();render()}
+  };im.onerror=function(){if(--left===0){renderThumbs();render()}};im.src=fr.result};fr.readAsDataURL(f);
+ });
+});
+function renderThumbs(){$('thumbs').innerHTML=state.photos.map(function(p,i){return '<figure><img src="'+p+'" alt="Site photo '+(i+1)+'"><button type="button" data-ph="'+i+'" aria-label="Remove photo '+(i+1)+'">✕</button></figure>'}).join('')}
+$('thumbs').addEventListener('click',function(e){var i=e.target.getAttribute('data-ph');if(i==null)return;state.photos.splice(+i,1);renderThumbs();render()});
+
+/* ---------- price book + Excel ---------- */
 function renderBook(){
- $('pricebook').innerHTML=book.map(function(b,i){
-  return '<div><span>'+esc(b.d)+' <small>per '+esc(b.u)+'</small></span><input type="number" inputmode="decimal" min="0" step="any" aria-label="Rate for '+esc(b.d)+'" data-b="'+i+'" value="'+b.r+'"></div>';
- }).join('');
+ $('pricebook').innerHTML=book.map(function(b,i){return '<div><span>'+esc(b.d)+' <small>per '+esc(b.u)+'</small></span><input type="number" inputmode="decimal" min="0" step="any" aria-label="Rate for '+esc(b.d)+'" data-b="'+i+'" value="'+b.r+'"></div>'}).join('');
  fillAddFrom();
 }
 $('pricebook').addEventListener('input',function(e){var i=e.target.getAttribute('data-b');if(i==null)return;book[+i].r=parseFloat(e.target.value)||0;LS.set('jsl-est-book',book)});
-$('reset-book').addEventListener('click',function(){book=JSON.parse(JSON.stringify(SAMPLE_BOOK));LS.set('jsl-est-book',null);localStorage.removeItem('jsl-est-book');renderBook();toast('Sample rates restored')});
+$('reset-book').addEventListener('click',function(){book=JSON.parse(JSON.stringify(SAMPLE_BOOK));localStorage.removeItem('jsl-est-book');renderBook();toast('Sample rates restored')});
+$('import').addEventListener('click',function(){
+ var added=0,updated=0,skipped=0;
+ $('paste').value.split(/\r?\n/).forEach(function(line){
+  if(!line.trim())return;
+  var cells=(line.indexOf('\t')>=0?line.split('\t'):line.split(',')).map(function(c){return c.trim().replace(/^"|"$/g,'')}).filter(function(c,i,a){return c!==''||i<a.length-1});
+  var rate=parseFloat(String(cells[cells.length-1]).replace(/[$,\s]/g,''));
+  if(cells.length<2||isNaN(rate)||!cells[0]){skipped++;return}
+  var d=cells[0],u=cells.length>2?cells[1]:'each';
+  var hit=book.filter(function(b){return b.d.toLowerCase()===d.toLowerCase()})[0];
+  if(hit){hit.r=rate;hit.u=u||hit.u;updated++}else{book.push({k:'x'+Date.now().toString(36)+added,d:d,u:u,r:rate});added++}
+ });
+ LS.set('jsl-est-book',book);renderBook();
+ toast(added+' added, '+updated+' updated'+(skipped?', '+skipped+' skipped (no rate found)':''));
+ if(added||updated)$('paste').value='';
+});
+function csvCell(v){v=String(v==null?'':v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}
+function download(name,rows){
+ var blob=new Blob(['﻿'+rows.map(function(r){return r.map(csvCell).join(',')}).join('\r\n')],{type:'text/csv'});
+ var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();
+ setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500);
+}
+$('export-book').addEventListener('click',function(){download('jsl-price-book.csv',[['Description','Unit','Rate']].concat(book.map(function(b){return [b.d,b.u,b.r]})))});
+$('csv').addEventListener('click',function(){
+ var t=totals(),c=state.cust,rows=[['JSL Mastery Paving, Inc.','Estimate '+state.no,state.date],['Customer',[c.name,c.co].filter(Boolean).join(', ')],['Job site',c.site],[],['Description','Qty','Unit','Rate','Amount']];
+ state.items.forEach(function(it){rows.push([it.d,+it.q||0,it.u,+it.r||0,((+it.q||0)*(+it.r||0)).toFixed(2)])});
+ rows.push([]);rows.push(['Subtotal','','','',t.sub.toFixed(2)]);
+ if(t.disc)rows.push(['Discount','','','',(-t.disc).toFixed(2)]);
+ rows.push(['Total','','','',t.total.toFixed(2)]);
+ if(t.dep)rows.push(['Deposit ('+t.pct+'%)','','','',t.dep.toFixed(2)]);
+ download(state.no+'.csv',rows);
+});
 
-/* ---------- totals & preview ---------- */
+/* ---------- totals & document ---------- */
 function totals(){
  var sub=state.items.reduce(function(s,it){return s+(+it.q||0)*(+it.r||0)},0);
- var disc=Math.min(Math.max(+state.discount||0,0),sub);
- return {sub:sub,disc:disc,total:sub-disc};
+ var disc=Math.min(Math.max(+state.discount||0,0),sub),total=sub-disc;
+ var pct=Math.min(Math.max(+state.deposit||0,0),100),dep=total*pct/100;
+ return {sub:sub,disc:disc,total:total,dep:dep,pct:pct};
 }
-function fmtDate(iso){if(!iso)return '';var p=iso.split('-');return new Date(+p[0],+p[1]-1,+p[2]).toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})}
+function fmtDate(iso){if(!iso)return '';var p=String(iso).split('-');return new Date(+p[0],+p[1]-1,+p[2]).toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})}
 function render(){
- var c=state.cust,t=totals();
- $('q-no').textContent='No. '+state.no;
- $('q-date').textContent=fmtDate(state.date);
- var v=parseInt(state.valid,10);$('q-valid').textContent=v>0?'Valid for '+v+' days':'';
+ var c=state.cust,t=totals(),W=view==='work',I=view==='invoice',E=view==='estimate';
+ $('quote').className='quote v-'+view+(state.accepted?' accepted':'');
+ $('q-type').textContent=E?'Estimate':W?'Work order':'Invoice';
+ $('q-no').textContent='No. '+(E?state.no:state.no.replace('JSL-',W?'WO-':'INV-'));
+ $('q-date').textContent=fmtDate(E?state.date:today());
+ var v=parseInt(state.valid,10);$('q-valid').textContent=E&&v>0?'Valid for '+v+' days':I?'For estimate '+state.no:'';
+ $('q-for-h').textContent=W?'Customer contact':I?'Bill to':'Prepared for';
  $('q-for').textContent=[c.name,c.co,c.phone,c.email].filter(Boolean).join('\n')||'Customer name';
- $('q-site').textContent=(c.site||'Site address')+(c.due?'\nBid due '+fmtDate(c.due):'');
- $('q-rows').innerHTML=state.items.length?state.items.map(function(it){
-  var q=+it.q||0,r=+it.r||0;
-  return '<tr><td>'+esc(it.d||'—')+'<div class="hint" style="margin:2px 0 0" aria-hidden="true">'+(window.matchMedia('(max-width:520px)').matches?esc(q.toLocaleString('en-US'))+' '+esc(it.u)+' × '+money(r):'')+'</div></td><td class="n hide-sm">'+q.toLocaleString('en-US')+' '+esc(it.u)+'</td><td class="n hide-sm">'+money(r)+'</td><td class="n">'+money(q*r)+'</td></tr>';
- }).join(''):'<tr><td colspan="4" class="hint">Line items appear here as you build.</td></tr>';
- var foot='';
- if(t.disc){foot+='<tr><td colspan="3" class="n">Subtotal</td><td class="n">'+money(t.sub)+'</td></tr><tr><td colspan="3" class="n">Discount</td><td class="n">−'+money(t.disc)+'</td></tr>'}
- foot+='<tr class="total"><td colspan="3" class="n">Total</td><td class="n">'+money(t.total)+'</td></tr>';
- $('q-foot').innerHTML=foot;
- $('q-terms').textContent=state.terms||'';
- $('q-terms-wrap').hidden=!state.terms;
- $('bar-total').textContent=money(t.total);
- var q=$('quote');
- q.classList.toggle('accepted',!!state.accepted);
+ $('q-site').textContent=(c.site||'Site address')+(E&&c.due?'\nBid due '+fmtDate(c.due):'');
+ if(W){
+  $('q-head').innerHTML='<tr><th>Task</th><th class="n">Qty</th><th class="n">Done</th></tr>';
+  $('q-rows').innerHTML=state.items.length?state.items.map(function(it){return '<tr><td>'+esc(it.d||'—')+'</td><td class="n">'+num(+it.q||0,2)+' '+esc(it.u)+'</td><td class="n"><span class="box"></span></td></tr>'}).join(''):'<tr><td colspan="3" class="hint">Tasks appear here from the line items.</td></tr>';
+  $('q-foot').innerHTML='';
+ }else{
+  $('q-head').innerHTML='<tr><th>Description</th><th class="n hide-sm">Qty</th><th class="n hide-sm">Rate</th><th class="n">Amount</th></tr>';
+  $('q-rows').innerHTML=state.items.length?state.items.map(function(it){var qn=+it.q||0,r=+it.r||0;
+   return '<tr><td>'+esc(it.d||'—')+'<span class="mob hint">'+num(qn,2)+' '+esc(it.u)+' × '+money(r)+'</span></td><td class="n hide-sm">'+num(qn,2)+' '+esc(it.u)+'</td><td class="n hide-sm">'+money(r)+'</td><td class="n">'+money(qn*r)+'</td></tr>'}).join(''):'<tr><td colspan="4" class="hint">Line items appear here as you build.</td></tr>';
+  var f='',cs=window.matchMedia('(max-width:520px)').matches?1:3;
+  if(t.disc)f+='<tr><td colspan="'+cs+'" class="n">Subtotal</td><td class="n">'+money(t.sub)+'</td></tr><tr><td colspan="'+cs+'" class="n">Discount</td><td class="n">−'+money(t.disc)+'</td></tr>';
+  f+='<tr class="total"><td colspan="'+cs+'" class="n">Total</td><td class="n">'+money(t.total)+'</td></tr>';
+  if(t.dep&&E)f+='<tr><td colspan="'+cs+'" class="n">Deposit due at signing ('+t.pct+'%)</td><td class="n">'+money(t.dep)+'</td></tr>';
+  if(I)f+=t.dep?'<tr class="due"><td colspan="'+cs+'" class="n">Deposit due now ('+t.pct+'%)</td><td class="n">'+money(t.dep)+'</td></tr><tr><td colspan="'+cs+'" class="n">Balance due on completion</td><td class="n">'+money(t.total-t.dep)+'</td></tr>':'<tr class="due"><td colspan="'+cs+'" class="n">Amount due</td><td class="n">'+money(t.total)+'</td></tr>';
+  $('q-foot').innerHTML=f;
+ }
+ var tk=takeoff(),tkh=[];
+ if(area())tkh.push('<div><b>'+num(area())+' sq ft</b>measured area</div>');
+ if(tk.tons)tkh.push('<div><b>≈ '+num(tk.tons,1)+' tons</b>asphalt at '+esc(state.thick)+'″</div>');
+ if(tk.yds)tkh.push('<div><b>≈ '+num(tk.yds,1)+' cu yd</b>base at '+esc(state.base)+'″</div>');
+ $('q-takeoff').innerHTML=tkh.join('');$('q-takeoff-wrap').hidden=!(W&&tkh.length);
+ $('q-notes').textContent=c.notes||'';$('q-notes-wrap').hidden=!(W&&c.notes);
+ $('q-photos').innerHTML=state.photos.map(function(p,i){return '<img src="'+p+'" alt="Site photo '+(i+1)+'">'}).join('');$('q-photos-wrap').hidden=I||!state.photos.length;
+ $('q-terms-h').textContent=I?'Payment':'Scope notes & terms';
+ $('q-terms').textContent=I?'Make payment to JSL Mastery Paving, Inc. Questions about this invoice: (805) 293-9251.':(state.terms||'');
+ $('q-terms-wrap').hidden=W||(E&&!state.terms);
+ $('q-sign').hidden=!E;
  $('signed-img').innerHTML='';
- if(state.accepted){if(state.sig){var im=new Image();im.src=state.sig;im.alt='Customer signature';im.style.maxWidth='100%';$('signed-img').appendChild(im)}$('signed-line').textContent='Accepted by '+(state.sigName||'customer')+' on '+new Date(state.accepted).toLocaleString('en-US',{dateStyle:'medium',timeStyle:'short'})+'.'}
- else{$('signed-line').textContent='By signing, you accept this estimate and its terms.'}
- persist();
+ if(state.accepted){if(state.sig){var im=new Image();im.src=state.sig;im.alt='Customer signature';$('signed-img').appendChild(im)}$('signed-line').textContent='Accepted by '+(state.sigName||'customer')+' on '+new Date(state.accepted).toLocaleString('en-US',{dateStyle:'medium',timeStyle:'short'})+'.'}
+ else $('signed-line').textContent='By signing, you accept this estimate and its terms.';
+ $('bar-total').textContent=money(t.total);
+ renderMargin();persist();
 }
-function persist(){LS.set('jsl-est-current',state)}
+function persist(){return LS.set('jsl-est-current',state)}
+function setTabs(){[].forEach.call(document.querySelectorAll('.doc-tabs button'),function(b){b.setAttribute('aria-selected',String(b.getAttribute('data-view')===view))})}
+document.querySelector('.doc-tabs').addEventListener('click',function(e){
+ var v=e.target.getAttribute('data-view');if(!v)return;view=v;setTabs();
+ render();if(v==='estimate'&&!state.accepted)sizePad();
+});
 
 function loadIntoForm(){
  Object.keys(custMap).forEach(function(id){$(id).value=state.cust[custMap[id]]||''});
- $('area').value=state.area;$('stalls').value=state.stalls;$('traffic').checked=!!state.traffic;
- $('discount').value=state.discount;$('valid').value=state.valid;$('terms').value=state.terms;$('sig-name').value=state.sigName||'';
- Array.prototype.forEach.call(document.querySelectorAll('input[name=job]'),function(r){r.checked=r.value===state.job});
- syncStalls();renderItems();clearPad();render();
+ $('thick').value=state.thick;$('base').value=state.base;$('stalls').value=state.stalls;$('traffic').checked=!!state.traffic;
+ $('discount').value=state.discount;$('deposit').value=state.deposit;$('valid').value=state.valid;$('terms').value=state.terms;$('sig-name').value=state.sigName||'';
+ ['hrs','rate','mat','eq'].forEach(function(k){$('k-'+k).value=state.cost[k]||''});
+ [].forEach.call(document.querySelectorAll('input[name=job]'),function(r){r.checked=r.value===state.job});
+ renderSecs();renderItems();renderThumbs();render();sizePad();
 }
 
 /* ---------- signature ---------- */
 var pad=$('sigpad'),ctx=pad.getContext('2d'),drawing=false,inked=false;
 function sizePad(){var r=pad.getBoundingClientRect(),dpr=window.devicePixelRatio||1;if(!r.width)return;pad.width=r.width*dpr;pad.height=r.height*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);ctx.lineWidth=2.2;ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle='#14213d';inked=false}
 function pos(e){var r=pad.getBoundingClientRect();return {x:e.clientX-r.left,y:e.clientY-r.top}}
-pad.addEventListener('pointerdown',function(e){drawing=true;pad.setPointerCapture(e.pointerId);var p=pos(e);ctx.beginPath();ctx.moveTo(p.x,p.y)});
+pad.addEventListener('pointerdown',function(e){drawing=true;try{pad.setPointerCapture(e.pointerId)}catch(_){}var p=pos(e);ctx.beginPath();ctx.moveTo(p.x,p.y)});
 pad.addEventListener('pointermove',function(e){if(!drawing)return;var p=pos(e);ctx.lineTo(p.x,p.y);ctx.stroke();inked=true});
 ['pointerup','pointercancel','pointerleave'].forEach(function(ev){pad.addEventListener(ev,function(){drawing=false})});
-function clearPad(){sizePad()}
-window.addEventListener('resize',function(){if(!state.accepted)sizePad();render()});
-$('sig-clear').addEventListener('click',clearPad);
+var rw=window.innerWidth;window.addEventListener('resize',function(){if(window.innerWidth!==rw){rw=window.innerWidth;if(!state.accepted)sizePad();render()}});
+$('sig-clear').addEventListener('click',sizePad);
 $('sig-name').addEventListener('input',function(){state.sigName=this.value;persist()});
 $('accept').addEventListener('click',function(){
  if(!state.items.length){toast('Add line items first');return}
@@ -451,62 +703,82 @@ $('accept').addEventListener('click',function(){
  if(!state.sigName.trim()){toast('Add the printed name');$('sig-name').focus();return}
  state.sig=pad.toDataURL('image/png');state.accepted=Date.now();
  render();saveCurrent(true);
- toast('Accepted. On the real version, JSL gets a text right now.');
+ toast('Accepted. On the real version, JSL gets a text right now. Work order and invoice are ready in the tabs.');
 });
+
+/* ---------- send / messages ---------- */
+function showMsg(title,sub,body){$('msg-h').textContent=title;$('msg-sub').textContent=sub;$('msg-body').textContent=body;$('msg-dlg').showModal()}
+$('msg-ok').addEventListener('click',function(){$('msg-dlg').close()});
+$('msg-copy').addEventListener('click',function(){copy($('msg-body').textContent)});
+$('send').addEventListener('click',function(){
+ if(!state.items.length){toast('Add line items first');return}
+ var c=state.cust,t=totals();
+ if(!state.sentAt)state.sentAt=Date.now();
+ saveCurrent(true);render();
+ var to=[c.email,c.phone].filter(Boolean).join(' and ')||'the customer';
+ showMsg('Ready to send (demo)','On the real version this goes to '+to+' by email and text. Nothing was sent from this demo. Sample wording.',
+  'Hi '+(c.name||'there')+',\n\nThanks for having JSL Mastery Paving out to '+(c.site||'your site')+'. Your estimate '+state.no+' for '+money(t.total)+' is ready. You can review it and sign on your phone here:\n[secure link to the estimate]\n\nQuestions? Call us at (805) 293-9251.\nJSL Mastery Paving, Inc. · CA lic. #1023534');
+});
+function reminder(x){
+ var c=x.cust;return 'Hi '+(c.name||'there')+', just checking in on estimate '+x.no+' for '+(c.site||'your project')+' ('+money(x.total||0)+'). Happy to answer any questions or walk the site again. You can sign here: [secure link]. JSL Mastery Paving · (805) 293-9251';
+}
 
 /* ---------- save / load ---------- */
 function saveCurrent(quiet){
- var list=LS.get('jsl-est-saved',[]),t=totals();
- if(!state.saved){state.saved=Date.now();LS.set('jsl-est-seq',LS.get('jsl-est-seq',0)+1)}
+ var list=LS.get('jsl-est-saved',[]),t=totals(),first=!state.saved;
+ if(first)state.saved=Date.now();
  var rec=JSON.parse(JSON.stringify(state));rec.total=t.total;
- var i=list.findIndex(function(x){return x.id===state.id});
+ var i=-1;list.forEach(function(x,j){if(x.id===state.id)i=j});
  if(i>=0)list[i]=rec;else list.unshift(rec);
- LS.set('jsl-est-saved',list.slice(0,50));persist();
- if(!quiet)toast('Saved '+state.no);
+ if(!LS.set('jsl-est-saved',list.slice(0,40))){if(first)state.saved=null;toast('Browser storage is full. Remove photos or old estimates.');return false}
+ if(first)LS.set('jsl-est-seq',LS.get('jsl-est-seq',0)+1);
+ persist();if(!quiet)toast('Saved '+state.no);return true;
 }
 $('save').addEventListener('click',function(){saveCurrent(false)});
 $('new').addEventListener('click',function(){
  if(state.items.length&&!state.saved&&!confirm('Start a new estimate? This one is not saved.'))return;
- state=blank();loadIntoForm();window.scrollTo({top:0,behavior:'smooth'});toast('New estimate '+state.no);
+ state=blank();view='estimate';setTabs();loadIntoForm();window.scrollTo({top:0,behavior:'smooth'});toast('New estimate '+state.no);
 });
+function status(x){if(x.accepted)return ['accepted','Accepted'];if(x.sentAt)return Date.now()-x.sentAt>3*DAY?['follow','Follow up']:['sent','Sent '+new Date(x.sentAt).toLocaleDateString('en-US',{month:'short',day:'numeric'})];return ['draft','Draft']}
 function renderSaved(){
- var list=LS.get('jsl-est-saved',[]),now=Date.now();
- $('saved-list').innerHTML=list.length?list.map(function(x){
-  var tag=x.accepted?'<span class="tag accepted">Accepted</span>':(now-x.saved>3*864e5?'<span class="tag follow">Follow up</span>':'<span class="tag draft">Open</span>');
-  return '<li><div><b>'+esc(x.no)+'</b> · '+esc(x.cust.co||x.cust.name||'No name')+'<br><small>'+esc(x.job||'Custom')+' · '+money(x.total||0)+' · '+fmtDate(x.date)+'</small></div><div>'+tag+'<br><button class="btn ghost" style="min-height:40px;padding:8px 10px;margin-top:4px" type="button" data-open="'+esc(x.id)+'">Open</button> <button class="btn ghost" style="min-height:40px;padding:8px 10px;margin-top:4px" type="button" data-dup="'+esc(x.id)+'">Copy</button></div></li>';
- }).join(''):'<li><div>No saved estimates yet. Tap <b>Save</b> under the estimate.</div></li>';
+ var list=LS.get('jsl-est-saved',[]);
+ $('saved-list').innerHTML=list.length?list.map(function(x){var s=status(x);
+  return '<li><div class="t"><div><b>'+esc(x.no)+'</b> · '+esc(x.cust.co||x.cust.name||'No name')+'<br><small>'+esc(x.job||'Custom')+' · '+money(x.total||0)+' · '+fmtDate(x.date)+'</small></div><span class="tag '+s[0]+'">'+esc(s[1])+'</span></div>'+
+   '<div class="acts"><button class="btn ghost sm" type="button" data-open="'+esc(x.id)+'">Open</button><button class="btn ghost sm" type="button" data-dup="'+esc(x.id)+'">Copy to new job</button>'+(x.sentAt&&!x.accepted?'<button class="btn ghost sm" type="button" data-rem="'+esc(x.id)+'">Preview reminder</button>':'')+'</div></li>';
+ }).join(''):'<li>No saved estimates yet. Tap <b>Save</b> or <b>Send to customer</b> under the estimate.</li>';
 }
 $('open-saved').addEventListener('click',function(){renderSaved();$('saved-dlg').showModal()});
 $('close-saved').addEventListener('click',function(){$('saved-dlg').close()});
 $('saved-list').addEventListener('click',function(e){
- var id=e.target.getAttribute('data-open')||e.target.getAttribute('data-dup');if(!id)return;
- var x=LS.get('jsl-est-saved',[]).find(function(r){return r.id===id});if(!x)return;
- if(e.target.hasAttribute('data-dup')){var n=blank();n.job=x.job;n.area=x.area;n.stalls=x.stalls;n.traffic=x.traffic;n.items=JSON.parse(JSON.stringify(x.items));n.terms=x.terms;n.discount=x.discount;n.valid=x.valid;state=n;toast('Copied into new estimate '+n.no+'. Add the customer.')}
+ var b=e.target.closest('button');if(!b)return;
+ var id=b.getAttribute('data-open')||b.getAttribute('data-dup')||b.getAttribute('data-rem');
+ var x=LS.get('jsl-est-saved',[]).filter(function(r){return r.id===id})[0];if(!x)return;
+ if(b.hasAttribute('data-rem')){$('saved-dlg').close();showMsg('Reminder',(status(x)[0]==='follow'?'Due now.':'Goes out 3 days after sending if not signed.')+' Automatic on the real version. Sample wording.',reminder(x));return}
+ if(b.hasAttribute('data-dup')){var n=blank();['job','secs','thick','base','stalls','traffic','items','terms','discount','deposit','valid','cost'].forEach(function(k){if(x[k]!=null)n[k]=JSON.parse(JSON.stringify(x[k]))});state=n;toast('Copied into new estimate '+n.no+'. Add the customer.')}
  else{state=JSON.parse(JSON.stringify(x));delete state.total}
- $('saved-dlg').close();loadIntoForm();
+ view='estimate';setTabs();$('saved-dlg').close();loadIntoForm();
 });
 
 /* ---------- output ---------- */
 $('print').addEventListener('click',function(){window.print()});
+function copy(txt){(navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(function(){toast('Copied')},function(){window.prompt('Copy this text:',txt)})}
 $('copy').addEventListener('click',function(){
- var c=state.cust,t=totals(),L=[];
- L.push('JSL Mastery Paving, Inc. · Estimate '+state.no+' · '+fmtDate(state.date));
+ var c=state.cust,t=totals(),L=['JSL Mastery Paving, Inc. · Estimate '+state.no+' · '+fmtDate(state.date)];
  if(c.name||c.co)L.push('For: '+[c.name,c.co].filter(Boolean).join(', '));
  if(c.site)L.push('Job site: '+c.site);
  L.push('');
- state.items.forEach(function(it){var q=+it.q||0,r=+it.r||0;L.push('- '+it.d+': '+q.toLocaleString('en-US')+' '+it.u+' x '+money(r)+' = '+money(q*r))});
+ state.items.forEach(function(it){var q=+it.q||0,r=+it.r||0;L.push('- '+it.d+': '+num(q,2)+' '+it.u+' x '+money(r)+' = '+money(q*r))});
  if(t.disc)L.push('Discount: -'+money(t.disc));
  L.push('Total: '+money(t.total));
+ if(t.dep)L.push('Deposit due at signing ('+t.pct+'%): '+money(t.dep));
  if(state.terms){L.push('');L.push(state.terms)}
  L.push('');L.push('Questions? (805) 293-9251 · CA lic. #1023534');
- var txt=L.join('\n');
- (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(function(){toast('Copied. Paste into an email or text.')},function(){window.prompt('Copy this text:',txt)});
+ copy(L.join('\n'));
 });
 $('to-quote').addEventListener('click',function(){$('quote').scrollIntoView({behavior:'smooth',block:'start'})});
+var tt;function toast(m){var el=$('toast');el.textContent=m;el.classList.add('show');clearTimeout(tt);tt=setTimeout(function(){el.classList.remove('show')},3200)}
 
-var tt;function toast(m){var el=$('toast');el.textContent=m;el.classList.add('show');clearTimeout(tt);tt=setTimeout(function(){el.classList.remove('show')},2600)}
-
-renderBook();loadIntoForm();
+renderReqs();renderBook();loadIntoForm();
 })();
 </script>
 </body>
