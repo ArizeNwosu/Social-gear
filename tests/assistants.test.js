@@ -461,3 +461,18 @@ test('receptionist never sits in silence after a goodbye', () => {
   assert.match(js, /if \(!playing\) hangUpWhenQuiet\(\)/);
   for (const page of ['proposals/conejo-chamber.html', 'proposals/stone-supply-co.html']) assert.match(fs.readFileSync(path.join(__dirname, '..', page), 'utf8'), /receptionist\.js\?v=10/);
 });
+
+test('every registered receptionist has a noindex call page wired to it', () => {
+  const fs = require('node:fs'), path = require('node:path');
+  const RECEPTIONISTS = require('../lib/receptionists');
+  for (const [slug, r] of Object.entries(RECEPTIONISTS)) {
+    assert.equal(r.slug, slug);
+    for (const k of ['business', 'receptionist', 'site', 'greeting', 'voice', 'summaryPrompt']) assert.ok(r[k], `${slug}.${k}`);
+    assert.ok(r.greeting.includes(r.receptionist), `${slug} greeting names ${r.receptionist}`);
+    const html = fs.readFileSync(path.join(__dirname, '..', 'proposals', `${slug}.html`), 'utf8');
+    assert.match(html, new RegExp(`data-business="${slug}"`), slug);
+    assert.match(html, /<meta name="robots" content="noindex, nofollow">/, slug);
+    assert.match(html, /realtime\.js\?v=8/, slug); assert.match(html, /receptionist\.js\?v=10/, slug);
+    assert.match(html, /Not an official/i, slug);
+  }
+});

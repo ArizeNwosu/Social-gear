@@ -1,0 +1,447 @@
+<!doctype html>
+<!--
+  Pre-approval request page concept for Mainstreet Mortgage, by Social Gear AI. Not the live site.
+  Every fact below comes from https://www.mainstreetloans.com/ (home, /contact, /homebuyer-loans, /senior-loans,
+  /investment-commercial, /mainstreet-team), read 2026-12-04. Logo downloaded from that site.
+  Reviews quoted are short excerpts of reviews published on their home page. No founding year is stated (not on their site).
+  The form is a non-functional mockup: nothing is sent anywhere.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#173a63">
+<meta name="format-detection" content="telephone=no">
+<meta name="robots" content="noindex, nofollow">
+<title>Mainstreet Mortgage pre-approval concept · Social Gear</title>
+<meta name="description" content="Concept by Social Gear AI: a mobile-first pre-approval request page for Mainstreet Mortgage, a Westlake Village mortgage lender.">
+<link rel="canonical" href="https://www.social-gear.com/proposals/mainstreet-mortgage/draft/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;500;600;700;800&display=swap">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FinancialService",
+ "name": "Mainstreet Mortgage",
+ "url": "https://www.mainstreetloans.com/",
+ "logo": "https://www.social-gear.com/proposals/mainstreet-mortgage/draft/img/mainstreet-logo.jpg",
+ "telephone": ["+1-818-874-9900", "+1-805-432-2382"],
+ "email": "john@mainstreetloans.com",
+ "address": {"@type": "PostalAddress", "streetAddress": "31351 Via Colinas #205", "addressLocality": "Westlake Village", "addressRegion": "CA", "postalCode": "91362", "addressCountry": "US"},
+ "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "08:00", "closes": "17:00"}],
+ "founder": {"@type": "Person", "name": "John W. Mallett"},
+ "identifier": [{"@type": "PropertyValue", "name": "NMLS", "value": "287902"}, {"@type": "PropertyValue", "name": "DRE", "value": "01421340"}],
+ "sameAs": ["https://www.facebook.com/MainstreetLoans/", "https://www.instagram.com/mainstreetmortgage", "https://www.linkedin.com/company/mainstreet-mortgage/", "https://www.youtube.com/@mainstreet.mortgage"]
+}
+</script>
+<style>
+:root{
+ --navy:#173a63;--navy-2:#0f2a4a;--sky:#4994ce;--sky-soft:#e6f1fa;--sun:#f2a23a;--sun-deep:#b8620a;
+ --ink:#14243a;--soft:#4a5b70;--line:#d9e2ec;--paper:#fbf8f3;--card:#fff;--ok:#1d6b45;
+ --r:14px;--display:"Young Serif",Georgia,serif;--body:Figtree,system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--body);font-size:17px;line-height:1.55;color:var(--ink);background:var(--paper)}
+img{max-width:100%;display:block}
+a{color:var(--navy)}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+
+/* concept banner */
+.concept{position:fixed;inset:0 0 auto 0;z-index:50;background:#fff4dc;color:#5a3a00;border-bottom:1px solid #efd7a4;font-size:13px;line-height:1.3;text-align:center;padding:7px 12px}
+.concept a{color:#5a3a00;font-weight:700}
+body{padding-top:44px}
+@media (min-width:640px){body{padding-top:33px}}
+
+/* header */
+header.site{background:#fff;border-bottom:1px solid var(--line)}
+header.site .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:10px;padding-bottom:10px}
+.logo img{height:52px;width:auto}
+.call{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px;border-radius:999px;background:var(--navy);color:#fff;text-decoration:none;font-weight:700;font-size:15px;white-space:nowrap}
+.call svg{width:16px;height:16px}
+.call .long{display:none}
+@media (min-width:520px){.call .long{display:inline}}
+
+/* hero */
+.hero{position:relative;overflow:hidden;background:var(--navy);color:#fff}
+.hero::before{content:"";position:absolute;inset:auto -10% -1px -10%;height:120px;background:
+ linear-gradient(155deg,transparent 49.6%,rgba(73,148,206,.35) 50%) left/50% 100% no-repeat,
+ linear-gradient(205deg,transparent 49.6%,rgba(73,148,206,.35) 50%) right/50% 100% no-repeat;pointer-events:none}
+.hero .wrap{position:relative;padding-top:34px;padding-bottom:64px;display:grid;gap:28px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#bcdaf2}
+.eyebrow::before{content:"";width:22px;height:3px;background:var(--sun);border-radius:2px}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(34px,8.6vw,58px);line-height:1.06;margin:12px 0 14px;letter-spacing:-.01em}
+h1 em{font-style:normal;color:var(--sun)}
+.lede{font-size:18px;color:#dbe8f5;max-width:34em;margin:0 0 22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:14px 22px;border-radius:12px;font:700 17px var(--body);text-decoration:none;border:0;cursor:pointer}
+.btn.primary{background:var(--sun);color:#1d1300;box-shadow:0 6px 0 var(--sun-deep)}
+.btn.primary:active{transform:translateY(3px);box-shadow:0 3px 0 var(--sun-deep)}
+.hero .btn.primary{width:100%}
+@media (min-width:520px){.hero .btn.primary{width:auto}}
+.or{margin:16px 0 0;color:#bcdaf2;font-size:15px}
+.or a{color:#fff;font-weight:700}
+.facts{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.facts li{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:var(--r);padding:14px}
+.facts b{display:block;font-family:var(--display);font-weight:400;font-size:26px;color:#fff;line-height:1.1}
+.facts span{font-size:14px;color:#cfe0f0}
+@media (min-width:900px){
+ .hero .wrap{grid-template-columns:1.25fr 1fr;align-items:center;padding-top:60px;padding-bottom:96px}
+}
+
+/* sections */
+section{padding:52px 0}
+h2{font-family:var(--display);font-weight:400;font-size:clamp(28px,6vw,40px);line-height:1.12;margin:0 0 10px;color:var(--navy-2)}
+.sub{color:var(--soft);margin:0 0 26px;max-width:40em}
+
+/* form */
+#start{padding-top:0;margin-top:-34px;position:relative;z-index:2}
+.form-card{background:var(--card);border-radius:20px;box-shadow:0 18px 50px -20px rgba(15,42,74,.35),0 0 0 1px var(--line);padding:22px 18px 24px;max-width:720px;margin:0 auto}
+@media (min-width:640px){.form-card{padding:34px 38px}}
+.form-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:10px}
+.form-head h2{font-size:26px;margin:0}
+.count{font-size:14px;font-weight:700;color:var(--soft);white-space:nowrap}
+.progress{height:6px;background:var(--sky-soft);border-radius:6px;overflow:hidden;margin-bottom:22px}
+.progress i{display:block;height:100%;width:16.6%;background:linear-gradient(90deg,var(--sky),var(--navy));border-radius:6px;transition:width .35s ease}
+fieldset{border:0;margin:0 0 8px;padding:0}
+legend{font-family:var(--display);font-size:22px;line-height:1.2;color:var(--navy-2);margin-bottom:6px;padding:0}
+.hint{color:var(--soft);font-size:15px;margin:0 0 14px}
+.choices{display:grid;gap:10px}
+@media (min-width:520px){.choices.two{grid-template-columns:1fr 1fr}}
+.choice{position:relative}
+.choice input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.choice span{display:flex;align-items:center;gap:12px;min-height:56px;padding:12px 16px;border:2px solid var(--line);border-radius:12px;font-weight:600;background:#fff;transition:border-color .15s,background .15s}
+.choice span::before{content:"";flex:none;width:20px;height:20px;border-radius:50%;border:2px solid #9fb1c4;background:#fff;transition:all .15s}
+.choice small{display:block;font-weight:500;color:var(--soft);font-size:14px}
+.choice input:checked + span{border-color:var(--navy);background:var(--sky-soft)}
+.choice input:checked + span::before{border-color:var(--navy);background:var(--navy);box-shadow:inset 0 0 0 4px #fff}
+.choice input:focus-visible + span{outline:3px solid var(--sun);outline-offset:2px}
+label.field{display:block;font-weight:600;margin:0 0 14px}
+label.field input,label.field select{display:block;width:100%;margin-top:6px;min-height:52px;padding:12px 14px;font:500 17px var(--body);color:var(--ink);border:2px solid var(--line);border-radius:12px;background:#fff}
+label.field input:focus,label.field select:focus{border-color:var(--navy);outline:none}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:500;margin:4px 0 14px}
+.check input{width:22px;height:22px;margin-top:2px;accent-color:var(--navy)}
+.privacy{display:flex;gap:10px;background:#f2f7fc;border-radius:12px;padding:12px 14px;font-size:14px;color:var(--soft);margin:6px 0 16px}
+.privacy svg{flex:none;width:20px;height:20px;color:var(--navy);margin-top:1px}
+.nav{display:flex;gap:10px;margin-top:18px}
+.nav .btn{flex:1}
+.btn.back{background:#fff;color:var(--navy);border:2px solid var(--line);box-shadow:none;flex:0 0 auto}
+.js fieldset[data-step]{display:none}
+.js fieldset[data-step].on{display:block;animation:rise .3s ease}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.err{color:#a3271b;font-weight:600;font-size:15px;min-height:1.2em;margin:6px 0 0}
+.done{display:none;text-align:center;padding:10px 0}
+.done.on{display:block}
+.done h3{font-family:var(--display);font-weight:400;font-size:26px;color:var(--navy-2);margin:10px 0 8px}
+.done p{color:var(--soft)}
+.badge-mock{display:inline-block;background:#fff4dc;color:#5a3a00;border:1px solid #efd7a4;border-radius:999px;font-size:13px;font-weight:700;padding:4px 12px}
+
+/* next steps */
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:14px;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:start}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--navy);color:#fff;font-family:var(--display);font-size:20px}
+.steps b{display:block;color:var(--navy-2)}
+.steps span{color:var(--soft)}
+@media (min-width:860px){.steps{grid-template-columns:repeat(3,1fr)}}
+
+/* programs */
+.programs{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.grid{display:grid;gap:12px}
+@media (min-width:600px){.grid{grid-template-columns:1fr 1fr}}
+@media (min-width:960px){.grid{grid-template-columns:repeat(3,1fr)}}
+.prog{border:1px solid var(--line);border-radius:var(--r);padding:18px;background:var(--paper);position:relative}
+.prog::before{content:"";position:absolute;left:18px;top:0;width:36px;height:4px;border-radius:0 0 4px 4px;background:var(--sky)}
+.prog:nth-child(3n+2)::before{background:var(--sun)}
+.prog:nth-child(3n)::before{background:var(--navy)}
+.prog h3{margin:6px 0 4px;font-size:18px;color:var(--navy-2)}
+.prog p{margin:0;color:var(--soft);font-size:15px}
+.note{font-size:14px;color:var(--soft);margin-top:18px}
+
+/* words */
+.quotes{display:grid;gap:14px}
+@media (min-width:760px){.quotes{grid-template-columns:1fr 1fr}}
+blockquote{margin:0;background:#fff;border-radius:var(--r);padding:22px;box-shadow:0 0 0 1px var(--line)}
+blockquote p{margin:0 0 10px;font-family:var(--display);font-size:19px;line-height:1.4;color:var(--navy-2)}
+blockquote cite{font-style:normal;font-weight:700;color:var(--soft);font-size:15px}
+
+/* team */
+.team{display:grid;gap:10px}
+@media (min-width:640px){.team{grid-template-columns:1fr 1fr}}
+@media (min-width:960px){.team{grid-template-columns:repeat(3,1fr)}}
+.person{display:flex;gap:12px;align-items:center;background:#fff;border-radius:12px;padding:12px 14px;box-shadow:0 0 0 1px var(--line)}
+.mono{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--sky-soft);color:var(--navy);font-weight:800}
+.person b{display:block;line-height:1.25}
+.person small{color:var(--soft);font-size:14px}
+
+/* cta + footer */
+.cta{background:var(--navy);color:#fff;text-align:center}
+.cta h2{color:#fff}
+.cta p{color:#cfe0f0;margin:0 auto 22px;max-width:34em}
+.cta .btns{display:grid;gap:12px;max-width:420px;margin:0 auto}
+.btn.ghost{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.45)}
+footer{background:var(--navy-2);color:#c4d4e5;font-size:15px;padding:36px 0 110px}
+footer .cols{display:grid;gap:22px}
+@media (min-width:760px){footer .cols{grid-template-columns:1.2fr 1fr 1fr}footer{padding-bottom:40px}}
+footer b{color:#fff;display:block;margin-bottom:4px}
+footer a{color:#fff}
+footer p{margin:0 0 6px}
+.legal{border-top:1px solid rgba(255,255,255,.15);margin-top:26px;padding-top:16px;font-size:13px;color:#9fb3c9}
+
+/* sticky mobile action bar */
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:40;display:grid;grid-template-columns:1fr 1.4fr;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-top:1px solid var(--line)}
+.dock .btn{min-height:48px;font-size:16px;padding:10px}
+.dock .btn.tel{background:#fff;color:var(--navy);border:2px solid var(--navy)}
+.dock .btn.primary{box-shadow:none}
+@media (min-width:760px){.dock{display:none}}
+.hero-meta{font-weight:600;font-size:1.05rem;letter-spacing:0;text-transform:none;margin:.75rem 0 1rem;opacity:.9}
+</style>
+</head>
+<body>
+<div class="concept">Concept by Social Gear AI for Mainstreet Mortgage · not the live site · <a href="../../mainstreet-mortgage.html">Call the AI receptionist demo</a></div>
+
+<header class="site">
+ <div class="wrap">
+  <a class="logo" href="#top" aria-label="Mainstreet Mortgage home"><img src="img/mainstreet-logo.jpg" alt="Mainstreet Mortgage" width="335" height="150"></a>
+  <a class="call" href="tel:+18188749900"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg><span class="long">Call&nbsp;</span>(818) 874-9900</a>
+ </div>
+</header>
+
+<main id="top">
+ <section class="hero" aria-labelledby="hero-title">
+  <div class="wrap">
+   <div>
+    <h1 id="hero-title">Start your pre-approval <em>before</em> you fall for a house.</h1>
+<p class="hero-meta">Westlake Village mortgage team</p>
+    <p class="lede">Buying your first home, moving up, or refinancing? Tell us your goal in six quick steps and one of our mortgage specialists will reach out. No Social Security number needed to start.</p>
+    <a class="btn primary" href="#start">Start my pre-approval request</a>
+    <p class="or">Prefer to talk? Call <a href="tel:+18188749900">(818) 874-9900</a> · Mon to Fri, 8am to 5pm</p>
+   </div>
+   <ul class="facts" aria-label="Loan programs at a glance">
+    <li><b>3%</b><span>down on some conventional loans</span></li>
+    <li><b>3.5%</b><span>down with an FHA loan</span></li>
+    <li><b>$0</b><span>down with a VA or USDA loan</span></li>
+    <li><b>30+ yrs</b><span>founder John W. Mallett’s experience</span></li>
+   </ul>
+  </div>
+ </section>
+
+ <section id="start" aria-labelledby="form-title">
+  <div class="wrap">
+   <form class="form-card" id="preapproval" novalidate>
+    <div class="form-head"><h2 id="form-title">Your pre-approval request</h2><span class="count" id="count" aria-live="polite">Step 1 of 6</span></div>
+    <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+
+    <fieldset data-step="1" class="on">
+     <legend>What would you like to do?</legend>
+     <p class="hint">Pick the one that fits best. You can change it with your loan officer later.</p>
+     <div class="choices two">
+      <label class="choice"><input type="radio" name="goal" value="purchase" required><span>Buy a home<small>First home, next home or forever home</small></span></label>
+      <label class="choice"><input type="radio" name="goal" value="refinance"><span>Refinance<small>Better terms or cash out</small></span></label>
+      <label class="choice"><input type="radio" name="goal" value="reverse"><span>Reverse mortgage<small>Homeowners 62 or older</small></span></label>
+      <label class="choice"><input type="radio" name="goal" value="investment"><span>Investment property<small>Business-purpose, fix and flip, multi-family</small></span></label>
+     </div>
+    </fieldset>
+
+    <fieldset data-step="2">
+     <legend>Roughly what price range?</legend>
+     <p class="hint">For a refinance, use what you think the home is worth today. A range is fine.</p>
+     <div class="choices two">
+      <label class="choice"><input type="radio" name="price" value="under-600k" required><span>Under $600k</span></label>
+      <label class="choice"><input type="radio" name="price" value="600k-900k"><span>$600k to $900k</span></label>
+      <label class="choice"><input type="radio" name="price" value="900k-1.3m"><span>$900k to $1.3M</span></label>
+      <label class="choice"><input type="radio" name="price" value="1.3m-2m"><span>$1.3M to $2M</span></label>
+      <label class="choice"><input type="radio" name="price" value="over-2m"><span>Over $2M</span></label>
+      <label class="choice"><input type="radio" name="price" value="unsure"><span>Not sure yet</span></label>
+     </div>
+    </fieldset>
+
+    <fieldset data-step="3">
+     <legend>How much do you plan to put down?</legend>
+     <p class="hint">For a refinance, pick roughly how much equity you have. Gift money and down payment assistance may count; your loan officer will check.</p>
+     <div class="choices two">
+      <label class="choice"><input type="radio" name="down" value="0-3" required><span>0% to 3%</span></label>
+      <label class="choice"><input type="radio" name="down" value="3-10"><span>3% to 10%</span></label>
+      <label class="choice"><input type="radio" name="down" value="10-20"><span>10% to 20%</span></label>
+      <label class="choice"><input type="radio" name="down" value="20-plus"><span>20% or more</span></label>
+      <label class="choice"><input type="radio" name="down" value="unsure"><span>Not sure yet</span></label>
+     </div>
+    </fieldset>
+
+    <fieldset data-step="4">
+     <legend>How would you describe your credit?</legend>
+     <p class="hint">Your best guess. This request does not run a credit check.</p>
+     <div class="choices two">
+      <label class="choice"><input type="radio" name="credit" value="740-plus" required><span>Excellent<small>740 or higher</small></span></label>
+      <label class="choice"><input type="radio" name="credit" value="680-739"><span>Good<small>680 to 739</small></span></label>
+      <label class="choice"><input type="radio" name="credit" value="620-679"><span>Fair<small>620 to 679</small></span></label>
+      <label class="choice"><input type="radio" name="credit" value="under-620"><span>Rebuilding<small>Below 620</small></span></label>
+      <label class="choice"><input type="radio" name="credit" value="unsure"><span>I don’t know</span></label>
+     </div>
+    </fieldset>
+
+    <fieldset data-step="5">
+     <legend>When are you hoping to move?</legend>
+     <p class="hint">Or, for a refinance, when you’d like it done.</p>
+     <div class="choices two">
+      <label class="choice"><input type="radio" name="timeline" value="in-escrow" required><span>I’m already in escrow</span></label>
+      <label class="choice"><input type="radio" name="timeline" value="0-3"><span>Within 3 months</span></label>
+      <label class="choice"><input type="radio" name="timeline" value="3-6"><span>3 to 6 months</span></label>
+      <label class="choice"><input type="radio" name="timeline" value="6-plus"><span>6 months or more</span></label>
+      <label class="choice"><input type="radio" name="timeline" value="exploring"><span>Just exploring</span></label>
+     </div>
+    </fieldset>
+
+    <fieldset data-step="6">
+     <legend>Where should we reach you?</legend>
+     <p class="hint">A mortgage specialist will follow up with you.</p>
+     <label class="field">Full name<input name="name" autocomplete="name" required></label>
+     <label class="field">Mobile number<input name="phone" type="tel" inputmode="tel" autocomplete="tel" required></label>
+     <label class="field">Email<input name="email" type="email" autocomplete="email" required></label>
+     <label class="field">City you’re buying in (or where the home is)<input name="city" autocomplete="address-level2" placeholder="e.g. Thousand Oaks"></label>
+     <label class="field">Best time to call<select name="callback"><option>Any time Mon to Fri, 8am to 5pm</option><option>Morning</option><option>Midday</option><option>Afternoon</option></select></label>
+     <label class="check"><input type="checkbox" name="first_time"> I’m a first-time homebuyer</label>
+     <div class="privacy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span>We never ask for your Social Security number, bank details or documents on this form. Your loan officer handles those with you directly.</span></div>
+    </fieldset>
+
+    <p class="err" id="err" role="alert"></p>
+    <div class="nav" id="nav">
+     <button type="button" class="btn back" id="back" hidden>Back</button>
+     <button type="button" class="btn primary" id="next">Next</button>
+     <button type="submit" class="btn primary" id="submit" hidden>Send my request</button>
+    </div>
+
+    <div class="done" id="done" role="status" tabindex="-1">
+     <span class="badge-mock">Mockup only</span>
+     <h3>Nothing was sent.</h3>
+     <p>This is a design concept by Social Gear AI, so your answers stayed on this page. To start a real pre-approval, call Mainstreet Mortgage at <a href="tel:+18188749900">(818) 874-9900</a> or email <a href="mailto:john@mainstreetloans.com">john@mainstreetloans.com</a>.</p>
+    </div>
+   </form>
+  </div>
+ </section>
+
+ <section aria-labelledby="next-title">
+  <div class="wrap">
+   <h2 id="next-title">What happens after you send it</h2>
+   <p class="sub">Short version: a real person calls you back and walks you through it.</p>
+   <ol class="steps">
+    <li><div><b>A mortgage specialist reaches out</b><span>They review your goal, price range and timeline, then reach out at the time you picked.</span></div></li>
+    <li><div><b>You talk through the options</b><span>Purchase, refinance, first-time buyer programs and down payment assistance, explained in plain language.</span></div></li>
+    <li><div><b>We verify and get you ready</b><span>Income, assets and credit are verified with your loan officer, so you can shop with confidence.</span></div></li>
+   </ol>
+  </div>
+ </section>
+
+ <section class="programs" aria-labelledby="prog-title">
+  <div class="wrap">
+   <h2 id="prog-title">Loans for every stage of life</h2>
+   <p class="sub">First-time buyers, repeat buyers, veterans, seniors and investors.</p>
+   <div class="grid">
+    <article class="prog"><h3>Conventional</h3><p>Down payments as low as 3% on 1 to 4 family homes. Mortgage insurance only above 80% of the home’s value.</p></article>
+    <article class="prog"><h3>First-time buyer programs</h3><p>Fannie Mae HomeReady and Freddie Mac Home Possible, with 3% down and flexible down payment sources.</p></article>
+    <article class="prog"><h3>Down payment assistance</h3><p>First-time buyers may qualify for grants, low-interest loans or deferred payments. We help check eligibility.</p></article>
+    <article class="prog"><h3>FHA and FHA 203K</h3><p>3.5% down with flexible credit and qualification requirements, including purchase and rehab.</p></article>
+    <article class="prog"><h3>VA and USDA</h3><p>No down payment for eligible veterans and active-duty members, or for homes in USDA-designated rural areas.</p></article>
+    <article class="prog"><h3>Jumbo</h3><p>For loans above agency limits, with down payments starting at 5%. Fixed and adjustable options.</p></article>
+    <article class="prog"><h3>Refinance</h3><p>Replace your current mortgage to seek a lower rate, better terms, or cash for other needs.</p></article>
+    <article class="prog"><h3>Construction and renovation</h3><p>Construction-to-permanent, purchase and rehab, and Fannie Mae HomeStyle Renovation loans.</p></article>
+    <article class="prog"><h3>Reverse mortgage and investment</h3><p>Reverse mortgages for homeowners 62 or older, plus business-purpose, fix and flip and multi-family loans.</p></article>
+   </div>
+   <p class="note">Program details and eligibility vary. Your loan officer confirms what fits your situation.</p>
+  </div>
+ </section>
+
+ <section aria-labelledby="words-title">
+  <div class="wrap">
+   <h2 id="words-title">From first-time buyers</h2>
+   <p class="sub">Excerpts of reviews published on mainstreetloans.com.</p>
+   <div class="quotes">
+    <blockquote><p>“We were hesitant about the prospect of buying our first home at first. John helped us feel confident that we were in a great position to buy.”</p><cite>Ryanne M.</cite></blockquote>
+    <blockquote><p>“As a first-time homebuyer, I was nervous about the process, but their expertise, patience, and dedication made everything run seamlessly.”</p><cite>Sydney C.</cite></blockquote>
+   </div>
+  </div>
+ </section>
+
+ <section class="programs" aria-labelledby="team-title">
+  <div class="wrap">
+   <h2 id="team-title">Who you’ll talk to</h2>
+   <p class="sub">A Westlake Village team led by founder John W. Mallett, “America’s Homeownership Coach.”</p>
+   <div class="team">
+    <div class="person"><span class="mono" aria-hidden="true">JM</span><div><b>John W. Mallett</b><small>Founder · NMLS #289737</small></div></div>
+    <div class="person"><span class="mono" aria-hidden="true">GC</span><div><b>Gina Anne Costigan</b><small>Senior Vice President</small></div></div>
+    <div class="person"><span class="mono" aria-hidden="true">NO</span><div><b>Nathan Ouellette</b><small>Loan Officer Partner · NMLS #289527</small></div></div>
+    <div class="person"><span class="mono" aria-hidden="true">JM</span><div><b>John McIntyre</b><small>Senior Loan Officer · NMLS #393398</small></div></div>
+    <div class="person"><span class="mono" aria-hidden="true">CF</span><div><b>Christina Fishback</b><small>Senior Loan Officer</small></div></div>
+    <div class="person"><span class="mono" aria-hidden="true">DN</span><div><b>Diana Newton</b><small>Loan Processing Manager · NMLS #1658795</small></div></div>
+    <div class="person"><span class="mono" aria-hidden="true">MK</span><div><b>Michael Khoury</b><small>Senior Loan Originator · NMLS #1650879</small></div></div>
+    <div class="person"><span class="mono" aria-hidden="true">KC</span><div><b>Kimarie Celse</b><small>Loan Officer Partner · NMLS #2575127</small></div></div>
+    <div class="person"><span class="mono" aria-hidden="true">PS</span><div><b>Phillip Skene</b><small>Loan Officer · NMLS #1613521</small></div></div>
+   </div>
+  </div>
+ </section>
+
+ <section class="cta" aria-labelledby="cta-title">
+  <div class="wrap">
+   <h2 id="cta-title">Ready when you are.</h2>
+   <p>Six quick questions, no Social Security number, and a real person follows up.</p>
+   <div class="btns">
+    <a class="btn primary" href="#start">Start my pre-approval request</a>
+    <a class="btn ghost" href="tel:+18188749900">Call (818) 874-9900</a>
+   </div>
+  </div>
+ </section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <div class="cols">
+   <div><b>Mainstreet Mortgage</b><p>31351 Via Colinas #205<br>Westlake Village, CA 91362</p><p>NMLS #287902 · DRE #01421340</p></div>
+   <div><b>Call or email</b><p><a href="tel:+18188749900">(818) 874-9900</a> · <a href="tel:+18054322382">(805) 432-2382</a></p><p><a href="mailto:john@mainstreetloans.com">john@mainstreetloans.com</a></p></div>
+   <div><b>Office hours</b><p>Monday to Friday, 8am to 5pm</p></div>
+  </div>
+  <p class="legal">Design concept by Social Gear AI for Mainstreet Mortgage, built from mainstreetloans.com. Not the live site and not an offer to lend; the form sends nothing. <a href="../../mainstreet-mortgage.html">Try the AI receptionist demo</a>.</p>
+ </div>
+</footer>
+
+<div class="dock" aria-label="Quick actions">
+ <a class="btn tel" href="tel:+18188749900">Call</a>
+ <a class="btn primary" href="#start">Start pre-approval</a>
+</div>
+
+<script>
+(function(){
+ var f=document.getElementById('preapproval'); if(!f) return;
+ document.documentElement.classList.add('js');
+ var steps=[].slice.call(f.querySelectorAll('fieldset[data-step]')), i=0,
+     next=document.getElementById('next'), back=document.getElementById('back'), sub=document.getElementById('submit'),
+     bar=document.getElementById('bar'), count=document.getElementById('count'), err=document.getElementById('err');
+ function show(n){
+  i=n; steps.forEach(function(s,k){s.classList.toggle('on',k===i)});
+  back.hidden=i===0; next.hidden=i===steps.length-1; sub.hidden=i!==steps.length-1;
+  bar.style.width=((i+1)/steps.length*100)+'%'; count.textContent='Step '+(i+1)+' of '+steps.length; err.textContent='';
+ }
+ function ok(){
+  var s=steps[i], req=s.querySelectorAll('[required]');
+  for(var k=0;k<req.length;k++){
+   var el=req[k];
+   if(el.type==='radio'){ if(!s.querySelector('input[name="'+el.name+'"]:checked')){err.textContent='Pick one option to continue.';return false;} }
+   else if(!el.value.trim() || !el.checkValidity()){err.textContent='Please add your '+(el.name==='phone'?'mobile number':el.name)+'.';el.focus();return false;}
+  }
+  return true;
+ }
+ next.addEventListener('click',function(){ if(ok()){ show(i+1); steps[i].querySelector('legend').scrollIntoView({block:'center',behavior:'smooth'}); }});
+ back.addEventListener('click',function(){ show(i-1); });
+ f.addEventListener('change',function(e){ if(e.target.type==='radio' && i<steps.length-1){ setTimeout(function(){ show(i+1); },220); }});
+ f.addEventListener('submit',function(e){
+  e.preventDefault(); if(!ok()) return;
+  steps.forEach(function(s){s.classList.remove('on')});
+  document.getElementById('nav').hidden=true; bar.style.width='100%'; count.textContent='Done';
+  var d=document.getElementById('done'); d.classList.add('on'); d.focus();
+ });
+ show(0);
+})();
+</script>
+</body>
+</html>

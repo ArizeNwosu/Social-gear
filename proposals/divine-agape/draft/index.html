@@ -1,0 +1,474 @@
+<!doctype html>
+<!--
+  Homepage concept for Divine Agape Health Care Agency, by Social Gear AI. Not the live site.
+  Every fact below comes from the business's own websites, read 2026-12-04:
+    https://divineagape.org/
+    https://caregiving.divineagape.org/ (home + FAQ + schema)
+    https://caregiving.divineagape.org/services
+    https://caregiving.divineagape.org/get-started
+    https://caregiving.divineagape.org/about
+    https://caregiving.divineagape.org/contact
+    https://caregiving.divineagape.org/careers
+  Images: their own logo and illustrations from caregiving.divineagape.org/images/ (converted to jpg).
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#c73e64">
+<meta name="format-detection" content="telephone=no">
+<meta name="robots" content="noindex, nofollow">
+<title>Divine Agape Health Care Agency homepage concept · Social Gear</title>
+<meta name="description" content="Concept homepage for Divine Agape Health Care Agency: licensed non-medical home care in Oxnard and across Ventura County. Free home visit, private pay or Medi-Cal CalAIM.">
+<link rel="canonical" href="https://www.social-gear.com/proposals/divine-agape/draft/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;500;600;700;800&display=swap">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "name": "Divine Agape Health Care Agency",
+  "alternateName": "DAHCA",
+  "description": "California licensed non-medical home care organization serving Ventura County and nearby Los Angeles County towns.",
+  "url": "https://caregiving.divineagape.org/",
+  "logo": "https://caregiving.divineagape.org/images/logo-big.png",
+  "telephone": "+1-805-951-1121",
+  "email": "support@caregiving.divineagape.org",
+  "foundingDate": "2021",
+  "address": {"@type": "PostalAddress", "streetAddress": "300 E Esplanade Drive, Suite 1720", "addressLocality": "Oxnard", "addressRegion": "CA", "postalCode": "93036", "addressCountry": "US"},
+  "areaServed": ["Oxnard, CA", "Ventura, CA", "Camarillo, CA", "Thousand Oaks, CA", "Simi Valley, CA", "Moorpark, CA", "Santa Paula, CA", "Westlake Village, CA", "Calabasas, CA"],
+  "openingHoursSpecification": {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "09:00", "closes": "17:30"},
+  "knowsLanguage": ["English", "Spanish"],
+  "identifier": {"@type": "PropertyValue", "name": "California Home Care Organization License", "value": "HCO #564700090"},
+  "priceRange": "From $45/hour private pay; $0 for Medi-Cal members approved through CalAIM"
+}
+</script>
+<style>
+:root{
+  --pink:#f05080;--pink-d:#b8335a;--pink-dd:#8e2244;--orange:#f09040;--orange-d:#9a4f12;
+  --ink:#2a1219;--text:#3b2a31;--muted:#6b5560;--line:#efdde4;
+  --cream:#fff8f2;--blush:#fdeef3;--peach:#fef3e7;--card:#ffffff;
+  --r:22px;--shadow:0 1px 0 rgba(42,18,25,.04),0 14px 40px -18px rgba(30,20,25,.22);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:Figtree,system-ui,sans-serif;font-size:18px;line-height:1.6;color:var(--text);background:var(--cream)}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--pink-d)}
+h1,h2,h3{font-family:"Young Serif",Georgia,serif;font-weight:400;color:var(--ink);line-height:1.12;margin:0}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+.hero-grid,.paths,.svc-grid,.svc-feature,.pay-grid,.step-grid,.area-grid,.job-grid,.req-grid,.f-grid,.row{grid-template-columns:minmax(0,1fr)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px;border-radius:6px}
+
+/* concept banner */
+.concept{position:fixed;top:0;left:0;right:0;z-index:50;background:#2a1219;color:#ffe9d6;font-size:13px;line-height:1.35;text-align:center;padding:7px 14px}
+.concept a{color:#ffd0a8;font-weight:700}
+body{padding-top:var(--cb)}
+:root{--cb:46px}
+.concept{font-size:12px;height:46px;display:grid;place-content:center}
+@media (min-width:760px){:root{--cb:34px}.concept{font-size:13px;height:34px}}
+
+/* header */
+header.site{position:sticky;top:var(--cb);z-index:40;background:rgba(255,248,242,.94);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:16px;padding:10px 20px;max-width:1160px;margin:0 auto}
+.brand img{height:44px;width:auto}
+nav.main{display:none;gap:4px;margin-left:auto}
+nav.main a{color:var(--ink);text-decoration:none;font-weight:600;font-size:16px;padding:8px 12px;border-radius:999px}
+nav.main a:hover{background:var(--blush)}
+.hdr-call{margin-left:auto;display:inline-flex;align-items:center;gap:8px;font-weight:800;color:var(--ink);text-decoration:none;font-size:17px;white-space:nowrap}
+.hdr-call svg{width:20px;height:20px;color:var(--pink-d)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font:inherit;font-weight:700;border:0;border-radius:999px;padding:15px 24px;text-decoration:none;cursor:pointer;min-height:52px;transition:transform .15s ease,background .15s ease}
+.btn:active{transform:translateY(1px)}
+.btn-primary{background:var(--pink-d);color:#fff}
+.btn-primary:hover{background:var(--pink-dd)}
+.btn-ghost{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.btn-ghost:hover{background:var(--blush)}
+.hdr-cta{display:none}
+@media (min-width:980px){nav.main{display:flex}.hdr-call{margin-left:8px}.hdr-cta{display:inline-flex;padding:11px 18px;min-height:44px}}
+
+/* hero */
+.hero{position:relative;overflow:hidden;padding:36px 0 56px}
+.hero::before{content:"";position:absolute;inset:auto -20% -40% auto;width:720px;height:720px;border-radius:50%;background:radial-gradient(circle at 40% 40%,rgba(240,144,64,.22),rgba(240,80,128,.12) 45%,transparent 70%);pointer-events:none}
+.hero-grid{display:grid;gap:28px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--pink-d);margin:0 0 14px}
+.eyebrow i{width:26px;height:2px;background:var(--orange);display:inline-block}
+.hero h1{font-size:clamp(38px,8.6vw,66px);letter-spacing:-.01em}
+.hero h1 em{font-style:normal;color:var(--pink-dd);background:linear-gradient(transparent 68%,rgba(240,144,64,.32) 68%)}
+.lede{font-size:19px;color:var(--text);max-width:34em;margin:18px 0 26px}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px}
+.cta-row .btn{flex:1 1 230px}
+.hours{font-size:15px;color:var(--muted);margin:14px 0 0}
+.hero-art{position:relative}
+.hero-art img{border-radius:28px;box-shadow:var(--shadow);aspect-ratio:1216/832;object-fit:cover;width:100%}
+.badge{position:absolute;left:-6px;bottom:-18px;background:#fff;border-radius:18px;padding:12px 16px;box-shadow:var(--shadow);font-size:14px;line-height:1.3;max-width:240px}
+.badge b{display:block;font-size:16px;color:var(--ink)}
+@media (min-width:900px){.hero{padding:64px 0 88px}.hero-grid{grid-template-columns:1.08fr .92fr;gap:56px}.badge{left:-28px}}
+
+/* trust strip */
+.trust{background:#fff;border-block:1px solid var(--line)}
+.trust ul{list-style:none;margin:0;padding:22px 0;display:grid;gap:16px;grid-template-columns:1fr}
+.trust li{display:flex;gap:12px;align-items:flex-start;font-size:16px;line-height:1.4}
+.trust svg{flex:none;width:26px;height:26px;color:var(--orange-d);margin-top:1px}
+.trust b{color:var(--ink)}
+@media (min-width:700px){.trust ul{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:1000px){.trust ul{grid-template-columns:repeat(4,1fr)}}
+
+section.block{padding:64px 0}
+.head{max-width:40em;margin-bottom:28px}
+.head h2{font-size:clamp(30px,5.4vw,44px)}
+.head p{margin:12px 0 0;color:var(--muted)}
+
+/* paths */
+.paths{display:grid;gap:16px}
+.path{background:#fff;border-radius:var(--r);padding:24px;box-shadow:var(--shadow);text-decoration:none;color:inherit;display:flex;flex-direction:column;gap:8px;border:1px solid var(--line);transition:transform .2s ease}
+.path:hover{transform:translateY(-3px)}
+.path h3{font-size:24px}
+.path span{margin-top:auto;font-weight:700;color:var(--pink-d)}
+.path.main{background:var(--pink-d);border-color:var(--pink-d);color:#fff}
+.path.main h3,.path.main span{color:#fff}
+@media (min-width:860px){.paths{grid-template-columns:1.3fr 1fr 1fr}}
+
+/* services */
+.svc{background:var(--blush)}
+.svc-grid{display:grid;gap:14px;grid-template-columns:1fr}
+.s{background:#fff;border-radius:18px;padding:20px 20px 18px;border:1px solid var(--line);display:flex;gap:14px;align-items:flex-start}
+.s .n{flex:none;font-family:"Young Serif",serif;font-size:15px;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--peach);color:var(--orange-d)}
+.s h3{font-family:Figtree,sans-serif;font-weight:800;font-size:18px;margin:0 0 2px}
+.s p{margin:0;font-size:16px;color:var(--muted);line-height:1.45}
+.svc-feature{display:grid;gap:18px;margin-top:26px}
+.svc-feature figure{margin:0;background:#fff;border-radius:var(--r);overflow:hidden;border:1px solid var(--line)}
+.svc-feature img{aspect-ratio:3/2;object-fit:cover;width:100%}
+.svc-feature figcaption{padding:12px 16px;font-size:15px;color:var(--muted)}
+.note{margin:22px 0 0;font-size:16px;background:#fff;border:1px solid rgba(240,144,64,.45);padding:14px 18px;border-radius:14px;background:#fff7ef}
+@media (min-width:640px){.svc-grid{grid-template-columns:repeat(2,1fr)}.svc-feature{grid-template-columns:repeat(3,1fr)}}
+@media (min-width:1000px){.svc-grid{grid-template-columns:repeat(4,1fr)}}
+
+/* pay */
+.pay-grid{display:grid;gap:16px}
+.pay{background:#fff;border-radius:var(--r);padding:26px;border:1px solid var(--line);box-shadow:var(--shadow)}
+.pay .tag{display:inline-block;font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--orange-d);margin-bottom:8px}
+.pay .big{font-family:"Young Serif",serif;font-size:42px;color:var(--ink);line-height:1}
+.pay .big small{font-family:Figtree,sans-serif;font-size:17px;color:var(--muted);font-weight:600}
+.pay ul{margin:14px 0 0;padding-left:20px;font-size:16px}
+.pay li{margin:4px 0}
+.pay.hl{background:linear-gradient(160deg,#fff 0%,var(--peach) 100%);border-color:#f6d7b8}
+.fine{font-size:14px;color:var(--muted);margin:14px 0 0}
+@media (min-width:900px){.pay-grid{grid-template-columns:repeat(3,1fr)}}
+
+/* steps */
+.steps{background:var(--ink);color:#f7e8ee}
+.steps h2,.steps h3{color:#fff}
+.steps .head p{color:#e3c8d2}
+.step-grid{display:grid;gap:22px;counter-reset:s}
+.st{counter-increment:s;position:relative;padding-top:58px}
+.st::before{content:counter(s);position:absolute;top:0;left:0;font-family:"Young Serif",serif;font-size:28px;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--orange);color:var(--ink)}
+.st h3{font-size:24px;margin-bottom:6px}
+.st p{margin:0;color:#ecd6de;font-size:17px}
+.steps-img{border-radius:var(--r);margin-top:30px;aspect-ratio:1216/679;object-fit:cover;width:100%;max-width:720px}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px;padding:0;list-style:none}
+.facts li{border:1px solid rgba(255,255,255,.24);border-radius:999px;padding:8px 14px;font-size:15px}
+@media (min-width:860px){.step-grid{grid-template-columns:repeat(3,1fr)}}
+
+/* area */
+.area-grid{display:grid;gap:26px;align-items:center}
+.towns{display:flex;flex-wrap:wrap;gap:10px;list-style:none;margin:0;padding:0}
+.towns li{background:#fff;border:1px solid var(--line);border-radius:999px;padding:9px 16px;font-weight:600;font-size:16px}
+.towns li.near{background:transparent;border-style:dashed;color:var(--muted)}
+.area-card{background:#fff;border-radius:var(--r);padding:24px;border:1px solid var(--line)}
+.area-card address{font-style:normal;font-size:17px}
+@media (min-width:900px){.area-grid{grid-template-columns:1.2fr .8fr}}
+
+/* careers */
+.jobs{background:var(--peach)}
+.job-grid{display:grid;gap:14px}
+.job{background:#fff;border-radius:18px;padding:20px;border:1px solid #f6d7b8}
+.job h3{font-family:Figtree,sans-serif;font-weight:800;font-size:19px}
+.job .meta{font-size:14px;font-weight:700;color:var(--orange-d);margin:2px 0 6px}
+.job p{margin:0;font-size:16px;color:var(--muted)}
+.perks{display:flex;flex-wrap:wrap;gap:8px 18px;list-style:none;padding:0;margin:0 0 24px;font-weight:600;font-size:16px}
+.perks li::before{content:"✓ ";color:var(--pink-d)}
+@media (min-width:720px){.job-grid{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:1060px){.job-grid{grid-template-columns:repeat(4,1fr)}}
+
+/* faq */
+.faq details{background:#fff;border:1px solid var(--line);border-radius:16px;margin-bottom:10px}
+.faq summary{cursor:pointer;list-style:none;padding:18px 52px 18px 20px;font-weight:700;color:var(--ink);position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:20px;top:12px;font-size:28px;color:var(--pink-d);font-weight:400}
+.faq details[open] summary::after{content:"–"}
+.faq details p{margin:0;padding:0 20px 18px;color:var(--text)}
+
+/* form */
+.req{background:linear-gradient(180deg,var(--blush),var(--cream))}
+.req-grid{display:grid;gap:28px}
+form{background:#fff;border-radius:26px;padding:24px;box-shadow:var(--shadow);border:1px solid var(--line)}
+.row{display:grid;gap:14px}
+@media (min-width:640px){.row.two{grid-template-columns:1fr 1fr}}
+label{display:block;font-weight:700;font-size:16px;color:var(--ink);margin-bottom:6px}
+label small{font-weight:500;color:var(--muted)}
+input,select,textarea{width:100%;font:inherit;font-size:17px;padding:13px 14px;border:1.5px solid #dcc3cd;border-radius:12px;background:#fff;color:var(--ink)}
+textarea{min-height:110px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--pink-d);outline:2px solid var(--pink-d);outline-offset:1px}
+fieldset{border:0;padding:0;margin:0}
+legend{font-weight:700;font-size:16px;color:var(--ink);margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{font-weight:600;font-size:15px;margin:0;display:inline-flex;align-items:center;gap:8px;border:1.5px solid #dcc3cd;border-radius:999px;padding:9px 14px;cursor:pointer}
+.chips input{width:auto;margin:0;accent-color:var(--pink-d)}
+.chips label:has(input:checked){background:var(--blush);border-color:var(--pink-d)}
+form .btn{width:100%;margin-top:6px}
+.privacy{font-size:14px;color:var(--muted);margin:12px 0 0}
+.sent{display:none;background:#e9f6ee;border:1px solid #b9dfc7;color:#1d5b36;border-radius:14px;padding:14px 16px;margin-top:14px;font-size:16px}
+.sent.show{display:block}
+.side h2{font-size:clamp(30px,5vw,42px)}
+.side .call-big{display:block;font-family:"Young Serif",serif;font-size:clamp(32px,7vw,44px);color:var(--pink-d);text-decoration:none;margin:16px 0 4px}
+.danger{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px;font-size:15px;margin-top:22px}
+@media (min-width:900px){.req-grid{grid-template-columns:.85fr 1.15fr;gap:48px}}
+
+footer{background:#1d0c12;color:#e6cfd8;padding:48px 0 110px;font-size:16px}
+footer a{color:#ffd0a8}
+.f-grid{display:grid;gap:26px}
+footer h3{font-family:Figtree,sans-serif;font-weight:800;font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:#fff;margin-bottom:10px}
+footer ul{list-style:none;padding:0;margin:0}
+footer li{margin:4px 0}
+.f-logo{background:#fff;border-radius:16px;padding:10px 14px;display:inline-block}
+.f-logo img{height:40px;width:auto}
+.legal{border-top:1px solid rgba(255,255,255,.14);margin-top:30px;padding-top:18px;font-size:14px;color:#c7a9b5}
+@media (min-width:860px){.f-grid{grid-template-columns:1.4fr 1fr 1fr 1fr}footer{padding-bottom:48px}}
+
+/* sticky mobile bar */
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:45;display:flex;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);border-top:1px solid var(--line);box-shadow:0 -10px 30px -12px rgba(42,18,25,.25)}
+.dock .btn{flex:1;min-height:50px;padding:12px}
+@media (min-width:860px){.dock{display:none}}
+
+@media (prefers-reduced-motion:no-preference){
+  .rise{animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
+  .d1{animation-delay:.08s}.d2{animation-delay:.16s}.d3{animation-delay:.24s}
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+}
+.hero-meta{font-weight:600;font-size:1.05rem;letter-spacing:0;text-transform:none;margin:.75rem 0 1rem;opacity:.9}
+</style>
+</head>
+<body>
+<div class="concept" role="note"><span>Concept by Social Gear AI for Divine Agape Health Care Agency · not the live site · <a href="../../divine-agape.html">Try the AI receptionist demo</a></span></div>
+
+<header class="site">
+  <div class="bar">
+    <a class="brand" href="#top" aria-label="Divine Agape Health Care Agency, home"><img src="img/logo.png" alt="Divine Agape Health Care Agency" width="600" height="183"></a>
+    <nav class="main" aria-label="Main">
+      <a href="#services">Services</a><a href="#pay">Ways to pay</a><a href="#area">Where we work</a><a href="#jobs">Careers</a><a href="#faq">FAQ</a>
+    </nav>
+    <a class="hdr-call" href="tel:+18059511121"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>(805) 951-1121</a>
+    <a class="btn btn-primary hdr-cta" href="#request">Request care</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <h1 class="rise d1">Kind, licensed <em>home care</em> in Ventura County.</h1>
+<p class="hero-meta rise d1">Oxnard · Serving all of Ventura County</p>
+        <p class="lede rise d2">Trained caregivers help older adults and adults with disabilities with bathing, meals, rides and daily life, so they can live safely at home. Start with a free home visit. Pay privately from $45 an hour, or pay $0 if your Medi-Cal plan approves care through CalAIM.</p>
+        <div class="cta-row rise d3">
+          <a class="btn btn-primary" href="#request">Request a free home visit</a>
+          <a class="btn btn-ghost" href="tel:+18059511121">Call (805) 951-1121</a>
+        </div>
+        <p class="hours">Monday to Friday, 9 AM to 5:30 PM · We speak English and Spanish · We answer within 1 business day</p>
+      </div>
+      <div class="hero-art rise d2">
+        <img src="img/hero-home.jpg" alt="Illustration of a caregiver and an older woman sharing tea at a kitchen table" width="1200" height="821" fetchpriority="high">
+        <div class="badge"><b>State licensed since 2021</b>California Home Care Organization, HCO #564700090</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="trust" aria-label="Why families choose Divine Agape">
+    <div class="wrap">
+      <ul>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg><span><b>Licensed, bonded and insured.</b> HCO #564700090. <a href="https://www.ccld.dss.ca.gov/carefacilitysearch/">Look us up</a>.</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.5-6 8-6s7 2 8 6"/></svg><span><b>Checked caregivers.</b> FBI fingerprint check, TB test, state caregiver registry.</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg><span><b>Approved CalAIM provider</b> with Ventura County’s Medi-Cal health plan. We do the paperwork.</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.5 7.2L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><span><b>Your language.</b> Caregivers and coordinators speak English, Spanish, Tagalog and more.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="paths-h">
+    <div class="wrap">
+      <div class="head"><h2 id="paths-h">How can we help you today?</h2></div>
+      <div class="paths">
+        <a class="path main" href="#request"><h3>I need care for myself or a loved one</h3><p>Tell us what you need. We find the way to pay that fits you, and the first home visit is free.</p><span>Request a free home visit →</span></a>
+        <a class="path" href="https://caregiving.divineagape.org/referrals"><h3>I’m referring a patient</h3><p>Doctors, nurses and case managers: we answer within 1 business day and handle the health plan paperwork.</p><span>Send a referral →</span></a>
+        <a class="path" href="#jobs"><h3>I want to work here</h3><p>We hire caregivers and office staff in Ventura County, with paid training from day 1.</p><span>See open jobs →</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="block svc" id="services" aria-labelledby="svc-h">
+    <div class="wrap">
+      <div class="head"><h2 id="svc-h">Eight kinds of help, one simple care plan</h2><p>Pick what you need. We build one care plan around it. Each visit is at least 4 hours, and you choose the schedule, up to 24/7 care.</p></div>
+      <div class="svc-grid">
+        <div class="s"><span class="n" aria-hidden="true">1</span><div><h3>Personal Care</h3><p>Bathing, dressing, and moving around safely.</p></div></div>
+        <div class="s"><span class="n" aria-hidden="true">2</span><div><h3>Companionship</h3><p>A friendly face for talks, games and outings.</p></div></div>
+        <div class="s"><span class="n" aria-hidden="true">3</span><div><h3>Homemaker Services</h3><p>Cleaning, laundry, meals and groceries.</p></div></div>
+        <div class="s"><span class="n" aria-hidden="true">4</span><div><h3>Medication Reminders</h3><p>We remind. We never give the medicine.</p></div></div>
+        <div class="s"><span class="n" aria-hidden="true">5</span><div><h3>Transportation</h3><p>Rides with a helper to doctor visits and errands.</p></div></div>
+        <div class="s"><span class="n" aria-hidden="true">6</span><div><h3>Respite Care</h3><p>We step in so family caregivers can rest.</p></div></div>
+        <div class="s"><span class="n" aria-hidden="true">7</span><div><h3>Post-Hospital Care</h3><p>Extra help at home after a hospital stay.</p></div></div>
+        <div class="s"><span class="n" aria-hidden="true">8</span><div><h3>Chronic Condition Support</h3><p>Steady help for memory loss, Parkinson’s and more.</p></div></div>
+      </div>
+      <div class="svc-feature">
+        <figure><img src="img/svc-personal-care.jpg" alt="Illustration of a caregiver helping an older man stand up from a sofa" width="1200" height="821" loading="lazy"><figcaption>Personal care: help moving safely around the home.</figcaption></figure>
+        <figure><img src="img/svc-companionship.jpg" alt="Illustration of a caregiver playing cards with an older woman" width="1200" height="821" loading="lazy"><figcaption>Companionship: talks, games and outings.</figcaption></figure>
+        <figure><img src="img/svc-respite-care.jpg" alt="Illustration of a family caregiver resting while a caregiver arrives at the door" width="1200" height="821" loading="lazy"><figcaption>Respite care: a real break for family caregivers.</figcaption></figure>
+      </div>
+      <p class="note"><b>Non-medical care.</b> Our caregivers remind your loved one to take their medicine, but they never give it, and they never do nursing tasks.</p>
+    </div>
+  </section>
+
+  <section class="block" id="pay" aria-labelledby="pay-h">
+    <div class="wrap">
+      <div class="head"><h2 id="pay-h">Three ways to pay. We help you find yours.</h2><p>Not sure which fits? A 10-minute call can usually tell you if CalAIM, IHSS, respite or private pay fits you.</p></div>
+      <div class="pay-grid">
+        <div class="pay hl"><span class="tag">Medi-Cal · CalAIM</span><div class="big">$0 <small>if your plan approves</small></div><ul><li>CalAIM may pay for home care and for family caregiver breaks</li><li>Your health plan reviews each request and decides</li><li>We do the paperwork and track the request</li></ul></div>
+        <div class="pay"><span class="tag">Private pay</span><div class="big">$45<small>/hour to start</small></div><ul><li>One rate covers every service</li><li>Each visit is at least 4 hours</li><li>No hidden fees, no long-term contract</li><li>The first home visit is free</li></ul><p class="fine">Starting rate. Your exact rate is set at your free home visit.</p></div>
+        <div class="pay"><span class="tag">IHSS</span><div class="big" style="font-size:30px">Help while you wait</div><ul><li>IHSS pays a helper you hire yourself, often a family member</li><li>We can help you apply</li><li>If your IHSS hours aren’t enough, CalAIM may pay for added care from us</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block steps" aria-labelledby="steps-h">
+    <div class="wrap">
+      <div class="head"><h2 id="steps-h">Getting started takes three steps</h2><p>No pressure and nothing to prepare.</p></div>
+      <div class="step-grid">
+        <div class="st"><h3>Call or write us</h3><p>Call (805) 951-1121 or send the short form. A care coordinator gets back to you within 1 business day.</p></div>
+        <div class="st"><h3>Free home visit</h3><p>A care supervisor comes to you and listens. Family is welcome. Together we make a care plan and find the best way to pay.</p></div>
+        <div class="st"><h3>Care begins</h3><p>We match a checked caregiver who fits your needs and language, then check in often. Not the right fit? We send someone new at no cost.</p></div>
+      </div>
+      <ul class="facts">
+        <li>Private pay: often starts in 2 to 5 business days</li>
+        <li>Medi-Cal: starts once your health plan says yes</li>
+        <li>Leaving the hospital? Urgent referrals are reviewed first</li>
+      </ul>
+      <img class="steps-img" src="img/step-2-visit.jpg" alt="Illustration of a care supervisor visiting an older man and his daughter on their sofa" width="1200" height="670" loading="lazy">
+    </div>
+  </section>
+
+  <section class="block" id="area" aria-labelledby="area-h">
+    <div class="wrap area-grid">
+      <div>
+        <div class="head"><h2 id="area-h">Where we work</h2><p>All of Ventura County, plus nearby Los Angeles County towns.</p></div>
+        <ul class="towns">
+          <li>Oxnard</li><li>Ventura</li><li>Camarillo</li><li>Thousand Oaks</li><li>Simi Valley</li><li>Moorpark</li><li>Santa Paula</li><li class="near">Westlake Village</li><li class="near">Calabasas</li>
+        </ul>
+      </div>
+      <div class="area-card">
+        <h3 style="font-size:24px;margin-bottom:8px">Our office</h3>
+        <address>300 E Esplanade Drive, Suite 1720<br>Oxnard, CA 93036</address>
+        <p class="fine">This is our office, not a care site. Please call first to set a time.</p>
+        <p style="margin:14px 0 0"><a href="tel:+18059511121"><b>(805) 951-1121</b></a><br><a href="mailto:support@caregiving.divineagape.org">support@caregiving.divineagape.org</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block jobs" id="jobs" aria-labelledby="jobs-h">
+    <div class="wrap">
+      <div class="head"><h2 id="jobs-h">Join the team that gives the care</h2><p>We hire caregivers and office staff in Ventura County. The application takes about 10 minutes, and we reply within a few business days.</p></div>
+      <ul class="perks"><li>Paid training from day 1</li><li>Full-time, part-time and weekends</li><li>A supervisor who backs you up</li><li>We promote from within</li></ul>
+      <div class="job-grid">
+        <div class="job"><h3>Home Care Aide (HCA)</h3><p class="meta">Full-time / Part-time · Many locations</p><p>Help clients at home with bathing, dressing, meals, cleaning and company. Current HCA certificate required.</p></div>
+        <div class="job"><h3>Care Coordinator</h3><p class="meta">Full-time / Part-time · Office</p><p>Guide families from their first call until care starts: intake, checks and care plans.</p></div>
+        <div class="job"><h3>Caregiver Coordinator</h3><p class="meta">Full-time / Part-time · Office</p><p>Match caregivers to clients, set schedules, and keep every shift covered.</p></div>
+        <div class="job"><h3>Caregiver Supervisor</h3><p class="meta">Full-time · Team lead</p><p>Lead and support caregivers in the field with home visits, check-ins and quality checks.</p></div>
+      </div>
+      <div class="cta-row" style="margin-top:24px;max-width:560px">
+        <a class="btn btn-primary" href="https://caregiving.divineagape.org/careers">Apply online</a>
+        <a class="btn btn-ghost" href="tel:+18059511121">Call, press 3 for HR</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="block faq" id="faq" aria-labelledby="faq-h">
+    <div class="wrap" style="max-width:860px">
+      <div class="head"><h2 id="faq-h">Common questions</h2></div>
+      <details><summary>Does Medi-Cal pay for home care?</summary><p>It often does. A Medi-Cal program called CalAIM can pay for home care and breaks for family caregivers. If your health plan says yes, you pay $0. We do the paperwork with your health plan.</p></details>
+      <details><summary>How fast can care start?</summary><p>Private-pay care can often start in 2 to 5 business days. Medi-Cal care starts after your health plan reviews the referral and says yes. Urgent referrals, like leaving the hospital, are reviewed faster.</p></details>
+      <details><summary>Is there a minimum number of hours?</summary><p>Yes. Each visit is at least 4 hours. From there, you choose the schedule, up to 24/7 care.</p></details>
+      <details><summary>Do I have to sign a long-term contract?</summary><p>No. You can change the schedule, pause, or stop care at any time.</p></details>
+      <details><summary>What if the caregiver isn’t a good fit?</summary><p>Just tell us. We will send someone new at no cost. A supervisor also checks in with you often.</p></details>
+      <details><summary>Can caregivers give my loved one their medicine?</summary><p>No. We are a non-medical agency. Caregivers can remind your loved one to take their medicine, but they never give it themselves, and they never do nursing tasks.</p></details>
+    </div>
+  </section>
+
+  <section class="block req" id="request" aria-labelledby="req-h">
+    <div class="wrap req-grid">
+      <div class="side">
+        <h2 id="req-h">Request a free home visit</h2>
+        <p>Send the short form and a care coordinator calls you back within 1 business day. Rather talk to a person?</p>
+        <a class="call-big" href="tel:+18059511121">(805) 951-1121</a>
+        <p class="fine" style="margin-top:0">Monday to Friday, 9 AM to 5:30 PM · Press 1 for new care · English and Spanish</p>
+        <div class="danger"><b>In an emergency, call 911.</b> This form is not watched around the clock.</div>
+      </div>
+      <form id="care-form" novalidate>
+        <div class="row two">
+          <div><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" required></div>
+          <div><label for="f-phone">Mobile number</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required></div>
+        </div>
+        <div class="row two" style="margin-top:14px">
+          <div><label for="f-email">Email <small>(optional)</small></label><input id="f-email" name="email" type="email" autocomplete="email"></div>
+          <div><label for="f-city">City where care is needed</label>
+            <select id="f-city" name="city"><option value="">Choose a city</option><option>Oxnard</option><option>Ventura</option><option>Camarillo</option><option>Thousand Oaks</option><option>Simi Valley</option><option>Moorpark</option><option>Santa Paula</option><option>Westlake Village</option><option>Calabasas</option><option>Somewhere else</option></select></div>
+        </div>
+        <div class="row two" style="margin-top:14px">
+          <div><label for="f-who">Care is for</label><select id="f-who" name="who"><option>A parent or family member</option><option>Myself</option><option>A patient or member I’m referring</option><option>Someone else</option></select></div>
+          <div><label for="f-pay">How do you expect to pay?</label><select id="f-pay" name="pay"><option>Not sure yet</option><option>Medi-Cal / CalAIM</option><option>IHSS</option><option>Private pay</option></select></div>
+        </div>
+        <fieldset style="margin-top:16px">
+          <legend>What kind of help? <small style="font-weight:500;color:var(--muted)">(pick any)</small></legend>
+          <div class="chips">
+            <label><input type="checkbox" name="help" value="Personal Care">Personal care</label>
+            <label><input type="checkbox" name="help" value="Companionship">Companionship</label>
+            <label><input type="checkbox" name="help" value="Homemaker">Homemaker</label>
+            <label><input type="checkbox" name="help" value="Medication Reminders">Medication reminders</label>
+            <label><input type="checkbox" name="help" value="Transportation">Transportation</label>
+            <label><input type="checkbox" name="help" value="Respite">Respite</label>
+            <label><input type="checkbox" name="help" value="Post-Hospital">After a hospital stay</label>
+            <label><input type="checkbox" name="help" value="Chronic Condition">Ongoing condition</label>
+          </div>
+        </fieldset>
+        <div style="margin-top:16px"><label for="f-msg">Anything else? <small>(days, hours, how soon)</small></label><textarea id="f-msg" name="message"></textarea></div>
+        <button class="btn btn-primary" type="submit">Send my request</button>
+        <p class="privacy">Please don’t include medical records, Social Security or Medi-Cal ID numbers. We’ll ask what we need when we call.</p>
+        <p class="sent" id="sent" role="status">This is a design mockup, so nothing was sent. On the live site, this request would go straight to Divine Agape’s care coordinators. To reach them now, call (805) 951-1121.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="f-grid">
+      <div>
+        <span class="f-logo"><img src="img/logo.png" alt="Divine Agape Health Care Agency" width="600" height="183" loading="lazy"></span>
+        <p style="margin:14px 0 0">Kind care at home, so people can live safely, on their own terms, with dignity. “Agape” means unconditional love.</p>
+      </div>
+      <div><h3>Contact</h3><ul><li><a href="tel:+18059511121">(805) 951-1121</a></li><li>Mon to Fri, 9 AM to 5:30 PM</li><li>300 E Esplanade Dr, Suite 1720<br>Oxnard, CA 93036</li></ul></div>
+      <div><h3>Email</h3><ul><li><a href="mailto:support@caregiving.divineagape.org">General questions</a></li><li><a href="mailto:businessrelations@caregiving.divineagape.org">Partners and business</a></li><li><a href="mailto:grievances@caregiving.divineagape.org">Complaints</a></li></ul></div>
+      <div><h3>Explore</h3><ul><li><a href="#services">Services</a></li><li><a href="#pay">Ways to pay</a></li><li><a href="https://caregiving.divineagape.org/referrals">Refer a patient</a></li><li><a href="#jobs">Careers</a></li></ul></div>
+    </div>
+    <p class="legal">© 2026 Divine Agape Health Care Agency. Licensed Home Care Organization, HCO #564700090. Homepage concept by Social Gear AI, built from Divine Agape’s public websites; not the live site.</p>
+  </div>
+</footer>
+
+<div class="dock">
+  <a class="btn btn-ghost" href="tel:+18059511121">Call now</a>
+  <a class="btn btn-primary" href="#request">Request care</a>
+</div>
+
+<script>
+document.getElementById('care-form').addEventListener('submit',function(e){e.preventDefault();var s=document.getElementById('sent');s.classList.add('show');s.scrollIntoView({behavior:'smooth',block:'center'});});
+</script>
+</body>
+</html>
