@@ -50,23 +50,37 @@
     if (guard) guard(ev);
     if (echo) echo(ev);
     if (debug) debug(ev);
+    if (ev.type === 'response.output_audio_transcript.done' && !closingMode) lastGoodbye = String(ev.transcript || '');
+    if (ev.type === 'response.created' && !closingMode) spokeDuringReply = [];
+    if (ev.type === 'conversation.item.input_audio_transcription.completed' || ev.type === 'conversation.item.input_audio_transcription.failed') {
+      callerTalking = false;
+      if (!closingMode) spokeDuringReply.push(String(ev.transcript || '').trim());
+    }
     const closing = closer ? closer(ev) : null;
-    if (closing === 'spoken') { endingAfterGoodbye = true; clearTimeout(hangupTimer); hangupTimer = setTimeout(endCall, 15000); if (!playing) hangUpWhenQuiet(); } // safety net; normally ends when her audio stops
+    if (closing === 'spoken') { // safety net timer; normally ends when her audio stops. enterClosing may reopen the call instead.
+      endingAfterGoodbye = true; clearTimeout(hangupTimer); hangupTimer = setTimeout(endCall, 15000);
+      enterClosing();
+      if (endingAfterGoodbye && !playing && !callerTalking) hangUpWhenQuiet();
+    }
     else if (closing === null) goodbyeWithoutHangUp(ev);
+    afterGoodbye(ev);
     switch (ev.type) {
       case 'input_audio_buffer.speech_started':
         heard = true;
-        if (endingAfterGoodbye || saidGoodbye) { endingAfterGoodbye = false; saidGoodbye = false; clearTimeout(hangupTimer); } // caller kept talking: don't hang up on them
+        callerTalking = true;
+        if (closingMode) { clearTimeout(hangupTimer); hangupTimer = setTimeout(endCall, 12000); } // wait to hear what they said
         setState('listening', 'Listening…'); break;
       case 'response.created': liveCaption = ''; break;
       case 'response.output_audio_transcript.delta':
         if (ev.item_id !== captionItem) { captionItem = ev.item_id; liveCaption = ''; }
         liveCaption += ev.delta || ''; caption(liveCaption); break;
-      case 'output_audio_buffer.started': playing = true; setState('speaking', `${NAME} is speaking`); break;
+      case 'output_audio_buffer.started': playing = true; greetingStarted = true; setState('speaking', `${NAME} is speaking`); break;
       case 'output_audio_buffer.stopped': case 'output_audio_buffer.cleared':
         playing = false;
+        if (greetingStarted && onGreetingDone) { const done = onGreetingDone; onGreetingDone = null; done(); }
         // 'stopped' means OpenAI finished sending; the last words are still in the playback buffer and speakers.
-        if (endingAfterGoodbye) hangUpWhenQuiet();
+        if (callerTalking) setState('listening', 'Listening…');
+        else if (endingAfterGoodbye) hangUpWhenQuiet();
         else if (saidGoodbye) { clearTimeout(hangupTimer); hangupTimer = setTimeout(() => { if (saidGoodbye) { endingAfterGoodbye = true; endCall(); } }, 5000); setState('listening', 'Listening…'); }
         else setState('listening', 'Listening…');
         break;
@@ -78,8 +92,43 @@
   function hangUpWhenQuiet() {
     clearTimeout(hangupTimer); const c = call; if (!c) return;
     hangupTimer = setTimeout(endCall, 9000);
-    c.waitForSilence().then(() => { if (endingAfterGoodbye) endCall(); });
+    c.waitForSilence().then(() => { if (endingAfterGoodbye && !callerTalking) endCall(); });
   }
+
+  // Once she has said goodbye, the line stays open but nothing answers automatically (Realtime autoReply off), so
+  // noise, her own echo or a "thanks, bye" can't make her repeat her goodbye. If the caller really says something
+  // new (a question, a correction), she answers it once and closes again; anything else ends the call.
+  let closingMode = false, callerTalking = false, reopened = 0;
+  const FAREWELL_WORDS = new Set("ok okay alright all right great perfect cool awesome sounds good yes yeah yep yup sure no nope nah thanks thank you so much very too same to bye goodbye have a good great nice wonderful one day night evening afternoon morning take care that's it all that is everything i'm i am good fine appreciate it".split(' '));
+  const farewellOnly = text => { const w = String(text).toLowerCase().match(/[a-z']+/g) || []; return w.length > 0 && w.every(x => FAREWELL_WORDS.has(x)); };
+  function enterClosing() {
+    if (closingMode || !call) return;
+    closingMode = true; reopening = false; call.setAutoReply(false);
+    // The caller talked over her goodbye: answer that instead of hanging up on them.
+    const said = spokeDuringReply.filter(Boolean).join(' '); spokeDuringReply = [];
+    if (said) decide(said);
+  }
+  function afterGoodbye(ev) {
+    if (!closingMode || !call) return;
+    // A reply the server started on its own before auto-reply switched off: stop it.
+    if (ev.type === 'response.created' && !reopening) { call.send({ type: 'response.cancel' }); call.send({ type: 'output_audio_buffer.clear' }); return; }
+    if (ev.type === 'response.created') { reopening = false; return; }
+    if (ev.type !== 'conversation.item.input_audio_transcription.completed' && ev.type !== 'conversation.item.input_audio_transcription.failed') return;
+    decide(String(ev.transcript || '').trim());
+  }
+  function decide(text) {
+    const spokeAgain = text && !Realtime.isNoise(text) && !Realtime.isEcho(text, lastGoodbye, 2) && !farewellOnly(text);
+    if (spokeAgain && reopened < 1) {
+      reopened++; closingMode = false; endingAfterGoodbye = false; saidGoodbye = false; clearTimeout(hangupTimer);
+      call.setAutoReply(true); reopening = true;
+      call.send({ type: 'response.create', response: { instructions: `After your goodbye the caller said: "${text.replace(/"/g, "'")}". Answer that briefly and specifically. If they need nothing else, say a short goodbye that fits the ${Realtime.partOfDay()} and call end_call. Never repeat your earlier goodbye word for word.` } });
+      return;
+    }
+    endingAfterGoodbye = true; saidGoodbye = false;
+    if (playing) return; // ends when her audio stops
+    hangUpWhenQuiet();
+  }
+  let reopening = false, lastGoodbye = '', spokeDuringReply = [];
 
   // She said goodbye but forgot to hang up (no end_call): rather than sit in silence, hang up if the caller says
   // nothing for 5 seconds after she finishes. If contact details are still missing, she asks for them instead.
@@ -98,7 +147,7 @@
       call.send({ type: 'response.create', response: { instructions: `The call is NOT over: you still need the caller's ${missing.join(' and ')}. In one short, warm sentence ask only for their ${missing[0]}, then wait for their answer.` } });
       return;
     }
-    saidGoodbye = true;
+    saidGoodbye = true; lastGoodbye = text; enterClosing();
     if (!playing) { clearTimeout(hangupTimer); hangupTimer = setTimeout(() => { if (saidGoodbye) { endingAfterGoodbye = true; endCall(); } }, 5000); }
   }
 
@@ -117,7 +166,7 @@
     stream.getAudioTracks()[0].enabled = false; // stay muted until the receptionist has answered
     log = Realtime.transcript(); guard = Realtime.noiseGuard(() => call, log, { onErase: () => { caption(''); setState('listening', 'Listening…'); } });
     echo = Realtime.echoGuard(() => call, undefined, { holdFloor: true, log, onErase: () => setState('listening', 'Listening…') }); debug = debug || Realtime.debugPanel(() => call);
-    closer = Realtime.closingGuard(() => call, 'end_call', "Reply warmly and specifically to what the caller just said. Only if they gave you a mobile number, tell them their summary text is on its way; otherwise tell them how to reach the team. Then say a friendly goodbye such as 'Have a wonderful night!'. Two short sentences, spoken naturally, no narration.", undefined, { beforeEnd: contactCheck }); active = true; endingAfterGoodbye = false; saidGoodbye = false; goodbyeNudges = 0; playing = false; liveCaption = ''; startedAt = 0;
+    closer = Realtime.closingGuard(() => call, 'end_call', `Reply warmly and specifically to what the caller just said. Only if they gave you a mobile number, tell them their summary text is on its way; otherwise tell them how to reach the team. Then say a friendly goodbye that fits the time of day (it is ${Realtime.partOfDay()} now), such as 'Have a wonderful ${{ morning: 'morning', afternoon: 'afternoon', evening: 'evening', night: 'night' }[Realtime.partOfDay()]}!'. Two short sentences, spoken naturally, no narration.`, undefined, { beforeEnd: contactCheck }); active = true; endingAfterGoodbye = false; saidGoodbye = false; goodbyeNudges = 0; playing = false; closingMode = false; callerTalking = false; reopened = 0; reopening = false; lastGoodbye = ''; spokeDuringReply = []; greetingStarted = false; onGreetingDone = null; liveCaption = ''; startedAt = 0;
     show('call'); $('hangup').hidden = false; $('call-name').textContent = CALLER_ID; $('call-status').textContent = 'calling…'; caption(''); setState(null);
     screens.call.classList.add('ringing');
 
@@ -135,14 +184,19 @@
     // playback, and the browser then played the backlog sped up to catch up.
     await ctx.suspend().catch(() => {});
     await c.startAudio(); if (!active) return;
-    await sleep(150);
+    // Bluetooth headsets and some laptops clip the first half-second of sound while their output wakes up.
+    await sleep(600); if (!active) return;
+    // The mic stays off until her greeting has finished playing: with it on, her own voice from the speakers
+    // interrupted her greeting and was then answered as if the caller had said it.
+    const greetingDone = new Promise(r => { onGreetingDone = r; });
     c.say(greeting);
-    setTimeout(() => { if (active) { c.track.enabled = true; watchMic(c); } }, 1200);
+    await Promise.race([greetingDone.then(() => c.waitForSilence({ quietMs: 300, marginMs: 250, maxMs: 3000 })), sleep(15000)]);
+    if (active && call === c) { c.track.enabled = true; watchMic(c); }
     maxTimer = setTimeout(endCall, MAX_CALL_MS);
   }
 
   // If the caller's microphone sends no sound at all, tell them on screen instead of leaving them in silence.
-  let heard = false;
+  let heard = false, greetingStarted = false, onGreetingDone = null;
   function watchMic(c) {
     heard = false; let loudest = 0, checks = 0;
     const id = setInterval(async () => {
