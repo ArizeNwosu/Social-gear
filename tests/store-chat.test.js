@@ -26,6 +26,14 @@ test('store chat prompt grounds every answer in the site and never invents', () 
   assert.doesNotMatch(p, /reviews\)|total reviews|\d\.\d+ \/ 5/); // no review counts or star ratings
 });
 
+test('store chat builds a routine per hair type instead of a generic collection', () => {
+  const p = jc.systemPrompt();
+  for (const t of ['Type 1', 'Type 2A', 'Type 2B', 'Type 2C', 'Type 3A', 'Type 3B', 'Type 3C', 'Type 4']) assert.match(p, new RegExp(`- ${t}[ :(]`), t);
+  assert.match(p, /Lead with the individual products, not a collection/);
+  assert.match(p, /never fall back on a generic answer/);
+  assert.match(p, /up to 4 catalog products you recommended in this reply, in routine order/);
+});
+
 test('catalog has real products only, with prices and links', () => {
   const handles = jc.CATALOG.products.map(p => p.handle);
   assert.ok(handles.includes('spiralicious-styling-gel') && handles.includes('starter-sample-pack'));
