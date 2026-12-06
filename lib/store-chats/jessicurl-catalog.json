@@ -1,0 +1,1059 @@
+{
+ "source": "https://jessicurl.com/products.json",
+ "gathered": "2026-12-06",
+ "products": [
+  {
+   "handle": "hot-head™-biodegradable-shower-caps-10-pack",
+   "title": "Hot Head™ Biodegradable Shower Caps (10-Pack)",
+   "type": "Accessories",
+   "from": "9.95",
+   "available": true,
+   "image": "https://cdn.shopify.com/s/files/1/2722/9300/files/thermal-hair-care-biodegradable-shower-caps__51881.jpg?v=1686171552",
+   "description": "These biodegradable plant-based shower caps are a great eco-friendly alternative to traditional plastic shower caps. 10-Pack Extra Large Comfortable Elastic Waterproof Convenient Single Use Shower caps are essential when using a Hot Head™deep conditioning heat cap . Save yourself a trip to the beauty supply store and add on a 10-pack of biodegradable shower caps.",
+   "variants": [
+    {
+     "option": "Default Title",
+     "price": "9.95",
+     "available": true
+    }
+   ],
+   "collections": []
+  },
+  {
+   "handle": "starter-sample-pack",
+   "title": "Starter Sample Pack",
+   "type": "Other",
+   "from": "7.50",
+   "available": true,
+   "image": "https://cdn.shopify.com/s/files/1/2722/9300/files/ClosedSQ-TriFoldSampleKitPhotoUpdate_b5802e80-6a10-459b-ab69-da3a73136d79.png?v=1754513862",
+   "description": "This pack includes almost every Jessicurl product you need to discover the perfect combination your waves, curls, or coils will love! Pack includes Clarifying Shampoo, Gentle Lather Shampoo, Hair Cleansing Cream, Aloeba Daily Conditioner, Too Shea! Extra Moisturizing Conditioner, Deep Conditioning Treatment, Rockin' Ringlets Styling Potion, Confident Coils, Styling Solution, and Spiralicious Styling Gel. Note: Sample Packs are only available in No Fragrance Added option. Quantities limited to one per person.",
+   "variants": [
+    {
+     "option": "Default Title",
+     "price": "7.50",
+     "available": true
+    }
+   ],
+   "collections": []
+  },
+  {
+   "handle": "eucalyptus-silk-pillowcase-set",
+   "title": "Eucalyptus Silk Pillowcase Set",
+   "type": "Accessories",
+   "from": "42.95",
+   "available": true,
+   "image": "https://cdn.shopify.com/s/files/1/2722/9300/files/EucalyptusSilkPillowcase-Sage.jpg?v=1735841456",
+   "description": "Olive & Crate 100 percent natural eucalyptus pillowcase set Set of 2 - Standard 26\"L x 20\"W Certified 100 percent genuine TENCEL™ natural fiber sustainably sourced Certified no harmful substances Ultra-smooth sateen weave Tested for pilling and color fastness Moisture wicking - resistant to mold, bacteria and dust mite Fully compostable at end of life Eucalyptus Silk is a Sustainable Plant-Based & Cruelty Free Alternative to traditional Mulberry Silk. While it is not real silk, it has a very similar silk feel and experience and offers many of the same benefits as traditional silk.",
+   "variants": [
+    {
+     "option": "Sage Green",
+     "price": "42.95",
+     "available": false
+    },
+    {
+     "option": "Sour Cherry",
+     "price": "42.95",
+     "available": true
+    }
+   ],
+   "collections": []
+  },
+  {
+   "handle": "clarifying-shampoo",
+   "title": "Clarifying Shampoo",
+   "type": "Cleansing Products",
+   "from": "8.80",
+   "available": true,
+   "image": "https://cdn.shopify.com/s/files/1/2722/9300/files/CS-N3_1.jpg?v=1718132467",
+   "description": "Clarifying Shampoo is a gentle yet highly effective cleanser. Eliminating product build up, it resets your routine and offers a clean slate. Without drying out your curls, it leaves your hair and scalp refreshed, improving the effectiveness of your styling routine.",
+   "variants": [
+    {
+     "option": "8 oz. / No Fragrance Added",
+     "price": "19.95",
+     "available": true
+    },
+    {
+     "option": "2 oz. / No Fragrance Added",
+     "price": "8.80",
+     "available": true
+    },
+    {
+     "option": "32 oz. / No Fragrance Added",
+     "price": "58.75",
+     "available": true
+    }
+   ],
+   "collections": [
+    "curl-recovery",
+    "reactivate-and-redefine",
+    "renew-and-restore"
+   ]
+  },
+  {
+   "handle": "wide-tooth-shower-comb-with-hook-purple-plum",
+   "title": "Jessicurl Wide Tooth Shower Comb with Hook",
+   "type": "Accessories",
+   "from": "14.95",
+   "available": false,
+   "image": "https://cdn.shopify.com/s/files/1/2722/9300/files/Hook-Comb---White.jpg?v=1700673863",
+   "description": "Get ready for beautiful, curly hair days, with this new wash day essential! Wide Tooth Combs have many benefits for curly hair—they’re a must have for detangling wet hair, superstars at preventing breakage, and are gentle on already damaged hair. The hook at the end of this comb makes it easy and convenient to hang in the shower for later use! Dimensions: 2 ½ x 9” Material: Acetate Color: Pearl",
+   "variants": [
+    {
+     "option": "Default Title",
+     "price": "14.95",
+     "available": false
+    }
+   ],
+   "collections": []
+  },
+  {
+   "handle": "pick-comb-floral-plum",
+   "title": "Jessicurl Hair Pick Comb",
+   "type": "Accessories",
+   "from": "14.95",
+   "available": false,
+   "image": "https://cdn.shopify.com/s/files/1/2722/9300/files/Pearl-Pick-Comb.jpg?v=1725572784",
+   "description": "Hair Picks are perfect for curlies who want to elongate, and add definition and volume, while styling their curls and coils. Benefits: Scalp health: The gentle tug on each strand while lifting the hair away from the scalp, may help to increase blood flow to the scalp. For added scalp health benefits, pair with our Stimulating Scalp Massage Oi l . Elongate Curls Adds definition & volume Specifications: Dimensions: 2 ½ x 5 ¾” Material: Acetate Color: Floral Plum Due to the nature of manufacturing, each comb is unique. Patterns may vary slightly between pieces.",
+   "variants": [
+    {
+     "option": "Pearl",
+     "price": "14.95",
+     "available": false
+    }
+   ],
+   "collections": [
+    "hold-and-refresh"
+   ]
+  },
+  {
+   "handle": "microfiber-twisted-hair-towel",
+   "title": "Jessicurl Microfiber Twisted Hair Towel",
+   "type": "Accessories",
+   "from": "19.95",
+   "available": false,
+   "image": "https://cdn.shopify.com/s/files/1/2722/9300/files/Hair-Towel.jpg?v=1687546541",
+   "description": "This Microfiber Twisted Hair Towel is a must-have for our curlies! Designed to quickly absorb water and help prevent frizz. Unlike standard terrycloth towels which can be rough on your curls, causing unwanted frizz and even breakage. Plop, plunk, and twist your hair for a comfortable, secure wrap that dries your hair without the frizz. Ready, set, twist! Dimensions: 10 x 25” Material: 80% Polyester / 20% Polyamide Color: Gray",
+   "variants": [
+    {
+     "option": "Default Title",
+     "price": "19.95",
+     "available": false
+    }
+   ],
+   "collections": []
+  },
+  {
+   "handle": "microfiber-scrunching-towel",
+   "title": "Jessicurl Microfiber Scrunching Towel",
+   "type": "Accessories",
+   "from": "19.95",
+   "available": true,
+   "image": "https://cdn.shopify.com/s/files/1/2722/9300/files/Folded-Microfiber-Towel.jpg?v=1687546754",
+   "description": "Say hello to your new favorite Microfiber Scrunching Towel. Our ultra soft towels are crafted to gently absorb excess water while protecting your curls from damage. Unlike standard terrycloth towels which can be rough on your curls, causing unwanted frizz and even breakage. Travel Size: 16 x 16” Ultra Soft Microfiber: 80% Polyester / 20% Polyamide Color: Light Gray",
+   "variants": [
+    {
+     "option": "Default Title",
+     "price": "19.95",
+     "available": true
+    }
+   ],
+   "collections": []
+  },
+  {
+   "handle": "hot-head™-deep-conditioning-flaxseed-cap",
+   "title": "Hot Head™ Deep Conditioning Flaxseed Cap",
+   "type": "Accessories",
+   "from": "38.95",
+   "available": false,
+   "image": "https://cdn.shopify.com/s/files/1/2722/9300/files/HotheadThistle1.png?v=1747091893",
+   "description": "Hot Head™ dramatically improves the results of your favorite deep conditioner, hair masque, oil, or other hair treatment. Without heat, your treatment can only do so much to improve the quality of your hair. Typically, the cuticle is closed, so the treatment can only work on the surface of the hair shaft. Compared to heat-enhanced deep conditioning treatments, the results are minimal and superficial. Hot Head enables the hair cuticle to open for an extended period, allowing the treatment to penetrate the hair shaft, nourishing it from the inside out. Eco Friendly – Handmade with all natural materials Reversible and Reusable Available in multiple colors Easy to use - Salon quality treatments in your home For all hair types and textures Produces enough heat for a 20-45 minute treatment No cords, No fuss - Freedom to move about while deep conditioning your hair Each Hot Head™ Flaxseed Cap ships with a 1 single use, biodegradable plant-based shower cap. These shower caps are a great eco-friendly alternative to traditional plastic shower caps, and are essential when using a Hot Head™ deep",
+   "variants": [
+    {
+     "option": "Thistle",
+     "price": "38.95",
+     "available": false
+    }
+   ],
+   "collections": [
+    "curl-recovery",
+    "renew-and-restore"
+   ]
+  },
+  {
+   "handle": "shower-cap",
+   "title": "Jessicurl Shower Cap",
+   "type": "Accessories",
+   "from": "9.95",
+   "available": true,
+   "image": "https://cdn.shopify.com/s/files/1/2722/9300/products/PinkShowerCapFront.png?v=1677267905",
+   "description": "Stay dry even when you have a wild mane with this shower cap! Perfect for keeping your curls intact while you splash around in the shower - so you can keep your hair looking and feeling fabulous. Size 22\"",
+   "variants": [
+    {
+     "option": "Pink",
+     "price": "9.95",
+     "available": true
+    },
+    {
+     "option": "Black",
+     "price": "9.95",
+     "available": false
+    }
+   ],
+   "collections": []
+  },
+  {
+   "handle": "jessicurl-com-gift-certificate-1",
+   "title": "Jessicurl.com Gift Certificate",
+   "type": "Gift Cards",
+   "from": "15.00",
+   "available": true,
+   "image": "https://cdn.shopify.com/s/files/1/2722/9300/products/GiftCardImage.png?v=1676652053",
+   "description": "If you have someone in your life who loves Jessicurl or who you know would love it, make their day by giving them a Gift Card for Jessicurl.com! * Gift Cards are emailed to buyer after purchase.",
+   "variants": [
+    {
+     "option": "$15",
+     "price": "15.00",
+     "available": true
+    },
+    {
+     "option": "$25",
+     "price": "25.00",
+     "available": true
+    },
+    {
+     "option": "$50",
+     "price": "50.00",
+     "available": true
+    },
+    {
+     "option": "$75",
+     "price": "75.00",
+     "available": true
+    },
+    {
+     "option": "$100",
+     "price": "100.00",
+     "available": true
+    },
+    {
+     "option": "$500",
+     "price": "500.00",
+     "available": true
+    }
+   ],
+   "collections": []
+  },
+  {
+   "handle": "exfoliating-scalp-brush",
+   "title": "Exfoliating Scalp Brush",
+   "type": "Accessories",
+   "from": "9.95",
+   "available": true,
+   "image": "https://cdn.shopify.com/s/files/1/2722/9300/files/Scalp-Massager-Pink_1.jpg?v=1728324596",
+   "description": "This hand-held exfoliating scalp brush is suitable for all hair types: straight, wavy, curly and coily. It fits snuggly into the palm of your hand with an easy-grip handle. Soft bristles gently massage the scalp without scratching. Essential for a healthy scalp, this brush will slough away dead skin cells and stimulate the scalp, increasing blood flow to hair follicles, encouraging hair growth.",
+   "variants": [
+    {
+     "option": "Pink",
+     "price": "9.95",
+     "available": true
+    }
+   ],
+   "collections": [
+    "curl-recovery",
+    "renew-and-restore",
+    "scalp-health"
+   ]
+  },
+  {
+   "handle": "too-shea-extra-moisturizing-conditioner",
+   "title": "Too Shea! Extra Moisturizing Conditioner",
+   "type": "Conditioning Products",
+   "from": "8.80",
+   "available": true,
+   "image": "https://cdn.shopify.com/s/files/1/2722/9300/files/TS-N3_cc9c9bbb-af72-438e-aa24-4577c6e06c0e.jpg?v=1793223826",
+   "description": "Too Shea! Extra Moisturizing Conditioner is our medium weight conditioner for medium and thick (coarse) textured hair. It contains shea butter (hence the adorable name), jojoba oil, avocado oil, hydrolyzed oat protein and tons of lovely herbs and spices that are all great for hair and scalp health. Together they combine to make a thick, moisturizing conditioner that isn’t too heavy and not at all greasy. It makes your curls so soft you’ll have a hard time keeping your hands out of them (but do try – touching your curls too much is a no-no)! It can also be used as a leave-in for all day moisture or used as a deep conditioner for fine hair that is weighed down easily. Fun Fact: Too Shea! is the kind of conditioner that people write poems about. No, really, someone actually did that a few years ago!",
+   "variants": [
+    {
+     "option": "No Fragrance Added / 8 oz.",
+     "price": "19.95",
+     "available": true
+    },
+    {
+     "option": "No Fragrance Added / 2 oz.",
+     "price": "8.80",
+     "available": true
+    },
+    {
+     "option": "No Fragrance Added / 32 oz.",
+     "price": "58.75",
+     "available": true
+    },
+    {
+     "option": "Citrus Lavender / 8 oz.",
+     "price": "19.95",
+     "available": true
+    },
+    {
+     "option": "Citrus Lavender / 2 oz.",
+     "price": "8.80",
+     "available": true
+    },
+    {
+     "option": "Citrus Lavender / 32 oz.",
+     "price": "58.75",
+     "available": true
+    },
+    {
+     "option": "Island Fantasy / 8 oz.",
+     "price": "19.95",
+     "available": true
+    },
+    {
+     "option": "Island Fantasy / 2 oz.",
+     "price": "8.80",
+     "available": true
+    },
+    {
+     "option": "Island Fantasy / 32 oz.",
+     "price": "58.75",
+     "available": true
+    }
+   ],
+   "collections": [
+    "a-bit-of-strength",
+    "a-lot-of-strength",
+    "coily-products",
+    "curly-fine-hair-products",
+    "curly-thick-hair-products",
+    "hair-type-1",
+    "hair-type-2c",
+    "hair-type-3b",
+    "hair-type-3c",
+    "hair-type-4",
+    "leave-in-conditioners",
+    "moisture",
+    "protection",
+    "reactivate-and-redefine",
+    "straight-collection"
+   ]
+  },
+  {
+   "handle": "stimulating-scalp-massage-oil",
+   "title": "Stimulating Scalp Massage Oil",
+   "type": "Conditioning Products",
+   "from": "12.95",
+   "available": true,
+   "image": "https://cdn.shopify.com/s/files/1/2722/9300/files/SMO-N2.jpg?v=1725573456",
+   "description": "This is a lovely blend of vitamin and antioxidant rich oils, herbs and essential oils. Each contain an ingredient that is known for aiding in scalp and hair health and has scalp stimulating properties. While it won’t re-grow hair, it can promote a healthy scalp which encourages hair follicle growth and will aide in the reduction of hair loss. The essential oils included will impart a lovely tingling sensation on your scalp.",
+   "variants": [
+    {
+     "option": "No Fragrance Added / 2 oz.",
+     "price": "12.95",
+     "available": true
+    }
+   ],
+   "collections": [
+    "moisture",
+    "renew-and-restore",
+    "scalp-health",
+    "shine"
+   ]
+  },
+  {
+   "handle": "spiralicious-styling-gel",
+   "title": "Spiralicious Styling Gel",
+   "type": "Styling Products",
+   "from": "8.80",
+   "available": true,
+   "image": "https://cdn.shopify.com/s/files/1/2722/9300/files/SG-N3_ee7200d4-9377-4a6c-9271-87ba011e48ea.jpg?v=1793223716",
+   "description": "Spiralicious Styling Gel is our stronger hold gel for medium and thick (coarse) textured curls. It provides long lasting hold & definition and is protein free.. No ramen-noodle curls here! One of the best parts about this gel is the frizz control. If you want curl enhancement and currently use Rockin’ Ringlets Styling Potion, you’ll find that the two work really well together. If you’re not looking for curl enhancement, Spiralicious will provide you with fabulous hold, frizz control and definition that will remain several days after a wash day.",
+   "variants": [
+    {
+     "option": "No Fragrance Added / 8 oz.",
+     "price": "19.95",
+     "available": true
+    },
+    {
+     "option": "No Fragrance Added / 2 oz.",
+     "price": "8.80",
+     "available": true
+    },
+    {
+     "option": "No Fragrance Added / 32 oz.",
+     "price": "58.75",
+     "available": true
+    },
+    {
+     "option": "Citrus Lavender / 8 oz.",
+     "price": "19.95",
+     "available": true
+    },
+    {
+     "option": "Citrus Lavender / 2 oz.",
+     "price": "8.80",
+     "available": true
+    },
+    {
+     "option": "Citrus Lavender / 32 oz.",
+     "price": "58.75",
+     "available": true
+    },
+    {
+     "option": "Island Fantasy / 8 oz.",
+     "price": "19.95",
+     "available": true
+    },
+    {
+     "option": "Island Fantasy / 2 oz.",
+     "price": "8.80",
+     "available": true
+    },
+    {
+     "option": "Island Fantasy / 32 oz.",
+     "price": "58.75",
+     "available": true
+    }
+   ],
+   "collections": [
+    "a-bit-of-hold",
+    "a-lot-of-hold",
+    "coily-products",
+    "curly-thick-hair-products",
+    "hair-type-2b",
+    "hair-type-2c",
+    "hair-type-3b",
+    "hair-type-3c",
+    "hair-type-4",
+    "stop-the-frizz"
+   ]
+  },
+  {
+   "handle": "rockin-ringlets-styling-potion",
+   "title": "Rockin' Ringlets Styling Potion",
+   "type": "Styling Products",
+   "from": "8.80",
+   "available": true,
+   "image": "https://cdn.shopify.com/s/files/1/2722/9300/files/RR-N3.jpg?v=1696008700",
+   "description": "Rockin’ Ringlets Styling Potion is a powerful curl enhancer that will boost waves into curls and make your ringlets rock! It is formulated for medium and thick (coarse) textured hair. It has a thin consistency and light-to-medium hold so it won’t give you ramen noodle hair, but it helps control frizz while allowing your hair to stay touchably soft. Please note that Rockin' Ringlets is made with natural flaxseed and has a lovely caramel color.",
+   "variants": [
+    {
+     "option": "No Fragrance Added / 8 oz.",
+     "price": "19.95",
+     "available": true
+    },
+    {
+     "option": "No Fragrance Added / 2 oz.",
+     "price": "8.80",
+     "available": true
+    },
+    {
+     "option": "No Fragrance Added / 32 oz.",
+     "price": "58.75",
+     "available": true
+    },
+    {
+     "option": "Citrus Lavender / 8 oz.",
+     "price": "19.95",
+     "available": true
+    },
+    {
+     "option": "Citrus Lavender / 2 oz.",
+     "price": "8.80",
+     "available": true
+    },
+    {
+     "option": "Citrus Lavender / 32 oz.",
+     "price": "58.75",
+     "available": true
+    },
+    {
+     "option": "Island Fantasy / 8 oz.",
+     "price": "19.95",
+     "available": true
+    },
+    {
+     "option": "Island Fantasy / 2 oz.",
+     "price": "8.80",
+     "available": true
+    },
+    {
+     "option": "Island Fantasy / 32 oz.",
+     "price": "58.75",
+     "available": true
+    }
+   ],
+   "collections": [
+    "a-lot-of-hold",
+    "a-lot-of-strength",
+    "curly-thick-hair-products",
+    "hair-type-2b",
+    "hair-type-2c",
+    "hair-type-3b"
+   ]
+  },
+  {
+   "handle": "rich-radiant-collection",
+   "title": "Rich & Radiant Collection",
+   "type": "Collections",
+   "from": "38.00",
+   "available": true,
+   "image": "https://cdn.shopify.com/s/files/1/2722/9300/files/Rich_Radiant-N2.jpg?v=1793223610",
+   "description": "This collection is best suited for thicker, drier curl types that are looking for curl enhancement and moisture. From cleansing to conditioning to styling, this collection will give your thick curls all the moisture and bounciness they can handle. A step-by-step instructional insert is included to help you figure out the best techniques for frizz free curls. Note: 2 oz. collections are only available in No Fragrance Added option. This collection includes Hair Cleansing Cream , Too Shea! Extra Moisturizing Conditioner , Deep Conditioning Treatment , Rockin' Ringlets Styling Potion , Confident Coils Styling Solution , and Awe Inspiraling Spray .",
+   "variants": [
+    {
+     "option": "No Fragrance Added / 2 oz. Travel Size",
+     "price": "38.00",
+     "available": true
+    },
+    {
+     "option": "No Fragrance Added / 8 oz.",
+     "price": "93.00",
+     "available": true
+    },
+    {
+     "option": "Citrus Lavender / 8 oz.",
+     "price": "93.00",
+     "available": true
+    },
+    {
+     "option": "Island Fantasy / 8 oz.",
+     "price": "93.00",
+     "available": true
+    }
+   ],
+   "collections": [
+    "curly-thick-hair-products"
+   ]
+  },
+  {
+   "handle": "oil-blend-for-softer-hair",
+   "title": "Oil Blend",
+   "type": "Conditioning Products",
+   "from": "12.95",
+   "available": true,
+   "image": "https://cdn.shopify.com/s/files/1/2722/9300/files/OB-N2.jpg?v=1696008473",
+   "description": "This simple blend of moisturizing oils will add softness and shine to any hair and curl type. Our Oil Blend uses oils that are easily absorbed into the hair, sealing in hydration, strengthening the hair strand, helping to tame frizz and protecting from environmental damage. We think you’ll find that the ratio is lovely – not super heavy but enough that you know you’ve put some groovy oils in your curls.",
+   "variants": [
+    {
+     "option": "No Fragrance Added / 2 oz.",
+     "price": "12.95",
+     "available": true
+    },
+    {
+     "option": "Citrus Lavender / 2 oz.",
+     "price": "12.95",
+     "available": true
+    },
+    {
+     "option": "Island Fantasy / 2 oz.",
+     "price": "12.95",
+     "available": true
+    }
+   ],
+   "collections": [
+    "frizz-proof-curls",
+    "hold-and-refresh",
+    "moisture",
+    "protection",
+    "renew-and-restore",
+    "shine"
+   ]
+  },
+  {
+   "handle": "light-luminous-collection",
+   "title": "Light & Luminous Collection",
+   "type": "Collections",
+   "from": "38.00",
+   "available": true,
+   "image": "https://cdn.shopify.com/s/files/1/2722/9300/files/Light_Luminous-N2.jpg?v=1793223335",
+   "description": "Fine curls have a tendency to get weighed down by certain products, but this collection will ensure that doesn’t happen. It includes six different products that are best suited for fine curls that get weighed down easily. It also includes a step-by-step instructional insert with tips and techniques to help you get fabulous curl enhancement and definition. Note: 2 oz. collections are only available in No Fragrance Added option. This collection includes Gentle Lather Shampoo , Aloeba Daily Conditioner , Too Shea! Extra Moisturizing Conditioner , Gelebration Spray , Confident Coils Styling Solution and Awe Inspiraling Spray .",
+   "variants": [
+    {
+     "option": "No Fragrance Added / 2 oz. Travel Size",
+     "price": "38.00",
+     "available": true
+    },
+    {
+     "option": "Citrus Lavender / 8 oz.",
+     "price": "93.00",
+     "available": true
+    },
+    {
+     "option": "Island Fantasy / 8 oz.",
+     "price": "93.00",
+     "available": true
+    },
+    {
+     "option": "No Fragrance Added / 8 oz.",
+     "price": "93.00",
+     "available": true
+    }
+   ],
+   "collections": [
+    "curly-fine-hair-products",
+    "wavy-products"
+   ]
+  },
+  {
+   "handle": "hair-cleansing-cream",
+   "title": "Hair Cleansing Cream",
+   "type": "Cleansing Products",
+   "from": "8.80",
+   "available": true,
+   "image": "https://cdn.shopify.com/s/files/1/2722/9300/files/HC-N3.jpg?v=1696008392",
+   "description": "Hair Cleansing Cream is a gentle moisturizing cleanser that is best suited for thicker, drier hair types that need more moisture. It doesn’t create tons of lather, but will clean your hair and leave it quite soft. It is protein free and safe for color-treated hair.",
+   "variants": [
+    {
+     "option": "No Fragrance Added / 8 oz.",
+     "price": "19.95",
+     "available": true
+    },
+    {
+     "option": "No Fragrance Added / 2 oz.",
+     "price": "8.80",
+     "available": true
+    },
+    {
+     "option": "No Fragrance Added / 32 oz.",
+     "price": "58.75",
+     "available": true
+    },
+    {
+     "option": "Citrus Lavender / 8 oz.",
+     "price": "19.95",
+     "available": true
+    },
+    {
+     "option": "Citrus Lavender / 2 oz.",
+     "price": "8.80",
+     "available": true
+    },
+    {
+     "option": "Citrus Lavender / 32 oz.",
+     "price": "58.75",
+     "available": true
+    },
+    {
+     "option": "Island Fantasy / 8 oz.",
+     "price": "19.95",
+     "available": true
+    },
+    {
+     "option": "Island Fantasy / 2 oz.",
+     "price": "8.80",
+     "available": true
+    },
+    {
+     "option": "Island Fantasy / 32 oz.",
+     "price": "58.75",
+     "available": true
+    }
+   ],
+   "collections": [
+    "coily-products",
+    "curly-thick-hair-products",
+    "hair-type-2c",
+    "hair-type-3b",
+    "hair-type-3c",
+    "hair-type-4"
+   ]
+  },
+  {
+   "handle": "gentle-lather-shampoo",
+   "title": "Gentle Lather Shampoo",
+   "type": "Cleansing Products",
+   "from": "8.80",
+   "available": true,
+   "image": "https://cdn.shopify.com/s/files/1/2722/9300/files/GL-N3_086ed989-baeb-452f-adb1-11531e135793.jpg?v=1793223780",
+   "description": "Gentle Lather Shampoo is a light lather cleanser that will clean your hair without stripping out the moisture. We use only the most gentle cleansing agents available to create a mild, creamy lather that leaves hair clean, soft and shiny. If you have fine hair that gets weighed down easily, you’ll especially love this cleanser because there are no added oils or moisturizers. It is safe for color-treated hair, protein free and is a great cleanser for straight hair as well!",
+   "variants": [
+    {
+     "option": "No Fragrance Added / 8 oz.",
+     "price": "19.95",
+     "available": true
+    },
+    {
+     "option": "No Fragrance Added / 2 oz.",
+     "price": "8.80",
+     "available": true
+    },
+    {
+     "option": "No Fragrance Added / 32 oz.",
+     "price": "58.75",
+     "available": true
+    },
+    {
+     "option": "Citrus Lavender / 8 oz.",
+     "price": "19.95",
+     "available": true
+    },
+    {
+     "option": "Citrus Lavender / 2 oz.",
+     "price": "8.80",
+     "available": true
+    },
+    {
+     "option": "Citrus Lavender / 32 oz.",
+     "price": "58.75",
+     "available": true
+    },
+    {
+     "option": "Island Fantasy / 8 oz.",
+     "price": "19.95",
+     "available": true
+    },
+    {
+     "option": "Island Fantasy / 2 oz.",
+     "price": "8.80",
+     "available": true
+    },
+    {
+     "option": "Island Fantasy / 32 oz.",
+     "price": "58.75",
+     "available": true
+    }
+   ],
+   "collections": [
+    "curly-fine-hair-products",
+    "hair-type-1",
+    "hair-type-2a",
+    "hair-type-2b",
+    "hair-type-3a",
+    "straight-collection",
+    "wavy-products"
+   ]
+  },
+  {
+   "handle": "gelebration-spray",
+   "title": "Gelebration Spray",
+   "type": "Styling Products",
+   "from": "8.80",
+   "available": true,
+   "image": "https://cdn.shopify.com/s/files/1/2722/9300/files/GS-N3_b6d823e4-a8a6-4029-8e24-70535e355dda.jpg?v=1719433569",
+   "description": "Gelebration Spray is our curl enhancer styler for fine hair. Many curlies have fine hair that gets weighed down easily, but still need a curl enhancer to give them an added boost. Gelebration Spray is just that curl enhancer. You might notice that it has the same ingredients as our popular Rockin' Ringlets Styling Potion. That is because for some very fine-haired curlies, Rockin’ Ringlets can be too heavy. Gelebration Spray, on the other hand, is just the right amount of enhancement and hold for those of you with fine curls and waves. Please note that Gelebration Spray is made with natural flaxseed and has a lovely caramel color.",
+   "variants": [
+    {
+     "option": "No Fragrance Added / 8 oz.",
+     "price": "19.95",
+     "available": true
+    },
+    {
+     "option": "No Fragrance Added / 2 oz.",
+     "price": "8.80",
+     "available": true
+    },
+    {
+     "option": "Citrus Lavender / 8 oz.",
+     "price": "19.95",
+     "available": true
+    },
+    {
+     "option": "Citrus Lavender / 2 oz.",
+     "price": "8.80",
+     "available": true
+    },
+    {
+     "option": "Island Fantasy / 8 oz.",
+     "price": "19.95",
+     "available": true
+    },
+    {
+     "option": "Island Fantasy / 2 oz.",
+     "price": "8.80",
+     "available": true
+    }
+   ],
+   "collections": [
+    "a-bit-of-hold",
+    "a-bit-of-strength",
+    "curly-fine-hair-products",
+    "hair-type-2a",
+    "hair-type-3a",
+    "wavy-products"
+   ]
+  },
+  {
+   "handle": "deep-treatment",
+   "title": "Deep Conditioning Treatment",
+   "type": "Conditioning Products",
+   "from": "8.80",
+   "available": true,
+   "image": "https://cdn.shopify.com/s/files/1/2722/9300/files/DT-N3TubeLogoUpdateShot.png?v=1748905032",
+   "description": "Deep Conditioning Treatment is our heaviest moisturizing conditioner and can be used as a daily conditioner for thick (coarse) textured hair and as a deep treatment conditioner for medium textured hair that needs extra moisture. This curly hair care product with our herbal blend for hair health is a sensation. It’s thick. It’s rich. It’s insanely moisturizing. And best of all, it doesn’t build up and is protein free. It really is the ideal formula for restoring moisture to dry, thirsty curls! Fun Fact: It used to be called “Weekly Deep Conditioning Treatment”, but then we heard from more and more Curlies that they were using it every day, and some were even using it as a leave-in hair mask, so we changed the name!",
+   "variants": [
+    {
+     "option": "No Fragrance Added / 8 oz.",
+     "price": "19.95",
+     "available": true
+    },
+    {
+     "option": "No Fragrance Added / 2 oz.",
+     "price": "8.80",
+     "available": true
+    },
+    {
+     "option": "No Fragrance Added / 32 oz. (Pack of 4)",
+     "price": "58.75",
+     "available": true
+    },
+    {
+     "option": "Citrus Lavender / 8 oz.",
+     "price": "19.95",
+     "available": true
+    },
+    {
+     "option": "Citrus Lavender / 2 oz.",
+     "price": "8.80",
+     "available": true
+    },
+    {
+     "option": "Citrus Lavender / 32 oz. (Pack of 4)",
+     "price": "58.75",
+     "available": true
+    },
+    {
+     "option": "Island Fantasy / 8 oz.",
+     "price": "19.95",
+     "available": true
+    },
+    {
+     "option": "Island Fantasy / 2 oz.",
+     "price": "8.80",
+     "available": true
+    },
+    {
+     "option": "Island Fantasy / 32 oz. (Pack of 4)",
+     "price": "58.75",
+     "available": true
+    }
+   ],
+   "collections": [
+    "curl-recovery",
+    "hair-type-1",
+    "hair-type-3c",
+    "hair-type-4",
+    "leave-in-conditioners",
+    "moisture",
+    "reactivate-and-redefine",
+    "renew-and-restore"
+   ]
+  },
+  {
+   "handle": "confident-coils-styling-solution",
+   "title": "Confident Coils Styling Solution",
+   "type": "Styling Products",
+   "from": "8.80",
+   "available": true,
+   "image": "https://cdn.shopify.com/s/files/1/2722/9300/products/CC-N3.jpg?v=1696006626",
+   "description": "Confident Coils Styling Solution is our creamy, medium hold styler for fine and medium textured hair. It has some curl enhancement, but can be used with Jessicurl Gelebration Spray or Rockin’ Ringlets Styling Potion for extra curl enhancement or alone to give tighter curls definition and hold. It’s a luscious, creamy styling product that is protein free, with a consistency thin enough to make it easy to distribute through even the tightest coils and curls.",
+   "variants": [
+    {
+     "option": "No Fragrance Added / 8 oz.",
+     "price": "19.95",
+     "available": true
+    },
+    {
+     "option": "No Fragrance Added / 2 oz.",
+     "price": "8.80",
+     "available": true
+    },
+    {
+     "option": "No Fragrance Added / 32 oz.",
+     "price": "58.75",
+     "available": true
+    },
+    {
+     "option": "Citrus Lavender / 8 oz.",
+     "price": "19.95",
+     "available": true
+    },
+    {
+     "option": "Citrus Lavender / 2 oz.",
+     "price": "8.80",
+     "available": true
+    },
+    {
+     "option": "Citrus Lavender / 32 oz.",
+     "price": "58.75",
+     "available": true
+    },
+    {
+     "option": "Island Fantasy / 8 oz.",
+     "price": "19.95",
+     "available": true
+    },
+    {
+     "option": "Island Fantasy / 2 oz.",
+     "price": "8.80",
+     "available": true
+    },
+    {
+     "option": "Island Fantasy / 32 oz.",
+     "price": "58.75",
+     "available": true
+    }
+   ],
+   "collections": [
+    "a-bit-of-hold",
+    "a-bit-of-strength",
+    "a-lot-of-hold",
+    "a-lot-of-strength",
+    "coily-products",
+    "curly-fine-hair-products",
+    "frizz-proof-curls",
+    "hair-type-2a",
+    "hair-type-2b",
+    "hair-type-2c",
+    "hair-type-3a",
+    "hair-type-3b",
+    "hair-type-4",
+    "stop-the-frizz",
+    "wavy-products"
+   ]
+  },
+  {
+   "handle": "confidence-collection",
+   "title": "Confidence Collection",
+   "type": "Collections",
+   "from": "26.00",
+   "available": true,
+   "image": "https://cdn.shopify.com/s/files/1/2722/9300/files/Confidence-N2.jpg?v=1793223133",
+   "description": "Together these four products will moisturize and define your coily curls without causing shrinkage or being too greasy. Best suited for hair types 3C-4C. Step-by-step usage instructions are included to help ensure that your curls turn out great each time. Note: 2 oz. collections are only available in our No Fragrance Added option. The Confidence Collection™ includes Hair Cleansing Cream , Too Shea! Extra Moisturizing Conditioner , Deep Conditioning Treatment , and Confident Coils Styling Solution .",
+   "variants": [
+    {
+     "option": "No Fragrance Added / 2 oz. Travel Size",
+     "price": "26.00",
+     "available": true
+    },
+    {
+     "option": "No Fragrance Added / 8 oz.",
+     "price": "68.00",
+     "available": true
+    },
+    {
+     "option": "Citrus Lavender / 8 oz.",
+     "price": "68.00",
+     "available": true
+    },
+    {
+     "option": "Island Fantasy / 8 oz.",
+     "price": "68.00",
+     "available": true
+    }
+   ],
+   "collections": [
+    "coily-products"
+   ]
+  },
+  {
+   "handle": "awe-inspiraling-spray",
+   "title": "Awe Inspiraling Spray",
+   "type": "Styling Products",
+   "from": "8.80",
+   "available": true,
+   "image": "https://cdn.shopify.com/s/files/1/2722/9300/files/AW-N3_66d02d51-c4dc-4362-b85d-61638de833e0.jpg?v=1719433419",
+   "description": "Awe Inspiraling Refresher Spray is our mid-day and next day curl refresher that revives curls! It provides hydration, moisture and curl enhancement. It revitalizes your curls by re-activating the styling products that are already in your hair without adding ingredients that provide hold. As a result, you’ll get the revitalized curls that you seek without stickiness or product build-up.",
+   "variants": [
+    {
+     "option": "No Fragrance Added / 8 oz.",
+     "price": "19.95",
+     "available": true
+    },
+    {
+     "option": "No Fragrance Added / 2 oz.",
+     "price": "8.80",
+     "available": true
+    },
+    {
+     "option": "Citrus Lavender / 8 oz.",
+     "price": "19.95",
+     "available": true
+    },
+    {
+     "option": "Citrus Lavender / 2 oz.",
+     "price": "8.80",
+     "available": true
+    },
+    {
+     "option": "Island Fantasy / 8 oz.",
+     "price": "19.95",
+     "available": true
+    },
+    {
+     "option": "Island Fantasy / 2 oz.",
+     "price": "8.80",
+     "available": true
+    }
+   ],
+   "collections": [
+    "frizz-proof-curls",
+    "hold-and-refresh"
+   ]
+  },
+  {
+   "handle": "aloeba-daily-conditioner",
+   "title": "Aloeba Daily Conditioner",
+   "type": "Conditioning Products",
+   "from": "8.80",
+   "available": true,
+   "image": "https://cdn.shopify.com/s/files/1/2722/9300/products/AL-N3.jpg?v=1695747423",
+   "description": "Aloeba Daily Conditioner is a lightweight conditioner for fine hair that uses jojoba, coconut, and avocado oils, along with aloe vera to moisturize the hair without being too heavy. It is also best used as a leave-in for fine hair, as all of our conditioners have been dual formulated as rinse-out and leave-in conditioners. The added benefit of hydrolyzed oat protein and a variety of herbs and spices make this a truly fabulous conditioner, that is great for use on straight hair as well. Fun Fact: Jess created the name Aloeba by combining parts of the ingredient names for aloe and jojoba!",
+   "variants": [
+    {
+     "option": "No Fragrance Added / 8 oz.",
+     "price": "19.95",
+     "available": true
+    },
+    {
+     "option": "No Fragrance Added / 2 oz.",
+     "price": "8.80",
+     "available": true
+    },
+    {
+     "option": "No Fragrance Added / 32 oz.",
+     "price": "58.75",
+     "available": true
+    },
+    {
+     "option": "Citrus Lavender / 8 oz.",
+     "price": "19.95",
+     "available": true
+    },
+    {
+     "option": "Citrus Lavender / 2 oz.",
+     "price": "8.80",
+     "available": true
+    },
+    {
+     "option": "Citrus Lavender / 32 oz.",
+     "price": "58.75",
+     "available": true
+    },
+    {
+     "option": "Island Fantasy / 8 oz.",
+     "price": "19.95",
+     "available": true
+    },
+    {
+     "option": "Island Fantasy / 2 oz.",
+     "price": "8.80",
+     "available": true
+    },
+    {
+     "option": "Island Fantasy / 32 oz.",
+     "price": "58.75",
+     "available": true
+    }
+   ],
+   "collections": [
+    "hair-type-1",
+    "hair-type-2a",
+    "hair-type-2b",
+    "hair-type-3a",
+    "leave-in-conditioners",
+    "straight-collection",
+    "wavy-products"
+   ]
+  }
+ ]
+}

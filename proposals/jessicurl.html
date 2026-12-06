@@ -1,0 +1,36 @@
+<!doctype html>
+<!-- Facts from https://jessicurl.com/ (products.json, curl-pattern, hair-type and curl-concern collections, /pages/faq, /pages/porosity, /pages/texture, /pages/jessicurls-story, /pages/ingredients-philosophy, /pages/vic-rewards, /pages/bundle-landing-page, /pages/contact-us, /policies/shipping-policy, /policies/refund-policy), read 2026-12-06. -->
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content"><meta name="theme-color" media="(prefers-color-scheme: light)" content="#5b2f4c"><meta name="theme-color" media="(prefers-color-scheme: dark)" content="#5b2f4c"><title>Curl Guide · Jessicurl AI Shopping Chat Demo · Social Gear AI</title><meta name="description" content="A live AI product-advice chat demo built by Social Gear AI from Jessicurl's public website."><link rel="canonical" href="https://www.social-gear.com/proposals/jessicurl.html"><meta name="robots" content="noindex, nofollow"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet"><link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../mobile.css"><link rel="stylesheet" href="../store-chat.css?v=1"></head>
+<body data-store="jessicurl" data-site="jessicurl.com" data-greeting="Hi! I&#39;m the Jessicurl Curl Guide 🌀 Tell me a little about your hair (wavy, curly or coily, and what&#39;s bugging you about it) and I&#39;ll point you to the right products.">
+<main class="stage">
+ <section class="widget" aria-label="Jessicurl Curl Guide chat">
+  <header class="widget-head">
+   <div class="avatar" aria-hidden="true">🌀</div>
+   <div><b>Curl Guide</b><small><span class="dot" aria-hidden="true"></span> Jessicurl · AI shopping guide</small></div>
+   <button type="button" class="reset" id="reset" title="Start a new chat">New chat</button>
+  </header>
+  <div class="log" id="log" aria-live="polite"></div>
+  <div class="chips" id="chips">
+   <button type="button">I have wavy hair that falls flat</button>
+   <button type="button">My thick curls are dry and frizzy</button>
+   <button type="button">I'm new to Jessicurl, where do I start?</button>
+   <button type="button">Do you ship to Canada?</button>
+  </div>
+  <form class="composer" id="composer" autocomplete="off">
+   <label class="sr" for="input">Message the Curl Guide</label>
+   <textarea id="input" rows="1" maxlength="600" placeholder="Ask about your curls, products or shipping…"></textarea>
+   <button type="submit" id="send" aria-label="Send">➤</button>
+  </form>
+ </section>
+
+ <aside class="about">
+  <p class="eyebrow">✳ Social Gear AI · Live demo</p>
+  <h2>A curl expert on every product page, day and night.</h2>
+  <p>The Curl Guide asks a shopper about their curl pattern, strand texture and main concern, then recommends a routine from Jessicurl’s own curl-type guides, with product cards that link straight to the store. It answers questions about ingredients, scents, samples, shipping and returns, and only from what jessicurl.com says. Anything else goes to customer service. Built from Jessicurl’s public website.</p>
+  <p><a class="button" href="../book.html">Build one for my store ↗</a></p>
+  <span class="footer-partners" aria-label="Technology partnerships"><img class="footer-partner-badge footer-partner-badge-openai" src="../openai-badge.svg" alt="OpenAI Select Partner" width="120" height="57" loading="lazy" decoding="async"><img class="footer-partner-badge footer-partner-badge-microsoft" src="../microsoft-partner.png" alt="Microsoft Partner" width="190" height="49" loading="lazy" decoding="async"></span>
+  <p class="fine">Independent demo by Social Gear AI. Not an official Jessicurl service, and nothing can be ordered here. Product names, prices and photos come from jessicurl.com as of December 6, 2026 (list prices, before any sale). Messages are processed by OpenAI to run the demo, and the chat transcript is sent to Social Gear so we can improve it and follow up. For orders and questions, contact Jessicurl at customerservice@jessicurl.com or 1-707-826-1415.</p>
+ </aside>
+</main>
+<script src="../store-chat.js?v=1"></script>
+</body></html>
