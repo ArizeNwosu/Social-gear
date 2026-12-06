@@ -25,7 +25,7 @@ module.exports = endpoint({
     const reply = String(out.reply || '').trim().slice(0, 900);
     if (!reply) throw new HttpError(502, 'The assistant is unavailable right now. Please try again.');
     const handles = [...new Set((Array.isArray(out.products) ? out.products : []).map(String))];
-    return { reply, products: handles.map(s.card).filter(Boolean).slice(0, 3) };
+    return { reply, products: handles.map(s.card).filter(Boolean).slice(0, 4) };
   },
   // Called when the shopper leaves or resets the chat; conversations with no shopper message are not sent.
   async end(body) {
