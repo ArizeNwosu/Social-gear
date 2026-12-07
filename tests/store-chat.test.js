@@ -41,6 +41,17 @@ test('store chat offers no collection for straight hair and never assumes hair t
   assert.match(p, /never call it thick, fine, coarse, dry, porous or damaged unless they said so/);
 });
 
+test('server looks up the shopper\'s stated curl type so a pattern word cannot override it', () => {
+  const note = t => jc.shopperNote([{ role: 'user', content: t }]);
+  assert.match(note('I have 2C waves that get frizzy'), /Type 2C: Hair Cleansing Cream; Too Shea!/);
+  assert.match(note('my 4c hair is so dry'), /Type 4 \(4A-4C\): Hair Cleansing Cream/);
+  assert.match(note('fine 3a curls'), /Type 3A: Gentle Lather Shampoo/);
+  assert.doesNotMatch(note('fine 3a curls'), /not said their strand texture/);
+  assert.match(note('I have 2C waves'), /not said their strand texture/);
+  assert.doesNotMatch(note('do you sell a 2 oz size?'), /curl type/);
+  assert.match(jc.shopperNote([{ role: 'user', content: 'I have 3B curls' }, { role: 'assistant', content: 'Type 2A is different' }, { role: 'user', content: 'sorry, I meant 3C' }]), /Type 3C:/);
+});
+
 test('catalog has real products only, with prices and links', () => {
   const handles = jc.CATALOG.products.map(p => p.handle);
   assert.ok(handles.includes('spiralicious-styling-gel') && handles.includes('starter-sample-pack'));
@@ -68,6 +79,7 @@ test('reply returns the model text and catalog cards, dropping unknown products'
   assert.deepEqual(r.body.products.map(p => p.handle), ['spiralicious-styling-gel']);
   assert.equal(r.body.products[0].from, '8.80');
   assert.equal(sent.messages[0].role, 'system');
+  assert.match(sent.messages[0].content, /ABOUT THIS SHOPPER\n[^\n]*Type 3B: Hair Cleansing Cream; Too Shea!/);
   assert.equal(sent.messages[1].content, jc.greeting);
   assert.equal((await call(api, { action: 'reply', store: 'nope', messages: [{ role: 'user', content: 'hi' }] })).status, 400);
   assert.equal((await call(api, { action: 'reply', store: 'jessicurl', messages: [] })).status, 400);

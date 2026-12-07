@@ -21,7 +21,7 @@ module.exports = endpoint({
     const s = store(body);
     const messages = cleanMessages(body.messages, MAX_TURNS);
     if (!messages.length || messages[messages.length - 1].role !== 'user') throw new HttpError(400, 'Invalid conversation.');
-    const out = await chatJson([{ role: 'system', content: s.systemPrompt() }, { role: 'assistant', content: s.greeting }, ...messages], { temperature: 0.4 });
+    const out = await chatJson([{ role: 'system', content: s.systemPrompt() + (s.shopperNote ? s.shopperNote(messages) : '') }, { role: 'assistant', content: s.greeting }, ...messages], { temperature: 0.4 });
     const reply = String(out.reply || '').trim().slice(0, 900);
     if (!reply) throw new HttpError(502, 'The assistant is unavailable right now. Please try again.');
     const handles = [...new Set((Array.isArray(out.products) ? out.products : []).map(String))];
