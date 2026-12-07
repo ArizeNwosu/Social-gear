@@ -37,6 +37,7 @@ test('store chat builds a routine per hair type instead of a generic collection'
 test('store chat offers no collection for straight hair and never assumes hair traits', () => {
   const p = jc.systemPrompt();
   assert.match(p, /Type 1 \(straight\)[^\n]*No collection either/);
+  assert.match(p, /A specific type always outranks a pattern word/);
   assert.match(p, /never call it thick, fine, coarse, dry, porous or damaged unless they said so/);
 });
 
