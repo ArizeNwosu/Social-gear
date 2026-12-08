@@ -49,11 +49,12 @@
       "budget": "not stated; grant-funded, award June 2027",
       "score": 74,
       "score_notes": "fit 25 (CollectiveAccess/PHP, must coordinate with existing developer Whirl-i-Gig), time 15, eligibility 25, size 5, effort 4; grant-contingent start June 2027",
-      "status": "new",
-      "next_action": "Draft in next run (public RFP); Riz: OK with grant-contingent June 2027 start?",
+      "status": "ready for Riz",
+      "next_action": "Riz: go/no-go (CollectiveAccess/PHP; grant-contingent), teaming, price, references",
       "slug": "minnesota-alliance-local-history-museums-redesign-mncollecti",
       "first_seen": "2026-12-08",
-      "last_checked": "2026-12-08"
+      "last_checked": "2026-12-08",
+      "folder": "rfps/minnesota-alliance-local-history-museums-redesign-mncollecti"
     },
     {
       "title": "RFP 27-03 Public Website Redesign, Development, Hosting and Support",
@@ -137,11 +138,12 @@
       "budget": "per project under MSA",
       "score": 74,
       "score_notes": "fit 35, time 15, eligibility 15, size 5, effort 4 (15-page PDF, 3 case studies, rate scenarios). Openly accepts AI use if disclosed.",
-      "status": "new",
-      "next_action": "Draft the 15-page PDF response next run (Riz OK'd Brand USA 2026-12-08); Riz: 3 case studies, rates, insurance",
+      "status": "ready for Riz",
+      "next_action": "Riz: 3 case studies + reel, rates for Scenarios A/B, agency facts, sign attachments",
       "slug": "brand-usa-creative-services-roster-rolling",
       "first_seen": "2026-12-08",
-      "last_checked": "2026-12-08"
+      "last_checked": "2026-12-08",
+      "folder": "rfps/brand-usa-creative-services-roster-rolling"
     },
     {
       "title": "RFSQ Communications Services (CEO-RFSQ-Comms-2023), continuous",
