@@ -1,0 +1,55 @@
+/* Benchmark: the shared theme for every EPOCH page Social Gear AI hosts.
+   Built from EPOCH's own navy and olive (epochprojects.com), a survey-flag orange kept for late or urgent items only,
+   and a warm plan-sheet paper. Fonts: Archivo (headings), IBM Plex Sans (body), IBM Plex Mono (job numbers, APNs, money in tables).
+   Pages load the fonts with:
+   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@105,600;105,700;105,800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"> */
+:root {
+  /* Brand */
+  --navy: #042744;        /* headers, top bar, primary buttons */
+  --navy-d: #021a2e;
+  --navy-2: #0d3a5e;      /* hover / raised navy */
+  --olive: #56633a;       /* actions, success, "found us" tags (white text passes AA) */
+  --olive-d: #465230;
+  --olive-m: #7b8958;     /* decorative only, never text */
+  --olive-l: #eaeddc;     /* olive tint surface */
+  --flag: #b4441b;        /* survey flagging: overdue, urgent, destructive. Never decoration. */
+  --flag-l: #fbe9e1;
+  --amber: #7a4d00;       /* due soon, President review */
+  --amber-l: #fbf0d9;
+  --ok: #2c5e34; --ok-l: #e3efe2;
+
+  /* Surfaces */
+  --vellum: #f4f1ea;      /* page background, like a plan sheet */
+  --sheet: #fffdf8;       /* panels and cards */
+  --rule: #d9d3c4;        /* borders and dividers */
+  --rule-2: #e8e3d6;
+  --select: #d6dcc0;      /* text selection */
+
+  /* Text */
+  --ink: #16212b;
+  --soft: #4f5a63;        /* secondary text, 6.4:1 on vellum */
+  --on-navy: #f4f1ea;
+  --on-navy-soft: #c2d3e1;
+
+  /* Type */
+  --f-head: "Archivo", "IBM Plex Sans", system-ui, sans-serif;
+  --f-body: "IBM Plex Sans", system-ui, sans-serif;
+  --f-data: "IBM Plex Mono", ui-monospace, monospace;
+
+  /* Shape and depth */
+  --r-s: 6px; --r-m: 10px; --r-l: 14px;
+  --shadow-1: 0 1px 2px rgba(4, 39, 68, .06), 0 2px 6px rgba(4, 39, 68, .05);
+  --shadow-2: 0 2px 4px rgba(4, 39, 68, .06), 0 10px 28px rgba(4, 39, 68, .12);
+  --shadow-3: 0 6px 12px rgba(2, 26, 46, .14), 0 28px 64px rgba(2, 26, 46, .26);
+
+  /* Motion (emil-design-eng: short, ease-out, nothing on keyboard-driven actions) */
+  --ease-out: cubic-bezier(.23, 1, .32, 1);
+  --ease-in-out: cubic-bezier(.77, 0, .175, 1);
+  --t-fast: 140ms; --t-med: 220ms;
+}
+::selection { background: var(--select); color: var(--ink); }
+:focus-visible { outline: 2px solid var(--olive); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
