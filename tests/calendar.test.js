@@ -72,3 +72,9 @@ test('availability reports host timezone and excludes busy days',async()=>{
  const res=response();await handler('../api/availability.js',calendar)({method:'GET',query:{year,month}},res);
  assert.equal(res.statusCode,200);assert.equal(res.data.timeZone,'America/New_York');assert.equal(res.data.available[date],undefined);
 });
+test('calendar prefers the owner sign-in only when all three OAuth values are set',()=>{
+ const full={GOOGLE_OAUTH_CLIENT_ID:'id',GOOGLE_OAUTH_CLIENT_SECRET:'secret',GOOGLE_OAUTH_REFRESH_TOKEN:'token'};
+ assert.equal(utils.oauthConfigured(full),true);
+ for(const k of Object.keys(full))assert.equal(utils.oauthConfigured({...full,[k]:''}),false,k);
+ assert.equal(utils.oauthConfigured({}),false);
+});
