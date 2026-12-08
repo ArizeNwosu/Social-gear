@@ -13,62 +13,91 @@
 <meta name="robots" content="noindex, nofollow">
 <link rel="canonical" href="https://www.social-gear.com/proposals/epoch-projects/crm-scope.html">
 <title>EPOCH Projects: CRM build scope | Social Gear</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@105,600;105,700;105,800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="benchmark.css">
 <style>
+/* hallmark: theme Benchmark (fixed by request, benchmark.css) · genre editorial · scope page · restyle only, copy frozen */
+/* critique: a client letter on plan-sheet paper; navy masthead, olive accents, flag kept for the one overdue promise. */
+/* waive 19, 63, 67("PHASE"): dashes, middle dots, arrows and typed capitals are client-approved copy; this pass may not change words. */
+/* waive 38iii: the PHASE chip is a step tag, not an accent word. waive 44b, 58, 12: a printed one-page letter, not a landing hero; length is the letter's. */
 @page{size:Letter;margin:0}
 *{box-sizing:border-box}
-body{margin:0;font-family:-apple-system,'Helvetica Neue',Arial,sans-serif;color:#14202b;font-size:9.6pt;line-height:1.32;background:#fff}
-.page{width:8.5in;height:11in;overflow:hidden;padding:.4in .5in;display:flex;flex-direction:column;margin:0 auto}
-header{background:#042744;color:#fff;margin:-.4in -.5in 0;padding:.24in .5in .18in;border-bottom:4px solid #7b8958}
-.eyebrow{font-size:8.5pt;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:#c3cf9f;margin:0 0 6px}
-h1{font-family:Georgia,serif;font-size:19pt;line-height:1.1;margin:0 0 6px}
-header p{margin:0;color:#d5dde6;font-size:10.2pt}
-h2{font-family:Georgia,serif;font-size:12.5pt;margin:8px 0 4px;color:#042744;border-bottom:2px solid #7b8958;padding-bottom:3px}
-p{margin:0 0 6px}
-ul,ol{margin:0 0 6px;padding-left:17px}li{margin:0 0 2px}
-.cols{display:grid;grid-template-columns:1fr 1.3fr;gap:18px}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0 0}
-.stats div{border:1px solid #d3dbe2;border-radius:8px;padding:7px 9px;font-size:8.8pt;color:#4d5a66}
-.stats b{display:block;font-family:Georgia,serif;font-size:17pt;color:#042744;line-height:1.1}
+html,body{overflow-x:clip}
+body{margin:0;font-family:var(--f-body);color:var(--ink);font-size:9.1pt;line-height:1.32;background:var(--vellum);font-kerning:normal;-webkit-font-smoothing:antialiased;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{width:8.5in;height:11in;overflow:hidden;padding:.4in .5in;display:flex;flex-direction:column;margin:32px auto;background:var(--sheet);border-radius:var(--r-s);box-shadow:var(--shadow-2)}
+header{background:var(--navy);color:var(--on-navy);margin:-.4in -.5in 0;padding:.22in .5in .16in;border-bottom:4px solid var(--olive-m)}
+.eyebrow{font-size:8.6pt;font-weight:500;color:var(--on-navy-soft);margin:0 0 8px}
+h1,h2,h3{font-family:var(--f-head);font-stretch:105%;font-weight:700;color:var(--navy);overflow-wrap:break-word;min-width:0}
+h1{font-size:18.5pt;font-weight:800;line-height:1.08;letter-spacing:-.01em;margin:0 0 8px;color:var(--on-navy)}
+header p{margin:0;color:var(--on-navy-soft);font-size:10pt}
+h2{font-size:12pt;line-height:1.2;margin:8px 0 4px;border-bottom:2px solid var(--olive-m);padding-bottom:4px}
+p{margin:0 0 4px}
+ul,ol{margin:0 0 4px;padding-left:16px}li{margin:0 0 1px}
+li::marker{color:var(--olive)}
+b{font-weight:600}
 q{font-style:italic}
-.said li{list-style:none;margin-left:-17px;padding:3px 8px;background:#f1f4f6;border-radius:6px}
-.said b{display:block;font-size:8.3pt;letter-spacing:.06em;text-transform:uppercase;color:#56633a}
-.build li b{color:#042744}
-.calc{background:#f4f6ec;border:1px solid #c9d1ad;border-radius:8px;padding:8px 11px;font-size:9.3pt;margin-top:7px}
-.calc b{color:#3f4a22}
-.demos{display:grid;grid-template-columns:1.3fr 1fr;gap:8px;font-size:9.5pt;margin-top:4px}
-.demos a,.demos div{display:block;border:1.5px solid #042744;border-radius:8px;padding:8px 10px;color:#14202b;text-decoration:none}
-.demos div{border-style:dashed;border-color:#9aa8b4}
-.demos b{display:block;font-size:10.5pt}
-.demos span{color:#4d5a66}
-.next{margin-top:auto;background:#042744;color:#fff;border-radius:10px;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:16px}
-.next p{margin:0;color:#d5dde6;font-size:9.3pt;max-width:5.3in}.next b{color:#fff;font-size:12pt}
-.next a{color:#c3cf9f;font-weight:700;text-decoration:none;white-space:nowrap}
-.fine{font-size:7.8pt;color:#66717b;margin-top:7px}
+a{color:var(--navy);text-decoration-line:underline;text-decoration-thickness:1px;text-decoration-color:var(--olive-m);text-underline-offset:2px;transition:text-decoration-color var(--t-fast) var(--ease-out),color var(--t-fast) var(--ease-out)}
+a:hover{text-decoration-color:currentColor;text-decoration-thickness:2px}
+a:focus-visible{outline:2px solid var(--olive);outline-offset:2px;border-radius:2px;transition:none}
+a.strong{font-weight:600}
+header a{color:var(--on-navy);text-decoration-color:var(--olive-m)}
+header a:focus-visible,.next a:focus-visible{outline-color:var(--on-navy)}
+.next{margin-top:auto;background:var(--navy);color:var(--on-navy);border-radius:var(--r-m);padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.next p{margin:0;color:var(--on-navy-soft);font-size:8.9pt;max-width:5.3in}
+.next b{display:block;font-family:var(--f-head);font-stretch:105%;font-weight:700;color:var(--on-navy);font-size:12pt;margin:0 0 2px}
+.next-actions{text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:8px;flex:none}
+.next a{color:var(--on-navy);font-weight:600;white-space:nowrap;text-decoration-color:var(--olive-m)}
+.next a.book{display:inline-flex;align-items:center;min-height:32px;padding:4px 16px;background:var(--on-navy);color:var(--navy);border-radius:var(--r-s);text-decoration:none;transition:background-color var(--t-fast) var(--ease-out),transform var(--t-fast) var(--ease-out)}
+.next a.book:hover{background:var(--olive-l)}
+.next a.book:active{transform:scale(.97)}
+.fine{font-size:7.6pt;color:var(--soft);margin:8px 0 0}
 @media screen and (max-width:8.6in){
-  .page{width:auto;height:auto;overflow:visible;min-height:0;padding:20px 16px}
-  header{margin:-20px -16px 0;padding:22px 16px 18px}
-  h1{font-size:24px}
-  .cols,.demos{grid-template-columns:1fr;gap:10px}
-  .stats{grid-template-columns:1fr 1fr}
-  .next{flex-direction:column;align-items:flex-start;margin-top:16px}
-  .next div[style]{text-align:left!important}
-  body{font-size:15px}.stats div,.demos,.calc{font-size:14px}.fine{font-size:12px}
+  body{font-size:16px;line-height:1.5}
+  .page{width:auto;height:auto;overflow:visible;min-height:0;padding:20px 16px 32px;margin:0;border-radius:0;box-shadow:none}
+  header{margin:-20px -16px 0;padding:24px 16px 20px}
+  .eyebrow{font-size:14px}
+  h1{font-size:26px}
+  header p{font-size:16px}
+  h2{font-size:19px;margin-top:20px}
+  .next{flex-direction:column;align-items:stretch;margin-top:24px;padding:20px 16px}
+  .next b{font-size:19px}
+  .next-actions{align-items:flex-start;text-align:left;gap:4px}
+  .next a{display:inline-flex;align-items:center;min-height:44px}
+  .next a.book{min-height:44px;padding:12px 20px}
+  a{padding-block:2px}
+  .fine{font-size:13px}
 }
-
-.cols2{display:grid;grid-template-columns:1.35fr 1fr;gap:18px;margin-top:4px}
-.phase{border:1px solid #d3dbe2;border-radius:8px;padding:7px 10px;margin:0 0 7px}
-.phase h3{margin:0 0 3px;font-size:10.6pt;color:#042744}
-.phase h3 span{display:inline-block;background:#56633a;color:#fff;border-radius:999px;font-size:8pt;padding:1px 8px;margin-right:6px;vertical-align:1px;letter-spacing:.04em}
+/* On wide screens the Letter sheet is shown enlarged so 8pt-9pt print sizes read at 13px+; print stays 1:1. */
+@media screen and (min-width:1200px){.page{zoom:1.2;margin:24px auto}}
+@media print{
+  body{background:var(--sheet)}
+  .page{margin:0;border-radius:0;box-shadow:none}
+}
+.cols2{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:20px;margin-top:4px}
+.phase{background:var(--sheet);border:1px solid var(--rule);border-radius:var(--r-m);padding:8px 12px;margin:0 0 8px}
+.phase.web{background:var(--olive-l)}
+.phase h3{margin:0 0 4px;font-size:10.6pt;line-height:1.25}
+.phase h3 span{display:inline-block;background:var(--olive);color:var(--sheet);border-radius:999px;font-family:var(--f-body);font-stretch:100%;font-size:8.4pt;font-weight:600;padding:0 8px;margin-right:8px;vertical-align:1px}
 .phase ul{margin:0}
-.phase .out{color:#4d5a66;font-size:8.9pt;margin:3px 0 0}
-.where{display:grid;gap:5px;margin:0 0 4px}
-.where div{background:#f1f4f6;border-radius:6px;padding:5px 8px;font-size:9pt}
-.where b{display:block;font-size:8.3pt;letter-spacing:.06em;text-transform:uppercase;color:#56633a}
-table{width:100%;border-collapse:collapse;font-size:8.9pt;margin:0 0 4px}
-th,td{text-align:left;vertical-align:top;padding:4px 5px;border-bottom:1px solid #d3dbe2}
-th{font-size:8pt;letter-spacing:.05em;text-transform:uppercase;color:#4d5a66}
-.qs li{margin:0 0 3px}
-@media screen and (max-width:8.6in){.cols2{grid-template-columns:1fr;gap:10px}.phase,.where div,table{font-size:14px}}
+.phase .out{color:var(--soft);font-size:8.5pt;margin:4px 0 0}
+table{width:100%;border-collapse:collapse;font-size:8.6pt;margin:0 0 4px}
+th,td{text-align:left;vertical-align:top;padding:4px 8px;border-bottom:1px solid var(--rule)}
+th{white-space:nowrap;font-size:8.4pt;font-weight:600;color:var(--soft);border-bottom-color:var(--olive-m)}
+td:first-child{padding-left:0}
+th:nth-child(2){width:44%}
+.note{font-size:8.8pt;color:var(--soft)}
+.note.ink{color:var(--ink)}
+.qs li{margin:0 0 4px}
+@media screen and (max-width:8.6in){
+  .cols2{grid-template-columns:minmax(0,1fr);gap:12px}
+  .phase{padding:16px 16px 12px}
+  .phase h3{font-size:18px}
+  .phase h3 span{font-size:12px}
+  .phase,table,.note,.next p{font-size:15px}
+  .phase .out{font-size:14px}
+  th{font-size:13px;white-space:normal}
+}
 </style>
 <link rel="stylesheet" href="../../mobile.css">
 </head>
@@ -111,11 +140,11 @@ th{font-size:8pt;letter-spacing:.05em;text-transform:uppercase;color:#4d5a66}
 
 <div>
 <h2>The website, alongside phase 1</h2>
-<div class="phase" style="border-color:#c9d1ad;background:#f4f6ec"><ul>
+<div class="phase web"><ul>
 <li><b>First screen</b> says what EPOCH does, where, with one call to action: request a proposal.</li>
 <li><b>Two doors:</b> builders, architects and lenders; and homeowners, in plain words.</li>
 <li><b>Every form feeds the CRM,</b> tagged by source, so you can see which pages bring leads.</li>
-</ul><p class="out">Done when: a homeowner and a developer each know in five seconds what you do and how to ask. <a href="https://www.social-gear.com/proposals/epoch-projects/draft/" style="color:#042744;font-weight:700">See the concept →</a></p></div>
+</ul><p class="out">Done when: a homeowner and a developer each know in five seconds what you do and how to ask. <a class="strong" href="https://www.social-gear.com/proposals/epoch-projects/draft/">See the concept →</a></p></div>
 
 <h2>Build or buy</h2>
 <table>
@@ -124,7 +153,7 @@ th{font-size:8pt;letter-spacing:.05em;text-transform:uppercase;color:#4d5a66}
 <tr><td><b>Intake</b></td><td>Phone, web, email and the AI receptionist in one list</td><td>Ask what it connects to</td></tr>
 <tr><td><b>Upkeep</b></td><td>Depends on us: a monthly support plan</td><td>Unanet supports it</td></tr>
 </table>
-<p style="font-size:8.9pt;color:#4d5a66">Worth pricing the add-on before you decide. We’ll give you a straight comparison either way.</p>
+<p class="note">Worth pricing the add-on before you decide. We’ll give you a straight comparison either way.</p>
 
 <h2>To settle on the call</h2>
 <ol class="qs">
@@ -135,13 +164,13 @@ th{font-size:8pt;letter-spacing:.05em;text-transform:uppercase;color:#4d5a66}
 <li>Who owns the CRM day to day?</li>
 <li>Bring your fee schedule and three recent proposals: a simple survey, an ALTA and a complex civil job.</li>
 </ol>
-<p style="font-size:8.9pt"><b>Your data stays yours:</b> exportable as spreadsheets any time.</p>
+<p class="note ink"><b>Your data stays yours:</b> exportable as spreadsheets any time.</p>
 </div>
 </div>
 
 <div class="next">
 <div><b>Next step: a 30-minute call</b><p>We walk through the Proposal Desk with your real proposals and the website plan, answer the questions above, then send a fixed quote and timeline for each phase. You can stop after any phase and keep what’s built.</p></div>
-<div style="text-align:right"><a href="https://www.social-gear.com/proposals/epoch-projects/proposal-desk.html">Try the demo →</a><br><a href="https://www.social-gear.com/book.html">Book a time →</a></div>
+<div class="next-actions"><a href="https://www.social-gear.com/proposals/epoch-projects/proposal-desk.html">Try the demo →</a><br hidden><a class="book" href="https://www.social-gear.com/book.html">Book a time →</a></div>
 </div>
 <p class="fine">Social Gear · social-gear.com · A starting scope, not a quote: phases, scope and timing are confirmed with you first.</p>
 </div></body>

@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<!--
+  EPOCH Projects homepage concept, theme "Benchmark". Built by Social Gear AI as a pitch. Not EPOCH's live website.
+
+  Facts used, all from epochprojects.com:
+  - epochprojects.com refused automated reads on 2026-12-08 (a Cloudflare block page), so these facts come from the
+    site reads recorded in this folder on 2026-12-07 (draft/index.html, proposal-desk.html and summary.html header comments).
+  - Page title: "Civil Engineering & Surveying in Los Angeles & Ventura" (service area: Los Angeles and Ventura counties).
+  - Headquarters: 2625 Townsgate Rd., Ste. 100, Westlake Village, CA 91361. Phone 818 991 0201. Email Info@EpochProjects.com.
+  - Request Proposal page: https://epochprojects.com/request-proposal/ ; proposals "returned via email within 24-48 hours"
+    (the form states "24 – 48 hours"); the form's service list includes Elevation Certificate.
+  - Staking requests: https://epochprojects.com/staking-request/ , "a minimum of 48 hours before required service date".
+  - Service names and URLs: /expertise/ and its sub-pages (surveying, civil engineering, technology, planning, expert witness).
+  - Fire rebuild pages: /expertise/fire-rebuild/ and its three sub-pages.
+  - Quoted line in the office section is EPOCH's own words (recorded 2026-12-07).
+  Not used, no source: client names, testimonials, ratings, project counts, years in business, licences, awards, staff.
+  The third step of the request flow (follow-up) is the process this concept proposes, shown in the Proposal Desk demo.
+  Images: none downloaded or hotlinked. Every drawing is inline SVG authored for this page.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#042744">
+<title>EPOCH Projects homepage concept by Social Gear AI</title>
+<meta name="description" content="Concept homepage for EPOCH Projects: land surveying and civil engineering in Los Angeles and Ventura counties, from Westlake Village.">
+<meta name="page-type" content="service">
+<meta name="site-kind" content="other">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@105,600;105,700;105,800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../benchmark.css">
+<style>
+/* Hallmark · theme: Benchmark (by request) · genre: editorial · shape: plan sheet · surface: absolute · posture: restrained · nav: edge-aligned wordmark, four anchors, one action · footer: office block over a single legal line · hero: split, words left, survey sheet right · signature: a drawn topographic survey sheet with a title block */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: E, the service index is long; kept as one-line links so the detail stays on EPOCH's own pages */
+/* Hallmark · dismissed 58 · the h1 names the trade and both counties because the client asked for a first screen that says what EPOCH does and where; the service index carries the word count and is one-line links */
+/* Hallmark · dismissed F4 · the call button is outlined, not filled */
+/* Hallmark · dismissed 3 · the three columns are one request-to-proposal timeline joined by a traverse line, not icon tiles */
+:root {
+  /* Page tints, all derived from benchmark.css tokens */
+  --navy-08: color-mix(in srgb, var(--navy) 8%, transparent);
+  --navy-14: color-mix(in srgb, var(--navy) 14%, transparent);
+  --on-navy-12: color-mix(in srgb, var(--on-navy) 12%, transparent);
+  --on-navy-30: color-mix(in srgb, var(--on-navy) 30%, transparent);
+  --olive-12: color-mix(in srgb, var(--olive) 12%, transparent);
+  --contour: color-mix(in srgb, var(--olive-m) 70%, var(--sheet));
+  --contour-index: var(--olive-m);
+  --contour-navy: color-mix(in srgb, var(--on-navy) 16%, transparent);
+  --wrap: 1200px;
+  --gut: clamp(20px, 5vw, 48px);
+  --stroke: 1.25;
+  --cg: clamp(24px, 4vw, 56px);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+html { scroll-behavior: smooth; scroll-padding-top: 16px; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--vellum); color: var(--ink); font-family: var(--f-body); font-size: 17px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+h1, h2, h3 { font-family: var(--f-head); font-stretch: 105%; color: var(--navy); margin: 0; line-height: 1.1; overflow-wrap: break-word; min-width: 0; text-wrap: balance; }
+p { margin: 0; text-wrap: pretty; }
+a { color: inherit; }
+.mono { font-family: var(--f-data); font-feature-settings: "zero" 1; white-space: nowrap; }
+.wrap { max-width: calc(var(--wrap) + var(--gut) * 2); margin: 0 auto; padding: 0 var(--gut); }
+.skip { position: absolute; left: 12px; top: -60px; z-index: 10; background: var(--navy); color: var(--on-navy); padding: 12px 16px; border-radius: var(--r-s); text-decoration: none; font-weight: 600; }
+.skip:focus-visible { top: 12px; }
+
+/* Focus on dark grounds and full-row links */
+.concept a:focus-visible, .fire a:focus-visible, .foot a:focus-visible { outline-color: var(--on-navy); }
+.legend a:focus-visible { outline-offset: -2px; background: var(--olive-12); }
+
+/* Concept banner */
+.concept { background: var(--navy-d); color: var(--on-navy-soft); font-size: 14px; }
+.concept .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; min-height: 44px; padding-block: 4px; }
+.concept p { color: var(--on-navy); }
+.concept a { color: var(--on-navy); font-weight: 600; display: inline-flex; align-items: center; min-height: 44px; text-underline-offset: 3px; }
+
+/* Buttons */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 12px 24px; white-space: nowrap; border-radius: var(--r-s); font: 600 16px/1.2 var(--f-body); text-decoration: none; border: 1.5px solid transparent; cursor: pointer; transition: transform var(--t-fast) var(--ease-out), background-color var(--t-fast) ease, border-color var(--t-fast) ease, color var(--t-fast) ease; -webkit-tap-highlight-color: transparent; }
+.btn:active { transform: scale(.97); }
+.btn-primary { background: var(--navy); color: var(--on-navy); }
+.btn-line { background: transparent; color: var(--navy); border-color: var(--navy); }
+.btn-line .mono { font-weight: 500; letter-spacing: 0; }
+.btn-light { background: var(--on-navy); color: var(--navy); }
+@media (hover: hover) and (pointer: fine) {
+  .btn-primary:hover { background: var(--navy-2); }
+  .btn-line:hover { background: var(--navy-08); }
+  .btn-light:hover { background: var(--sheet); }
+}
+
+/* Text links: underline draws in */
+.ln { text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1.5px no-repeat; transition: background-size var(--t-med) var(--ease-out); padding-bottom: 2px; }
+.ln-on { background-size: 100% 1.5px; }
+@media (hover: hover) and (pointer: fine) { .ln:hover { background-size: 100% 1.5px; } .ln-on:hover { background-size: 0 1.5px; } }
+
+/* Header */
+.site { border-bottom: 1px solid var(--rule); background: var(--vellum); }
+.site .wrap { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 76px; }
+.mark { display: inline-flex; align-items: baseline; gap: 8px; text-decoration: none; color: var(--navy); min-height: 44px; align-items: center; }
+.mark b { font: 800 26px/1 var(--f-head); font-stretch: 105%; }
+.mark span { font: 500 15px/1 var(--f-body); color: var(--soft); }
+.site nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 28px; }
+.site nav a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 500; font-size: 16px; color: var(--ink); }
+
+/* Hero */
+.hero { padding: clamp(40px, 6vw, 72px) 0 clamp(48px, 7vw, 88px); }
+@media (min-width: 861px) and (min-height: 700px) { .hero { min-height: calc(100svh - 122px); display: grid; align-items: center; } }
+.hero .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--cg); align-items: center; }
+.hero h1 { font-size: clamp(36px, 3.7vw, 54px); font-weight: 800; letter-spacing: -0.015em; }
+.hero .lede { margin-top: 24px; font-size: clamp(18px, 1.5vw, 20px); color: var(--ink); max-width: 34ch; }
+.hero .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+.promise { margin-top: 28px; display: flex; gap: 16px; align-items: flex-start; padding-top: 20px; border-top: 1px solid var(--rule); max-width: 40ch; }
+.promise svg { flex: none; width: 28px; height: 28px; margin-top: 2px; }
+.promise p { font-size: 16px; color: var(--ink); }
+.promise strong { color: var(--navy); }
+.sheet { background: var(--sheet); border: 1px solid var(--rule); border-radius: var(--r-m); padding: clamp(8px, 1.4vw, 16px); }
+.sheet svg { display: block; width: 100%; height: auto; }
+
+/* Survey drawing strokes: one weight everywhere */
+.dw * { vector-effect: non-scaling-stroke; }
+.dw .ct { fill: none; stroke: var(--contour); stroke-width: var(--stroke); }
+.dw .ct-i { fill: none; stroke: var(--contour-index); stroke-width: var(--stroke); }
+.dw .ln-b { fill: none; stroke: var(--navy); stroke-width: var(--stroke); }
+.dw .ln-s { fill: none; stroke: var(--soft); stroke-width: var(--stroke); }
+.dw .ln-d { fill: none; stroke: var(--soft); stroke-width: var(--stroke); stroke-dasharray: 6 4; }
+.dw .fill-n { fill: var(--navy); }
+.dw .fill-s { fill: var(--sheet); }
+.dw .t { font-family: var(--f-data); font-size: 12px; fill: var(--soft); }
+.dw .t-n { font-family: var(--f-data); font-size: 12px; fill: var(--navy); }
+.dw .t-h { font-family: var(--f-head); font-weight: 800; font-size: 17px; fill: var(--navy); }
+.dw .t-c { font-family: var(--f-data); font-size: 12px; fill: var(--olive-d); }
+
+/* Hero entrance (once, on load; CSS only so the page reads with scripting off) */
+@keyframes rise { from { opacity: 0; transform: translateY(10px); } }
+@keyframes fade { from { opacity: 0; } }
+@keyframes draw { from { stroke-dashoffset: 1; } }
+.hero .in { animation: rise 520ms var(--ease-out) both; }
+.hero .in:nth-child(2) { animation-delay: 70ms; }
+.hero .in:nth-child(3) { animation-delay: 130ms; }
+.hero .in:nth-child(4) { animation-delay: 180ms; }
+.hero .sheet { animation: rise 640ms var(--ease-out) 80ms both; }
+.hero .dw .draw { stroke-dasharray: 1; animation: draw 1300ms var(--ease-out) 260ms both; }
+.hero .dw .draw-2 { animation-delay: 520ms; animation-duration: 900ms; }
+.hero .dw .late { animation: fade 400ms var(--ease-out) 900ms both; }
+
+/* Sections */
+.sec { padding: clamp(64px, 9vw, 120px) 0; }
+@media (min-width: 861px) and (min-height: 700px) { .sec { min-height: 100svh; display: flex; flex-direction: column; justify-content: center; } .sec > .wrap { width: 100%; } .sec.fire { min-height: 0; } }
+.sec-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--cg); align-items: end; margin-bottom: clamp(32px, 4vw, 52px); }
+.sec-head h2 { font-size: clamp(30px, 3.2vw, 44px); font-weight: 800; letter-spacing: -0.01em; }
+.sec-head p { color: var(--ink); max-width: 52ch; }
+
+/* Which survey: two doors, homeowners and firms */
+.doors { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--cg); }
+.doors h3 { font-size: 20px; font-weight: 700; margin-bottom: 16px; }
+.needs { background: var(--sheet); border-block: 1px solid var(--rule); }
+.legend { list-style: none; margin: 0; padding: 0; border-top: 1.5px solid var(--navy); }
+.legend li { border-bottom: 1px solid var(--rule); }
+.legend a { display: grid; grid-template-columns: minmax(0, 1fr) 20px; gap: 4px 16px; align-items: center; min-height: 64px; padding: 12px; margin: 0 -12px; text-decoration: none; border-radius: var(--r-s); transition: background-color var(--t-fast) ease; }
+.legend .need { font-size: 17px; color: var(--ink); grid-column: 1; }
+.legend .svc { font-family: var(--f-head); font-stretch: 105%; font-weight: 700; color: var(--navy); font-size: 17px; grid-column: 1; grid-row: 2; }
+.legend .svc small { display: block; font: 400 14px/1.4 var(--f-body); color: var(--soft); margin-top: 2px; }
+.legend svg { grid-column: 2; grid-row: 1 / span 2; width: 20px; height: 20px; color: var(--olive); transition: transform var(--t-fast) var(--ease-out); }
+@media (hover: hover) and (pointer: fine) {
+  .legend a:hover { background: var(--olive-12); }
+  .legend a:hover svg { transform: translateX(3px); }
+}
+
+/* Request to proposal */
+.flow { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--cg); position: relative; }
+.flow li { position: relative; padding-top: 72px; }
+.flow .sta { position: absolute; top: 0; left: 0; width: 48px; height: 48px; }
+.flow li:not(:last-child)::before { content: ""; position: absolute; top: 24px; left: 56px; right: calc(-1 * var(--cg) + 8px); border-top: 1.25px solid var(--navy); }
+.flow .when { font-family: var(--f-data); font-size: 15px; color: var(--olive-d); display: block; margin-bottom: 8px; }
+.flow h3 { font-size: 22px; font-weight: 700; margin-bottom: 8px; }
+.flow p { color: var(--ink); max-width: 36ch; }
+.flow p a { color: var(--navy); font-weight: 600; }
+.flow-foot { margin-top: clamp(36px, 4vw, 56px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; }
+.flow-foot p { color: var(--ink); max-width: 60ch; }
+
+/* Services index */
+.index { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--cg); }
+.index h3 { font-size: 19px; font-weight: 700; padding-bottom: 12px; border-bottom: 1.5px solid var(--navy); }
+.index ul { list-style: none; margin: 0; padding: 0; }
+.index li a { display: flex; align-items: center; min-height: 44px; padding: 4px 0; font-size: 16px; line-height: 1.35; color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--rule-2); transition: color var(--t-fast) ease; }
+@media (hover: hover) and (pointer: fine) { .index li a:hover { color: var(--olive-d); } }
+
+/* Fire rebuild */
+.fire { background: var(--navy); color: var(--on-navy); position: relative; overflow: clip; }
+.fire .topo { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.fire .topo path { fill: none; stroke: var(--contour-navy); stroke-width: var(--stroke); vector-effect: non-scaling-stroke; }
+.fire .wrap { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--cg); align-items: center; }
+.fire h2 { color: var(--on-navy); font-size: clamp(30px, 3.2vw, 44px); font-weight: 800; }
+.fire p { color: var(--on-navy); margin-top: 16px; max-width: 40ch; }
+.fire ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--on-navy-30); }
+.fire li { border-bottom: 1px solid var(--on-navy-30); }
+.fire li a { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 64px; padding: 16px 0; color: var(--on-navy); text-decoration: none; font-family: var(--f-head); font-stretch: 105%; font-weight: 700; font-size: 19px; }
+.fire li svg { width: 20px; height: 20px; flex: none; color: var(--on-navy-soft); transition: transform var(--t-fast) var(--ease-out); }
+@media (hover: hover) and (pointer: fine) { .fire li a:hover svg { transform: translateX(3px); color: var(--on-navy); } }
+
+/* Office */
+.office .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--cg); align-items: start; }
+.office h2 { font-size: clamp(30px, 3.2vw, 44px); font-weight: 800; }
+.office blockquote { margin: 28px 0 0; padding: 20px 0 0; border-top: 2px solid var(--olive); font-size: 19px; color: var(--ink); max-width: 36ch; }
+.office cite { display: block; margin-top: 8px; font-style: normal; font-size: 15px; color: var(--soft); }
+.card { background: var(--sheet); border: 1px solid var(--rule); border-radius: var(--r-l); box-shadow: var(--shadow-1); display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); overflow: hidden; }
+.card dl { margin: 0; padding: clamp(24px, 3vw, 36px); display: grid; gap: 20px; align-content: start; }
+.card dt { font-size: 14px; color: var(--soft); }
+.card dd { margin: 2px 0 0; font-size: 17px; }
+.card dd a { display: inline-flex; align-items: center; min-height: 44px; color: var(--navy); font-weight: 600; }
+.card .cta { grid-column: 1 / -1; background: var(--olive-l); padding: 20px clamp(24px, 3vw, 36px); display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; justify-content: space-between; border-top: 1px solid var(--rule); }
+.card .cta p { font-size: 16px; color: var(--ink); max-width: 42ch; }
+.card .bm { border-left: 1px solid var(--rule); display: grid; place-items: center; padding: 24px; background: var(--vellum); }
+.card .bm svg { width: min(100%, 260px); height: auto; }
+
+/* Footer */
+.foot { background: var(--navy-d); color: var(--on-navy-soft); font-size: 15px; }
+.foot .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 32px; padding-block: 28px; }
+.foot ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0 24px; }
+.foot a { color: var(--on-navy); display: inline-flex; align-items: center; min-height: 44px; }
+
+/* Tablet and phone */
+@media (max-width: 1024px) {
+  .site nav { display: none; }
+  .index { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 860px) {
+  .hero .wrap, .sec-head, .fire .wrap, .office .wrap, .doors { grid-template-columns: minmax(0, 1fr); }
+  .sec-head { align-items: start; }
+  .flow { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+  .flow li { padding-top: 0; padding-left: 72px; min-height: 48px; }
+  .flow li:not(:last-child)::before { top: 56px; bottom: -28px; left: 24px; right: auto; border-top: 0; border-left: 1.25px solid var(--navy); }
+}
+@media (max-width: 600px) {
+  body { font-size: 16px; }
+  .mark span { display: none; }
+  .site .wrap { gap: 12px; }
+  .site .btn { padding: 12px 16px; font-size: 15px; }
+  .hero .actions .btn, .flow-foot .btn, .card .cta .btn { width: 100%; }
+  .index { grid-template-columns: minmax(0, 1fr); }
+  .card { grid-template-columns: minmax(0, 1fr); }
+  .card .bm { border-left: 0; border-top: 1px solid var(--rule); }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<aside class="concept" aria-label="About this page">
+  <div class="wrap">
+    <p>Concept by Social Gear AI for EPOCH Projects. Not EPOCH’s live website.</p>
+    <a class="ln ln-on" href="../summary.html">Read the audit follow-up</a>
+  </div>
+</aside>
+
+<header class="site">
+  <div class="wrap">
+    <a class="mark" href="#main" aria-label="EPOCH Projects, top of page"><b>EPOCH</b><span>Projects</span></a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a class="ln" href="#needs">Which survey</a></li>
+        <li><a class="ln" href="#process">Proposals</a></li>
+        <li><a class="ln" href="#services">Services</a></li>
+        <li><a class="ln" href="#office">Contact</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn-primary" href="https://epochprojects.com/request-proposal/">Request a proposal</a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="hero-h">
+    <div class="wrap">
+      <div>
+        <h1 id="hero-h" class="in">Land surveying and civil engineering in Los Angeles and Ventura counties</h1>
+        <p class="lede in">Boundary, topographic and ALTA surveys, staking and site civil design, from Westlake Village.</p>
+        <div class="actions in">
+          <a class="btn btn-primary" href="https://epochprojects.com/request-proposal/">Request a proposal</a>
+          <a class="btn btn-line" href="tel:+18189910201">Call <span class="mono">818 991 0201</span></a>
+        </div>
+        <div class="promise in">
+          <svg viewBox="0 0 28 28" aria-hidden="true" class="dw"><circle cx="14" cy="14" r="11" class="ln-b"/><path d="M14 7v7l5 3" class="ln-b"/></svg>
+          <p><strong>Proposals by email within 24–48 hours</strong> of your request.</p>
+        </div>
+      </div>
+
+      <div class="sheet">
+        <svg class="dw" viewBox="0 0 640 470" role="img" aria-labelledby="sheet-t">
+          <title id="sheet-t">Drawing of a topographic survey sheet: a parcel boundary with bearings and distances, contour lines, corner monuments, a benchmark, a north arrow and a title block.</title>
+          <defs><clipPath id="field"><rect x="16" y="16" width="608" height="438"/></clipPath></defs>
+          <rect x="6" y="6" width="628" height="458" class="ln-s"/>
+          <rect x="16" y="16" width="608" height="438" class="ln-s"/>
+          <g clip-path="url(#field)">
+            <path class="ct draw" pathLength="1" d="M-20 70 C 80 40, 170 90, 260 60 S 430 20, 520 50 S 640 80, 680 60"/>
+            <path class="ct draw" pathLength="1" d="M-20 112 C 70 86, 170 132, 262 102 S 420 62, 516 96 S 640 128, 680 104"/>
+            <path class="ct-i draw" pathLength="1" d="M-20 156 C 60 132, 168 178, 262 146 S 412 108, 508 146 S 630 180, 680 152"/>
+            <path class="ct draw" pathLength="1" d="M-20 202 C 56 180, 160 226, 258 192 S 404 158, 500 198 S 620 234, 680 204"/>
+            <path class="ct draw" pathLength="1" d="M-20 250 C 52 230, 150 276, 252 240 S 398 210, 494 252 S 612 290, 680 258"/>
+            <path class="ct draw" pathLength="1" d="M-20 300 C 50 282, 142 326, 246 290 S 394 264, 490 306 S 604 344, 680 314"/>
+            <path class="ct-i draw" pathLength="1" d="M-20 352 C 48 336, 136 378, 240 342 S 390 318, 486 360 S 598 398, 680 370"/>
+            <path class="ct draw" pathLength="1" d="M-20 404 C 46 390, 130 430, 236 396 S 388 374, 484 414 S 594 452, 680 428"/>
+          </g>
+          <g class="late">
+            <text class="t-c" x="30" y="150">1040</text>
+            <text class="t-c" x="30" y="346">1020</text>
+          </g>
+
+          <!-- Parcel boundary -->
+          <path class="ln-b draw draw-2" pathLength="1" d="M138 112 L 404 84 L 446 318 L 170 352 Z"/>
+          <path class="ln-d draw draw-2" pathLength="1" d="M176 150 L 380 128 L 408 292 L 198 316 Z"/>
+          <g class="late">
+            <!-- Corner monuments: found (filled) and set (open) -->
+            <circle cx="138" cy="112" r="5" class="fill-n"/>
+            <circle cx="404" cy="84" r="5" class="fill-n"/>
+            <circle cx="446" cy="318" r="5" class="fill-s ln-b"/>
+            <circle cx="170" cy="352" r="5" class="fill-s ln-b"/>
+            <!-- Bearings and distances -->
+            <text class="t-n" transform="translate(212 88) rotate(-6)">N 84°02′30″ E  267.48′</text>
+            <text class="t-n" transform="translate(436 150) rotate(79.8)">S 10°10′15″ E  237.76′</text>
+            <text class="t-n" transform="translate(220 360) rotate(-7)">S 82°59′50″ W  278.08′</text>
+            <text class="t-n" transform="translate(140 290) rotate(-83.2)">N 07°06′20″ W  241.10′</text>
+            <text class="t" x="230" y="232">Lot 4</text>
+            <text class="t" x="230" y="248">setback line, dashed</text>
+            <!-- Benchmark -->
+            <g transform="translate(486 226)">
+              <path d="M0 -10 L 9 6 L -9 6 Z" class="ln-b"/>
+              <circle r="2" class="fill-n"/>
+              <text class="t-n" x="14" y="4">BM 1</text>
+              <text class="t" x="14" y="20">elev. 1031.62</text>
+            </g>
+            <!-- North arrow -->
+            <g transform="translate(578 70)">
+              <circle r="20" class="ln-s"/>
+              <path d="M0 -16 L 6 8 L 0 3 L -6 8 Z" class="fill-n"/>
+              <text class="t-n" x="-4" y="-25">N</text>
+            </g>
+            <!-- Scale bar -->
+            <g transform="translate(40 418)">
+              <path d="M0 0 H 120 M0 -5 V 5 M40 -4 V 4 M80 -4 V 4 M120 -5 V 5" class="ln-b"/>
+              <text class="t" x="0" y="20">0</text>
+              <text class="t" x="112" y="20">60′</text>
+            </g>
+            <!-- Title block -->
+            <g transform="translate(384 362)">
+              <rect width="240" height="92" class="fill-s ln-s"/>
+              <path d="M0 40 H 240 M0 66 H 240 M138 66 V 92" class="ln-s"/>
+              <text class="t-h" x="12" y="27">EPOCH Projects</text>
+              <text class="t" x="12" y="58">Topographic survey</text>
+              <text class="t" x="12" y="84">Westlake Village</text>
+              <text class="t" x="148" y="84">Sheet 1 of 1</text>
+            </g>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec needs" id="needs" aria-labelledby="needs-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="needs-h">Which survey or plan your project needs</h2>
+        <p>Homeowners can start from what they are building. Firms usually know the scope. Not sure? Say so on the request form.</p>
+      </div>
+      <div class="doors">
+        <div>
+          <h3>Surveys homeowners ask for</h3>
+          <ul class="legend">
+          <li><a href="https://epochprojects.com/request-proposal/"><span class="need">Putting up a fence or settling a property line</span><span class="svc">Boundary survey</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+          <li><a href="https://epochprojects.com/request-proposal/"><span class="need">Adding an ADU, pool, addition or retaining wall</span><span class="svc">Topographic survey</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+          <li><a href="https://epochprojects.com/request-proposal/"><span class="need">Your flood insurer or lender asked for one</span><span class="svc">Elevation certificate</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+          <li><a href="https://epochprojects.com/request-proposal/"><span class="need">Splitting a lot or moving a line with a neighbor</span><span class="svc">Lot line adjustment or subdivision map</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Surveys and plans for builders, architects, lenders and agencies</h3>
+          <ul class="legend">
+          <li><a href="https://epochprojects.com/request-proposal/"><span class="need">Buying, selling or refinancing commercial property</span><span class="svc">ALTA/NSPS land title survey</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+          <li><a href="https://epochprojects.com/request-proposal/"><span class="need">Grading, drainage or a wall needs engineered plans</span><span class="svc">Grading and drainage plans</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+          <li><a href="https://epochprojects.com/staking-request/"><span class="need">Plans are approved and the build is about to start</span><span class="svc">Construction staking<small>Book at least 48 hours before the service date</small></span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="process" aria-labelledby="process-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="process-h">From request to signed proposal</h2>
+        <p>Every request, from a backyard pool to a commercial ALTA, takes the same three steps.</p>
+      </div>
+      <ol class="flow">
+        <li>
+          <svg class="sta dw" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" class="fill-s ln-b"/><path d="M24 12 L 34 30 L 14 30 Z" class="ln-b"/><circle cx="24" cy="24" r="2.5" class="fill-n"/></svg>
+          <span class="when">Day 0</span>
+          <h3>The request</h3>
+          <p>Use the <a class="ln ln-on" href="https://epochprojects.com/request-proposal/">request form</a> or call <a class="ln ln-on mono" href="tel:+18189910201">818 991 0201</a>. The address, what you plan to build and your timeline are enough.</p>
+        </li>
+        <li>
+          <svg class="sta dw" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" class="fill-s ln-b"/><path d="M24 12 L 34 30 L 14 30 Z" class="ln-b"/><circle cx="24" cy="24" r="2.5" class="fill-n"/></svg>
+          <span class="when">Within 24–48 hours</span>
+          <h3>The proposal, by email</h3>
+          <p>Scope, fee and schedule in writing, so you know what you are paying for before a crew goes out.</p>
+        </li>
+        <li>
+          <svg class="sta dw" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" class="fill-s ln-b"/><path d="M24 12 L 34 30 L 14 30 Z" class="ln-b"/><circle cx="24" cy="24" r="2.5" class="fill-n"/></svg>
+          <span class="when">After it lands</span>
+          <h3>The follow-up call</h3>
+          <p>EPOCH follows up, answers questions on scope or fee, and books the field work once you sign.</p>
+        </li>
+      </ol>
+      <div class="flow-foot">
+        <p>Behind the scenes, each request is tracked from the first call to the signed proposal, so none waits past the 24–48 hours.</p>
+        <a class="btn btn-line" href="../proposal-desk.html">See the Proposal Desk demo</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec needs" id="services" aria-labelledby="services-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="services-h">Surveying and civil engineering services</h2>
+        <p>One line each. The detail for every service is on its own page.</p>
+      </div>
+      <div class="index">
+        <div>
+          <h3>Surveying</h3>
+          <ul>
+            <li><a href="https://epochprojects.com/expertise/surveying/alta-nsps-land-title-surveys/">ALTA/NSPS land title surveys</a></li>
+            <li><a href="https://epochprojects.com/expertise/surveying/boundary-surveys-analysis/">Boundary surveys and analysis</a></li>
+            <li><a href="https://epochprojects.com/expertise/surveying/topographic-surveys/">Topographic surveys</a></li>
+            <li><a href="https://epochprojects.com/expertise/surveying/construction-staking-surveys/">Construction staking</a></li>
+            <li><a href="https://epochprojects.com/expertise/surveying/as-built-design-surveys/">As-built and design surveys</a></li>
+            <li><a href="https://epochprojects.com/expertise/surveying/subdivision-maps/">Subdivision maps</a></li>
+            <li><a href="https://epochprojects.com/expertise/surveying/lot-line-adjustment/">Lot line adjustments</a></li>
+            <li><a href="https://epochprojects.com/expertise/surveying/legal-descriptions-exhibits/">Legal descriptions and exhibits</a></li>
+            <li><a href="https://epochprojects.com/expertise/surveying/fence-location-map/">Fence location maps</a></li>
+            <li><a href="https://epochprojects.com/expertise/surveying/coastal-shoreline-mapping/">Coastal and shoreline mapping</a></li>
+            <li><a href="https://epochprojects.com/expertise/surveying/structure-land-mass-monitoring/">Structure and land monitoring</a></li>
+            <li><a href="https://epochprojects.com/expertise/surveying/map-checking/">Map checking</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Civil engineering</h3>
+          <ul>
+            <li><a href="https://epochprojects.com/expertise/civil-engineering/grading-drainage-plans/">Grading and drainage plans</a></li>
+            <li><a href="https://epochprojects.com/expertise/civil-engineering/hydrology-studies-hydraulic-analysis/">Hydrology and hydraulics</a></li>
+            <li><a href="https://epochprojects.com/expertise/civil-engineering/retaining-wall-plans/">Retaining wall plans</a></li>
+            <li><a href="https://epochprojects.com/expertise/civil-engineering/street-improvement-plans/">Street improvement plans</a></li>
+            <li><a href="https://epochprojects.com/expertise/civil-engineering/utility-design/">Utility design</a></li>
+            <li><a href="https://epochprojects.com/expertise/civil-engineering/erosion-control-plans/">Erosion control plans</a></li>
+            <li><a href="https://epochprojects.com/expertise/civil-engineering/swppp-qsd-consulting/">SWPPP and QSD consulting</a></li>
+            <li><a href="https://epochprojects.com/expertise/civil-engineering/stormwater-quality-management/">Stormwater quality</a></li>
+            <li><a href="https://epochprojects.com/expertise/civil-engineering/conceptual-design/">Conceptual design</a></li>
+            <li><a href="https://epochprojects.com/expertise/civil-engineering/plan-checking/">Plan checking</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Mapping technology</h3>
+          <ul>
+            <li><a href="https://epochprojects.com/expertise/technology/drone-aerial-mapping/">Drone aerial mapping</a></li>
+            <li><a href="https://epochprojects.com/expertise/technology/3d-laser-scanning-point-clouds/">3D laser scanning</a></li>
+            <li><a href="https://epochprojects.com/expertise/technology/orthographic-photography/">Orthographic photography</a></li>
+            <li><a href="https://epochprojects.com/expertise/technology/surface-modeling/">Surface modeling</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Planning and legal</h3>
+          <ul>
+            <li><a href="https://epochprojects.com/expertise/civil-engineering/entitlement-feasibility/">Entitlement and feasibility</a></li>
+            <li><a href="https://epochprojects.com/expertise/planning-entitlement/">Planning and entitlement</a></li>
+            <li><a href="https://epochprojects.com/expertise/expert-witness/">Expert witness</a></li>
+            <li><a href="https://epochprojects.com/expertise/surveying/accident-incident-exhibit-maps/">Accident and incident exhibits</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec fire" id="fire" aria-labelledby="fire-h">
+    <svg class="topo" viewBox="0 0 1440 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <path d="M-40 120 C 240 60, 520 180, 820 110 S 1300 40, 1480 120"/>
+      <path d="M-40 190 C 230 130, 520 250, 820 180 S 1300 110, 1480 190"/>
+      <path d="M-40 260 C 220 200, 520 320, 820 250 S 1300 180, 1480 260"/>
+      <path d="M-40 330 C 210 270, 520 390, 820 320 S 1300 250, 1480 330"/>
+      <path d="M-40 400 C 200 340, 520 460, 820 390 S 1300 320, 1480 400"/>
+      <path d="M-40 470 C 190 410, 520 530, 820 460 S 1300 390, 1480 470"/>
+      <path d="M-40 540 C 180 480, 520 600, 820 530 S 1300 460, 1480 540"/>
+    </svg>
+    <div class="wrap">
+      <div>
+        <h2 id="fire-h">Rebuilding after a fire</h2>
+        <p>EPOCH’s guides for fire-affected lots: where to start, how to find the old plans and permits, and which survey the rebuild needs.</p>
+      </div>
+      <ul>
+        <li><a href="https://epochprojects.com/expertise/fire-rebuild/">First steps<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+        <li><a href="https://epochprojects.com/expertise/fire-rebuild/building-plans-permit-search/">Plans and permit search<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+        <li><a href="https://epochprojects.com/expertise/fire-rebuild/fire-rebuild-faq/">Fire rebuild questions<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+        <li><a href="https://epochprojects.com/expertise/fire-rebuild/fire-rebuild-survey/">Fire rebuild survey<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec office" id="office" aria-labelledby="office-h">
+    <div class="wrap">
+      <div>
+        <h2 id="office-h">The Westlake Village office</h2>
+        <blockquote>“We serve individual homeowners and multinational corporations in the private and public sectors.”<cite>EPOCH Projects</cite></blockquote>
+      </div>
+      <div class="card">
+        <dl>
+          <div><dt>Address</dt><dd>2625 Townsgate Rd., Ste. 100<br>Westlake Village, CA 91361</dd></div>
+          <div><dt>Phone</dt><dd><a class="mono" href="tel:+18189910201">818 991 0201</a></dd></div>
+          <div><dt>Email</dt><dd><a href="mailto:Info@EpochProjects.com">Info@EpochProjects.com</a></dd></div>
+          <div><dt>Service area</dt><dd>Los Angeles and Ventura counties</dd></div>
+        </dl>
+        <div class="bm">
+          <svg class="dw" viewBox="0 0 220 220" role="img" aria-labelledby="bm-t">
+            <title id="bm-t">Drawing of a survey benchmark disk, the brass marker set in concrete to fix a known elevation.</title>
+            <circle cx="110" cy="110" r="100" class="ln-b"/>
+            <circle cx="110" cy="110" r="78" class="ln-s"/>
+            <text class="t-n" x="110" y="78" text-anchor="middle">EPOCH Projects</text>
+            <path d="M110 88 L 132 126 L 88 126 Z" class="ln-b"/>
+            <circle cx="110" cy="113" r="3" class="fill-n"/>
+            <path d="M92 136 H 128" class="ln-b"/>
+            <text class="t" x="110" y="156" text-anchor="middle">Westlake Village</text>
+          </svg>
+        </div>
+        <div class="cta">
+          <p>Send the address and what you plan to build. The proposal comes back by email within 24–48 hours.</p>
+          <a class="btn btn-primary" href="https://epochprojects.com/request-proposal/">Request a proposal</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p>Concept by Social Gear AI for EPOCH Projects. Not EPOCH’s live website.</p>
+    <ul>
+      <li><a href="https://epochprojects.com/story/">Our story</a></li>
+      <li><a href="https://epochprojects.com/careers/">Careers</a></li>
+      <li><a href="https://epochprojects.com/privacy-policy/">Privacy</a></li>
+      <li><a href="https://epochprojects.com/terms-of-use/">Terms of use</a></li>
+    </ul>
+  </div>
+</footer>
+</body>
+</html>
