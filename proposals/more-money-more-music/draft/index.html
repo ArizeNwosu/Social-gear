@@ -120,6 +120,13 @@ th{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-
 tr:last-child td{border-bottom:0}
 td:nth-child(n+2),th:nth-child(n+2){text-align:right;white-space:nowrap}
 .numbers p+p{margin-top:14px}
+.hero-q{font-family:var(--display);font-size:clamp(24px,3vw,32px);line-height:1.15;color:#fff;margin-top:30px}
+.hero-q em{font-style:normal;color:var(--felt)}
+.hero-p{color:#DDE3E3;font-size:18px;margin-top:12px}
+.hero-p .hot{color:var(--felt)}
+.hero-btn{display:inline-flex;width:auto;margin-top:22px;padding-inline:26px;text-decoration:none}
+@media (min-width:860px){.hero-btn{display:none}}
+tfoot td{font-weight:800;border-top:2px solid var(--line);border-bottom:0}
 .social{display:grid;gap:12px;margin-top:22px;max-width:640px}
 .social a{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:16px 18px;text-decoration:none;color:var(--ink);min-height:60px}
 .social a b{font-family:var(--display);font-size:19px}
@@ -212,17 +219,17 @@ a:not(.btn):active{opacity:.6}
       <div class="hero-text">
         <p class="eyebrow">For singing teachers and vocal coaches</p>
         <h1>Make That Money, <em>Honey!</em></h1>
-        <p class="lede">The <b>Beginning Piano Crash Course</b>: a 3-hour, self-paced course for singing teachers who play a little piano and want to start teaching beginners.</p>
-        <div class="stats">
-          <p class="stat"><b>$650</b> <span>a week from beginner piano lessons in Angela’s own voice studio</span></p>
-          <p class="stat"><b>$2,600</b> <span>over four teaching weeks, before expenses</span></p>
-        </div>
-        <p class="stat-note">Angela’s own numbers. They are not a promise of what you will earn.</p>
+        <p class="lede">The <b>Beginning Piano Crash Course</b> is a 3-hour, self-paced course for voice teachers who play a little piano and want to start teaching beginners.</p>
+        <h2 class="hero-q">What could <em>five piano students</em> add to your studio?</h2>
+        <p class="hero-p">Five weekly piano students at $35 a lesson could add <b class="hot">$700</b> a month to your studio.</p>
+        <p class="stat-note">In the U.S., private piano lessons can range from $30 to $50 per 30-minute lesson.</p>
+        <p class="hero-p">Adding beginner piano gave me a second way to earn income doing what I love. I could offer voice-and-piano combos to my singers and beginner lessons to their siblings. I’ll show you what to teach in your first four lessons.</p>
+        <p><a class="btn hero-btn" href="#form-top">Join the Founding List</a></p>
 
       </div>
 
       <div class="player">
-        <video controls playsinline preload="metadata" poster="media/poster.jpg" aria-label="Angela Michael explains how singing teachers can add beginner piano lessons">
+        <video controls playsinline preload="metadata" poster="media/poster-v2.jpg" aria-label="Angela Michael explains how singing teachers can add beginner piano lessons">
           <source src="media/vsl-720.mp4" type="video/mp4">
         </video>
       </div>
@@ -241,18 +248,6 @@ a:not(.btn):active{opacity:.6}
     </div>
   </div>
 </header>
-
-<section class="problem" aria-labelledby="h-problem">
-  <div class="wrap two">
-    <div>
-      <h2 id="h-problem">One Studio. Two Services. More Income.</h2>
-    </div>
-    <div>
-      <p>You already teach singing. Adding beginning piano gives you another way to earn money doing what you love. Offer it to your current singers as a voice-and-piano combo or as an add-on, give siblings a chance to try lessons, and open the door to new clients who are looking for beginning piano.</p>
-      <p class="big">You can start with the families who already know and trust you.</p>
-    </div>
-  </div>
-</section>
 
 <section aria-labelledby="h-angela">
   <div class="wrap two">
@@ -279,45 +274,20 @@ a:not(.btn):active{opacity:.6}
 
 <section class="numbers" style="padding-top:0" aria-labelledby="h-numbers">
   <div class="wrap">
-    <p class="eyebrow muted">The numbers</p>
-    <h2 id="h-numbers">How I’m making $2,600 a month just on piano lessons</h2>
-    <div class="two" style="margin-top:24px;align-items:start">
-      <div>
-        <p>When I talk to potential clients, I’m very intentional in calling it <b>“beginning piano lessons”</b>. I tell them, “My job is to give a strong start and make learning piano fun, creative, and interactive. Someday you might outgrow what I teach, and I’ll be excited for you to keep going with another teacher.” And you know what I usually hear? “Awww… I don’t want to take lessons from anyone else!”</p>
-        <p>There’s freedom in knowing what I’m excellent at and where my limits are. I can give a beginner a really good start, and I feel comfortable telling families exactly what they can expect from me.</p>
-        <p class="big">Not bad, considering I never in a million years would’ve believed you if you told me I’d be teaching piano lessons!</p>
-      </div>
-      <div>
-        <p class="muted" style="font-size:15px;margin-top:0">A typical week of piano on my schedule (students per week):</p>
-        <div class="tbl"><table>
-          <thead><tr><th scope="col">Lesson</th><th scope="col">Rate</th><th scope="col">Students</th></tr></thead>
-          <tbody>
-            <tr><td>30-minute beginning piano</td><td>$50</td><td>10</td></tr>
-            <tr><td>30-minute voice and piano combo</td><td>$70</td><td>2</td></tr>
-            <tr><td>60-minute voice and piano combo</td><td>$120</td><td>3</td></tr>
-          </tbody>
-        </table></div>
-        <p>My ten standalone piano lessons bring in <b>$500 a week</b>. When I count $50 of each hour-long combo toward piano, that adds <b>another $150 a week</b>. Together, that’s <b>$650 a week, or $2,600 over four teaching weeks</b>, before expenses.</p>
-        <p class="muted" style="font-size:15px">My 30-minute combos are usually for kids 10 and under: 15 minutes on piano and 15 minutes on singing. I charge the same $70 I’d charge for a 30-minute voice lesson, so I leave those out of the piano total.</p>
-      </div>
-    </div>
+    <p class="eyebrow">The numbers</p>
+    <h2 id="h-numbers">What piano lessons can do for your studio!</h2>
+    <div class="tbl" style="margin-top:24px"><table>
+      <thead><tr><th scope="col">Lesson</th><th scope="col">Example rate</th><th scope="col">Students per week</th><th scope="col">Weekly revenue</th></tr></thead>
+      <tbody>
+        <tr><td>30-minute beginning piano</td><td>$35</td><td>10</td><td>$350</td></tr>
+        <tr><td>30-minute voice and piano combo (15 minutes each)</td><td>$45</td><td>2</td><td>$90</td></tr>
+        <tr><td>60-minute voice and piano combo (30 minutes each)</td><td>$80</td><td>3</td><td>$240</td></tr>
+      </tbody>
+      <tfoot><tr><td>Total</td><td></td><td>15</td><td>$680</td></tr></tfoot>
+    </table></div>
+    <p class="big">That’s <b>$2,720 in studio revenue in a month!</b> The example rates are based on average U.S. lesson pricing. Revenue from your existing standalone voice lessons is separate. If a current voice student switches to a one-hour voice-and-piano combo, the difference between their old rate and the combo rate is the additional revenue.</p>
   </div>
 </section>
-<section class="studio" style="padding-top:0" aria-labelledby="h-studio">
-  <div class="wrap two">
-    <div class="player small">
-      <video controls playsinline preload="none" poster="media/studio-poster.jpg" aria-label="Short video of Angela Michael teaching beginner piano to children and an adult">
-        <source src="media/studio-720.mp4" type="video/mp4">
-      </video>
-    </div>
-    <div>
-      <p class="eyebrow muted">Inside Angela’s studio</p>
-      <h2 id="h-studio">This is what beginner piano lessons look like.</h2>
-      <p style="margin-top:20px">Angela teaches beginner piano to children and adults in her own studio: how to identify the notes, how to understand rhythm, and how to enjoy it. The course shows you how she does it.</p>
-    </div>
-  </div>
-</section>
-
 <section aria-labelledby="h-list">
   <div class="wrap">
     <p class="eyebrow muted">The course</p>
@@ -340,14 +310,17 @@ a:not(.btn):active{opacity:.6}
   </div>
 </section>
 
-<section style="padding-top:0" aria-labelledby="h-course">
-  <div class="wrap">
-    <p class="eyebrow muted">Inside the course</p>
-    <h2 id="h-course">A step-by-step crash course</h2>
-    <div class="modules">
-      <div class="mod"><span>Part 1</span><h3>Learn what you need to know</h3><p class="muted">This is not scary! Basic rhythm, basic theory, basic sight reading, and fun games to incorporate.</p></div>
-      <div class="mod"><span>Part 2</span><h3>Watch real lessons</h3><p class="muted">Video examples of real-time teaching in Angela’s studio, so you can see her exact approach.</p></div>
-      <div class="mod"><span>Part 3</span><h3>Putting it all together</h3><p class="muted">Step-by-step tools and guides, so you know exactly how to teach your first lessons.</p></div>
+<section class="studio" style="padding-top:0" aria-labelledby="h-studio">
+  <div class="wrap two">
+    <div class="player small">
+      <video controls playsinline preload="none" poster="media/studio-poster.jpg" aria-label="Short video of Angela Michael teaching beginner piano to children and an adult">
+        <source src="media/studio-720.mp4" type="video/mp4">
+      </video>
+    </div>
+    <div>
+      <p class="eyebrow muted">Inside Angela’s studio</p>
+      <h2 id="h-studio">This is what beginner piano lessons look like.</h2>
+      <p style="margin-top:20px">Angela teaches beginner piano to children and adults in her own studio: how to identify the notes, how to understand rhythm, and how to enjoy it. The course shows you how she does it.</p>
     </div>
   </div>
 </section>
@@ -368,7 +341,8 @@ a:not(.btn):active{opacity:.6}
     <div>
       <img class="face" src="media/angela-face.jpg" alt="Angela Michael" width="480" height="480" loading="lazy">
       <h2 id="h-final">A Little Piano. A Bigger Paycheck.</h2>
-      <p class="lede">I was just like you. I taught voice and played a little piano. Now I earn extra income teaching beginners, and I love it. I’ll show you how to do it with the skills you already have.</p>
+      <p class="lede">I’m a voice teacher who plays a little piano. Adding beginner piano gave me a second way to earn income in the studio I already had. I could offer my singers a voice-and-piano combo, give their siblings a chance to take lessons, and welcome families looking for beginner piano.</p>
+      <p class="lede">If you can play a little piano and you’re wondering what you’d teach in that very first lesson, I’ll walk you through your first four lessons and show you how to offer them to the families who already know you.</p>
       <p class="lede">Get first access to the <b>Beginning Piano Crash Course</b> for <b>$49 at launch</b>. Regular price is $59. Both are one-time payments.</p>
     </div>
     <form class="card" id="form-bottom" data-signup novalidate>
