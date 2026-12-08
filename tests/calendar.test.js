@@ -21,8 +21,9 @@ test('overlap catches all-day events and permits adjacent appointments',()=>{
  assert.equal(utils.overlaps(slot,[{start:slot.end,end:new Date(+slot.end+1800000)}]),false);
  assert.throws(()=>utils.busy('main',{data:{calendars:{main:{errors:[{reason:'notFound'}]}}}}));
 });
-function handler(file,calendar){
- const sandbox={module:{exports:{}},require:()=>({...utils,calendarClient:()=>calendar}),process:{env:{GOOGLE_CALENDAR_ID:'main'}},console:{error:()=>{}}};
+function handler(file,calendar,sent=[]){
+ const stubs={'../lib/sign-mail':{sender:()=>'host@example.com',sendMail:async m=>{sent.push(['visitor',m]);}},'../lib/lead-mail':{notifyLead:async m=>{sent.push(['lead',m]);return true;}}};
+ const sandbox={module:{exports:{}},require:id=>stubs[id]||({...utils,calendarClient:()=>calendar}),process:{env:{GOOGLE_CALENDAR_ID:'main'}},console:{error:()=>{}},Intl};
  vm.runInNewContext(fs.readFileSync(require.resolve(file),'utf8'),sandbox);return sandbox.module.exports;
 }
 function response(){return {statusCode:200,setHeader(){},status(n){this.statusCode=n;return this;},json(data){this.data=data;return this;}};}
@@ -48,6 +49,16 @@ test('confirmed booking uses explicit instants and a stable duplicate-resistant 
  assert.equal(res.statusCode,200);assert.equal(res.data.success,true);
  assert.equal(inserted.requestBody.id,utils.eventId(utils.parseSlot(body.date,body.time).start));
  assert.equal(inserted.requestBody.start.timeZone,'America/New_York');assert.equal(inserted.sendUpdates,'all');
+});
+test('refused attendee invite still books the slot and confirms by email',async()=>{
+ const inserts=[],sent=[];
+ const calendar={freebusy:{query:async()=>({data:{calendars:{main:{busy:[]}}}})},events:{insert:async input=>{inserts.push(input);if(input.requestBody.attendees)throw Object.assign(Error('Service accounts cannot invite attendees without Domain-Wide Delegation of Authority.'),{code:403});return {data:{id:input.requestBody.id,start:input.requestBody.start,end:input.requestBody.end}};}}};
+ const res=response(),body=valid();await handler('../api/book.js',calendar,sent)({method:'POST',body},res);
+ assert.equal(res.statusCode,200);assert.equal(res.data.success,true);assert.equal(res.data.confirmation,'email');
+ assert.equal(inserts.length,2);assert.equal(inserts[1].requestBody.attendees,undefined);assert.equal(inserts[1].requestBody.conferenceData,undefined);assert.equal(inserts[1].sendUpdates,'none');
+ assert.equal(inserts[1].requestBody.id,inserts[0].requestBody.id);
+ const visitor=sent.find(([k])=>k==='visitor')[1],lead=sent.find(([k])=>k==='lead')[1];
+ assert.deepEqual([...visitor.to],[body.email]);assert.match(lead.heading,/did not send a calendar invite/);
 });
 test('calendar insert conflicts and failures are errors, not confirmations',async()=>{
  for(const code of [409,500]){
