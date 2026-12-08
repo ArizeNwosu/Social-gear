@@ -14,3 +14,6 @@
 .rules { list-style: none; margin: 0; padding: 0; border-top: var(--rule-hair) solid var(--color-rule); }
 .rules li { padding-block: var(--space-lg); border-bottom: var(--rule-hair) solid var(--color-rule-2); color: var(--color-ink-2); font-size: var(--text-lg); line-height: 1.45; }
 @media (max-width: 60rem) { .steps { grid-template-columns: minmax(0, 1fr); } .steps li + li { border-left: 0; padding-left: 0; border-top: var(--rule-hair) solid var(--color-rule); } }
+/* Top nav: the name stays on one line; on phones only the audit button shows up top (booking is in the closing band). */
+.nav .wordmark { white-space: nowrap; }
+@media (max-width: 30rem) { .nav .nav-book { display: none; } }
