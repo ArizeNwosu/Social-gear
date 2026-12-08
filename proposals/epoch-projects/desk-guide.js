@@ -168,6 +168,7 @@
   let greeted = false;
   function open() {
     panel.hidden = false; fab.setAttribute('aria-expanded', 'true'); fab.hidden = true;
+    hello.preload = 'auto'; // fetch the spoken greeting now, so Talk can play it at once
     if (!greeted) { greeted = true; addLine('ai', 'Hi, I’m the desk guide. Ask me how anything here works, or what’s waiting today, and I’ll show you where to click.'); }
     input.focus({ preventScroll: true });
   }
@@ -214,20 +215,41 @@
   // ---------- Voice ----------
   let voice = null, stream = null, voiceTimer = null, starting = false;
   const audio = new Audio(); audio.autoplay = true;
+  // The spoken greeting is a recording (same voice), so it plays the moment the mic opens instead of after
+  // the ~2s it takes to connect and have the AI say it. The connection is made while it plays.
+  const HELLO = 'I’m listening. What would you like to know about the desk?';
+  const hello = new Audio('desk-guide-hello.mp3?v=1'); hello.preload = 'none';
+  function playHello() {
+    return new Promise(done => {
+      const end = () => { clearTimeout(t); hello.onended = hello.onerror = null; done(); };
+      const t = setTimeout(end, 6000);
+      hello.onended = hello.onerror = end;
+      hello.currentTime = 0; hello.muted = false;
+      if (hello.paused) hello.play().catch(end);
+    });
+  }
   function setMic(on) { micBtn.setAttribute('aria-pressed', String(on)); $('dg-mic-t').textContent = on ? 'Stop' : 'Talk'; panel.classList.toggle('dg-live', on); }
   async function startVoice() {
     if (voice || starting) return; starting = true;
     $('dg-try').hidden = true; setMic(true); status('Connecting…');
     audio.play().catch(() => {}); // unlock playback inside the tap (iOS)
+    hello.muted = true; hello.play().catch(() => {}); // start it silently inside the tap (iOS); unmuted once the mic is open
     try {
       if (!window.Realtime || !navigator.mediaDevices?.getUserMedia || !window.RTCPeerConnection) throw new Error('unsupported');
       stream = await navigator.mediaDevices.getUserMedia(Realtime.micConstraints);
+      // Keep the mic silent while the greeting plays, so it can't hear the greeting and take it for a question.
+      const track = stream.getAudioTracks()[0]; track.enabled = false;
+      addLine('ai', HELLO); status('Connecting…');
+      const greeting = playHello();
       const log = Realtime.transcript();
       const getCall = () => voice;
       const erase = ids => ids.forEach(dropLine);
       const guards = [Realtime.noiseGuard(getCall, log, { onErase: erase }), Realtime.echoGuard(getCall, 0.25, { holdFloor: true, log, onErase: erase })];
       voice = await Realtime.connect({ endpoint: ENDPOINT, body: { device: Realtime.isPhone() ? 'phone' : 'computer' }, stream, audio, onEvent: ev => { log.handle(ev); guards.forEach(g => g(ev)); onVoiceEvent(ev); } });
-      voice.say('I’m listening. What would you like to know about the desk?');
+      // The AI didn't say the greeting itself, so add it to the conversation for context.
+      voice.send({ type: 'conversation.item.create', item: { type: 'message', role: 'assistant', content: [{ type: 'output_text', text: HELLO }] } });
+      await greeting; if (!voice) return;
+      track.enabled = true;
       status('Listening. Ask anything, or type below.');
       voiceTimer = setTimeout(() => stopVoice('Voice paused after 8 minutes. Press Talk to keep going.'), MAX_VOICE_MS);
     } catch (err) {
@@ -238,7 +260,7 @@
     } finally { starting = false; }
   }
   function stopVoice(msg) {
-    clearTimeout(voiceTimer);
+    clearTimeout(voiceTimer); hello.pause();
     if (voice) { try { voice.close(); } catch {} voice = null; }
     if (stream) { stream.getTracks().forEach(t => t.stop()); stream = null; }
     setMic(false); if (msg) status(msg);
