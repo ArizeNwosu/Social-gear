@@ -251,6 +251,7 @@
       await greeting; if (!voice) return;
       track.enabled = true;
       status('Listening. Ask anything, or type below.');
+      checkMic(voice);
       voiceTimer = setTimeout(() => stopVoice('Voice paused after 8 minutes. Press Talk to keep going.'), MAX_VOICE_MS);
     } catch (err) {
       stopVoice();
@@ -258,6 +259,20 @@
       addLine('note', denied ? 'The microphone is blocked, so let’s type instead. You can allow it in your browser settings and press Talk again.' : 'Voice isn’t available right now, so let’s type instead. Everything works the same.');
       status('Type your question below.'); input.focus({ preventScroll: true });
     } finally { starting = false; }
+  }
+  // Some computers hand the browser a microphone that sends pure silence (a blocked or busy mic, a system
+  // setting). Voice would then just sit there, so say so after a few seconds instead.
+  const SILENT = 0.0002;
+  async function checkMic(call) {
+    let loudest = 0;
+    for (let i = 0; i < 10; i++) {
+      await new Promise(r => setTimeout(r, 500));
+      if (voice !== call) return;
+      const level = await call.micLevel(); if (level == null) return; // this browser doesn't report it
+      loudest = Math.max(loudest, level); if (loudest >= SILENT) return;
+    }
+    addLine('note', 'I can’t hear anything from your microphone. Check that your browser and computer allow it (or pick another mic), then press Talk again. You can type below in the meantime.');
+    status('No sound from your microphone. Type below, or check your mic.');
   }
   function stopVoice(msg) {
     clearTimeout(voiceTimer); hello.pause();
