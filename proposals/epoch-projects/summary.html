@@ -42,6 +42,11 @@ q{font-style:italic}
 .said li{list-style:none;margin-left:-17px;padding:3px 8px;background:#f1f4f6;border-radius:6px}
 .said b{display:block;font-size:8.3pt;letter-spacing:.06em;text-transform:uppercase;color:#56633a}
 .build li b{color:#042744}
+.prio{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0 0}
+.prio div{background:#f4f6ec;border:1px solid #c9d1ad;border-radius:8px;padding:8px 11px}
+.prio h2{margin:0 0 4px;font-family:Georgia,serif;font-size:11.5pt;color:#042744;border:0;padding:0}
+.prio .q{margin:0 0 5px;font-style:italic;color:#3f4a22}
+.prio ul{margin:0;padding-left:15px}
 .calc{background:#f4f6ec;border:1px solid #c9d1ad;border-radius:8px;padding:8px 11px;font-size:9.3pt;margin-top:7px}
 .calc b{color:#3f4a22}
 .demos{display:grid;grid-template-columns:1.3fr 1fr;gap:8px;font-size:9.5pt;margin-top:4px}
@@ -57,7 +62,7 @@ q{font-style:italic}
   .page{width:auto;height:auto;overflow:visible;min-height:0;padding:20px 16px}
   header{margin:-20px -16px 0;padding:22px 16px 18px}
   h1{font-size:24px}
-  .cols,.demos{grid-template-columns:1fr;gap:10px}
+  .cols,.demos,.prio{grid-template-columns:1fr;gap:10px}
   .stats{grid-template-columns:1fr 1fr}
   .next{flex-direction:column;align-items:flex-start;margin-top:16px}
   .next div[style]{text-align:left!important}
@@ -69,9 +74,26 @@ q{font-style:italic}
 <body><div class="page">
 <header>
 <p class="eyebrow">Your AI audit follow-up · prepared for EPOCH Projects · December 7, 2026</p>
-<h1>Every request, proposal and follow&#8209;up in one place, growing into the CRM you don’t have yet.</h1>
-<p>Thanks for taking our AI audit, Alli. Here is what we would build first, based on your answers, plus a working demo you can try today.</p>
+<h1>A website that says what EPOCH does, and every lead tracked from first call to signed job.</h1>
+<p>Thanks for taking our AI audit, Alli. You named two goals for the next 12 months. Here is how we’d deliver both, with a working demo you can try today. <a href="crm-scope.html" style="color:#c3cf9f">Page 2</a> is the build scope.</p>
 </header>
+
+<div class="prio">
+<div><h2>1 · A website that works for you</h2>
+<p class="q">“The first page doesn’t even tell you what we do… We are a B2B and a B2C company… I don’t believe the site serves either clients well.”</p>
+<ul>
+<li><b>First screen:</b> what EPOCH does, where, and one button: request a proposal.</li>
+<li><b>Two doors.</b> Builders, architects and lenders get services, turnaround and the form. Homeowners get plain words: a survey for a fence, ADU, pool or sale.</li>
+<li>The deep technical pages move behind those doors. <a href="https://www.social-gear.com/proposals/epoch-projects/draft/" style="color:#042744;font-weight:700">See the homepage concept →</a></li>
+</ul></div>
+<div><h2>2 · More leads, and the data to track them</h2>
+<p class="q">“Driving more leads and being able to track the information and data. Also fixing the website so that it works for us.”</p>
+<ul>
+<li><b>Every lead in one list,</b> from phone, website, email or an after-hours AI receptionist, tagged with how they found you.</li>
+<li><b>It grows into your CRM:</b> clients, contacts, history, referral partners.</li>
+<li><b>Live numbers:</b> leads by source, proposals, turnaround and win rate.</li>
+</ul></div>
+</div>
 
 <div class="stats">
 <div><b>30–40</b>proposals a week (your answer)</div>
@@ -89,31 +111,25 @@ q{font-style:italic}
 <li><b>Follow-up</b>The office manager chases open proposals; you fill in when she’s out.</li>
 <li><b>Tools</b><q>We do not have a CRM</q>. Unanet for tracking and finance, SharePoint <q>is not a mandate</q>, <q>someone takes a note on a pad</q>, and <q>you have to pull a paper file</q>.</li>
 <li><b>After hours</b>Calls go to voicemail.</li>
-<li><b>Next 12 months</b><q>Driving more leads and being able to track the information and data. Also fixing the website.</q></li>
+<li><b>Website</b><q>Not helpful at all.</q> Traffic is low and <q>few inquiries come through our website</q>.</li>
 </ul>
 </div>
 <div>
-<h2>What we would build, in order</h2>
+<h2>Behind it: what we would build</h2>
 <ol class="build">
-<li><b>One intake for every request.</b> Whoever answers the phone fills in a call card with your Request Proposal form’s fields, not a notepad. Web, email and after-hours calls (a custom AI receptionist instead of voicemail) land in the same list, with how each client found you.</li>
+<li><b>One intake for every request.</b> A call card with your Request Proposal form’s fields replaces the notepad; web, email and after-hours calls land in the same list.</li>
 <li><b>Look up the past job first.</b> Type an address, APN or client and see earlier EPOCH work on that site before quoting, without pulling a paper file.</li>
 <li><b>Proposal drafts in minutes.</b> Pick the services; the scope text, fees, assumptions and exclusions fill in from your own fee schedule and past proposals. Complex jobs go to the President as a one-click review, not an email thread.</li>
 <li><b>Follow-up that runs itself.</b> Every sent proposal has an owner and reminders on day 3, 7 and 14; when the office manager is out, her calls go to whoever covers. Won jobs export to Unanet.</li>
-<li><b>Your CRM, built as you work.</b> Each call, proposal, follow-up and note files under the client: contacts, full history, who referred them, what’s next. No separate data entry.</li>
-<li><b>The numbers you said you can’t see.</b> Proposals per week, turnaround, win rate, lead source and referral partners, live. Then the website: say what EPOCH does on the first screen, with a homeowner path and a developer path.</li>
+<li><b>Your CRM, built as you work.</b> Each call, proposal, follow-up and note files under the client, with no separate data entry.</li>
 </ol>
-<div class="calc"><b>Time back:</b> your number is about 45 hours a week. <b>If</b> one shared intake, drafted proposals and automatic reminders save a third of it (our assumption, to test on a real week), that’s about 15 hours a week. No dollar claim until we see your proposals and fees.</div>
+<div class="calc"><b>Try it now:</b> the <a href="https://www.social-gear.com/proposals/epoch-projects/proposal-desk.html">EPOCH Proposal Desk demo</a> runs a sample week of 30+ requests, with sample data.<br><b>Time back:</b> your number is about 45 hours a week. <b>If</b> one shared intake, drafted proposals and automatic reminders save a third of it (our assumption, to test on a real week), that’s about 15 hours a week. No dollar claim until we see your proposals and fees.</div>
 </div>
 </div>
 
-<h2>Try it now</h2>
-<div class="demos">
-<a href="https://www.social-gear.com/proposals/epoch-projects/proposal-desk.html"><b>EPOCH Proposal Desk →</b><span>A sample week of 30+ requests: log a call, draft a proposal, assign and cover follow-ups, open a client’s full history. Sample data.</span></a>
-<div><b>Website audit</b><span>The one-page website audit we emailed you after the Chamber breakfast covers the homepage fixes.</span></div>
-</div>
 
 <div class="next">
-<div><b>Next step: a 30-minute call</b><p>Bring three recent proposals (a simple survey, an ALTA, a complex civil job) and your fee schedule. We rebuild them in the demo with you, then give you a fixed quote. Rough plan, to confirm on the call: week 1 load your services, fees and proposal language; week 2 run it beside the current process; week 3 reminders, lookups and reporting go live.</p></div>
+<div><b>Next step: a 30-minute call</b><p>Bring three recent proposals (a simple survey, an ALTA, a complex civil job) and your fee schedule. We rebuild them in the demo with you, walk through the website plan, then send a fixed quote for each phase on page 2.</p></div>
 <div style="text-align:right"><a href="mailto:riz@social-gear.com">riz@social-gear.com</a><br><a href="https://www.social-gear.com/book.html">Book a time →</a></div>
 </div>
 <p class="fine">Social Gear · social-gear.com · Based on your AI audit answers (December 7, 2026) and epochprojects.com. Quoted figures are yours; the time saving is our assumption. Demo clients, fees, requests and projects are samples, not EPOCH data.</p>
