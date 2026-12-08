@@ -9,9 +9,12 @@
   - CSLB licence record https://www.cslb.ca.gov/1096330 (data current 12/4/2026): Royalty Tree Service Inc, Reseda,
     C-27 Landscaping, active, bonded, workers' compensation on file.
   - HomeAdvisor profile (seen only as a search listing; the page blocks fetching): free estimates.
-  No logo or photos: the archived site's logo and photographs were never captured by the Wayback Machine
-  (checked 2026-12-08, every image URL returns 404), and Instagram is not scraped. This concept is type-led:
-  a local broadsheet notice, with a typographic wordmark instead of a logo.
+  No logo or original photos: the archived site's logo and photographs were never captured by the Wayback Machine
+  (checked 2026-12-08, every image URL returns 404), and Instagram is not scraped. At Riz's request the page uses
+  free Unsplash stock photos (Unsplash License, checked 2026-12-08), each captioned as stock so none reads as Royalty's own work:
+  img/palm-trim.webp (unsplash.com/photos/f3wCXfJoTqM, @john_cameron), img/removal-chainsaw.webp (ZG-1o1R2YQ0, @masters25),
+  img/trim-over-house.webp (SAgO9i9Mzvo, @masters25), img/removal-cut.webp (DZJ3XHuqD1E, @pattib).
+  The design reads like a local broadsheet notice, with a typographic wordmark instead of a logo.
 -->
 <html lang="en">
 <head>
@@ -239,6 +242,15 @@ footer a{color:var(--color-on-ink);display:inline-flex;align-items:center;min-he
   @keyframes press{from{clip-path:inset(0 0 100% 0);transform:translateY(14px)}to{clip-path:inset(0 0 -10% 0);transform:none}}
   @keyframes settle{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 }
+.plate{padding-bottom:var(--section-gap)}
+.plate-grid,.svc-photos{display:grid;gap:var(--gap-columns)}
+@media (min-width:48rem){.plate-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.7fr)}.svc-photos{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.plate figure,.svc-photos figure{margin:0}
+.plate img,.svc-photos img{display:block;width:100%;height:clamp(240px,40vw,540px);object-fit:cover;border:var(--rule-hair) solid var(--color-rule-2);background:var(--color-paper-2)}
+.svc-photos{margin-top:var(--space-xl)}
+.svc-photos img{height:clamp(240px,32vw,440px)}
+.plate figcaption,.svc-photos figcaption{display:flex;justify-content:space-between;gap:var(--space-md);padding-top:var(--space-xs);font-size:var(--text-sm);color:var(--color-ink-2)}
+.plate figcaption b,.svc-photos figcaption b{font-weight:500;color:var(--color-ink)}
 </style>
 </head>
 <body>
@@ -280,6 +292,19 @@ footer a{color:var(--color-on-ink);display:inline-flex;align-items:center;min-he
     </div>
   </section>
 
+  <section class="plate" aria-label="Tree trimming and removal">
+    <div class="container plate-grid">
+      <figure>
+        <img src="img/palm-trim.webp" width="1100" height="1468" alt="An arborist in a harness and helmet trimming a tall palm tree against a blue sky" decoding="async" style="object-position:50% 30%">
+        <figcaption><b>Trimming</b><span>Stock photo, Unsplash</span></figcaption>
+      </figure>
+      <figure>
+        <img src="img/removal-chainsaw.webp" width="1400" height="934" alt="A climber in a helmet and harness cutting through a tree trunk with a chainsaw" decoding="async">
+        <figcaption><b>Removal</b><span>Stock photo, Unsplash</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
   <section class="notice-band" aria-labelledby="storm-h">
     <div class="container notice-grid">
       <h2 id="storm-h">Tree down or storm damage? Call any hour.</h2>
@@ -306,6 +331,16 @@ footer a{color:var(--color-on-ink);display:inline-flex;align-items:center;min-he
         <li><h3>Landscaping</h3><p>Yard and landscaping work alongside your tree care.</p></li>
         <li class="ask"><h3>Not sure what you need?</h3><p>Send us the address and a few photos. We’ll take a look and tell you. <a href="#estimate">Get a free estimate</a></p></li>
       </ul>
+      <div class="svc-photos">
+        <figure>
+          <img src="img/trim-over-house.webp" width="1000" height="1500" alt="A climber high in a leafy tree above a brick house, trimming branches back from the roof" loading="lazy" decoding="async" style="object-position:50% 8%">
+          <figcaption><b>Clear of the house</b><span>Stock photo, Unsplash</span></figcaption>
+        </figure>
+        <figure>
+          <img src="img/removal-cut.webp" width="1400" height="934" alt="A worker cutting into the base of a large tree trunk with a chainsaw, sawdust flying" loading="lazy" decoding="async">
+          <figcaption><b>Taking a tree down</b><span>Stock photo, Unsplash</span></figcaption>
+        </figure>
+      </div>
     </div>
   </section>
 
