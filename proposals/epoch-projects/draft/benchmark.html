@@ -15,7 +15,8 @@
   - Quoted line in the office section is EPOCH's own words (recorded 2026-12-07).
   Not used, no source: client names, testimonials, ratings, project counts, years in business, licences, awards, staff.
   The third step of the request flow (follow-up) is the process this concept proposes, shown in the Proposal Desk demo.
-  Images: none downloaded or hotlinked. Every drawing is inline SVG authored for this page.
+  Images and video: EPOCH's own assets from epochprojects.com (homepage, read 2026-12-08), saved in img/.
+  The aerial beach photo carries a 2018 Michael Darter credit in its metadata; EPOCH uses it on its site. Process-step icons are inline SVG.
 -->
 <html lang="en">
 <head>
@@ -31,7 +32,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@105,600;105,700;105,800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="../benchmark.css">
 <style>
-/* Hallmark · theme: Benchmark (by request) · genre: editorial · shape: plan sheet · surface: absolute · posture: restrained · nav: edge-aligned wordmark, four anchors, one action · footer: office block over a single legal line · hero: split, words left, survey sheet right · signature: a drawn topographic survey sheet with a title block */
+/* Hallmark · theme: Benchmark (by request) · genre: editorial · shape: plan sheet · surface: absolute · posture: restrained · nav: edge-aligned wordmark, four anchors, one action · footer: office block over a single legal line · hero: split, words left, EPOCH's homepage field video right · signature: EPOCH's own logo, icons and field photography on the plan-sheet grid */
 /* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: E, the service index is long; kept as one-line links so the detail stays on EPOCH's own pages */
 /* Hallmark · dismissed 58 · the h1 names the trade and both counties because the client asked for a first screen that says what EPOCH does and where; the service index carries the word count and is one-line links */
 /* Hallmark · dismissed F4 · the call button is outlined, not filled */
@@ -111,8 +112,6 @@ a { color: inherit; }
 .promise svg { flex: none; width: 28px; height: 28px; margin-top: 2px; }
 .promise p { font-size: 16px; color: var(--ink); }
 .promise strong { color: var(--navy); }
-.sheet { background: var(--sheet); border: 1px solid var(--rule); border-radius: var(--r-m); padding: clamp(8px, 1.4vw, 16px); }
-.sheet svg { display: block; width: 100%; height: auto; }
 
 /* Survey drawing strokes: one weight everywhere */
 .dw * { vector-effect: non-scaling-stroke; }
@@ -136,7 +135,6 @@ a { color: inherit; }
 .hero .in:nth-child(2) { animation-delay: 70ms; }
 .hero .in:nth-child(3) { animation-delay: 130ms; }
 .hero .in:nth-child(4) { animation-delay: 180ms; }
-.hero .sheet { animation: rise 640ms var(--ease-out) 80ms both; }
 .hero .dw .draw { stroke-dasharray: 1; animation: draw 1300ms var(--ease-out) 260ms both; }
 .hero .dw .draw-2 { animation-delay: 520ms; animation-duration: 900ms; }
 .hero .dw .late { animation: fade 400ms var(--ease-out) 900ms both; }
@@ -185,8 +183,6 @@ a { color: inherit; }
 
 /* Fire rebuild */
 .fire { background: var(--navy); color: var(--on-navy); position: relative; overflow: clip; }
-.fire .topo { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-.fire .topo path { fill: none; stroke: var(--contour-navy); stroke-width: var(--stroke); vector-effect: non-scaling-stroke; }
 .fire .wrap { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--cg); align-items: center; }
 .fire h2 { color: var(--on-navy); font-size: clamp(30px, 3.2vw, 44px); font-weight: 800; }
 .fire p { color: var(--on-navy); margin-top: 16px; max-width: 40ch; }
@@ -208,8 +204,6 @@ a { color: inherit; }
 .card dd a { display: inline-flex; align-items: center; min-height: 44px; color: var(--navy); font-weight: 600; }
 .card .cta { grid-column: 1 / -1; background: var(--olive-l); padding: 20px clamp(24px, 3vw, 36px); display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; justify-content: space-between; border-top: 1px solid var(--rule); }
 .card .cta p { font-size: 16px; color: var(--ink); max-width: 42ch; }
-.card .bm { border-left: 1px solid var(--rule); display: grid; place-items: center; padding: 24px; background: var(--vellum); }
-.card .bm svg { width: min(100%, 260px); height: auto; }
 
 /* Footer */
 .foot { background: var(--navy-d); color: var(--on-navy-soft); font-size: 15px; }
@@ -237,8 +231,40 @@ a { color: inherit; }
   .hero .actions .btn, .flow-foot .btn, .card .cta .btn { width: 100%; }
   .index { grid-template-columns: minmax(0, 1fr); }
   .card { grid-template-columns: minmax(0, 1fr); }
-  .card .bm { border-left: 0; border-top: 1px solid var(--rule); }
 }
+
+/* EPOCH's own assets (from epochprojects.com, 2026-12-08) */
+.mark img { display: block; height: 44px; width: auto; }
+@media (max-width: 560px) { .mark img { height: 36px; } }
+.hero-media { position: relative; margin: 0; border-radius: var(--r-l); overflow: hidden; box-shadow: var(--shadow-2); background: var(--navy); aspect-ratio: 16 / 9; animation: rise 640ms var(--ease-out) 80ms both; }
+.hero-media video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.vid-toggle { position: absolute; right: 12px; bottom: 12px; width: 44px; height: 44px; border: 0; border-radius: 50%; display: grid; place-items: center; background: rgba(2, 26, 46, .72); color: var(--on-navy); cursor: pointer; transition: transform var(--t-fast) var(--ease-out), background-color var(--t-fast) ease; }
+.vid-toggle:active { transform: scale(.94); }
+@media (hover: hover) { .vid-toggle:hover { background: rgba(2, 26, 46, .9); } }
+.vid-toggle svg { width: 20px; height: 20px; fill: currentColor; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.vid-toggle .i-play { display: none; }
+.vid-toggle[aria-pressed="true"] .i-play { display: block; }
+.vid-toggle[aria-pressed="true"] .i-pause { display: none; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+#needs { background-image: url(img/topo.webp); background-repeat: no-repeat; background-position: right -120px top -80px; background-size: 720px auto; }
+#process { background-image: url(img/hex.webp); background-repeat: no-repeat; background-position: left -160px bottom -120px; background-size: 760px auto; }
+.index { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.index h3 { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
+.index h3 img { width: 64px; height: 64px; border-radius: var(--r-s); }
+@media (max-width: 1100px) { .index { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 760px) { .index { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 480px) { .index { grid-template-columns: minmax(0, 1fr); } .index h3 { flex-direction: row; align-items: center; } .index h3 img { width: 48px; height: 48px; } }
+.fire-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 1; pointer-events: none; }
+.fire::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(4, 39, 68, .86) 0%, rgba(4, 39, 68, .62) 100%); pointer-events: none; }
+.fire .wrap { z-index: 1; }
+.card .team { margin: 0; border-left: 1px solid var(--rule); background: var(--navy); }
+.card .team img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.flow-foot { position: relative; }
+.flow-foot .circles { width: 120px; height: auto; flex: none; }
+.foot-logo { width: 72px; height: auto; display: block; }
+.foot .wrap { align-items: center; }
+@media (max-width: 760px) { .card .team { border-left: 0; border-top: 1px solid var(--rule); aspect-ratio: 16 / 9; } }
+@media (prefers-reduced-motion: reduce) { .hero-media { animation: none; } }
 </style>
 </head>
 <body>
@@ -253,7 +279,7 @@ a { color: inherit; }
 
 <header class="site">
   <div class="wrap">
-    <a class="mark" href="#main" aria-label="EPOCH Projects, top of page"><b>EPOCH</b><span>Projects</span></a>
+    <a class="mark" href="#main"><img src="img/logo.png" alt="EPOCH Land Development Consultants, top of page" width="1024" height="269"></a>
     <nav aria-label="Main">
       <ul>
         <li><a class="ln" href="#needs">Which survey</a></li>
@@ -282,74 +308,16 @@ a { color: inherit; }
         </div>
       </div>
 
-      <div class="sheet">
-        <svg class="dw" viewBox="0 0 640 470" role="img" aria-labelledby="sheet-t">
-          <title id="sheet-t">Drawing of a topographic survey sheet: a parcel boundary with bearings and distances, contour lines, corner monuments, a benchmark, a north arrow and a title block.</title>
-          <defs><clipPath id="field"><rect x="16" y="16" width="608" height="438"/></clipPath></defs>
-          <rect x="6" y="6" width="628" height="458" class="ln-s"/>
-          <rect x="16" y="16" width="608" height="438" class="ln-s"/>
-          <g clip-path="url(#field)">
-            <path class="ct draw" pathLength="1" d="M-20 70 C 80 40, 170 90, 260 60 S 430 20, 520 50 S 640 80, 680 60"/>
-            <path class="ct draw" pathLength="1" d="M-20 112 C 70 86, 170 132, 262 102 S 420 62, 516 96 S 640 128, 680 104"/>
-            <path class="ct-i draw" pathLength="1" d="M-20 156 C 60 132, 168 178, 262 146 S 412 108, 508 146 S 630 180, 680 152"/>
-            <path class="ct draw" pathLength="1" d="M-20 202 C 56 180, 160 226, 258 192 S 404 158, 500 198 S 620 234, 680 204"/>
-            <path class="ct draw" pathLength="1" d="M-20 250 C 52 230, 150 276, 252 240 S 398 210, 494 252 S 612 290, 680 258"/>
-            <path class="ct draw" pathLength="1" d="M-20 300 C 50 282, 142 326, 246 290 S 394 264, 490 306 S 604 344, 680 314"/>
-            <path class="ct-i draw" pathLength="1" d="M-20 352 C 48 336, 136 378, 240 342 S 390 318, 486 360 S 598 398, 680 370"/>
-            <path class="ct draw" pathLength="1" d="M-20 404 C 46 390, 130 430, 236 396 S 388 374, 484 414 S 594 452, 680 428"/>
-          </g>
-          <g class="late">
-            <text class="t-c" x="30" y="150">1040</text>
-            <text class="t-c" x="30" y="346">1020</text>
-          </g>
-
-          <!-- Parcel boundary -->
-          <path class="ln-b draw draw-2" pathLength="1" d="M138 112 L 404 84 L 446 318 L 170 352 Z"/>
-          <path class="ln-d draw draw-2" pathLength="1" d="M176 150 L 380 128 L 408 292 L 198 316 Z"/>
-          <g class="late">
-            <!-- Corner monuments: found (filled) and set (open) -->
-            <circle cx="138" cy="112" r="5" class="fill-n"/>
-            <circle cx="404" cy="84" r="5" class="fill-n"/>
-            <circle cx="446" cy="318" r="5" class="fill-s ln-b"/>
-            <circle cx="170" cy="352" r="5" class="fill-s ln-b"/>
-            <!-- Bearings and distances -->
-            <text class="t-n" transform="translate(212 88) rotate(-6)">N 84°02′30″ E  267.48′</text>
-            <text class="t-n" transform="translate(436 150) rotate(79.8)">S 10°10′15″ E  237.76′</text>
-            <text class="t-n" transform="translate(220 360) rotate(-7)">S 82°59′50″ W  278.08′</text>
-            <text class="t-n" transform="translate(140 290) rotate(-83.2)">N 07°06′20″ W  241.10′</text>
-            <text class="t" x="230" y="232">Lot 4</text>
-            <text class="t" x="230" y="248">setback line, dashed</text>
-            <!-- Benchmark -->
-            <g transform="translate(486 226)">
-              <path d="M0 -10 L 9 6 L -9 6 Z" class="ln-b"/>
-              <circle r="2" class="fill-n"/>
-              <text class="t-n" x="14" y="4">BM 1</text>
-              <text class="t" x="14" y="20">elev. 1031.62</text>
-            </g>
-            <!-- North arrow -->
-            <g transform="translate(578 70)">
-              <circle r="20" class="ln-s"/>
-              <path d="M0 -16 L 6 8 L 0 3 L -6 8 Z" class="fill-n"/>
-              <text class="t-n" x="-4" y="-25">N</text>
-            </g>
-            <!-- Scale bar -->
-            <g transform="translate(40 418)">
-              <path d="M0 0 H 120 M0 -5 V 5 M40 -4 V 4 M80 -4 V 4 M120 -5 V 5" class="ln-b"/>
-              <text class="t" x="0" y="20">0</text>
-              <text class="t" x="112" y="20">60′</text>
-            </g>
-            <!-- Title block -->
-            <g transform="translate(384 362)">
-              <rect width="240" height="92" class="fill-s ln-s"/>
-              <path d="M0 40 H 240 M0 66 H 240 M138 66 V 92" class="ln-s"/>
-              <text class="t-h" x="12" y="27">EPOCH Projects</text>
-              <text class="t" x="12" y="58">Topographic survey</text>
-              <text class="t" x="12" y="84">Westlake Village</text>
-              <text class="t" x="148" y="84">Sheet 1 of 1</text>
-            </g>
-          </g>
-        </svg>
-      </div>
+      <figure class="hero-media">
+        <video id="hero-video" autoplay muted loop playsinline preload="metadata" poster="img/hero-poster.webp" width="1280" height="720" aria-label="Aerial footage from EPOCH’s homepage: a survey rover above Los Angeles, a reservoir dam, graded land, a building under construction and beachfront homes">
+          <source src="img/hero-1280.mp4" type="video/mp4">
+        </video>
+        <button class="vid-toggle" type="button" aria-controls="hero-video" aria-pressed="false">
+          <svg class="i-pause" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4.5v11M13 4.5v11"/></svg>
+          <svg class="i-play" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4.5l9 5.5-9 5.5z"/></svg>
+          <span class="vh">Pause video</span>
+        </button>
+      </figure>
     </div>
   </section>
 
@@ -408,6 +376,7 @@ a { color: inherit; }
         </li>
       </ol>
       <div class="flow-foot">
+        <img class="circles" src="img/target-circles.webp" alt="" width="1000" height="647" loading="lazy">
         <p>Behind the scenes, each request is tracked from the first call to the signed proposal, so none waits past the 24–48 hours.</p>
         <a class="btn btn-line" href="../proposal-desk.html">See the Proposal Desk demo</a>
       </div>
@@ -422,7 +391,7 @@ a { color: inherit; }
       </div>
       <div class="index">
         <div>
-          <h3>Surveying</h3>
+          <h3><img src="img/icon-survey.webp" alt="" width="64" height="64">Surveying</h3>
           <ul>
             <li><a href="https://epochprojects.com/expertise/surveying/alta-nsps-land-title-surveys/">ALTA/NSPS land title surveys</a></li>
             <li><a href="https://epochprojects.com/expertise/surveying/boundary-surveys-analysis/">Boundary surveys and analysis</a></li>
@@ -439,7 +408,7 @@ a { color: inherit; }
           </ul>
         </div>
         <div>
-          <h3>Civil engineering</h3>
+          <h3><img src="img/icon-civil.webp" alt="" width="64" height="64">Civil engineering</h3>
           <ul>
             <li><a href="https://epochprojects.com/expertise/civil-engineering/grading-drainage-plans/">Grading and drainage plans</a></li>
             <li><a href="https://epochprojects.com/expertise/civil-engineering/hydrology-studies-hydraulic-analysis/">Hydrology and hydraulics</a></li>
@@ -454,7 +423,7 @@ a { color: inherit; }
           </ul>
         </div>
         <div>
-          <h3>Mapping technology</h3>
+          <h3><img src="img/icon-technology.webp" alt="" width="64" height="64">Mapping technology</h3>
           <ul>
             <li><a href="https://epochprojects.com/expertise/technology/drone-aerial-mapping/">Drone aerial mapping</a></li>
             <li><a href="https://epochprojects.com/expertise/technology/3d-laser-scanning-point-clouds/">3D laser scanning</a></li>
@@ -463,10 +432,15 @@ a { color: inherit; }
           </ul>
         </div>
         <div>
-          <h3>Planning and legal</h3>
+          <h3><img src="img/icon-planning.webp" alt="" width="64" height="64">Planning and entitlement</h3>
           <ul>
             <li><a href="https://epochprojects.com/expertise/civil-engineering/entitlement-feasibility/">Entitlement and feasibility</a></li>
             <li><a href="https://epochprojects.com/expertise/planning-entitlement/">Planning and entitlement</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3><img src="img/icon-expertwitness.webp" alt="" width="64" height="64">Expert witness</h3>
+          <ul>
             <li><a href="https://epochprojects.com/expertise/expert-witness/">Expert witness</a></li>
             <li><a href="https://epochprojects.com/expertise/surveying/accident-incident-exhibit-maps/">Accident and incident exhibits</a></li>
           </ul>
@@ -476,15 +450,7 @@ a { color: inherit; }
   </section>
 
   <section class="sec fire" id="fire" aria-labelledby="fire-h">
-    <svg class="topo" viewBox="0 0 1440 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-      <path d="M-40 120 C 240 60, 520 180, 820 110 S 1300 40, 1480 120"/>
-      <path d="M-40 190 C 230 130, 520 250, 820 180 S 1300 110, 1480 190"/>
-      <path d="M-40 260 C 220 200, 520 320, 820 250 S 1300 180, 1480 260"/>
-      <path d="M-40 330 C 210 270, 520 390, 820 320 S 1300 250, 1480 330"/>
-      <path d="M-40 400 C 200 340, 520 460, 820 390 S 1300 320, 1480 400"/>
-      <path d="M-40 470 C 190 410, 520 530, 820 460 S 1300 390, 1480 470"/>
-      <path d="M-40 540 C 180 480, 520 600, 820 530 S 1300 460, 1480 540"/>
-    </svg>
+    <img class="fire-photo" src="img/aerial.webp" alt="" width="1500" height="844" loading="lazy">
     <div class="wrap">
       <div>
         <h2 id="fire-h">Rebuilding after a fire</h2>
@@ -512,18 +478,9 @@ a { color: inherit; }
           <div><dt>Email</dt><dd><a href="mailto:Info@EpochProjects.com">Info@EpochProjects.com</a></dd></div>
           <div><dt>Service area</dt><dd>Los Angeles and Ventura counties</dd></div>
         </dl>
-        <div class="bm">
-          <svg class="dw" viewBox="0 0 220 220" role="img" aria-labelledby="bm-t">
-            <title id="bm-t">Drawing of a survey benchmark disk, the brass marker set in concrete to fix a known elevation.</title>
-            <circle cx="110" cy="110" r="100" class="ln-b"/>
-            <circle cx="110" cy="110" r="78" class="ln-s"/>
-            <text class="t-n" x="110" y="78" text-anchor="middle">EPOCH Projects</text>
-            <path d="M110 88 L 132 126 L 88 126 Z" class="ln-b"/>
-            <circle cx="110" cy="113" r="3" class="fill-n"/>
-            <path d="M92 136 H 128" class="ln-b"/>
-            <text class="t" x="110" y="156" text-anchor="middle">Westlake Village</text>
-          </svg>
-        </div>
+        <figure class="team">
+          <img src="img/team-1600.webp" alt="EPOCH Projects team at work in the Westlake Village office" width="1600" height="900" loading="lazy">
+        </figure>
         <div class="cta">
           <p>Send the address and what you plan to build. The proposal comes back by email within 24–48 hours.</p>
           <a class="btn btn-primary" href="https://epochprojects.com/request-proposal/">Request a proposal</a>
@@ -535,6 +492,7 @@ a { color: inherit; }
 
 <footer class="foot">
   <div class="wrap">
+    <img class="foot-logo" src="img/logo-stack-white.png" alt="EPOCH Projects" width="301" height="257" loading="lazy">
     <p>Concept by Social Gear AI for EPOCH Projects. Not EPOCH’s live website.</p>
     <ul>
       <li><a href="https://epochprojects.com/story/">Our story</a></li>
@@ -544,5 +502,16 @@ a { color: inherit; }
     </ul>
   </div>
 </footer>
+<script>
+(() => {
+  const v = document.getElementById('hero-video'), b = document.querySelector('.vid-toggle');
+  if (!v || !b) return;
+  const label = b.querySelector('.vh');
+  const sync = () => { const paused = v.paused; b.setAttribute('aria-pressed', String(paused)); label.textContent = paused ? 'Play video' : 'Pause video'; };
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { v.removeAttribute('autoplay'); v.pause(); }
+  b.addEventListener('click', () => { v.paused ? v.play() : v.pause(); });
+  v.addEventListener('play', sync); v.addEventListener('pause', sync); sync();
+})();
+</script>
 </body>
 </html>
