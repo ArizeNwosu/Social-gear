@@ -1,0 +1,68 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "open sans",
+        "createdAt": "2026-12-08T02:33:07.573Z",
+        "reason": "Claude: proposals/epoch-projects demo matches EPOCH's own site font (epochprojects.com uses Open Sans), read 2026-12-07"
+      },
+      {
+        "rule": "extreme-negative-tracking",
+        "value": "*",
+        "files": [
+          "*.html"
+        ],
+        "createdAt": "2026-12-08T05:05:20.229Z",
+        "reason": "Claude: detector measured clamp() headings at a 16px fallback; rendered tracking is -0.04 to -0.07em (checked in browser at 1440 and 390, 2026-12-08)"
+      },
+      {
+        "rule": "extreme-negative-tracking",
+        "value": "*",
+        "files": [
+          "blog/*.html"
+        ],
+        "createdAt": "2026-12-08T05:05:20.253Z",
+        "reason": "Claude: detector measured clamp() headings at a 16px fallback; rendered tracking is -0.04 to -0.07em (checked in browser at 1440 and 390, 2026-12-08)"
+      },
+      {
+        "rule": "extreme-negative-tracking",
+        "value": "*",
+        "files": [
+          "case-studies/*.html"
+        ],
+        "createdAt": "2026-12-08T05:05:20.269Z",
+        "reason": "Claude: detector measured clamp() headings at a 16px fallback; rendered tracking is -0.04 to -0.07em (checked in browser at 1440 and 390, 2026-12-08)"
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "*.html"
+        ],
+        "createdAt": "2026-12-08T05:05:25.722Z",
+        "reason": "Claude: #f7f6f0 is Social Gear's established brand paper color (refinement.css --paper), kept on purpose"
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "blog/*.html"
+        ],
+        "createdAt": "2026-12-08T05:05:25.739Z",
+        "reason": "Claude: #f7f6f0 is Social Gear's established brand paper color (refinement.css --paper), kept on purpose"
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "case-studies/*.html"
+        ],
+        "createdAt": "2026-12-08T05:05:25.759Z",
+        "reason": "Claude: #f7f6f0 is Social Gear's established brand paper color (refinement.css --paper), kept on purpose"
+      }
+    ]
+  }
+}
