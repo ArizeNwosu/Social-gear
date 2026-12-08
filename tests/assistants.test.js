@@ -407,7 +407,7 @@ test('receptionist call: her audio starts after the ringing and before the greet
   assert.ok(suspend > 0 && suspend < start && start < say, 'ring engine stops, then audio starts, then she speaks');
   for (const page of ['proposals/conejo-chamber.html', 'proposals/stone-supply-co.html', 'audit.html']) {
     const html = fs.readFileSync(path.join(__dirname, '..', page), 'utf8');
-    assert.match(html, /realtime\.js\?v=9/, page);
+    assert.match(html, /realtime\.js\?v=10/, page);
   }
 });
 
@@ -416,7 +416,7 @@ test('hold the floor: nothing cuts the receptionist off; real speech is answered
   const sent = [];
   const call = { token: { vad: { threshold: 0.6, silenceMs: 500 } }, send: e => sent.push(e), setInterruptThreshold(t, i = true) { sent.push({ type: 'threshold', t, interrupt: i }); } };
   const log = R.transcript();
-  const g = R.echoGuard(() => call, undefined, { holdFloor: true, log });
+  const g = R.echoGuard(() => call, undefined, { holdFloor: true, log, tailMs: 0 });
   const speak = text => { g({ type: 'response.created' }); g({ type: 'response.output_audio_transcript.delta', delta: text }); g({ type: 'output_audio_buffer.started' }); };
   const finish = () => { g({ type: 'response.done', response: { status: 'completed' } }); g({ type: 'output_audio_buffer.stopped' }); };
   const creates = () => sent.filter(e => e.type === 'response.create').length;
@@ -451,6 +451,52 @@ test('hold the floor: nothing cuts the receptionist off; real speech is answered
   assert.equal(R.isEcho("yes that's right", "is that right? yes"), false);
 });
 
+test('hold the floor: taken when a reply starts, kept while her last words play, released when no audio comes', async () => {
+  const R = loadRealtime();
+  const sent = [];
+  const call = { token: { vad: { threshold: 0.6, silenceMs: 500 } }, send: e => sent.push(e), setInterruptThreshold(t, i = true) { sent.push({ type: 'threshold', t, interrupt: i }); } };
+  const g = R.echoGuard(() => call, undefined, { holdFloor: true, log: R.transcript(), tailMs: 40 });
+  const thresholds = () => sent.filter(e => e.type === 'threshold');
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+
+  // Interruptions are off as soon as the reply starts, before any audio plays.
+  g({ type: 'response.created' });
+  assert.deepEqual(thresholds().at(-1), { type: 'threshold', t: 0.85, interrupt: false });
+  g({ type: 'response.output_audio_transcript.delta', delta: 'One Westlake and 30301 Agoura Road both fit' });
+  g({ type: 'output_audio_buffer.started' });
+  assert.equal(thresholds().length, 1, 'no second update when the audio starts');
+  g({ type: 'response.done', response: { status: 'completed' } });
+  g({ type: 'output_audio_buffer.stopped' });
+  // Her last words are still coming out of the speaker: the floor stays hers for the tail.
+  assert.equal(thresholds().length, 1);
+  await wait(60);
+  assert.deepEqual(thresholds().at(-1), { type: 'threshold', t: 0.6, interrupt: true });
+
+  // She starts again inside the tail: the floor is never handed back in between.
+  sent.length = 0;
+  g({ type: 'response.created' }); g({ type: 'output_audio_buffer.started' });
+  g({ type: 'response.done', response: { status: 'completed' } }); g({ type: 'output_audio_buffer.stopped' });
+  await wait(10);
+  g({ type: 'response.created' }); g({ type: 'output_audio_buffer.started' });
+  await wait(60);
+  assert.equal(thresholds().length, 1, 'still held while she talks');
+  g({ type: 'response.done', response: { status: 'completed' } }); g({ type: 'output_audio_buffer.stopped' });
+  await wait(60);
+  assert.deepEqual(thresholds().at(-1), { type: 'threshold', t: 0.6, interrupt: true });
+
+  // A reply with no audio (a tool call) hands the floor straight back.
+  sent.length = 0;
+  g({ type: 'response.created' });
+  g({ type: 'response.done', response: { status: 'completed', output: [{ type: 'function_call', name: 'end_call' }] } });
+  await wait(5);
+  assert.deepEqual(thresholds().at(-1), { type: 'threshold', t: 0.6, interrupt: true });
+});
+
+test('debug panel says why each reply was cut off', () => {
+  const src = require('node:fs').readFileSync(require('node:path').join(__dirname, '..', 'realtime.js'), 'utf8');
+  assert.match(src, /status_details\?\.reason === 'turn_detected'/);
+});
+
 test('receptionist never sits in silence after a goodbye', () => {
   const fs = require('node:fs'), path = require('node:path');
   const js = fs.readFileSync(path.join(__dirname, '..', 'receptionist.js'), 'utf8');
@@ -472,7 +518,7 @@ test('every registered receptionist has a noindex call page wired to it', () => 
     const html = fs.readFileSync(path.join(__dirname, '..', 'proposals', `${slug}.html`), 'utf8');
     assert.match(html, new RegExp(`data-business="${slug}"`), slug);
     assert.match(html, /<meta name="robots" content="noindex, nofollow">/, slug);
-    assert.match(html, /realtime\.js\?v=9/, slug); assert.match(html, /receptionist\.js\?v=11/, slug);
+    assert.match(html, /realtime\.js\?v=10/, slug); assert.match(html, /receptionist\.js\?v=11/, slug);
     assert.match(html, /Not an official/i, slug);
   }
 });
