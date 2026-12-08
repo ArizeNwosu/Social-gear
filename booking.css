@@ -20,6 +20,11 @@
 .booking-step[hidden] {
   display: none;
 }
+/* The confirmation has no sidebar: one full-width column, content centered. */
+#step-done {
+  grid-template-columns: 1fr;
+  align-content: center;
+}
 
 /* Sidebar */
 .booking-sidebar {
