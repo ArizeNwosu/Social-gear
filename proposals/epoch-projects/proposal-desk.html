@@ -29,6 +29,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@105,600;105,700;105,800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="../../mobile.css">
 <link rel="stylesheet" href="benchmark.css">
+<link rel="stylesheet" href="desk-guide.css?v=3">
 <style>
 :root{--paper:var(--vellum);--line:var(--rule);--red:var(--flag);--card:var(--sheet)}
 /* In this page --olive is the solid action colour and --olive-m the mid tone used for marks and bars. */
@@ -1038,10 +1039,78 @@ try { if (localStorage.getItem(TRY_KEY)) $('#try').hidden = true; } catch {}
 $('#try-hide').addEventListener('click', () => { $('#try').hidden = true; try { localStorage.setItem(TRY_KEY, '1'); } catch {} $('#req-list .req')?.focus(); });
 $('#reset').addEventListener('click', () => { if (!confirm('Reset the demo to its starting sample data?')) return; S = seed(); current = firstOpen(); currentClient = S.requests.find(r => r.id === current)?.cid ?? 1; reqFilter = 'open'; who = 'all'; save(); renderAll(); $('#try').hidden = false; try { localStorage.removeItem(TRY_KEY); } catch {} toast('Demo reset.'); });
 
+// ---------- Desk guide bridge ----------
+// What the desk guide (desk-guide.js) can read and do. It reads the live records (S) every time it is asked, so its
+// answers follow whatever data the desk holds: sample data today, EPOCH's own records once connected. It can switch
+// tabs and open records, but never changes data: the person does that.
+const stageName = { new: 'New', draft: 'Drafting', review: 'With the President', sent: 'Sent', won: 'Won', lost: 'Lost' };
+const dueText = r => { if (!isOpen(r)) return ''; const a = ageH(r); return a > PROMISE ? `overdue by ${span(a - PROMISE)}` : `due in ${span(PROMISE - a)}`; };
+const fuText = f => f ? `day ${f.day} follow-up ${f.at < today0 ? 'overdue since ' + fmtDate(f.at) : f.at < endToday ? 'due today' : 'on ' + fmtDate(f.at)}` : '';
+const reqSummary = r => { const p = S.proposals[r.id]; const next = p?.followups?.find(f => !f.done); return { id: r.id, proposal: pid(r), client: cname(r), services: svcNames(r), site: site(r), stage: stageName[stateOf(r)], due: dueText(r) || undefined, urgent_timeline: r.timeline === 'Urgent' || undefined, timeline: r.timeline, came_in: `${CHANNELS[r.channel]}, ${ago(r.at)}`, total: p ? money(totalOf(p)) : money(totalOf(draftFor(r))), follow_up_owner: p && !['won', 'lost'].includes(p.status) ? ownerLabel(p) : undefined, next_follow_up: next ? fuText(next) : undefined }; };
+const words = t => String(t || '').toLowerCase().split(/\s+/).filter(Boolean);
+const hits = (hay, t) => words(t).every(w => hay.toLowerCase().includes(w.replace(/^apn$/, '')));
+window.EpochDesk = {
+ tabs: TABS,
+ selectedRequestId: () => current,
+ isPhone: () => phone(),
+ screen() {
+  const open = document.querySelector('dialog[open]');
+  const tabName = document.querySelector('nav.tabs [aria-selected="true"]')?.dataset.tab || 'inbox';
+  const r = S.requests.find(x => x.id === current), c = S.clients.find(x => x.id === currentClient);
+  return { tab: tabName, request_filter: reqFilter, selected_request: tabName === 'inbox' && r ? reqSummary(r) : undefined, selected_client: tabName === 'clients' && c ? { id: c.id, name: c.name } : undefined,
+   open_dialog: open ? ({ doc: 'Proposal document', callcard: 'Log a call form', ask: 'Mark lost form' }[open.id] || 'a dialog') : undefined, phone_layout: phone() };
+ },
+ showTab(name) { if (!TABS.includes(name)) return false; document.querySelectorAll('dialog[open]').forEach(d => d.close()); tab(name); return true; },
+ openRequest(id) { const r = S.requests.find(x => x.id === +id); if (!r) return null; current = r.id; reqFilter = isOpen(r) ? 'open' : 'all'; this.showTab('inbox'); showDetail(); return this.getRequest(r.id); },
+ openClient(id) { const c = S.clients.find(x => x.id === +id); if (!c) return null; currentClient = c.id; $('#cq').value = ''; $('#ctype').value = ''; this.showTab('clients'); if (phone()) $('#client-detail').scrollIntoView({ block: 'start' }); return this.getClient(c.id); },
+ findRequests({ status = 'open', text = '' } = {}) {
+  const keep = r => status === 'all' || (status === 'open' ? isOpen(r) : status === 'overdue' ? isLate(r) : stateOf(r) === status);
+  const list = S.requests.filter(keep).filter(r => !text || hits([cname(r), r.name, site(r), r.apn, svcNames(r), r.notes, pid(r), r.source, r.referred].join(' '), text))
+   .sort(['open', 'overdue', 'new', 'draft', 'review'].includes(status) ? byUrgency : (a, b) => b.at - a.at);
+  return { count: list.length, requests: list.slice(0, 15).map(reqSummary) };
+ },
+ getRequest(id) {
+  const r = S.requests.find(x => x.id === +id); if (!r) return { error: 'No request with that id.' };
+  const p = draftFor(r), saved = S.proposals[r.id];
+  return { ...reqSummary(r), contact: `${r.name}, ${r.phone}, ${r.email}`, apn: r.apn || 'not given', referred_by: r.referred || undefined, how_they_found_epoch: r.source, logged_by: takenBy(r) || undefined, notes: r.notes, attached: r.files, client_type: clientOf(r)?.type,
+   proposal_lines: p.lines.map(l => `${SVC[l.id].name}: ${money(l.fee)}`), review_needed_because: ['sent', 'won', 'lost', 'approved'].includes(p.status) ? undefined : reviewReasons(r, p),
+   presidents_questions: p.status === 'review' ? questionsFor(r, p) : undefined, approved: p.status === 'approved' || !!saved?.approvedAt || undefined,
+   sent: saved?.sentAt ? fmtDate(saved.sentAt) : undefined, follow_ups: saved?.followups?.map(f => f.done ? `day ${f.day}: done (${f.note}, by ${short(f.by)})` : fuText(f)),
+   accepted_by: saved?.signer, lost_reason: saved?.lostReason, past_epoch_work_on_site: siteMatches(r).map(x => `job ${x.job} (${x.year}) ${x.svcs.join(', ')} for ${x.client}, ${x.file}`) };
+ },
+ findClients({ text = '' } = {}) {
+  const rows = S.clients.map(c => [c, statsOf(c)]).filter(([c]) => !text || hits([c.name, c.type, c.source, ...c.contacts.flatMap(k => [k.name, k.phone, k.email]), ...S.requests.filter(r => r.cid === c.id).map(site)].join(' '), text)).sort((a, b) => b[1].last - a[1].last);
+  return { count: rows.length, clients: rows.slice(0, 15).map(([c, s]) => ({ id: c.id, name: c.name, type: c.type, requests: s.rs.length, open: s.open.length, proposals_out: s.sent.length, won: s.won.length, last_touch: s.last ? ago(s.last) : undefined })) };
+ },
+ getClient(id) {
+  const c = S.clients.find(x => x.id === +id); if (!c) return { error: 'No client with that id.' };
+  const s = statsOf(c), decided = s.won.length + s.lost.length;
+  const nextFU = s.sent.map(([r, p]) => [r, p, p.followups.find(f => !f.done)]).filter(x => x[2]).sort((a, b) => a[2].at - b[2].at)[0];
+  return { id: c.id, name: c.name, type: c.type, found_epoch_by: c.source, referred_by: c.referredBy || undefined, note: c.note || undefined, contacts: c.contacts.map(k => [k.name, k.role, k.phone, k.email].filter(Boolean).join(', ')),
+   requests: s.rs.length, proposals_sent: s.ps.filter(([, p]) => p.sentAt).length, won_through_desk: `${money(s.wonV)} (${s.won.length})`, win_rate: decided ? Math.round(s.won.length / decided * 100) + '%' : 'none decided yet', jobs_on_file: s.jobs.length,
+   next_follow_up: nextFU ? `${fuText(nextFU[2])} on ${pid(nextFU[0])}, ${ownerLabel(nextFU[1])}` : undefined, open_requests: s.open.map(r => ({ id: r.id, services: svcNames(r), site: site(r), stage: stageName[stateOf(r)] })),
+   referrals_sent: s.refs.map(r => `${cname(r)}: ${svcNames(r)}`), recent_history: historyOf(c).slice(0, 10).map(x => `${x.yearOnly || fmtDate(x.at)}: ${x.t}`) };
+ },
+ followUpsDue({ person } = {}) {
+  const list = dueCalls().filter(([, p]) => !person || effOwner(p) === person);
+  return { count: list.length, calls: list.map(([r, p, f]) => ({ request_id: r.id, contact: `${r.name}${cname(r) !== r.name ? ` (${cname(r)})` : ''}, ${r.phone}`, services: svcNames(r), total: money(totalOf(p)), sent: fmtDate(p.sentAt), follow_up: fuText(f), caller: ownerLabel(p) })) };
+ },
+ teamStatus() { return { team: TEAM.map(m => S.away[m] ? `${m}: out today, ${S.away[m]} covering` : `${m}: in today`), calls_due_today: TEAM.map(m => `${short(m)}: ${dueCalls().filter(([, p]) => effOwner(p) === m).length}`) }; },
+ searchPastJobs({ text = '' } = {}) { const rows = allProjects().filter(p => hits([p.job, p.client, p.addr, p.apn, p.svcs.join(' ')].join(' '), text)); return { count: rows.length, jobs: rows.slice(0, 15).map(p => ({ job: p.job, client: p.client, site: p.addr, apn: p.apn || undefined, services: p.svcs.join(', '), year: p.year, file: p.file })) }; },
+ feeSchedule() { return { note: 'Sample fees, not EPOCH’s real ones.', services: SERVICES.map(s => ({ service: s.name, fee: s.fee ? money(s.fee) : 'quoted', typical_days: s.days || undefined, always_needs_review: !!s.review, scope: s.scope })), review_rules: [...RULES, 'a line has no fee yet'] }; },
+ numbers() {
+  renderNumbers();
+  const bars = sel => [...document.querySelectorAll(`${sel} > div`)].map(d => `${d.querySelector('span')?.textContent}: ${d.querySelector('b')?.textContent}`);
+  return { figures: [...document.querySelectorAll('#stats .stat')].map(d => `${d.querySelector('b').textContent} ${d.querySelector('span').textContent}`), how_clients_found_epoch: bars('#bars-src'), what_they_asked_for: bars('#bars-svc'), who_sends_work: bars('#bars-ref'), by_client_type: bars('#bars-type') };
+ }
+};
+
 function renderAll() { renderList(); renderWork(); renderPipeline(); renderClients(); renderProjects(); renderNumbers(); renderSetup(); }
 const startTab = location.hash.slice(1);
 if (TABS.includes(startTab) && startTab !== 'inbox') tab(startTab); else renderAll();
 })();
 </script>
+<script src="../../realtime.js?v=9"></script>
+<script src="desk-guide.js?v=2"></script>
 </body>
 </html>
