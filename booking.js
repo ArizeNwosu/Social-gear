@@ -60,7 +60,7 @@
       const response=await fetch('/api/book',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
       const result=await response.json();
       if(!response.ok||!result.success||!result.eventId)throw Error(result.error||'We could not confirm your booking. Please contact us before retrying.');
-      $('done-summary').textContent=`${formatDate(date)} at ${time} · ${timeZone.replace(/_/g,' ')}`;$('done-email').textContent=payload.email;show('done');
+      $('done-summary').textContent=`${formatDate(date)} at ${time} · ${timeZone.replace(/_/g,' ')}`;$('done-email').textContent=payload.email;$('done-note').textContent={invite:'A calendar invitation has been sent to ',email:'A confirmation has been emailed to '}[result.confirmation]||'We have your booking and will email the details to ';show('done');
     }catch(err){error.textContent=err.message==='Failed to fetch'?'Connection lost. Your booking is not confirmed here; please contact us before retrying.':err.message;}
     finally{submitting=false;button.disabled=false;button.textContent='Confirm booking →';}
   };
