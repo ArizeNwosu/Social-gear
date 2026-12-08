@@ -1,0 +1,888 @@
+<!doctype html>
+<!--
+  EPOCH Proposal Desk: working demo by Social Gear AI. Not an EPOCH service.
+  Built from the answers EPOCH's Director of Business Development gave in the Social Gear AI audit (Dec 7 2026):
+    leads from referrals, Google, online and AI search, then a phone call; about 5 people answer the phone;
+    notes "on a pad"; the operations manager writes 30-40 proposals a week, "a few hours to 24 hours", complex jobs
+    "up to a week" with the President; the office manager follows up; no CRM; Unanet for tracking and finance;
+    SharePoint "not a mandate"; an Excel sheet; paper files; after-hours calls go to voicemail.
+  Company facts from epochprojects.com (read 2026-12-07): Westlake Village HQ, 818 991 0201, Info@EpochProjects.com,
+  the Request Proposal form's services, timelines and fields, and its "24 – 48 hours" turnaround promise.
+  SAMPLE data, labelled on the page: fees, scope wording, review rules, a sample week of requests, the clients,
+  contacts, follow-up owners, past projects and every person and address in them (all fictional).
+  The Clients tab is the start of the CRM EPOCH said it doesn't have: every call, proposal and follow-up files under the client. Everything stays in this browser (localStorage).
+  Nothing is sent anywhere.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#042744">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#042744">
+<meta name="robots" content="noindex, nofollow">
+<title>Proposal Desk demo · EPOCH Projects · Social Gear AI</title>
+<meta name="description" content="A working proposal desk demo for EPOCH Projects, by Social Gear AI.">
+<link rel="canonical" href="https://www.social-gear.com/proposals/epoch-projects/proposal-desk.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../../mobile.css">
+<style>
+:root{--navy:#042744;--navy-d:#021a2e;--olive:#7b8958;--olive-d:#56633a;--olive-l:#eef1e4;--paper:#f3f5f7;--ink:#14202b;--soft:#4d5a66;--line:#d3dbe2;--red:#a3362a;--amber:#835200;--amber-l:#fff4de}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;font-family:"Open Sans",system-ui,sans-serif;color:var(--ink);background:var(--paper);font-size:15px;line-height:1.5}
+:focus-visible{outline:3px solid var(--olive);outline-offset:2px}
+[hidden]{display:none!important}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+.demo{background:var(--olive-d);color:#fff;font-size:13px;line-height:1.35;text-align:center;padding:7px 12px;font-weight:600}
+.demo a{color:#fff}
+.top{background:var(--navy);color:#fff}
+.top .in{max-width:1280px;margin:0 auto;padding:14px 16px 0;display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px 16px}
+.brand{font-weight:800;letter-spacing:.22em;font-size:22px;line-height:1}
+.brand small{display:block;letter-spacing:.02em;font-weight:500;font-size:13px;color:#b9c6d2;margin-top:4px}
+.top .tools{margin-left:auto;display:flex;gap:8px;padding-bottom:6px}
+.ghost{background:transparent;border:1px solid #ffffff55;color:#fff;border-radius:8px;padding:7px 12px;font-size:13px;font-weight:600}
+.ghost:hover{background:#ffffff14}
+nav.tabs{max-width:1280px;margin:0 auto;padding:10px 16px 0;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav.tabs button{flex:none;background:transparent;border:0;color:#c8d3dd;padding:10px 14px;border-radius:10px 10px 0 0;font-weight:700;font-size:14px;white-space:nowrap;min-height:44px}
+nav.tabs button[aria-selected=true]{background:var(--paper);color:var(--navy)}
+nav.tabs .n{display:inline-block;min-width:20px;padding:0 6px;margin-left:6px;border-radius:999px;background:var(--olive-d);color:#fff;font-size:12px;line-height:20px;text-align:center}
+main{max-width:1280px;margin:0 auto;padding:18px 16px 60px}
+.intro{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;margin-bottom:14px}
+.intro h1{font-size:22px;line-height:1.2;margin:0;color:var(--navy)}
+.intro p{margin:2px 0 0;color:var(--soft);font-size:14px;max-width:760px}
+.btn{background:var(--navy);color:#fff;border:0;border-radius:9px;padding:10px 16px;font-weight:700;font-size:14px;min-height:44px}
+.btn:hover{background:var(--navy-d)}
+.btn.olive{background:var(--olive-d)}.btn.olive:hover{background:#465230}
+.btn.light{background:#fff;color:var(--navy);border:1.5px solid var(--navy)}
+.btn.red{background:#fff;color:var(--red);border:1.5px solid var(--red)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.panel{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;margin:0 0 14px}
+.panel h2{font-size:17px;margin:0 0 10px;color:var(--navy)}
+.grid2{display:grid;gap:14px}
+@media(min-width:980px){.grid2{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:start}}
+.grid2>*{min-width:0}
+.req{display:block;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 10px}
+.req:hover{border-color:var(--navy)}
+.req[aria-current=true]{border:2px solid var(--navy);padding:11px 13px;box-shadow:0 4px 16px #04274418}
+.req .row{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
+.req b{font-size:15px}
+.req .meta{color:var(--soft);font-size:13px}
+.req .svc{font-size:13.5px;margin-top:4px}
+.tag{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:2px 9px;background:#e8edf2;color:var(--navy);white-space:nowrap}
+.tag.src{background:var(--olive-l);color:var(--olive-d)}
+.tag.urgent{background:#fbe5e1;color:var(--red)}
+.tag.review{background:var(--amber-l);color:var(--amber)}
+.tag.won{background:#e2f1e4;color:#28612f}.tag.lost{background:#eee;color:#666}
+.empty{color:var(--soft);font-size:14px;padding:12px;border:1.5px dashed var(--line);border-radius:10px;text-align:center}
+label.f{display:block;font-size:13px;font-weight:700;color:var(--soft);margin:0 0 10px}
+label.f input,label.f select,label.f textarea{display:block;width:100%;margin-top:4px;border:1px solid var(--line);border-radius:8px;padding:9px 10px;font-weight:400;background:#fff;color:var(--ink);font-size:15px}
+label.f textarea{min-height:70px;resize:vertical}
+.fgrid{display:grid;gap:0 12px}
+@media(min-width:620px){.fgrid{grid-template-columns:1fr 1fr}.fgrid .wide{grid-column:1/-1}}
+fieldset{border:1px solid var(--line);border-radius:10px;padding:8px 12px 4px;margin:0 0 12px}
+legend{font-size:13px;font-weight:700;color:var(--soft);padding:0 4px}
+.checks{display:grid;gap:2px 12px}
+@media(min-width:620px){.checks{grid-template-columns:1fr 1fr}}
+.checks label{display:flex;gap:8px;align-items:center;font-size:14px;min-height:36px}
+.checks input{width:18px;height:18px;accent-color:var(--navy)}
+.radios{display:flex;flex-wrap:wrap;gap:6px 14px}
+.radios label{display:flex;gap:6px;align-items:center;font-size:14px;min-height:36px}
+.match{background:var(--olive-l);border:1px solid #c9d1ad;border-radius:10px;padding:10px 12px;font-size:14px;margin:0 0 12px}
+.match b{color:var(--olive-d)}
+.match ul{margin:6px 0 0;padding-left:18px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--soft)}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td input.money{width:96px;text-align:right;border:1px solid var(--line);border-radius:6px;padding:5px 6px;font-variant-numeric:tabular-nums}
+.total td{font-weight:800;font-size:16px;border-bottom:0}
+.flag{background:var(--amber-l);border:1px solid #f0cf8f;border-radius:10px;padding:10px 12px;margin:10px 0;font-size:14px}
+.flag b{color:var(--amber)}
+.flag ul{margin:6px 0 0;padding-left:18px}
+.ok{background:#e2f1e4;border:1px solid #b6d8bb;border-radius:10px;padding:10px 12px;margin:10px 0;font-size:14px}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.scope{white-space:pre-wrap;font-size:14px;background:var(--paper);border-radius:8px;padding:10px 12px;margin:6px 0 0}
+.sub{color:var(--soft);font-size:13px}
+.board{display:grid;gap:12px}
+@media(min-width:760px){.board{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:1180px){.board{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.col{background:#e9eef2;border-radius:12px;padding:10px;min-height:80px}
+.col h3{margin:0 0 8px;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--soft);display:flex;justify-content:space-between}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 10px;margin:0 0 8px;font-size:13.5px}
+.card b{display:block;font-size:14px}
+.card .due{color:var(--amber);font-weight:700}
+.card .actions{margin-top:8px;gap:6px}
+.card .btn{padding:6px 10px;font-size:13px;min-height:36px}
+.calls li{margin:0 0 10px}
+.stats{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(min-width:900px){.stats{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.stat b{display:block;font-size:26px;color:var(--navy);line-height:1.1;font-variant-numeric:tabular-nums}
+.stat span{color:var(--soft);font-size:13px}
+.bars div{display:grid;grid-template-columns:150px 1fr 36px;gap:8px;align-items:center;font-size:14px;margin:0 0 6px}
+.bars i{display:block;height:14px;border-radius:4px;background:var(--olive)}
+.search{display:flex;gap:8px;margin:0 0 12px}
+.search input{flex:1;border:1px solid var(--line);border-radius:9px;padding:10px 12px;font-size:15px;min-width:0}
+dialog{border:0;border-radius:14px;padding:0;max-width:760px;width:calc(100% - 24px);box-shadow:0 20px 60px #0006}
+dialog::backdrop{background:#02142399}
+.doc{padding:22px}
+.doc .head{display:flex;justify-content:space-between;gap:12px;border-bottom:3px solid var(--navy);padding-bottom:10px;margin-bottom:12px}
+.doc .head .brand{color:var(--navy);font-size:20px}
+.doc h3{color:var(--navy);margin:14px 0 6px;font-size:15px}
+.doc p,.doc li{font-size:14px}
+.sign{background:var(--paper);border-radius:10px;padding:12px;margin-top:14px}
+.sign input{border:1px solid var(--line);border-radius:8px;padding:9px 10px;width:100%;max-width:340px;font-size:15px}
+.toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--navy);color:#fff;border-radius:10px;padding:10px 16px;font-size:14px;font-weight:600;box-shadow:0 8px 24px #0005;z-index:50;max-width:calc(100% - 24px)}
+.note{font-size:12.5px;color:var(--soft);margin-top:24px;line-height:1.55}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.chips button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:700;color:var(--soft);min-height:36px}
+.chips button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.linkish{background:none;border:0;padding:0;color:var(--navy);font-weight:700;text-decoration:underline;text-underline-offset:2px;font-size:inherit}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{position:relative;padding:0 0 12px 18px;border-left:2px solid var(--line);margin-left:5px;font-size:14px}
+.tl li:last-child{padding-bottom:0}
+.tl li::before{content:'';position:absolute;left:-6px;top:6px;width:10px;height:10px;border-radius:50%;background:var(--olive)}
+.tl li.k-won::before{background:#28612f}.tl li.k-lost::before{background:#999}.tl li.k-note::before{background:var(--navy)}.tl li.k-rev::before{background:var(--amber)}
+.tl .when{color:var(--soft);font-size:12.5px;display:block}
+.cov{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
+.cov:last-child{border-bottom:0}
+select.sm{border:1px solid var(--line);border-radius:8px;padding:7px 8px;font-size:14px;background:#fff;min-height:40px;max-width:100%}
+.hrow{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;margin:0 0 10px}
+.hrow h2{margin:0}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin:12px 0 0}
+.kv div{background:var(--paper);border-radius:8px;padding:8px 10px}
+.kv b{display:block;font-size:18px;color:var(--navy);font-variant-numeric:tabular-nums}
+.kv span{font-size:12.5px;color:var(--soft)}
+.contacts{list-style:none;padding:0;margin:0}
+.contacts li{padding:7px 0;border-bottom:1px solid var(--line);font-size:14px}
+.contacts li:last-child{border-bottom:0}
+.tag.cover{background:var(--amber-l);color:var(--amber)}
+.calls .tag{white-space:normal}
+@media(max-width:979px){.cover-panel{order:-1}}
+details summary{cursor:pointer;font-weight:700;color:var(--navy);font-size:14px;min-height:36px;display:flex;align-items:center}
+</style>
+</head>
+<body>
+<div class="demo">Working demo by Social Gear AI, built from EPOCH’s AI audit answers. Clients, requests, fees, scope wording and past projects are <b>samples</b>, all fictional. Not an EPOCH service; nothing is sent anywhere. <a href="summary.html">Read the audit follow-up</a></div>
+<div class="top">
+ <div class="in">
+  <div class="brand">EPOCH<small>Proposal Desk · Westlake Village</small></div>
+  <div class="tools"><button class="ghost" id="reset" type="button">Reset demo</button></div>
+ </div>
+ <nav class="tabs" role="tablist" aria-label="Proposal desk">
+  <button role="tab" data-tab="inbox" aria-selected="true">Requests<span class="n" id="n-inbox"></span></button>
+  <button role="tab" data-tab="pipeline" aria-selected="false">Follow-ups<span class="n" id="n-due"></span></button>
+  <button role="tab" data-tab="clients" aria-selected="false">Clients</button>
+  <button role="tab" data-tab="projects" aria-selected="false">Past projects</button>
+  <button role="tab" data-tab="numbers" aria-selected="false">Numbers</button>
+  <button role="tab" data-tab="setup" aria-selected="false">Fee schedule</button>
+ </nav>
+</div>
+
+<main>
+ <!-- REQUESTS -->
+ <section data-panel="inbox">
+  <div class="intro">
+   <div><h1>Every request in one list, whoever took it</h1>
+   <p>Calls, the website form, email and after-hours calls arrive here with the same fields. This is a sample week. Pick one to draft its proposal, or log the call you just took.</p></div>
+   <button class="btn" id="log-call" type="button">+ Log a call</button>
+  </div>
+  <div class="grid2">
+   <div><div class="chips" id="req-filter" role="group" aria-label="Show requests"></div><div id="req-list"></div></div>
+   <div id="work"></div>
+  </div>
+ </section>
+
+ <!-- FOLLOW-UPS -->
+ <section data-panel="pipeline" hidden>
+  <div class="intro"><div><h1>Every proposal has an owner until it’s won or lost</h1>
+   <p>Sent proposals get a follow-up on day 3, 7 and 14, each assigned to a person. If that person is out, pick who covers and their calls move over until they’re back.</p></div></div>
+  <div class="grid2">
+   <div class="panel"><div class="hrow"><h2>Follow-up calls due</h2><label class="sub">Show calls for <select class="sm" id="who"></select></label></div><ol class="calls" id="calls"></ol></div>
+   <div class="panel cover-panel"><h2>Who’s in today</h2><p class="sub" style="margin:0 0 6px">Mark someone out and choose who covers. Nothing is reassigned for good; it switches back when they return.</p><div id="cover"></div></div>
+  </div>
+  <div class="board" id="board"></div>
+ </section>
+
+ <!-- CLIENTS -->
+ <section data-panel="clients" hidden>
+  <div class="intro"><div><h1>Every client, and everything EPOCH has done for them</h1>
+   <p>Built from the calls, requests, proposals and follow-ups above, with no extra typing. This is the start of EPOCH’s CRM: contacts, history, who referred whom, and what’s next.</p></div></div>
+  <div class="grid2">
+   <div>
+    <div class="search"><input id="cq" type="search" placeholder="Name, contact, phone or address" aria-label="Search clients"><select class="sm" id="ctype" aria-label="Client type"></select></div>
+    <div id="client-list"></div>
+   </div>
+   <div id="client-detail"></div>
+  </div>
+ </section>
+
+ <!-- PAST PROJECTS -->
+ <section data-panel="projects" hidden>
+  <div class="intro"><div><h1>Find the past job before you quote</h1>
+   <p>Search by address, APN, client or job number. Won proposals land here too, so nobody has to pull a paper file to know what EPOCH did on a site.</p></div></div>
+  <div class="search"><input id="q" type="search" placeholder="Try “Calle Sample”, “APN 555”, “Harbor” or “24-1”" aria-label="Search past projects"></div>
+  <div class="panel" style="padding:6px 12px;overflow-x:auto"><table><thead><tr><th>Job</th><th>Client</th><th>Site</th><th>Services</th><th>Year</th><th>Where the file is</th></tr></thead><tbody id="proj"></tbody></table></div>
+ </section>
+
+ <!-- NUMBERS -->
+ <section data-panel="numbers" hidden>
+  <div class="intro"><div><h1>The numbers, without building a spreadsheet</h1>
+   <p>Counted from the sample requests and proposals in this demo, so they change as you use it.</p></div></div>
+  <div class="stats" id="stats"></div>
+  <div class="grid2" style="margin-top:14px">
+   <div class="panel"><h2>How clients found EPOCH</h2><div class="bars" id="bars-src"></div></div>
+   <div class="panel"><h2>What they asked for</h2><div class="bars" id="bars-svc"></div></div>
+   <div class="panel"><h2>Who sends EPOCH work</h2><div class="bars" id="bars-ref"></div></div>
+   <div class="panel"><h2>Requests by client type</h2><div class="bars" id="bars-type"></div></div>
+  </div>
+ </section>
+
+ <!-- FEE SCHEDULE -->
+ <section data-panel="setup" hidden>
+  <div class="intro"><div><h1>Fee schedule and review rules</h1>
+   <p>Set once, used in every draft. In the real build these come from EPOCH’s own fee schedule and past proposals. These are <b>sample</b> numbers.</p></div></div>
+  <div class="panel" style="overflow-x:auto"><table><thead><tr><th>Service</th><th class="num">Sample fee</th><th class="num">Typical days</th><th>President review?</th></tr></thead><tbody id="fees"></tbody></table></div>
+  <div class="panel"><h2>Sent to the President for review when</h2><ul id="rules"></ul></div>
+ </section>
+
+ <p class="note">Built by Social Gear AI from EPOCH’s AI audit (December 7, 2026) and epochprojects.com. The service list, timelines and request fields match EPOCH’s own Request Proposal form. In the real build this connects to your phone line, inbox and website form, client records grow with every call, and won jobs export to Unanet. <a href="https://www.social-gear.com/book.html">Book a walkthrough</a></p>
+</main>
+
+<dialog id="doc"></dialog>
+<dialog id="callcard"></dialog>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script>
+(() => {
+const KEY = 'epoch-proposal-desk-v2';
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money = n => '$' + Math.round(n).toLocaleString('en-US');
+const HOUR = 3600e3, DAY = 24 * HOUR;
+const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+
+// Services and timelines exactly as on EPOCH's Request Proposal form. Fees, days and scope text are SAMPLES.
+const SERVICES = [
+ {id:'staking', name:'Construction Staking', fee:1450, days:3, scope:'Field crew to set construction stakes per approved plans for the items listed, one mobilization. Additional visits billed per visit.'},
+ {id:'boundary', name:'Boundary Survey', fee:4800, days:15, scope:'Research of record maps and deeds, field survey to locate and set property corners, and a signed boundary survey map.'},
+ {id:'topo', name:'Topographic Survey', fee:5600, days:15, scope:'Field topographic survey of the site showing ground shots, structures, hardscape, trees over 6 inches, visible utilities and 1-foot contours.'},
+ {id:'arch', name:'Architectural / Engineering Survey', fee:6200, days:20, scope:'Combined boundary and topographic survey prepared for design use by the project architect or engineer, delivered in CAD.'},
+ {id:'alta', name:'ALTA Survey', fee:9500, days:25, scope:'ALTA/NSPS Land Title Survey per the current minimum standards, with Table A items as agreed, based on the title report provided.', review:true},
+ {id:'ec', name:'Elevation Certificate', fee:1250, days:7, scope:'FEMA Elevation Certificate for the structure, based on field measurement of the required reference levels.'},
+ {id:'bla', name:'Boundary Line Adjustment', fee:7800, days:45, scope:'Preparation of the boundary line adjustment application, legal descriptions and exhibits, and processing with the local agency.', review:true},
+ {id:'civil', name:'Civil Engineering', fee:14000, days:45, scope:'Grading and drainage plan, erosion control plan and hydrology as required, prepared for plan check, with one round of corrections.', review:true},
+ {id:'gis', name:'Utility Survey/GIS', fee:3900, days:15, scope:'Field location and mapping of visible and marked utilities, delivered as GIS data and a utility map.'},
+ {id:'other', name:'Other', fee:0, days:0, scope:'Scope to be defined with the client.', review:true}
+];
+const SVC = Object.fromEntries(SERVICES.map(s => [s.id, s]));
+const TIMELINES = ['14 Day', '30 Day', '60 Day', '90 Day+', 'Urgent'];
+const SOURCES = ['Referral', 'Google search', 'AI search (ChatGPT, Gemini)', 'Repeat client', 'Website', 'Other'];
+const CHANNELS = {phone:'Phone call', web:'Website form', email:'Email', ai:'After-hours AI receptionist'};
+const REVIEW_TOTAL = 15000;
+const RULES = [
+ `the total is ${money(REVIEW_TOTAL)} or more`,
+ 'it includes an ALTA Survey, Boundary Line Adjustment, Civil Engineering or Other',
+ 'the timeline is Urgent and the job has more than one service'
+];
+const ASSUMPTIONS = ['Client to provide a current preliminary title report and any recorded documents.', 'Site access during normal working hours.', 'Fees valid for 60 days.'];
+const EXCLUSIONS = ['Agency plan check, permit and recording fees.', 'Geotechnical, structural and landscape design.', 'Work beyond the scope above, billed per the current rate schedule.'];
+
+// The people who follow up, by role (from the audit: the office manager follows up today).
+const TEAM = ['Office manager', 'Director of Business Development', 'Operations manager'];
+const short = n => n === 'Director of Business Development' ? 'Business development' : n;
+const TYPES = ['Homeowner', 'Developer / builder', 'Architect / engineer', 'Contractor', 'Commercial owner', 'Lender / title', 'HOA / property manager', 'Public agency', 'Church / nonprofit'];
+// Firms go to business development; homeowners and small jobs stay with the office manager. A sample rule.
+const BD_TYPES = ['Developer / builder', 'Architect / engineer', 'Commercial owner', 'Lender / title', 'Public agency'];
+const defaultOwner = c => BD_TYPES.includes(c?.type) ? TEAM[1] : TEAM[0];
+
+// Past projects: fictional SAMPLES standing in for the paper files and the Excel sheet.
+const PAST = [
+ {job:'21-0417', client:'Hollis Family Trust', addr:'1840 Calle Sample, Thousand Oaks', apn:'555-0101-12', svcs:['Boundary Survey','Topographic Survey'], year:2021, file:'Paper file, cabinet B'},
+ {job:'22-0233', client:'Harbor Crest Builders', addr:'600 Example Harbor Way, Oxnard', apn:'555-0220-04', svcs:['ALTA Survey'], year:2022, file:'SharePoint · Surveys/2022'},
+ {job:'23-0507', client:'Linden & Vale Engineering', addr:'120 Example Canyon Dr, Calabasas', apn:'555-0702-08', svcs:['Topographic Survey'], year:2023, file:'Paper file, cabinet C'},
+ {job:'23-0981', client:'Meridian Oak Partners', addr:'31 Demo Oaks Dr, Westlake Village', apn:'555-0309-17', svcs:['Civil Engineering','Construction Staking'], year:2023, file:'Unanet project 23-0981'},
+ {job:'24-0112', client:'R. Castellanos', addr:'2290 Sampleview Ln, Agoura Hills', apn:'555-0412-33', svcs:['Elevation Certificate'], year:2024, file:'Paper file, cabinet D'},
+ {job:'24-0391', client:'Studio Arroyo Architects', addr:'9 Sample Terrace Ln, Thousand Oaks', apn:'555-0290-05', svcs:['Architectural / Engineering Survey'], year:2024, file:'SharePoint · Surveys/2024'},
+ {job:'24-0675', client:'Conejo Ridge HOA', addr:'Ridge Sample Rd common area, Newbury Park', apn:'555-0520-01', svcs:['Utility Survey/GIS'], year:2024, file:'SharePoint · GIS/2024'},
+ {job:'25-0058', client:'Hollis Family Trust', addr:'1840 Calle Sample, Thousand Oaks', apn:'555-0101-12', svcs:['Construction Staking'], year:2025, file:'Unanet project 25-0058'},
+ {job:'25-0340', client:'Palisade Rebuild Group', addr:'14 Fictional Bluff Rd, Malibu', apn:'555-0618-09', svcs:['Boundary Survey','Topographic Survey'], year:2025, file:'Paper file, cabinet A'}
+];
+
+// ---------- Sample week (all fictional) ----------
+// Clients: [name, type, how they first found EPOCH, referred by, contacts [name, role, phone, email], note]
+const CLIENTS = [
+ ['Dana & Lee Whitfield','Homeowner','Referral','Studio Arroyo Architects',[['Dana Whitfield','Owner','(555) 010-2231','dana@example.com'],['Lee Whitfield','Owner','(555) 010-2232','lee@example.com']]],
+ ['Raman Commercial LLC','Commercial owner','Google search','',[['Priya Raman','Managing member','(555) 010-7720','priya@example.com']]],
+ ['Meridian Oak Partners','Developer / builder','Referral','Linden & Vale Engineering',[['Marco Ortiz','Project manager','(555) 010-4410','marco@example.com'],['Beth Lyle','Accounts payable','(555) 010-4411','ap@example.com']],'Prefers a text the day before a crew goes out.'],
+ ['Blake Ranch Holdings','Developer / builder','AI search (ChatGPT, Gemini)','',[['Jordan Blake','Owner','(555) 010-9902','jordan@example.com']]],
+ ['Studio Arroyo Architects','Architect / engineer','Referral','',[['Nina Arroyo','Principal','(555) 010-3300','nina@example.com'],['Owen Pratt','Project architect','(555) 010-3301','owen@example.com']],'Sends residential remodels. Wants CAD with every survey.'],
+ ['Harbor Crest Builders','Developer / builder','Repeat client','',[['Tom Reyes','Estimator','(555) 010-6120','tom@example.com']]],
+ ['Conejo Ridge HOA','HOA / property manager','Repeat client','',[['Elena Park','Community manager','(555) 010-5150','elena@example.com']]],
+ ['Palisade Rebuild Group','Developer / builder','Website','',[['Chris Lund','Owner’s rep','(555) 010-8080','chris@example.com']],'Fire rebuilds in Malibu; more lots coming.'],
+ ['Sampleville Public Works','Public agency','Website','',[['Alan Ferris','Associate engineer','(555) 010-1200','aferris@example.com']]],
+ ['Greg & Mia Tanaka','Homeowner','Referral','Studio Arroyo Architects',[['Mia Tanaka','Owner','(555) 010-2468','mia@example.com']]],
+ ['Oakline Title Company','Lender / title','Repeat client','',[['Rosa Delgado','Title officer','(555) 010-7001','rosa@example.com']]],
+ ['Blue Mesa Pools','Contractor','Repeat client','',[['Ken Ito','Owner','(555) 010-7676','ken@example.com']]],
+ ['Aidan Brooks','Homeowner','Google search','',[['Aidan Brooks','Owner','(555) 010-3141','aidan@example.com']]],
+ ['Linden & Vale Engineering','Architect / engineer','Referral','',[['Hana Vale','Principal engineer','(555) 010-9210','hana@example.com']],'Structural firm; refers base-map work.'],
+ ['Sunridge Community Church','Church / nonprofit','Website','',[['Mark Odell','Facilities lead','(555) 010-4040','facilities@example.com']]],
+ ['R. Castellanos','Homeowner','Repeat client','',[['Rafael Castellanos','Owner','(555) 010-1122','rafael@example.com']]],
+ ['Coastline Lending Group','Lender / title','Google search','',[['Paula Shin','Loan officer','(555) 010-8800','paula@example.com']]],
+ ['Hector & Ana Silva','Homeowner','Google search','',[['Ana Silva','Owner','(555) 010-6262','ana@example.com']]],
+ ['Pacific Terrace Apartments LLC','Commercial owner','Google search','',[['Victor Hale','Asset manager','(555) 010-5005','victor@example.com']]],
+ ['Morgan Pierce','Homeowner','AI search (ChatGPT, Gemini)','',[['Morgan Pierce','Owner','(555) 010-7373','morgan@example.com']]],
+ ['Ventana Solar Installers','Contractor','Google search','',[['Lisa Chen','Project coordinator','(555) 010-6500','lisa@example.com']]],
+ ['Ruth Abernathy','Homeowner','Referral','Linden & Vale Engineering',[['Ruth Abernathy','Owner','(555) 010-2020','ruth@example.com']]],
+ ['Jae Kim','Homeowner','Google search','',[['Jae Kim','Owner','(555) 010-9393','jae@example.com']]],
+ ['Northgate Self Storage','Commercial owner','AI search (ChatGPT, Gemini)','',[['Dev Patel','Regional manager','(555) 010-4848','dev@example.com']]],
+ ['Olivia Grant','Homeowner','Google search','',[['Olivia Grant','Owner','(555) 010-1515','olivia@example.com']]],
+ ['Summit Ridge Homes','Developer / builder','Referral','Studio Arroyo Architects',[['Brian Cole','Construction manager','(555) 010-7171','brian@example.com']]],
+ ['Valley Oak Landscape','Contractor','Google search','',[['Rico Mendez','Owner','(555) 010-3838','rico@example.com']]],
+ ['Daniel Ruiz','Homeowner','AI search (ChatGPT, Gemini)','',[['Daniel Ruiz','Owner','(555) 010-5252','daniel@example.com']]],
+ ['Ellen Ward','Homeowner','Referral','Hollis Family Trust',[['Ellen Ward','Owner','(555) 010-6464','ellen@example.com']]],
+ ['Bayview Medical Offices','Commercial owner','Website','',[['Grace Lin','Facilities director','(555) 010-9090','grace@example.com']]],
+ ['Hollis Family Trust','Homeowner','Repeat client','',[['Ann Hollis','Trustee','(555) 010-0101','ann@example.com']],'Sold 1840 Calle Sample in 2025; still refers neighbors.']
+];
+// Requests: c = client number, d = days ago (0 = today), h = hour of day, st = where it stands.
+// st: 'new' | 'draft' | 'review' | {sent: hours to send, done: follow-ups made} | {won|lost: hours to send, after: days to decide}
+const REQS = [
+ {c:1, ch:'phone', d:0, h:8.6, by:'Front desk', addr:'1840 Calle Sample', city:'Thousand Oaks', apn:'555-0101-12', s:'boundary topo', tl:'30 Day', src:'Referral', ref:'Studio Arroyo Architects', notes:'Adding a guest unit in the back. Architect needs a survey before design starts.', st:'new'},
+ {c:9, ch:'web', d:0, h:7.4, by:'Website form', addr:'Sample Ave and 4th St', city:'Sampleville', s:'gis', tl:'60 Day', src:'Website', notes:'Storm drain inventory for two streets. Needs GIS layers the city can load.', st:'new'},
+ {c:10, ch:'phone', d:0, h:9.1, by:'Office manager', addr:'512 Example Ridge Ct', city:'Westlake Village', apn:'555-0333-08', s:'arch', tl:'30 Day', src:'Referral', ref:'Studio Arroyo Architects', notes:'Second-story addition. Studio Arroyo is the architect; send them the CAD.', st:'new'},
+ {c:21, ch:'email', d:0, h:7.9, by:'Ops inbox', addr:'Sample Farms Rd, parcel 3', city:'Somis', apn:'555-0907-44', s:'staking', tl:'14 Day', src:'Google search', notes:'Ground-mount solar array. Needs pile locations staked from the approved plan set.', st:'new'},
+ {c:18, ch:'ai', d:1, h:21.7, by:'After-hours AI receptionist', addr:'88 Sample Creek Ct', city:'Simi Valley', s:'ec', tl:'14 Day', src:'Google search', notes:'Called 9:40 pm Sunday. Insurance renewal needs an Elevation Certificate.', st:'new'},
+ {c:3, ch:'ai', d:1, h:19.25, by:'After-hours AI receptionist', addr:'31 Demo Oaks Dr', city:'Westlake Village', apn:'555-0309-17', s:'staking', tl:'Urgent', src:'Repeat client', notes:'Called 7:15 pm Sunday. Needs curb and gutter staking before the concrete pour Thursday. Plans already approved.', st:'new'},
+ {c:26, ch:'web', d:1, h:10, by:'Website form', addr:'Lots 4 and 5, Summit Sample Rd', city:'Thousand Oaks', apn:'555-0275-31', s:'topo staking', tl:'30 Day', src:'Referral', ref:'Studio Arroyo Architects', notes:'Two spec homes. Topo first, staking once permits issue.', st:{sent:22}},
+ {c:13, ch:'web', d:1, h:14, by:'Website form', addr:'77 Sample Hollow Ln', city:'Newbury Park', apn:'555-0611-02', s:'boundary', tl:'30 Day', src:'Google search', notes:'Neighbor disagrees about the fence line. Wants corners set.', st:'draft'},
+ {c:25, ch:'ai', d:2, h:22.2, by:'After-hours AI receptionist', addr:'1209 Example Vista Dr', city:'Camarillo', s:'boundary', tl:'30 Day', src:'Google search', notes:'Called 10:10 pm Saturday. New fence going in next month.', st:'new'},
+ {c:2, ch:'web', d:2, h:10.5, by:'Website form', addr:'455 Example Plaza Dr', city:'Camarillo', apn:'555-0730-22', s:'alta topo', tl:'30 Day', src:'Google search', cc:'arch@example.com', files:['prelim-title-report.pdf'], notes:'Refinance closing. Title report attached. Lender needs Table A items 1-4, 8, 11.', st:'new'},
+ {c:20, ch:'web', d:2, h:11, by:'Website form', addr:'40 Sample Saddle Rd', city:'Agoura Hills', apn:'555-0420-19', s:'topo', tl:'30 Day', src:'AI search (ChatGPT, Gemini)', notes:'Asked ChatGPT for surveyors near Agoura Hills. Planning a pool and retaining wall.', st:'draft'},
+ {c:4, ch:'email', d:3, h:16.5, by:'Ops inbox', addr:'7 Sample Canyon Rd', city:'Moorpark', apn:'555-0841-15', s:'civil topo', tl:'60 Day', src:'AI search (ChatGPT, Gemini)', notes:'Four-lot hillside subdivision. Needs grading and drainage plan for the tentative map.', st:'review'},
+ {c:11, ch:'email', d:3, h:10, by:'Ops inbox', addr:'2200 Example Commerce Way', city:'Oxnard', apn:'555-0150-07', s:'alta', tl:'14 Day', src:'Repeat client', notes:'Sale closing in three weeks. Buyer’s lender wants Table A 1-4, 6, 11.', st:'review'},
+ {c:5, k:1, ch:'email', d:3, h:11, by:'Business development', addr:'Two lots on Arroyo Sample Rd', city:'Thousand Oaks', s:'topo', tl:'30 Day', src:'Repeat client', notes:'New Studio Arroyo project: topo of two adjoining lots.', st:'draft'},
+ {c:24, ch:'email', d:3, h:9, by:'Ops inbox', addr:'900 Sample Industrial Ave', city:'Simi Valley', apn:'555-0560-11', s:'alta', tl:'30 Day', src:'AI search (ChatGPT, Gemini)', notes:'Portfolio refinance. Will send the title report Monday.', st:'new'},
+ {c:12, ch:'phone', d:3, h:13, by:'Business development', addr:'63 Sample Grove Pl', city:'Thousand Oaks', apn:'555-0218-26', s:'topo', tl:'14 Day', src:'Repeat client', notes:'Backyard pool. The city wants a topo with the permit.', st:{sent:5}},
+ {c:7, ch:'phone', d:4, h:10, by:'Office manager', addr:'Ridge Sample Rd common area', city:'Newbury Park', apn:'555-0520-01', s:'gis', tl:'30 Day', src:'Repeat client', notes:'Update the 2024 utility map after the irrigation upgrade.', st:{sent:22}},
+ {c:14, ch:'email', d:4, h:15, by:'Ops inbox', addr:'18 Example Terrace', city:'Calabasas', apn:'555-0705-14', s:'boundary topo', tl:'30 Day', src:'Repeat client', notes:'Their client is underpinning a foundation. Needs a base map.', st:{sent:26}},
+ {c:22, ch:'phone', d:4, h:11, by:'Front desk', addr:'301 Sample Brook Rd', city:'Oak Park', apn:'555-0944-21', s:'ec', tl:'14 Day', src:'Referral', ref:'Linden & Vale Engineering', notes:'Lender requires an Elevation Certificate before funding.', st:{won:4, after:2}},
+ {c:27, ch:'phone', d:4, h:14, by:'Front desk', addr:'Sample Mesa Park', city:'Moorpark', s:'staking', tl:'14 Day', src:'Google search', notes:'Staking for a new walkway and planter walls at a park site.', st:{sent:3, done:1}},
+ {c:19, ch:'web', d:5, h:9, by:'Website form', addr:'1500 Example Terrace Blvd', city:'Ventura', apn:'555-0377-40', s:'alta topo', tl:'60 Day', src:'Google search', notes:'Sale of a 48-unit complex. Buyer wants ALTA plus topo for future parking work.', st:{sent:52, rev:true}},
+ {c:6, ch:'email', d:5, h:14, by:'Ops inbox', addr:'600 Example Harbor Way', city:'Oxnard', apn:'555-0220-04', s:'staking', tl:'14 Day', src:'Repeat client', notes:'Staking for the second building pad.', st:{won:3, after:1}},
+ {c:5, ch:'phone', d:5, h:10, by:'Business development', addr:'2 Sample Hilltop Ln', city:'Thousand Oaks', apn:'555-0288-12', s:'arch', tl:'30 Day', src:'Repeat client', notes:'Hillside residence remodel for a Studio Arroyo client.', st:{sent:23}},
+ {c:15, ch:'web', d:6, h:16, by:'Website form', addr:'4400 Sample Sunridge Dr', city:'Thousand Oaks', apn:'555-0199-03', s:'civil topo', tl:'60 Day', src:'Website', notes:'Parking lot repaving. Water ponds near the entrance after rain.', st:{sent:70, rev:true}},
+ {c:16, ch:'phone', d:6, h:9, by:'Front desk', addr:'2290 Sampleview Ln', city:'Agoura Hills', apn:'555-0412-33', s:'ec', tl:'14 Day', src:'Repeat client', notes:'The ADU is built; it needs its own Elevation Certificate.', st:{won:5, after:1}},
+ {c:17, ch:'email', d:6, h:11, by:'Ops inbox', addr:'75 Example Center Dr', city:'Westlake Village', apn:'555-0333-50', s:'alta', tl:'14 Day', src:'Google search', notes:'Refinance on a two-tenant retail building.', st:{lost:30, after:3, rev:true, why:'Price: went with a lower bid'}},
+ {c:8, ch:'web', d:7, h:10, by:'Website form', addr:'22 Fictional Bluff Rd', city:'Malibu', apn:'555-0618-11', s:'boundary topo', tl:'30 Day', src:'Repeat client', notes:'Fire rebuild on the lot next to job 25-0340.', st:{sent:30, done:1}},
+ {c:23, ch:'phone', d:7, h:15, by:'Front desk', addr:'9 Sample Glen Ct', city:'Thousand Oaks', apn:'555-0244-09', s:'boundary', tl:'Urgent', src:'Google search', notes:'Needs corners set before a fence contractor starts.', st:{lost:26, after:2, why:'Timing: needed it within a week'}},
+ {c:28, ch:'phone', d:7, h:9, by:'Office manager', addr:'615 Example Oak Ave', city:'Simi Valley', apn:'555-0480-16', s:'boundary topo', tl:'30 Day', src:'AI search (ChatGPT, Gemini)', notes:'Planning an ADU. Found EPOCH through ChatGPT.', st:{sent:8, done:1}},
+ {c:3, ch:'email', d:11, h:10, by:'Ops inbox', addr:'45 Demo Oaks Dr', city:'Westlake Village', apn:'555-0309-18', s:'civil staking', tl:'60 Day', src:'Repeat client', notes:'Phase 2 of the Demo Oaks project.', st:{won:30, after:6, rev:true}},
+ {c:29, ch:'phone', d:12, h:10, by:'Front desk', addr:'1846 Calle Sample', city:'Thousand Oaks', apn:'555-0101-13', s:'boundary', tl:'30 Day', src:'Referral', ref:'Hollis Family Trust', notes:'Next door to the old Hollis property. Ann Hollis gave her our number.', st:{sent:6, done:1}},
+ {c:30, ch:'web', d:20, h:9, by:'Website form', addr:'3000 Sample Medical Pkwy', city:'Thousand Oaks', apn:'555-0390-22', s:'alta topo', tl:'30 Day', src:'Website', notes:'Building purchase.', st:{lost:48, after:15, rev:true, why:'No decision after three follow-ups'}}
+];
+const NOTES = [
+ {c:5, d:9, h:12.5, by:TEAM[1], kind:'Meeting', text:'Lunch with Nina. Three remodels start in January; she wants one contact at EPOCH.'},
+ {c:3, d:4, h:16, by:TEAM[2], kind:'Call', text:'Marco asked for a text the day before any crew goes out.'},
+ {c:14, d:8, h:11, by:TEAM[1], kind:'Email', text:'Hana asked for our base-map fees to share with her clients.'},
+ {c:31, d:12, h:9.5, by:TEAM[0], kind:'Call', text:'Ann Hollis called: her neighbor Ellen Ward will be in touch.'}
+];
+const FU_NOTES = ['Left a message', 'Talked: still reviewing with their partner', 'Left a message'];
+
+const now = Date.now();
+const today0 = new Date(new Date().setHours(0, 0, 0, 0)).getTime();
+const endToday = today0 + DAY;
+
+function projectFor(r, p, c) {
+ return { job: `${new Date(p.wonAt).getFullYear() % 100}-${String(900 + r.id).padStart(4, '0')}`, client: c.name, cid: c.id, addr: site(r), apn: r.apn || '', svcs: p.lines.map(l => SVC[l.id].name), year: new Date(p.wonAt).getFullYear(), file: 'Proposal Desk · ready for Unanet', rid: r.id };
+}
+
+function seed() {
+ let k = 0;
+ const past = t => Math.min(t, now - (15 + k++ * 6) * 60e3);
+ const at = (d, h) => today0 - d * DAY + h * HOUR;
+ const clients = CLIENTS.map(([name, type, source, referredBy, contacts, note], i) => ({ id: i + 1, name, type, source, referredBy, note: note || '', contacts: contacts.map(([n, role, phone, email]) => ({ name: n, role, phone, email })) }));
+ const D = { seq: 0, cseq: clients.length, clients, requests: [], proposals: {}, won: [], notes: [], away: { 'Office manager': 'Operations manager' } };
+ for (const q of REQS) {
+  const c = clients[q.c - 1], ct = c.contacts[q.k || 0];
+  const r = { id: ++D.seq, cid: c.id, channel: q.ch, at: past(at(q.d, q.h)), by: q.by, name: ct.name, phone: ct.phone, email: ct.email, addr: q.addr, city: q.city, apn: q.apn || '', services: q.s.split(' '), timeline: q.tl, source: q.src, referred: q.ref || '', notes: q.notes, cc: q.cc, files: q.files, status: 'new' };
+  D.requests.push(r);
+  const st = q.st;
+  if (st === 'new') continue;
+  const p = { lines: r.services.map(id => ({ id, fee: SVC[id].fee })), status: 'draft', created: r.at + HOUR, owner: defaultOwner(c) };
+  D.proposals[r.id] = p; r.status = 'draft';
+  if (st === 'draft') continue;
+  if (st === 'review') { p.status = 'review'; p.reviewAt = past(r.at + 5 * HOUR); continue; }
+  p.sentAt = past(r.at + (st.sent ?? st.won ?? st.lost) * HOUR);
+  if (st.rev) { p.reviewAt = r.at + 3 * HOUR; p.approvedAt = p.sentAt - 2 * HOUR; }
+  p.followups = [3, 7, 14].map(dd => ({ day: dd, at: p.sentAt + dd * DAY, done: false }));
+  const close = st.after != null ? past(p.sentAt + st.after * DAY) : null;
+  p.followups.forEach((f, i) => { if (i < (st.done || 0) || (close && f.at < close)) Object.assign(f, { done: true, doneAt: f.at + 2 * HOUR, by: p.owner, note: FU_NOTES[i] }); });
+  if (st.sent != null) { p.status = 'sent'; r.status = 'sent'; }
+  else if (st.won != null) { p.status = 'won'; r.status = 'won'; p.wonAt = close; p.signer = r.name; D.won.unshift(projectFor(r, p, c)); }
+  else { p.status = 'lost'; r.status = 'lost'; p.lostAt = close; p.lostReason = st.why; }
+ }
+ D.notes = NOTES.map(n => ({ cid: n.c, at: past(at(n.d, n.h)), by: n.by, kind: n.kind, text: n.text }));
+ return D;
+}
+
+function toast(t) { const el = $('#toast'); el.textContent = t; el.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => el.hidden = true, 3200); }
+const ago = t => { const h = (Date.now() - t) / HOUR; return h < 1 ? `${Math.max(1, Math.round(h * 60))} min ago` : h < 48 ? `${Math.round(h)} h ago` : `${Math.round(h / 24)} days ago`; };
+const fmtDate = t => new Date(t).toLocaleDateString('en-US', {weekday:'short', month:'short', day:'numeric'});
+const fmtWhen = t => new Date(t).toLocaleString('en-US', {weekday:'short', month:'short', day:'numeric', hour:'numeric', minute:'2-digit'});
+const site = r => [r.addr, r.city].filter(Boolean).join(', ');
+const svcNames = r => r.services.map(id => SVC[id].name).join(' + ');
+const clientOf = r => S.clients.find(c => c.id === r.cid);
+const cname = r => clientOf(r)?.name || r.name;
+const pid = r => 'P-' + String(r.id).padStart(4, '0');
+const effOwner = p => S.away[p.owner] || p.owner;
+const ownerLabel = p => S.away[p.owner] ? `${short(S.away[p.owner])}, covering for ${short(p.owner)}` : short(p.owner);
+const allProjects = () => [...S.won, ...PAST];
+const matchesFor = (addr, apn, name) => {
+ const a = (addr || '').toLowerCase().trim(), n = (name || '').toLowerCase().trim();
+ apn = (apn || '').trim();
+ return allProjects().filter(p => (a && p.addr.toLowerCase().startsWith(a)) || (apn && p.apn === apn) || (n.length > 4 && p.client.toLowerCase() === n));
+};
+const siteMatches = r => matchesFor(r.addr, r.apn, cname(r)).filter(p => p.rid !== r.id);
+const stateOf = r => { const p = S.proposals[r.id]; if (!p) return 'new'; return p.status === 'approved' ? 'draft' : p.status; };
+const isOpen = r => ['new', 'draft', 'review'].includes(stateOf(r));
+
+function draftFor(r) {
+ if (S.proposals[r.id]) return S.proposals[r.id];
+ return { lines: r.services.map(id => ({ id, fee: SVC[id].fee })), status: 'draft', created: Date.now(), owner: defaultOwner(clientOf(r)) };
+}
+const totalOf = p => p.lines.reduce((a, l) => a + (+l.fee || 0), 0);
+function reviewReasons(r, p) {
+ const out = [];
+ if (totalOf(p) >= REVIEW_TOTAL) out.push(`Total is ${money(totalOf(p))}, at or over ${money(REVIEW_TOTAL)}.`);
+ for (const l of p.lines) if (SVC[l.id].review) out.push(`${SVC[l.id].name} needs the President’s sign-off on scope.`);
+ if (r.timeline === 'Urgent' && p.lines.length > 1) out.push('Urgent timeline with more than one service.');
+ if (p.lines.some(l => l.id === 'other') || p.lines.some(l => !(+l.fee))) out.push('A line has no fee yet.');
+ return out;
+}
+function questionsFor(r, p) {
+ const q = [];
+ if (p.lines.some(l => l.id === 'alta')) q.push('Which Table A items are we including, and is the title report current?');
+ if (p.lines.some(l => l.id === 'civil')) q.push('Is hydrology needed, and how many rounds of plan-check corrections do we include?');
+ if (p.lines.some(l => l.id === 'bla')) q.push('Which agency processes it, and do we carry their fees?');
+ if (!r.apn) q.push('APN not given yet; confirm the parcel before sending.');
+ if (siteMatches(r).length) q.push('We have worked on this site before; reuse the earlier survey data?');
+ return q;
+}
+const ownerSelect = (attr, id, selected) => `<select class="sm" ${attr}="${id}">${TEAM.map(m => `<option value="${esc(m)}" ${m === selected ? 'selected' : ''}>${esc(m)}</option>`).join('')}</select>`;
+
+let S;
+try { S = JSON.parse(localStorage.getItem(KEY)) || seed(); } catch { S = seed(); }
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} };
+let current = S.requests.find(r => r.status === 'new')?.id ?? S.requests[0]?.id;
+let currentClient = S.requests.find(r => r.id === current)?.cid ?? 1;
+let reqFilter = 'open', who = 'all';
+
+// ---------- Requests ----------
+function renderList() {
+ const counts = { open: S.requests.filter(isOpen).length, sent: S.requests.filter(r => stateOf(r) === 'sent').length, closed: S.requests.filter(r => ['won', 'lost'].includes(stateOf(r))).length, all: S.requests.length };
+ $('#n-inbox').textContent = counts.open || '';
+ $('#req-filter').innerHTML = [['open', 'Open'], ['sent', 'Sent'], ['closed', 'Won / lost'], ['all', 'All']].map(([k, l]) => `<button type="button" data-rf="${k}" aria-pressed="${reqFilter === k}">${l} (${counts[k]})</button>`).join('');
+ const keep = r => reqFilter === 'all' || (reqFilter === 'open' ? isOpen(r) : reqFilter === 'sent' ? stateOf(r) === 'sent' : ['won', 'lost'].includes(stateOf(r)));
+ const list = S.requests.filter(keep).sort((a, b) => b.at - a.at);
+ $('#req-list').innerHTML = list.map(r => {
+  const p = S.proposals[r.id];
+  const st = p ? ({review:'<span class="tag review">With the President</span>', sent:'<span class="tag">Sent</span>', won:'<span class="tag won">Won</span>', lost:'<span class="tag lost">Lost</span>', approved:'<span class="tag won">Approved</span>', draft:'<span class="tag">Draft</span>'}[p.status] || '') : '<span class="tag">New</span>';
+  const c = clientOf(r);
+  return `<button class="req" type="button" data-id="${r.id}" aria-current="${r.id === current}">
+   <span class="row"><b>${esc(cname(r))}</b>${st}${r.timeline === 'Urgent' ? '<span class="tag urgent">Urgent</span>' : ''}</span>
+   <span class="row meta">${esc(CHANNELS[r.channel])} · ${esc(r.by)} · ${ago(r.at)}</span>
+   <span class="svc">${esc(svcNames(r))} · ${esc(site(r))}</span>
+   <span class="row" style="margin-top:6px"><span class="tag src">Found us: ${esc(r.source)}</span>${c ? `<span class="tag">${esc(c.type)}</span>` : ''}${siteMatches(r).length ? '<span class="tag">Past EPOCH site</span>' : ''}</span>
+  </button>`;
+ }).join('') || '<p class="empty">Nothing here.</p>';
+}
+
+function renderWork() {
+ const r = S.requests.find(x => x.id === current);
+ const w = $('#work');
+ if (!r) { w.innerHTML = '<p class="empty">Pick a request.</p>'; return; }
+ const c = clientOf(r);
+ const p = draftFor(r);
+ const m = siteMatches(r);
+ const reasons = reviewReasons(r, p);
+ const locked = ['sent', 'won', 'lost'].includes(p.status);
+ const others = S.requests.filter(x => x.cid === r.cid && x.id !== r.id);
+ const othersWon = others.filter(x => stateOf(x) === 'won').length;
+ const pastJobs = PAST.filter(x => x.client === c?.name).length;
+ w.innerHTML = `
+ <div class="panel">
+  <h2>${esc(cname(r))} · ${esc(site(r))}</h2>
+  <p class="sub">Client: <button class="linkish" type="button" data-client="${r.cid}">${esc(cname(r))}</button> · ${esc(c?.type || '')} · ${others.length || pastJobs ? `${plural(others.length, 'other request')}${othersWon ? `, ${othersWon} won` : ''}${pastJobs ? `, ${plural(pastJobs, 'past job')}` : ''}` : 'first request'}</p>
+  <p class="sub">${esc(CHANNELS[r.channel])}, logged by ${esc(r.by)} · contact ${esc(r.name)}, ${esc(r.phone)}, ${esc(r.email)}${r.cc ? ` · cc architect ${esc(r.cc)}` : ''}${r.apn ? ` · APN ${esc(r.apn)}` : ' · APN not given'} · timeline ${esc(r.timeline)}${r.referred ? ` · referred by ${esc(r.referred)}` : ''}</p>
+  ${r.notes ? `<p class="scope">${esc(r.notes)}</p>` : ''}
+  ${r.files ? `<p class="sub" style="margin-top:6px">Attached: ${r.files.map(esc).join(', ')}</p>` : ''}
+ </div>
+ ${m.length ? `<div class="match"><b>EPOCH has worked on this site before.</b> No paper file needed:<ul>${m.map(x => `<li>Job ${esc(x.job)} (${x.year}): ${esc(x.svcs.join(', '))} for ${esc(x.client)} · ${esc(x.file)}</li>`).join('')}</ul></div>` : ''}
+ <div class="panel">
+  <h2>Proposal draft</h2>
+  <p class="sub">Fees and scope come from the fee schedule (sample numbers). Change any fee; the review check updates.</p>
+  <div style="overflow-x:auto"><table><thead><tr><th>Service</th><th class="num">Fee</th></tr></thead><tbody>
+   ${p.lines.map((l, i) => `<tr><td>${esc(SVC[l.id].name)}<div class="sub">${esc(SVC[l.id].scope)}</div></td><td class="num"><input class="money" inputmode="numeric" data-line="${i}" value="${l.fee}" ${locked ? 'disabled' : ''} aria-label="Fee for ${esc(SVC[l.id].name)}"></td></tr>`).join('')}
+   <tr class="total"><td>Total</td><td class="num" id="tot">${money(totalOf(p))}</td></tr>
+  </tbody></table></div>
+  ${p.status === 'approved' ? `<div class="ok"><b>Approved by the President</b> ${p.approvedAt ? 'at ' + new Date(p.approvedAt).toLocaleTimeString('en-US', {hour:'numeric', minute:'2-digit'}) : ''}. Ready to send.</div>`
+   : p.status === 'review' ? `<div class="flag"><b>Waiting on the President${p.reviewAt ? ` since ${fmtWhen(p.reviewAt)}` : ''}.</b> He sees this draft with the questions below and approves it in one click; no email thread.<ul>${questionsFor(r, p).map(q => `<li>${esc(q)}</li>`).join('') || '<li>No open questions.</li>'}</ul></div>`
+   : reasons.length && !locked ? `<div class="flag"><b>Needs the President’s review before it goes out:</b><ul>${reasons.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`
+   : !locked ? '<div class="ok"><b>Standard job.</b> No review needed; it can go out now.</div>' : ''}
+  ${locked ? `<div class="ok">${p.status === 'sent' ? `<b>Sent</b> ${fmtDate(p.sentAt)}, ${Math.max(1, Math.round((p.sentAt - r.at) / HOUR))} h after the request came in. Follow-ups are scheduled.` : p.status === 'won' ? `<b>Won.</b> Accepted by ${esc(p.signer)}; the project record is ready for Unanet.` : '<b>Lost.</b> ' + esc(p.lostReason || '')}</div>` : ''}
+  ${['won', 'lost'].includes(p.status) ? '' : `<p class="sub" style="margin:12px 0 0"><label>Follow-ups owned by ${ownerSelect('data-owner', r.id, p.owner)}</label>${S.away[p.owner] ? ` <span class="tag cover">Out today · ${esc(short(S.away[p.owner]))} covering</span>` : ''}</p>`}
+  <div class="actions">
+   <button class="btn light" type="button" data-act="preview">Preview proposal</button>
+   ${!locked && p.status !== 'review' && p.status !== 'approved' && reasons.length ? '<button class="btn olive" type="button" data-act="review">Send to the President</button>' : ''}
+   ${p.status === 'review' ? '<button class="btn olive" type="button" data-act="approve">Approve (as the President)</button>' : ''}
+   ${!locked && (p.status === 'approved' || !reasons.length) ? '<button class="btn" type="button" data-act="send">Send to client</button>' : ''}
+  </div>
+  ${!locked ? `<p class="sub" style="margin-top:10px">This request came in ${ago(r.at)}. Your website promises proposals within 24–48 hours.</p>` : ''}
+ </div>`;
+}
+
+function persistDraft(r, p) { S.proposals[r.id] = p; if (r.status === 'new') r.status = 'draft'; save(); }
+
+document.addEventListener('input', e => {
+ const inp = e.target.closest('input.money'); if (!inp) return;
+ const r = S.requests.find(x => x.id === current); const p = draftFor(r);
+ p.lines[+inp.dataset.line].fee = Math.max(0, parseInt(inp.value.replace(/[^0-9]/g, ''), 10) || 0);
+ if (p.status === 'approved') p.status = 'draft';
+ persistDraft(r, p);
+ $('#tot').textContent = money(totalOf(p));
+ clearTimeout(renderWork.t); renderWork.t = setTimeout(() => { const pos = inp.selectionStart; const idx = inp.dataset.line; renderWork(); renderList(); const again = document.querySelector(`input.money[data-line="${idx}"]`); if (again) { again.focus(); try { again.setSelectionRange(pos, pos); } catch {} } }, 700);
+});
+
+$('#req-filter').addEventListener('click', e => { const b = e.target.closest('[data-rf]'); if (!b) return; reqFilter = b.dataset.rf; renderList(); });
+$('#req-list').addEventListener('click', e => { const b = e.target.closest('.req'); if (!b) return; current = +b.dataset.id; renderList(); renderWork(); if (innerWidth < 980) $('#work').scrollIntoView({behavior:'smooth', block:'start'}); });
+
+$('#work').addEventListener('click', e => {
+ const b = e.target.closest('[data-act]'); if (!b) return;
+ const r = S.requests.find(x => x.id === current); const p = draftFor(r);
+ const act = b.dataset.act;
+ if (act === 'preview') return showDoc(r, p);
+ if (act === 'review') { p.status = 'review'; p.reviewAt = Date.now(); persistDraft(r, p); toast('Sent to the President with the open questions.'); }
+ if (act === 'approve') { p.status = 'approved'; p.approvedAt = Date.now(); persistDraft(r, p); toast('Approved. Ready to send.'); }
+ if (act === 'send') {
+  p.status = 'sent'; p.sentAt = Date.now(); p.followups = [3, 7, 14].map(d => ({ day: d, at: p.sentAt + d * DAY, done: false }));
+  // In the demo the first follow-up is due today, so the call list has something to show.
+  p.followups[0].at = Date.now();
+  r.status = 'sent'; persistDraft(r, p); toast(`Proposal sent to ${r.name}. Follow-ups on day 3, 7 and 14, owned by ${short(p.owner)}.`);
+ }
+ renderAll();
+});
+
+// Owner changes, covering, filters: one listener for every select in the app.
+document.addEventListener('change', e => {
+ const t = e.target;
+ if (t.dataset.owner) { const r = S.requests.find(x => x.id === +t.dataset.owner); const p = draftFor(r); p.owner = t.value; persistDraft(r, p); renderAll(); toast(`Follow-ups for ${cname(r)} now owned by ${short(t.value)}.`); }
+ if (t.dataset.cover) { if (t.value) S.away[t.dataset.cover] = t.value; else delete S.away[t.dataset.cover]; save(); renderAll(); toast(t.value ? `${short(t.dataset.cover)} is out. ${short(t.value)} has their calls today.` : `${short(t.dataset.cover)} is back; their calls are theirs again.`); }
+ if (t.id === 'who') { who = t.value; renderPipeline(); }
+ if (t.dataset.ctype) { const c = S.clients.find(x => x.id === +t.dataset.ctype); c.type = t.value; save(); renderAll(); toast(`${c.name} marked as ${t.value}.`); }
+ if (t.id === 'ctype') renderClients();
+});
+
+// ---------- Proposal document ----------
+function showDoc(r, p) {
+ const d = $('#doc');
+ const days = Math.max(...p.lines.map(l => SVC[l.id].days)) || '';
+ d.innerHTML = `<div class="doc">
+  <div class="head"><div><div class="brand">EPOCH</div><div class="sub">EPOCH Projects, Inc. · 2625 Townsgate Rd., Ste. 100, Westlake Village, CA 91361 · 818.991.0201</div></div><div class="sub" style="text-align:right">Proposal ${pid(r)}<br>${fmtDate(p.sentAt || Date.now())}</div></div>
+  <p class="sub" style="background:var(--amber-l);padding:6px 10px;border-radius:6px">Demo document: sample fees and wording, fictional client.</p>
+  <p><b>Prepared for:</b> ${esc(cname(r))}, attn. ${esc(r.name)}<br><b>Project site:</b> ${esc(site(r))}, CA${r.apn ? ` · APN ${esc(r.apn)}` : ''}</p>
+  <h3>Scope of services</h3>
+  <ol>${p.lines.map(l => `<li><b>${esc(SVC[l.id].name)}.</b> ${esc(SVC[l.id].scope)}</li>`).join('')}</ol>
+  <h3>Fee</h3>
+  <table>${p.lines.map(l => `<tr><td>${esc(SVC[l.id].name)}</td><td class="num">${money(l.fee)}</td></tr>`).join('')}<tr class="total"><td>Total</td><td class="num">${money(totalOf(p))}</td></tr></table>
+  <h3>Schedule</h3><p>Requested timeline: ${esc(r.timeline)}.${days ? ` Typical delivery about ${days} working days from authorization (sample).` : ''}</p>
+  <h3>Assumptions</h3><ul>${ASSUMPTIONS.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+  <h3>Not included</h3><ul>${EXCLUSIONS.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+  ${p.status === 'sent' ? `<div class="sign"><b>Client view: accept online</b><p class="sub">The client types their name to accept. In the demo, you can play the client.</p><input id="signer" placeholder="Type full name to accept" autocomplete="off"><div class="actions"><button class="btn" type="button" id="accept">Accept proposal</button><button class="btn red" type="button" id="decline">Mark lost…</button></div></div>` : ''}
+  <div class="actions"><button class="btn light" type="button" id="close-doc">Close</button></div>
+ </div>`;
+ d.showModal();
+ d.querySelector('#close-doc').onclick = () => d.close();
+ const acc = d.querySelector('#accept');
+ if (acc) acc.onclick = () => { const n = d.querySelector('#signer').value.trim(); if (n.length < 3) { d.querySelector('#signer').focus(); return toast('Type a name to accept.'); } win(r, p, n); d.close(); };
+ const dec = d.querySelector('#decline');
+ if (dec) dec.onclick = () => { lose(r, p); d.close(); };
+}
+
+function win(r, p, signer) {
+ p.status = 'won'; p.wonAt = Date.now(); p.signer = signer; r.status = 'won';
+ S.won.unshift(projectFor(r, p, clientOf(r)));
+ save(); renderAll(); toast(`Won. ${cname(r)} accepted; project record created.`);
+}
+function lose(r, p) {
+ const why = prompt('Why was it lost? (price, timing, went with another firm…)', 'Price');
+ if (why === null) return;
+ p.status = 'lost'; p.lostReason = why; p.lostAt = Date.now(); r.status = 'lost'; save(); renderAll(); toast('Marked lost. The reason is kept in the client’s history and the numbers.');
+}
+
+// ---------- Log a call ----------
+const findClient = (name, contact) => {
+ const n = (name || '').toLowerCase().trim(), k = (contact || '').toLowerCase().trim();
+ return (n && S.clients.find(c => c.name.toLowerCase() === n)) || (k.length > 3 && S.clients.find(c => c.contacts.some(x => x.name.toLowerCase() === k))) || null;
+};
+function openLogCall(pre = {}) {
+ const d = $('#callcard');
+ d.innerHTML = `<form class="doc" id="cf" method="dialog">
+  <h2 style="margin:0 0 4px;color:var(--navy)">Log a call</h2>
+  <p class="sub" style="margin:0 0 12px">Same fields as the website’s Request Proposal form, so a phone request and a web request look the same. Replaces the notepad, and files the call under the client.</p>
+  <fieldset><legend>Services requested *</legend><div class="checks">${SERVICES.map(s => `<label><input type="checkbox" name="svc" value="${s.id}"> ${esc(s.name)}</label>`).join('')}</div></fieldset>
+  <fieldset><legend>Project timeline *</legend><div class="radios">${TIMELINES.map((t, i) => `<label><input type="radio" name="tl" value="${t}" ${i === 1 ? 'checked' : ''}> ${t}</label>`).join('')}</div></fieldset>
+  <div class="fgrid">
+   <label class="f">Caller’s name *<input name="name" required autocomplete="off" value="${esc(pre.name || '')}"></label>
+   <label class="f">Phone *<input name="phone" required inputmode="tel" autocomplete="off" value="${esc(pre.phone || '')}"></label>
+   <label class="f">Email<input name="email" type="email" autocomplete="off" value="${esc(pre.email || '')}"></label>
+   <label class="f">Client or owner’s name<input name="owner" autocomplete="off" value="${esc(pre.owner || '')}" placeholder="Try Studio Arroyo Architects"></label>
+   <label class="f">Client type<select name="ctype">${TYPES.map(t => `<option ${t === pre.type ? 'selected' : ''}>${esc(t)}</option>`).join('')}</select></label>
+   <label class="f">Project address<input name="addr" autocomplete="off" placeholder="Try 1840 Calle Sample"></label>
+   <label class="f">City<input name="city" autocomplete="off"></label>
+   <label class="f">APN #<input name="apn" autocomplete="off"></label>
+   <label class="f">How did they find EPOCH? *<select name="source">${SOURCES.map(s => `<option ${s === pre.source ? 'selected' : ''}>${esc(s)}</option>`).join('')}</select></label>
+   <label class="f">Referred by<input name="referred" autocomplete="off"></label>
+   <label class="f">Taken by<select name="by"><option>Front desk</option><option>Operations manager</option><option>Office manager</option><option>Business development</option><option>Survey department</option></select></label>
+   <label class="f wide">Notes<textarea name="notes" placeholder="What they’re building, deadlines, who else is involved"></textarea></label>
+  </div>
+  <div id="cf-match"></div>
+  <div class="actions"><button class="btn" type="submit" value="save">Add to requests</button><button class="btn light" type="button" id="cf-cancel">Cancel</button></div>
+ </form>`;
+ d.showModal();
+ const f = d.querySelector('#cf');
+ const look = () => {
+  const c = findClient(f.owner.value, f.name.value);
+  const m = matchesFor(f.addr.value, f.apn.value, f.owner.value);
+  const n = c ? S.requests.filter(r => r.cid === c.id).length : 0;
+  d.querySelector('#cf-match').innerHTML = (c ? `<div class="ok"><b>Existing client: ${esc(c.name)}</b> · ${esc(c.type)} · ${plural(n, 'request')} on file. This call goes into their history.</div>` : '')
+   + (m.length ? `<div class="match"><b>Past EPOCH work found while you type:</b><ul>${m.map(x => `<li>Job ${esc(x.job)} (${x.year}) · ${esc(x.svcs.join(', '))} · ${esc(x.file)}</li>`).join('')}</ul></div>` : '');
+ };
+ f.addEventListener('input', look); look();
+ d.querySelector('#cf-cancel').onclick = () => d.close();
+ f.addEventListener('submit', e => {
+  const svcs = [...f.querySelectorAll('input[name=svc]:checked')].map(x => x.value);
+  if (!svcs.length) { e.preventDefault(); return toast('Pick at least one service.'); }
+  if (!f.name.value.trim() || !f.phone.value.trim()) { e.preventDefault(); return toast('Name and phone are required.'); }
+  const caller = f.name.value.trim(), owner = f.owner.value.trim();
+  let c = findClient(owner || caller, caller);
+  const isNew = !c;
+  if (!c) { c = { id: ++S.cseq, name: owner || caller, type: f.ctype.value, source: f.source.value, referredBy: f.referred.value.trim(), note: '', contacts: [] }; S.clients.push(c); }
+  if (!c.contacts.some(x => x.name.toLowerCase() === caller.toLowerCase())) c.contacts.push({ name: caller, role: '', phone: f.phone.value.trim(), email: f.email.value.trim() });
+  const r = { id: ++S.seq, cid: c.id, channel:'phone', at: Date.now(), by: f.by.value, name: caller, email: f.email.value.trim(), phone: f.phone.value.trim(),
+   addr: f.addr.value.trim() || 'Address to confirm', city: f.city.value.trim(), apn: f.apn.value.trim(), services: svcs, timeline: f.tl.value, source: f.source.value, referred: f.referred.value.trim(), notes: f.notes.value.trim(), status:'new' };
+  S.requests.push(r); current = r.id; currentClient = c.id; reqFilter = 'open'; save(); tab('inbox');
+  toast(isNew ? `Call logged. New client record for ${c.name}; draft proposal ready.` : `Call logged under ${c.name}. Draft proposal ready.`);
+ });
+}
+$('#log-call').addEventListener('click', () => openLogCall());
+
+// ---------- Follow-ups ----------
+function dueCalls() {
+ const due = [];
+ for (const r of S.requests) { const p = S.proposals[r.id]; if (p?.status !== 'sent') continue; const f = p.followups.find(x => !x.done); if (f && f.at < endToday) due.push([r, p, f]); }
+ return due.sort((a, b) => a[2].at - b[2].at);
+}
+function renderPipeline() {
+ const cols = [['new', 'New'], ['draft', 'Drafting'], ['review', 'President review'], ['sent', 'Sent'], ['won', 'Won'], ['lost', 'Lost']];
+ $('#board').innerHTML = cols.map(([k, label]) => {
+  const items = S.requests.filter(r => stateOf(r) === k).sort((a, b) => b.at - a.at);
+  return `<div class="col"><h3>${label}<span>${items.length}</span></h3>${items.map(r => {
+   const p = S.proposals[r.id];
+   const next = p?.followups?.find(f => !f.done);
+   return `<div class="card"><b>${esc(cname(r))}</b>${esc(svcNames(r))}<div class="sub">${p ? money(totalOf(p)) + ' · ' : ''}${esc(r.source)}</div>
+    ${k === 'sent' && next ? `<div class="${next.at < endToday ? 'due' : 'sub'}">Day ${next.day} follow-up ${next.at < today0 ? 'overdue' : next.at < endToday ? 'due today' : fmtDate(next.at)}</div><div class="sub">${esc(ownerLabel(p))}</div>` : ''}
+    ${k === 'won' ? `<div class="sub">Accepted by ${esc(p.signer)}</div><div class="actions"><button class="btn light" type="button" data-unanet="${r.id}">Export for Unanet</button></div>` : ''}
+    ${k === 'lost' ? `<div class="sub">Reason: ${esc(p.lostReason)}</div>` : ''}
+    ${['new', 'draft', 'review'].includes(k) ? `<div class="actions"><button class="btn light" type="button" data-open="${r.id}">Open</button></div>` : ''}
+   </div>`;
+  }).join('')}</div>`;
+ }).join('');
+
+ const due = dueCalls();
+ $('#n-due').textContent = due.length || '';
+ $('#who').innerHTML = `<option value="all">Everyone (${due.length})</option>` + TEAM.map(m => `<option value="${esc(m)}" ${who === m ? 'selected' : ''}>${esc(short(m))} (${due.filter(([, p]) => effOwner(p) === m).length})</option>`).join('');
+ const mine = due.filter(([, p]) => who === 'all' || effOwner(p) === who);
+ $('#calls').innerHTML = mine.map(([r, p, f]) => `<li><b>${esc(r.name)}</b>${cname(r) !== r.name ? ` (${esc(cname(r))})` : ''}, ${esc(r.phone)} · ${esc(svcNames(r))}, ${money(totalOf(p))}, sent ${fmtDate(p.sentAt)}
+  <div class="row" style="display:flex;flex-wrap:wrap;gap:6px;margin:4px 0"><span class="tag ${f.at < today0 ? 'urgent' : ''}">Day ${f.day} · ${f.at < today0 ? 'overdue since ' + fmtDate(f.at) : 'due today'}</span><span class="tag ${S.away[p.owner] ? 'cover' : ''}">${esc(ownerLabel(p))}</span></div>
+  <div class="sub">Say: “Hi ${esc(r.name.split(' ')[0])}, it’s EPOCH. Checking you got our proposal for ${esc(r.addr)} and whether you have any questions on the scope or timing.”</div>
+  <div class="actions"><button class="btn light" type="button" data-fu="${r.id}" data-note="Left a message">Left a message</button><button class="btn light" type="button" data-fu="${r.id}" data-note="Talked: still deciding">Talked, still deciding</button><button class="btn" type="button" data-doc="${r.id}">They accepted</button><button class="btn red" type="button" data-lost="${r.id}">Lost</button></div>
+  <p class="sub" style="margin:6px 0 0"><label>Owner ${ownerSelect('data-owner', r.id, p.owner)}</label></p></li>`).join('')
+  || `<li class="empty" style="list-style:none">${due.length ? 'No calls for this person today.' : 'No follow-ups due today. Send a proposal from Requests to see one here.'}</li>`;
+
+ $('#cover').innerHTML = TEAM.map(m => `<div class="cov"><b>${esc(m)}</b><select class="sm" data-cover="${esc(m)}" aria-label="${esc(m)} today"><option value="">In today</option>${TEAM.filter(o => o !== m).map(o => `<option value="${esc(o)}" ${S.away[m] === o ? 'selected' : ''}>Out · ${esc(short(o))} covers</option>`).join('')}</select></div>`).join('')
+  + (Object.keys(S.away).length ? '<p class="sub" style="margin:8px 0 0">Demo starts with the office manager out, so you can see covered calls.</p>' : '');
+}
+$('main').addEventListener('click', e => {
+ const t = e.target.closest('[data-open],[data-fu],[data-doc],[data-lost],[data-unanet],[data-client],[data-new-for]'); if (!t) return;
+ if (t.dataset.open) { current = +t.dataset.open; const r = S.requests.find(x => x.id === current); if (r && !isOpen(r)) reqFilter = 'all'; tab('inbox'); }
+ if (t.dataset.fu) { const p = S.proposals[t.dataset.fu]; const f = p.followups.find(x => !x.done); Object.assign(f, { done: true, doneAt: Date.now(), by: effOwner(p), note: t.dataset.note }); save(); renderAll(); const n = p.followups.find(x => !x.done); toast(n ? `Logged in the client’s history. Next follow-up on day ${n.day}.` : 'Logged. That was the last scheduled follow-up.'); }
+ if (t.dataset.doc) { const r = S.requests.find(x => x.id === +t.dataset.doc); showDoc(r, S.proposals[r.id]); }
+ if (t.dataset.lost) { const r = S.requests.find(x => x.id === +t.dataset.lost); lose(r, S.proposals[r.id]); }
+ if (t.dataset.unanet) exportUnanet(S.requests.find(x => x.id === +t.dataset.unanet));
+ if (t.dataset.client) { currentClient = +t.dataset.client; tab('clients'); }
+ if (t.dataset.newFor) { const c = S.clients.find(x => x.id === +t.dataset.newFor); const k = c.contacts[0] || {}; openLogCall({ owner: c.name, type: c.type, source: 'Repeat client', name: k.name, phone: k.phone, email: k.email }); }
+});
+function exportUnanet(r) {
+ const p = S.proposals[r.id]; const w = S.won.find(x => x.rid === r.id); const c = clientOf(r);
+ const rows = [['Project Number', 'Project Name', 'Client', 'Client Type', 'Contact', 'Phone', 'Email', 'Site Address', 'APN', 'Services', 'Contract Value', 'Lead Source', 'Referred By', 'Proposal Sent', 'Accepted']];
+ rows.push([w.job, `${cname(r)} - ${r.addr}`, cname(r), c?.type, r.name, r.phone, r.email, site(r), r.apn, svcNames(r), totalOf(p), r.source, r.referred, new Date(p.sentAt).toISOString().slice(0, 10), new Date(p.wonAt).toISOString().slice(0, 10)]);
+ const csv = rows.map(row => row.map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(',')).join('\n');
+ const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' })); a.download = `epoch-project-${w.job}.csv`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+ toast('Project record downloaded as CSV, ready to import.');
+}
+
+// ---------- Clients (the CRM) ----------
+function statsOf(c) {
+ const rs = S.requests.filter(r => r.cid === c.id);
+ const ps = rs.map(r => [r, S.proposals[r.id]]).filter(([, p]) => p);
+ const won = ps.filter(([, p]) => p.status === 'won'), lost = ps.filter(([, p]) => p.status === 'lost');
+ const open = rs.filter(isOpen), sent = ps.filter(([, p]) => p.status === 'sent');
+ const notes = S.notes.filter(n => n.cid === c.id);
+ const times = [...rs.map(r => r.at), ...ps.flatMap(([, p]) => [p.sentAt, p.wonAt, p.lostAt, ...(p.followups || []).filter(f => f.done).map(f => f.doneAt)]), ...notes.map(n => n.at)].filter(Boolean);
+ const jobs = [...S.won.filter(w => w.cid === c.id), ...PAST.filter(p => p.client === c.name)];
+ return { rs, ps, won, lost, open, sent, notes, jobs, last: times.length ? Math.max(...times) : 0,
+  refs: S.requests.filter(r => r.referred && r.referred === c.name),
+  wonV: won.reduce((a, [, p]) => a + totalOf(p), 0),
+  pendV: sent.reduce((a, [, p]) => a + totalOf(p), 0) };
+}
+function historyOf(c) {
+ const ev = [];
+ for (const r of S.requests.filter(x => x.cid === c.id)) {
+  ev.push({ at: r.at, k: 'req', t: `Request: ${svcNames(r)} at ${site(r)}`, s: `${CHANNELS[r.channel]} · taken by ${r.by} · ${r.name}${r.referred ? ` · referred by ${r.referred}` : ''}`, rid: r.id });
+  const p = S.proposals[r.id]; if (!p) continue;
+  if (p.reviewAt) ev.push({ at: p.reviewAt, k: 'rev', t: `${pid(r)} sent to the President for review` });
+  if (p.approvedAt) ev.push({ at: p.approvedAt, k: 'rev', t: `${pid(r)} approved by the President` });
+  if (p.sentAt) ev.push({ at: p.sentAt, k: 'sent', t: `Proposal ${pid(r)} sent: ${money(totalOf(p))}`, s: `Follow-ups owned by ${p.owner}` });
+  for (const f of p.followups || []) if (f.done) ev.push({ at: f.doneAt, k: 'fu', t: `Day ${f.day} follow-up: ${f.note}`, s: `by ${f.by}` });
+  if (p.wonAt) ev.push({ at: p.wonAt, k: 'won', t: `Won ${pid(r)}: accepted by ${p.signer}, ${money(totalOf(p))}` });
+  if (p.lostAt) ev.push({ at: p.lostAt, k: 'lost', t: `Lost ${pid(r)}: ${p.lostReason}` });
+ }
+ for (const n of S.notes.filter(x => x.cid === c.id)) ev.push({ at: n.at, k: 'note', t: `${n.kind}: ${n.text}`, s: `by ${n.by}` });
+ for (const j of PAST.filter(x => x.client === c.name)) ev.push({ at: new Date(j.year, 5, 1).getTime(), k: 'won', t: `Job ${j.job}: ${j.svcs.join(', ')} at ${j.addr}`, s: j.file, yearOnly: j.year });
+ return ev.sort((a, b) => b.at - a.at);
+}
+function renderClients() {
+ const sel = $('#ctype'); if (!sel.options.length) sel.innerHTML = '<option value="">All types</option>' + TYPES.map(t => `<option>${esc(t)}</option>`).join('');
+ const q = $('#cq').value.trim().toLowerCase(), ty = sel.value;
+ const hay = c => [c.name, c.type, ...c.contacts.flatMap(k => [k.name, k.phone, k.email]), ...S.requests.filter(r => r.cid === c.id).map(site)].join(' ').toLowerCase();
+ const rows = S.clients.map(c => [c, statsOf(c)]).filter(([c]) => (!ty || c.type === ty) && (!q || hay(c).includes(q))).sort((a, b) => b[1].last - a[1].last);
+ $('#client-list').innerHTML = rows.map(([c, s]) => `<button class="req" type="button" data-cid="${c.id}" aria-current="${c.id === currentClient}">
+  <span class="row"><b>${esc(c.name)}</b><span class="tag">${esc(c.type)}</span>${s.refs.length ? `<span class="tag src">Sent ${plural(s.refs.length, 'referral')}</span>` : ''}</span>
+  <span class="row meta">${plural(s.rs.length, 'request')}${s.won.length ? ` · ${s.won.length} won (${money(s.wonV)})` : ''}${s.jobs.length - s.won.length > 0 ? ` · ${plural(s.jobs.length - s.won.length, 'past job')}` : ''}${s.last ? ` · last touch ${ago(s.last)}` : ''}</span>
+  ${s.open.length || s.sent.length ? `<span class="svc">${s.open.length ? `${s.open.length} open` : ''}${s.open.length && s.sent.length ? ' · ' : ''}${s.sent.length ? `${s.sent.length} proposal${s.sent.length === 1 ? '' : 's'} out, ${money(s.pendV)}` : ''}</span>` : ''}
+ </button>`).join('') || '<p class="empty">No client matches.</p>';
+ renderClientDetail();
+}
+function renderClientDetail() {
+ const c = S.clients.find(x => x.id === currentClient);
+ const el = $('#client-detail');
+ if (!c) { el.innerHTML = '<p class="empty">Pick a client.</p>'; return; }
+ const s = statsOf(c);
+ const firstAt = Math.min(...s.rs.map(r => r.at), ...s.notes.map(n => n.at), Date.now());
+ const firstYear = Math.min(...s.jobs.map(j => j.year), new Date(firstAt).getFullYear());
+ const nextFU = s.sent.map(([r, p]) => [r, p, p.followups.find(f => !f.done)]).filter(x => x[2]).sort((a, b) => a[2].at - b[2].at)[0];
+ const decided = s.won.length + s.lost.length;
+ const ev = historyOf(c);
+ el.innerHTML = `
+ <div class="panel">
+  <div class="hrow"><h2>${esc(c.name)}</h2><button class="btn" type="button" data-new-for="${c.id}">+ New request</button></div>
+  <p class="sub" style="margin:0">${firstYear < new Date().getFullYear() ? `Client since ${firstYear}` : `First contact ${fmtDate(firstAt)}`} · found EPOCH by ${esc(c.source)}${c.referredBy ? `, referred by ${S.clients.some(x => x.name === c.referredBy) ? `<button class="linkish" type="button" data-client="${S.clients.find(x => x.name === c.referredBy).id}">${esc(c.referredBy)}</button>` : esc(c.referredBy)}` : ''}</p>
+  <p class="sub" style="margin:8px 0 0"><label>Client type <select class="sm" data-ctype="${c.id}">${TYPES.map(t => `<option ${t === c.type ? 'selected' : ''}>${esc(t)}</option>`).join('')}</select></label></p>
+  ${c.note ? `<p class="scope">${esc(c.note)}</p>` : ''}
+  <div class="kv">
+   <div><b>${s.rs.length}</b><span>requests</span></div>
+   <div><b>${s.ps.filter(([, p]) => p.sentAt).length}</b><span>proposals sent</span></div>
+   <div><b>${money(s.wonV)}</b><span>won through the desk (${s.won.length})</span></div>
+   <div><b>${decided ? Math.round(s.won.length / decided * 100) + '%' : '–'}</b><span>win rate</span></div>
+   <div><b>${s.jobs.length}</b><span>jobs on file</span></div>
+  </div>
+  ${nextFU ? `<div class="flag" style="margin-bottom:0"><b>Next:</b> day ${nextFU[2].day} follow-up on ${esc(pid(nextFU[0]))} (${money(totalOf(nextFU[1]))}), ${nextFU[2].at < today0 ? 'overdue since ' + fmtDate(nextFU[2].at) : nextFU[2].at < endToday ? 'due today' : fmtDate(nextFU[2].at)} · ${esc(ownerLabel(nextFU[1]))}</div>` : ''}
+ </div>
+ <div class="panel"><h2>Contacts</h2>
+  <ul class="contacts">${c.contacts.map(k => `<li><b>${esc(k.name)}</b>${k.role ? `, ${esc(k.role)}` : ''}<div class="sub">${esc(k.phone)}${k.email ? ` · ${esc(k.email)}` : ''}</div></li>`).join('')}</ul>
+  <details style="margin-top:8px"><summary>Add a contact</summary>
+   <form id="add-contact" class="fgrid" style="margin-top:8px">
+    <label class="f">Name *<input name="name" required autocomplete="off"></label>
+    <label class="f">Role<input name="role" autocomplete="off" placeholder="Architect, accounts payable…"></label>
+    <label class="f">Phone<input name="phone" inputmode="tel" autocomplete="off"></label>
+    <label class="f">Email<input name="email" type="email" autocomplete="off"></label>
+    <div class="wide"><button class="btn light" type="submit">Save contact</button></div>
+   </form></details>
+ </div>
+ ${s.refs.length ? `<div class="panel"><h2>Work they’ve sent EPOCH</h2><ul class="contacts">${s.refs.map(r => `<li><button class="linkish" type="button" data-client="${r.cid}">${esc(cname(r))}</button>: ${esc(svcNames(r))}<div class="sub">${fmtDate(r.at)} · ${esc({new:'New', draft:'Drafting', review:'President review', sent:'Proposal out', won:'Won', lost:'Lost'}[stateOf(r)])}${S.proposals[r.id]?.sentAt ? ` · ${money(totalOf(S.proposals[r.id]))}` : ''}</div></li>`).join('')}</ul></div>` : ''}
+ <div class="panel"><h2>Log a call, email or note</h2>
+  <form id="add-note"><div class="fgrid">
+   <label class="f">Type<select name="kind"><option>Call</option><option>Email</option><option>Meeting</option><option>Note</option></select></label>
+   <label class="f">By<select name="by">${TEAM.map(m => `<option>${esc(m)}</option>`).join('')}</select></label>
+   <label class="f wide">What happened *<textarea name="text" required placeholder="What they said, what you promised, what’s next"></textarea></label>
+  </div><button class="btn light" type="submit">Add to history</button></form>
+ </div>
+ <div class="panel"><h2>History</h2>
+  <ol class="tl">${ev.map(x => `<li class="k-${x.k === 'note' ? 'note' : x.k}"><span class="when">${x.yearOnly ? x.yearOnly + ' · from the files' : fmtWhen(x.at)}</span>${x.rid ? `<button class="linkish" type="button" data-open="${x.rid}">${esc(x.t)}</button>` : esc(x.t)}${x.s ? `<div class="sub">${esc(x.s)}</div>` : ''}</li>`).join('') || '<li>No history yet.</li>'}</ol>
+ </div>`;
+ el.querySelector('#add-note').addEventListener('submit', e => { e.preventDefault(); const f = e.target; const text = f.text.value.trim(); if (!text) return; S.notes.push({ cid: c.id, at: Date.now(), by: f.by.value, kind: f.kind.value, text }); save(); renderClients(); toast('Added to the client’s history.'); });
+ el.querySelector('#add-contact').addEventListener('submit', e => { e.preventDefault(); const f = e.target; const n = f.name.value.trim(); if (!n) return; c.contacts.push({ name: n, role: f.role.value.trim(), phone: f.phone.value.trim(), email: f.email.value.trim() }); save(); renderClients(); toast(`${n} added to ${c.name}.`); });
+}
+$('#cq').addEventListener('input', renderClients);
+$('#client-list').addEventListener('click', e => { const b = e.target.closest('[data-cid]'); if (!b) return; currentClient = +b.dataset.cid; renderClients(); if (innerWidth < 980) $('#client-detail').scrollIntoView({behavior:'smooth', block:'start'}); });
+
+// ---------- Past projects ----------
+function renderProjects() {
+ const q = $('#q').value.trim().toLowerCase();
+ const rows = allProjects().filter(p => !q || [p.job, p.client, p.addr, p.apn, p.svcs.join(' ')].join(' ').toLowerCase().includes(q.replace(/^apn\s*/, '')));
+ $('#proj').innerHTML = rows.map(p => `<tr><td>${esc(p.job)}</td><td>${esc(p.client)}</td><td>${esc(p.addr)}${p.apn ? `<div class="sub">APN ${esc(p.apn)}</div>` : ''}</td><td>${esc(p.svcs.join(', '))}</td><td>${p.year}</td><td>${esc(p.file)}</td></tr>`).join('') || '<tr><td colspan="6" class="sub">No match.</td></tr>';
+}
+$('#q').addEventListener('input', renderProjects);
+
+// ---------- Numbers ----------
+function renderNumbers() {
+ const props = Object.entries(S.proposals).map(([id, p]) => [S.requests.find(r => r.id === +id), p]).filter(([r]) => r);
+ const sent = props.filter(([, p]) => p.sentAt);
+ const won = props.filter(([, p]) => p.status === 'won'), lost = props.filter(([, p]) => p.status === 'lost');
+ const avgH = sent.length ? sent.reduce((a, [r, p]) => a + (p.sentAt - r.at) / HOUR, 0) / sent.length : null;
+ const late = sent.filter(([r, p]) => p.sentAt - r.at > 48 * HOUR).length;
+ const decided = won.length + lost.length;
+ const week = S.requests.filter(r => r.at >= Date.now() - 7 * DAY).length;
+ $('#stats').innerHTML = [
+  [week, `requests in the last 7 days (${S.requests.length} in the demo)`],
+  [sent.length, `proposals sent · ${late} took longer than 48 h`],
+  [avgH == null ? '–' : `${Math.round(avgH)} h`, 'average request-to-sent time (website promises 24–48 h)'],
+  [decided ? Math.round(won.length / decided * 100) + '%' : '–', `win rate (${won.length} won, ${lost.length} lost)`],
+  [money(won.reduce((a, [, p]) => a + totalOf(p), 0)), `won · ${money(props.filter(([, p]) => p.status === 'sent').reduce((a, [, p]) => a + totalOf(p), 0))} still out`]
+ ].map(([b, s]) => `<div class="stat"><b>${b}</b><span>${s}</span></div>`).join('');
+ const bars = (el, counts) => { const max = Math.max(1, ...Object.values(counts)); $(el).innerHTML = Object.entries(counts).sort((a, b) => b[1] - a[1]).map(([k, v]) => `<div><span>${esc(k)}</span><i style="width:${Math.max(4, v / max * 100)}%"></i><b>${v}</b></div>`).join('') || '<p class="sub">Nothing yet.</p>'; };
+ const src = {}, svc = {}, ref = {}, ty = {};
+ for (const r of S.requests) {
+  src[r.source] = (src[r.source] || 0) + 1;
+  for (const id of r.services) svc[SVC[id].name] = (svc[SVC[id].name] || 0) + 1;
+  if (r.referred) ref[r.referred] = (ref[r.referred] || 0) + 1;
+  const t = clientOf(r)?.type; if (t) ty[t] = (ty[t] || 0) + 1;
+ }
+ bars('#bars-src', src); bars('#bars-svc', svc); bars('#bars-ref', ref); bars('#bars-type', ty);
+}
+
+// ---------- Fee schedule ----------
+function renderSetup() {
+ $('#fees').innerHTML = SERVICES.map(s => `<tr><td>${esc(s.name)}<div class="sub">${esc(s.scope)}</div></td><td class="num">${s.fee ? money(s.fee) : 'Quoted'}</td><td class="num">${s.days || '–'}</td><td>${s.review ? 'Yes' : 'Only if a rule below applies'}</td></tr>`).join('');
+ $('#rules').innerHTML = RULES.map(r => `<li>${esc(r)}</li>`).join('');
+}
+
+// ---------- Tabs ----------
+function tab(name) {
+ document.querySelectorAll('nav.tabs button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === name)));
+ document.querySelectorAll('[data-panel]').forEach(s => s.hidden = s.dataset.panel !== name);
+ renderAll();
+ scrollTo({ top: 0 });
+}
+document.querySelector('nav.tabs').addEventListener('click', e => { const b = e.target.closest('button[data-tab]'); if (b) tab(b.dataset.tab); });
+$('#reset').addEventListener('click', () => { if (!confirm('Reset the demo to its starting sample data?')) return; S = seed(); current = S.requests.find(r => r.status === 'new')?.id; currentClient = S.requests.find(r => r.id === current)?.cid ?? 1; reqFilter = 'open'; who = 'all'; save(); renderAll(); toast('Demo reset.'); });
+
+function renderAll() { renderList(); renderWork(); renderPipeline(); renderClients(); renderProjects(); renderNumbers(); renderSetup(); }
+renderAll();
+})();
+</script>
+</body>
+</html>
