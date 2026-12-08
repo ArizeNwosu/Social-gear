@@ -98,6 +98,7 @@
 @media (max-width: 639px) { .actionbar { grid-template-columns: 96px minmax(0, 1fr); } }
 @media (max-width: 479px) { #company .rows__value { max-width: none; white-space: nowrap; } }
 .estimate-photo { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--r-lg); margin-top: var(--s-6); }
+@media (max-width: 639px) { .estimate-photo { aspect-ratio: 5 / 8; margin-top: var(--s-4); } }
 /* the industries pair */
 .pair img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--r-lg); }
 </style>
@@ -236,7 +237,7 @@
             <p>Tell us what the job is and where. Photos, plans and bid dates help us price it faster.</p>
           </div>
           <p class="t-small">Or call the office on <a class="link" href="tel:+18052939251">(805) 293-9251</a>, 8 AM to 5 PM weekdays. Weekends by appointment.</p>
-          <img class="estimate-photo" src="img/street-crew.webp" width="1200" height="800" alt="JSL crew and roller finishing a newly paved residential street" loading="lazy" decoding="async">
+          <picture><source media="(max-width: 639px)" srcset="img/street-crew-tall.webp" width="500" height="800"><img class="estimate-photo" src="img/street-crew.webp" width="1200" height="800" alt="JSL crew and roller finishing a newly paved residential street" loading="lazy" decoding="async"></picture>
         </div>
         <div class="span-6 start-7">
           <form class="form" action="mailto:jsllandmarkpaving@gmail.com" method="post" enctype="text/plain" data-endpoint="" novalidate>
