@@ -1,531 +1,400 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-type="service" data-radius="soft" data-buttons="arrow" data-motion>
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
-<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
-<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0e1a33">
-<meta name="format-detection" content="telephone=no">
-<link rel="preload" as="image" href="img/home-hero-800.webp" imagesrcset="img/home-hero-800.webp 800w, img/home-hero-1200.webp 1200w, img/home-hero-1920.webp 1920w" imagesizes="(min-width:901px) 44vw, 100vw" fetchpriority="high">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<title>Laurus College redesign concept · clickable mockup · Social Gear</title>
+<title>Laurus College: online degrees in California and Nevada</title>
+<meta name="description" content="Concept homepage for Laurus College: associate and bachelor’s degrees and one-year certificates taught 100% online, with locations in San Luis Obispo, Atascadero, Santa Maria, Oxnard, Chula Vista and Las Vegas.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Laurus College: online degrees in California and Nevada">
+<meta property="og:description" content="A redesign concept by Social Gear: every program’s cost in one table, admissions in three steps, six locations.">
+<meta property="og:image" content="share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/favicon-32.png" type="image/png">
+<meta name="theme-color" content="#ffffff">
 <link rel="canonical" href="https://www.social-gear.com/proposals/laurus-college/draft/">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap">
+<meta name="site-kind" content="other">
+<meta name="page-type" content="service">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400..700&family=Libre+Franklin:wght@400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="stylesheet" href="assets/icons/icon.css">
 <style>
-:root{--navy:#0e1a33;--navy2:#16264a;--blue:#3a6fc4;--gold:#e7b34a;--ink:#14213d;--soft:#4b5875;--line:#dfe4ee;--bg:#f6f7fb;--card:#fff;--ok:#1f7a4d}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);font-size:16px;line-height:1.55}
-a{color:var(--blue)}
-.concept{background:#fff6dd;color:#5a4300;font-size:13px;text-align:center;padding:8px 12px;border-bottom:1px solid #f0dca3}
-.concept a{color:#5a4300;font-weight:600}
-header.site{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line)}
-.bar{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:20px;padding:12px 20px}
-.logo{font-family:Fraunces,Georgia,serif;font-weight:700;font-size:24px;letter-spacing:.04em;color:var(--navy);text-decoration:none;white-space:nowrap}
-.logo small{display:block;font-family:Inter;font-size:11px;letter-spacing:.3em;text-align:center;margin-top:-4px}
-nav.main{display:flex;gap:4px;margin-left:auto}
-nav.main a{color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;padding:10px 12px;border-radius:8px}
-nav.main a:hover,nav.main a[aria-current]{background:#eef2fa}
-.actions{display:flex;gap:8px;align-items:center}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:600 15px Inter;border-radius:10px;padding:12px 18px;text-decoration:none;border:2px solid transparent;cursor:pointer;min-height:44px}
-.btn.primary{background:var(--blue);color:#fff}
-.btn.gold{background:var(--gold);color:var(--navy)}
-.btn.ghost{border-color:var(--line);color:var(--ink);background:#fff}
-.btn.ghost-dark{border-color:rgba(255,255,255,.4);color:#fff;background:transparent}
-.menu-btn{display:none;margin-left:auto;background:none;border:0;font-size:26px;min-width:44px;min-height:44px;cursor:pointer;color:var(--navy)}
-.util{background:var(--navy);color:#cdd6ea;font-size:13px}
-.util .bar{padding:6px 20px;justify-content:flex-end;gap:18px}
-.util a{color:#cdd6ea;text-decoration:none}
-.view{display:none}.view.on{display:block}
-.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
-/* home */
-.hero{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;padding:56px 0 40px}
-.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--gold);margin:0 0 12px}
-h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.1;margin:0 0 12px}
-.hero h1{font-size:clamp(36px,5.5vw,60px);max-width:760px}
-.hero p.lead{font-size:19px;color:#d6deef;max-width:640px;margin:0 0 24px}
-.finder{background:#fff;color:var(--ink);border-radius:16px;padding:20px;max-width:860px;box-shadow:0 20px 40px rgba(0,0,0,.25)}
-.finder h2{font-size:20px;font-family:Inter;font-weight:700;margin:0 0 12px}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{border:2px solid var(--line);background:#fff;border-radius:999px;padding:10px 16px;font:600 15px Inter;cursor:pointer;color:var(--ink);min-height:44px}
-.chip[aria-pressed=true]{border-color:var(--blue);background:#eef3fc;color:var(--blue)}
-.trust{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:22px;font-size:14px;color:#cdd6ea}
-.trust b{color:#fff}
-section.block{padding:48px 0}
-section.block h2{font-size:clamp(28px,3.5vw,38px)}
-.sub{color:var(--soft);max-width:680px;margin:0 0 24px}
-.tasks{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-.task{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;text-decoration:none;color:var(--ink);display:block;transition:transform .15s}
-.task .n{font-size:13px;font-weight:700;color:var(--blue)}
-.task h3{font-family:Inter;font-size:18px;margin:6px 0}
-.task p{margin:0;color:var(--soft);font-size:14px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
-.prog{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:6px}
-.prog .area{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
-.prog h3{font-family:Inter;font-size:17px;margin:0}
-.facts{display:flex;flex-wrap:wrap;gap:6px;font-size:13px;color:var(--soft)}
-.facts span{background:var(--bg);border-radius:6px;padding:2px 8px}
-.prog .cost{font-weight:700;font-size:15px}
-.prog a.more{margin-top:auto;font-weight:600;text-decoration:none}
-.prog.hide{display:none}
-.note{font-size:13px;color:var(--soft)}
-.split{display:grid;grid-template-columns:1.2fr 1fr;gap:28px;align-items:start}
-.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px}
-.locs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
-.locs span{background:var(--bg);border-radius:8px;padding:10px;font-weight:600;font-size:14px;text-align:center}
-.cta-band{background:var(--navy);color:#fff;padding:44px 0}
-.cta-band .wrap{display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between}
-.cta-band h2{font-size:30px;margin:0}
-/* program page */
-.crumbs{font-size:14px;color:#cdd6ea;margin-bottom:14px}.crumbs a{color:#cdd6ea}
-.p-hero{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;padding:40px 0 0}
-.keyfacts{display:grid;grid-template-columns:repeat(5,1fr);background:#fff;color:var(--ink);border-radius:16px 16px 0 0;margin-top:28px;overflow:hidden}
-.keyfacts div{padding:16px 18px;border-right:1px solid var(--line)}
-.keyfacts div:last-child{border:0}
-.keyfacts small{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--soft);font-weight:700}
-.keyfacts b{font-size:18px}
-.tabs{position:sticky;top:69px;z-index:10;background:#fff;border-bottom:1px solid var(--line)}
-.tabs .wrap{display:flex;gap:4px;overflow-x:auto}
-.tabs a{padding:14px 14px;text-decoration:none;color:var(--ink);font-weight:600;font-size:15px;white-space:nowrap;border-bottom:3px solid transparent}
-.tabs a:hover{border-color:var(--gold)}
-.p-body{display:grid;grid-template-columns:1fr 340px;gap:32px;padding:32px 20px 56px;max-width:1180px;margin:0 auto}
-.p-body section{margin-bottom:40px;scroll-margin-top:140px}
-.p-body h2{font-size:28px}
-table{border-collapse:collapse;width:100%;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
-td,th{padding:12px 16px;border-bottom:1px solid var(--line);text-align:left}
-td:last-child,th:last-child{text-align:right}
-tr.total td{font-weight:700;background:#f1f5fc}
-details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:8px}
-summary{font-weight:600;cursor:pointer}
-.sticky-card{position:sticky;top:140px}
-.sticky-card .panel h3{font-family:Inter;font-size:18px}
-ul.ticks{padding:0;list-style:none;margin:0 0 16px}
-ul.ticks li{padding-left:24px;position:relative;margin:6px 0}
-ul.ticks li:before{content:"✓";position:absolute;left:0;color:var(--ok);font-weight:700}
-.steps{counter-reset:s;list-style:none;padding:0}
-.steps li{counter-increment:s;position:relative;padding:0 0 14px 44px}
-.steps li:before{content:counter(s);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px}
-.cols{columns:2;column-gap:24px;padding-left:18px}
-/* form */
-.form-wrap{max-width:560px;margin:40px auto;padding:0 20px}
-form .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-label{display:block;font-weight:600;font-size:14px;margin:12px 0 6px}
-input,select{width:100%;font:16px Inter;padding:12px;border:1.5px solid #c7cfdd;border-radius:10px;background:#fff;min-height:48px}
-.progress{display:flex;gap:6px;margin-bottom:16px}.progress i{flex:1;height:6px;border-radius:4px;background:var(--line)}.progress i.on{background:var(--blue)}
-.consent{font-size:12px;color:var(--soft);margin-top:12px}
-.done{text-align:center}
-.done .big{font-size:48px}
-/* assistant */
-.ask-fab{position:fixed;right:20px;bottom:20px;z-index:30;box-shadow:0 10px 30px rgba(14,26,51,.3)}
-.ask{position:fixed;right:20px;bottom:84px;z-index:31;width:min(380px,calc(100vw - 24px));background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 20px 50px rgba(14,26,51,.3);display:none;flex-direction:column;max-height:70vh}
-.ask.on{display:flex}
-.ask header{background:var(--navy);color:#fff;padding:14px 16px;border-radius:16px 16px 0 0;display:flex;justify-content:space-between;align-items:center}
-.ask header button{background:none;border:0;color:#fff;font-size:22px;cursor:pointer;min-width:44px;min-height:44px}
-.msgs{padding:14px;overflow:auto;display:flex;flex-direction:column;gap:10px}
-.m{border-radius:12px;padding:10px 12px;font-size:14px;max-width:90%}
-.m.u{background:var(--blue);color:#fff;align-self:flex-end}
-.m.b{background:var(--bg);align-self:flex-start}
-.m.b .src{display:block;font-size:12px;color:var(--soft);margin-top:6px}
-.qs{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 14px}
-.qs button{font:600 13px Inter;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:8px 12px;cursor:pointer;min-height:40px}
-footer.site{background:var(--navy);color:#cdd6ea;padding:40px 0;font-size:14px}
-footer.site .cols4{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
-footer.site b{color:#fff;display:block;margin-bottom:8px}
-footer.site a{color:#cdd6ea;display:block;text-decoration:none;padding:3px 0}
-@media (max-width:900px){
- nav.main,.actions .ghost,.util{display:none}
- .menu-btn{display:block}
- nav.main.open{display:flex;flex-direction:column;position:absolute;top:100%;left:0;right:0;background:#fff;border-bottom:1px solid var(--line);padding:8px 12px 16px}
- nav.main.open a{padding:14px 12px;font-size:17px}
- .actions{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:10px 12px;z-index:25;display:grid;grid-template-columns:1fr 1fr;gap:8px}
- .actions .call-m{display:inline-flex!important}
- body{padding-bottom:70px}
- .ask-fab{bottom:84px;right:12px;width:52px;height:52px;padding:0;border-radius:50%}.ask-fab .fab-label{display:none}.ask{bottom:148px}
- .tasks{grid-template-columns:1fr 1fr}
- .split,.p-body{grid-template-columns:1fr}
- .keyfacts{grid-template-columns:1fr 1fr}
- .keyfacts div{border-bottom:1px solid var(--line)}
- .tabs{top:69px}
- .sticky-card{position:static}
- footer.site .cols4{grid-template-columns:1fr 1fr}
- .locs{grid-template-columns:1fr 1fr}
- .cols{columns:1}
+:root {
+  --p-bg: #ffffff; --p-surface: #f4f4f2; --p-ink: #082141; --p-muted: #5d6f86;
+  --p-accent: #f99b1c; --p-accent-ink: #111111; --p-action: #082141; --p-action-ink: #ffffff;
+  --p-inv-bg: #082141; --p-inv-surface: #172f4d; --p-inv-ink: #ffffff; --p-inv-muted: #99a4b3;
+  --p-inv-accent: #f99b1c; --p-inv-accent-ink: #111111; --p-inv-action: #f99b1c; --p-inv-action-ink: #111111;
+  --font-display: "Source Serif 4", Georgia, serif;
+  --font-text: "Libre Franklin", system-ui, sans-serif;
+  --display-weight: 400;
+  --display-tracking: -0.02em;
+  --display-tracking-xl: -0.026em;
 }
-@media (max-width:480px){.tasks{grid-template-columns:1fr}form .row{grid-template-columns:1fr}}
-.call-m{display:none!important}
-/* ---------- photos + Leo ---------- */
-::selection{background:var(--gold);color:var(--navy)}
-input,select{caret-color:var(--blue)}
-:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:6px}
-img{max-width:100%;height:auto;display:block}
-picture{display:block}
-.tour-photo{margin:-24px -24px 18px;border-radius:16px 16px 0 0;overflow:hidden}
-.tour-photo img{width:100%;aspect-ratio:2/1;object-fit:cover;object-position:50% 100%}
-.hero-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px;align-items:center}
-.hero-photo{margin:0;grid-column:2;grid-row:1;align-self:stretch;position:relative;min-height:420px}
-.hero-photo img{position:absolute;top:0;left:0;inset:0;width:100%;height:100%;object-fit:cover;object-position:42% 60%;border-radius:20px;box-shadow:0 24px 48px rgba(0,0,0,.35)}
-.hero-photo figcaption{position:absolute;left:14px;bottom:14px;background:rgba(14,26,51,.82);color:#fff;font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px}
-.hero-copy{grid-column:1;grid-row:1;min-width:0}
-.where-photo{margin:0;position:relative}
-.where-photo img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 22%;border-radius:20px}
-.where-photo figcaption{font-size:13px;color:var(--soft);margin-top:8px}
-blockquote.mission{margin:24px 0 0;padding:20px 22px;background:#fff;border:1px solid var(--line);border-radius:16px}
-blockquote.mission h3{font-family:Inter;font-size:15px;font-weight:700;color:var(--blue);margin:0 0 8px}
-blockquote.mission p{font-family:Fraunces,Georgia,serif;font-size:20px;line-height:1.4;margin:0}
-.cta-band{position:relative;overflow:hidden;padding:56px 0 0;background:linear-gradient(90deg,rgba(14,26,51,.96) 0%,rgba(14,26,51,.88) 50%,rgba(14,26,51,.55) 100%),url(img/grad-band-1200.jpg) center 35%/cover no-repeat var(--navy)}
-.cta-band .wrap{align-items:flex-end;flex-wrap:nowrap}
-.cta-band .cta-copy{padding-bottom:56px;max-width:600px}
-.cta-band h2{font-size:clamp(28px,3.4vw,38px);margin:0 0 10px}
-.cta-band p{color:#d6deef;margin:0 0 20px;font-size:17px}
-.cta-band .leo{width:200px;height:auto;flex:none;margin-right:12px;filter:drop-shadow(0 14px 22px rgba(0,0,0,.4))}
-.p-hero{position:relative}
-@media (min-width:901px){
- .p-hero{background:linear-gradient(90deg,var(--navy) 0%,var(--navy) 46%,rgba(14,26,51,.7) 70%,rgba(14,26,51,.35) 100%),url(img/about-hero-1200.jpg) right 18%/56% auto no-repeat var(--navy)}
-}
-.guide-photo{margin:-24px -24px 18px;border-radius:16px 16px 0 0;overflow:hidden}
-.guide-photo img{width:100%;aspect-ratio:3/2;object-fit:cover}
-.form-head{display:flex;gap:14px;align-items:center;margin-bottom:4px}
-.form-head img{width:64px;height:64px;flex:none}
-.form-head h2{margin:0}
-.done .leo{width:150px;height:auto;margin:0 auto 8px}
-.avatar{width:40px;height:40px;border-radius:50%;background:#fff;flex:none;object-fit:cover}
-.ask header .who{display:flex;gap:10px;align-items:center}
-.ask-fab{padding:8px 18px 8px 8px}
-.ask-fab .avatar{width:36px;height:36px;background:#fff7e3}
-@media (hover:hover){.task:hover{transform:translateY(-2px);border-color:var(--blue)}}
-@media (hover:none){.task:hover{transform:none}}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
-@media (max-width:900px){
- html{-webkit-text-size-adjust:100%}
- a,button{-webkit-tap-highlight-color:rgba(58,111,196,.15)}
- .hero{padding:0 0 32px}
- .hero-grid{grid-template-columns:1fr;gap:0}
- .hero-photo{grid-column:1;grid-row:auto;min-height:0;margin:0 -20px 24px}
- .hero-photo img{position:static;aspect-ratio:16/10;border-radius:0;box-shadow:none;object-position:42% 55%}
- .hero-copy{grid-row:auto}
- .hero h1{font-size:clamp(32px,8.6vw,44px)}
- .hero p.lead{font-size:17px}
- .finder{padding:16px;margin:0 -4px}
- .chips{flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-inline:16px;margin:0 -16px;padding:2px 16px 6px;scrollbar-width:none}
- .chips::after{content:"";flex:0 0 4px}
- .chips::-webkit-scrollbar{display:none}
- .chip{flex:none;scroll-snap-align:start}
- .trust{font-size:13px;gap:8px 16px}
- section.block{padding:40px 0}
- .where-photo{margin-top:8px}
- .cta-band{padding-top:40px;background:linear-gradient(180deg,rgba(14,26,51,.9),rgba(14,26,51,.97)),url(img/grad-band-800.jpg) center/cover no-repeat var(--navy)}
- .cta-band .wrap{flex-direction:column;align-items:flex-start;position:relative}
- .cta-band .cta-copy{padding-bottom:40px;padding-right:96px}
- .cta-band .leo{position:absolute;right:8px;top:-8px;width:96px;margin:0}
- .keyfacts div:last-child{grid-column:1/-1}
- .p-body{padding:24px 20px 40px;gap:8px}
- .p-body h2{font-size:24px}
- .tabs a{padding:14px 12px;min-height:48px;display:flex;align-items:center}
- .actions{padding:10px 12px max(10px,env(safe-area-inset-bottom))}
- body{padding-bottom:calc(70px + env(safe-area-inset-bottom))}
- .ask-fab{bottom:calc(84px + env(safe-area-inset-bottom));right:12px;width:56px;height:56px;padding:0;border-radius:50%;background:#fff7e3;border:2px solid var(--gold)}
- .ask-fab .avatar{width:48px;height:48px;background:transparent}
- .ask{left:0;right:0;bottom:0;width:100%;max-height:82dvh;border-radius:20px 20px 0 0;padding-bottom:env(safe-area-inset-bottom)}
- .ask header{border-radius:20px 20px 0 0}
- .form-wrap{margin:20px auto}
- .form-head img{width:52px;height:52px}
- footer.site{padding-bottom:24px}
-}
-@media (max-width:480px){
- td,th{padding:10px 12px;font-size:14px}
- #cost table thead{display:none}
- #cost table tr{display:grid;grid-template-columns:1fr auto;border-bottom:1px solid var(--line);padding:10px 12px}
- #cost table td{border:0;padding:2px 0}
- #cost table td:first-child{grid-column:1/-1;font-weight:700}
- #cost table td:nth-child(2){color:var(--soft);text-align:left}
-}
+</style>
+<link rel="stylesheet" href="assets/ui/base.css">
+<link rel="stylesheet" href="assets/ui/chat/fragment.css">
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/moments/moments.js">
+<link rel="modulepreload" href="assets/moments/lib.js">
+<link rel="modulepreload" href="assets/moments/word-highlight/moment.js">
+<!-- page CSS: the client's logo at a size its small "College" line can be read; what sits inside the Leo frame -->
+<style>
+  .nav__logo img { height: 40px; }
+  .footer .nav__logo img { height: 48px; }
+  @media (max-width: 639px) { .nav__logo img { height: 32px; } }
+  #leo .frame { background: var(--surface); }
+  #leo .leo-stage { position: absolute; inset: 0; display: grid; grid-template-columns: 34% minmax(0, 1fr); align-items: end; gap: var(--s-4); padding: var(--s-6) var(--s-6) 0; }
+  #leo .leo-pic { width: 100%; height: auto; }
+  #leo .ui-chat { align-self: stretch; margin: 0 calc(-1 * var(--s-6) - 32px) -32px 0; width: auto; max-width: none; overflow: hidden; }
+  #leo .ui-chat__body { overflow: hidden; }
+  #leo .leo-qs { display: grid; gap: var(--s-2); justify-items: start; }
+  #leo .leo-qs .btn { padding-inline: 0; white-space: normal; height: auto; min-height: 44px; text-align: left; max-width: 100%; }
+  @media (max-width: 639px) { #leo .leo-stage { grid-template-columns: 30% minmax(0, 1fr); padding: var(--s-4) var(--s-4) 0; gap: var(--s-2); } #leo .frame { --ratio: 125%; } }
+  #locations .tile__media { --tile-ratio: 1 / 1; }
+  @media (max-width: 1023px) { #locations .tile.span-2 { grid-column: span 4; } }
+  @media (max-width: 639px) { #locations .tile.span-2 { grid-column: span 1; } #locations .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 640px) and (max-width: 1023px) {
+    #costs .grid > * { grid-column: 1 / -1; } #costs .grid { row-gap: var(--s-6); } #costs { --h: 2; } #costs .frame.costs__photo { --ratio: 44%; }
+    #programs .frame { --ratio: 56%; }
+    #admissions { --h: 2; }
+  }
+  @media (min-width: 1024px) and (max-width: 1279px) { #admissions .panel { --p-h: 200px; } }
+  @media (max-width: 639px) { #programs .frame { --ratio: 185%; } #admissions .card .panel { --p-h: 220px; } #costs { --hm: 2; } #costs .frame.costs__photo { --ratio: 40%; } #costs .stack-6 { gap: var(--s-5); } #programs { --hm: 2; } #admissions { --hm: 2; } #admissions .panel { --p-h: 160px; } }
+  #costs .costs__photo { --ratio: 88%; }
+  #questions .questions__photo { --ratio: 56%; margin-top: var(--s-4); }
+  #request .request__photo { margin-top: var(--s-6); }
+/* hero: an arched top, echoing the fountain arch in the photograph */
+.hero--split .hero__media { border-radius: 50% 50% var(--r-lg) var(--r-lg) / 34% 34% var(--r-lg) var(--r-lg); }
+@media (max-width:1023px){ .hero--split .hero__media { border-radius: 50% 50% var(--r-lg) var(--r-lg) / 46% 46% var(--r-lg) var(--r-lg); } }
+@media (max-width:639px){ .hero--split .ly-float { display:none; } }
 </style>
 </head>
 <body>
-<div class="concept">Concept mockup by <a href="../blueprint.html">Social Gear</a> for discussion. Facts and prices come from lauruscollege.edu as of Dec 4, 2026. Forms and the assistant are a demo: nothing is sent.</div>
+<!-- type: service (an online college with six on-site locations; site-kind other)
+     deal: hero split, nav nav-mega|nav-split|nav-centre -> nav-split dealt, dealt again to nav-centre (nav-split holds four words and
+     the student-question menu needs five), close close-type, footer footer-visit dealt again to footer-dark (footer-visit is one
+     address; Laurus has six locations), rhythm dark-band (locations), buttons arrow, mark: the client's own logo
+     palette: the client's own colours from its logo (navy #082141 ink and action, gold #f99b1c accent) through start.mjs brand;
+     type source-serif (Source Serif 4 / Libre Franklin), a serif that sits with the logo's serif letters
+     moments: word-highlight (the Laurus mission statement, its own section) -->
 
-<div class="util"><div class="bar"><a href="#home">Search</a><a href="#home">College Catalog (PDF)</a><a href="#home">Current students: My Laurus Portal</a><a href="tel:+18052671690">(805) 267-1690</a></div></div>
-<header class="site"><div class="bar" style="position:relative">
- <a class="logo" href="#home">LAURUS<small>COLLEGE</small></a>
- <button class="menu-btn" aria-label="Open menu" aria-expanded="false" id="menuBtn">☰</button>
- <nav class="main" id="mainNav" aria-label="Main">
-  <a href="#programs-list" data-go="home">Programs</a>
-  <a href="#cost" data-go="home">Cost &amp; Aid</a>
-  <a href="#admissions" data-go="home">Admissions</a>
-  <a href="#where" data-go="home">Online &amp; Locations</a>
-  <a href="#about" data-go="home">About</a>
- </nav>
- <div class="actions">
-  <a class="btn ghost call-m" href="tel:+18052671690">Call</a>
-  <a class="btn ghost" href="#tour" data-go="home">Book a tour</a>
-  <a class="btn primary" href="#request">Request info</a>
- </div>
-</div></header>
+<header class="nav nav--centre">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo" href="#top"><img src="img/logo-navy.png" width="800" height="214" alt="Laurus College"></a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item">
+        <a class="nav__link" href="#programs">Programs <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav__menu">
+          <div class="wrap grid">
+            <div class="menu-col span-3">
+              <p class="t-label">Bachelor’s degrees</p>
+              <a href="program.html">Business Administration<span>4 years, $85,650 total</span></a>
+              <a href="#programs">Information Technology<span>4 years, $85,650 total</span></a>
+              <a href="#programs">Audio Video Production<span>4 years, $90,000 total</span></a>
+            </div>
+            <div class="menu-col span-3">
+              <p class="t-label">Associate and certificates</p>
+              <a href="#programs">Associate degrees<span>2 years, from $46,250</span></a>
+              <a href="#programs">One-year certificates<span>5 programs, $25,050 each</span></a>
+            </div>
+            <a class="menu-card span-3 start-10" href="program.html">
+              <div class="panel"><img class="frame__img" src="img/grad-faces-800.jpg" alt="Two Laurus College graduates smiling in caps and gowns"></div>
+              <span class="t-card">BS Business Administration</span>
+              <span class="t-small muted">Cost, courses and careers on one page</span>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="nav__item"><a class="nav__link" href="#costs">Cost &amp; aid</a></div>
+      <div class="nav__item"><a class="nav__link" href="#admissions">Admissions</a></div>
+      <div class="nav__item"><a class="nav__link" href="#locations">Locations</a></div>
+      <div class="nav__item"><a class="nav__link" href="#about">About</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="#request">Request info</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
 
-<!-- ================= HOME ================= -->
-<main class="view on" id="home">
- <section class="hero"><div class="wrap hero-grid">
-  <figure class="hero-photo">
-   <picture><source type="image/webp" srcset="img/home-hero-800.webp 800w, img/home-hero-1200.webp 1200w, img/home-hero-1920.webp 1920w" sizes="(min-width:901px) 44vw, 100vw"><img src="img/home-hero-800.jpg" srcset="img/home-hero-800.jpg 800w, img/home-hero-1200.jpg 1200w, img/home-hero-1920.jpg 1920w" sizes="(min-width:901px) 44vw, 100vw" width="800" height="450" fetchpriority="high" decoding="async" alt="Three Laurus College students working together on a laptop outdoors"></picture>
-   <figcaption>Laurus students, on campus and online</figcaption>
-  </figure>
-  <div class="hero-copy">
-  <h1>Earn your degree online, with people in your corner.</h1>
-  <p class="lead">Associate and Bachelor’s degrees and one-year certificates, 100% online, with in-person help at six locations in California and Nevada.</p>
-  <div class="finder" role="group" aria-labelledby="finder-h">
-   <h2 id="finder-h">What do you want to study?</h2>
-   <div class="chips" id="areaChips">
-    <button class="chip" aria-pressed="true" data-area="all">All programs</button>
-    <button class="chip" aria-pressed="false" data-area="Technology">Technology</button>
-    <button class="chip" aria-pressed="false" data-area="Business">Business</button>
-    <button class="chip" aria-pressed="false" data-area="Healthcare">Healthcare</button>
-    <button class="chip" aria-pressed="false" data-area="Audio &amp; Video">Audio &amp; Video</button>
-    <button class="chip" aria-pressed="false" data-area="Certificate">1-year certificates</button>
-   </div>
-  </div>
-  <div class="trust"><span><b>DEAC</b> accredited</span><span><b>BPPE</b> approved</span><span><b>6</b> on-site locations</span><span><b>100%</b> online coursework</span><span>Est. <b>2006</b></span><span>Military &amp; veteran benefits supported</span></div>
-  </div>
- </div></section>
+<main id="top">
+  <section class="hero hero--split" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text grid hero__grid">
+      <div class="hero__text span-5">
+        <h1 id="hero-h">Online degrees in California and Nevada</h1>
+        <p class="hero__lead">Associate and bachelor’s degrees and one-year certificates, taught 100% online, with advisors and computer labs at six locations. Certificates from $25,050.</p>
+        <div class="btn-row"><a class="btn btn--primary" href="#request">Request info<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="#costs">Compare program costs</a></div>
+      </div>
+      <div class="hero__media span-6 start-7">
+        <img src="img/home-hero-1200.jpg" srcset="img/home-hero-800.jpg 800w, img/home-hero-1200.jpg 1200w, img/home-hero-1920.jpg 1920w" sizes="(min-width:1024px) 90vw, 140vw" width="1200" height="675" alt="Three Laurus students working on a laptop on a bench by a fountain" style="--ly-pos: 29% 50%; --ly-pos-phone: 39% 70%" fetchpriority="high" data-source="client" data-subject="Laurus students">
+        <div class="ly-float">
+          <div class="ly-float__row"><span>FAFSA school code</span><span>041414</span></div>
+          <div class="ly-float__title">Federal aid and military benefits accepted for degree programs</div>
+        </div>
+      </div>
+    </div></div>
+  </section>
 
- <section class="block" id="programs-list"><div class="wrap">
-  <h2>Programs</h2>
-  <p class="sub">Every card shows length, credits and the estimated program total, so you can compare before you call. (In this concept, every card opens the BS Business Administration example page.)</p>
-  <div class="grid" id="progGrid"></div>
-  <p class="note" style="margin-top:14px">Certificate programs are not yet approved for students enrolled in Nevada, for Federal Financial Aid or for VA funding (per the Laurus programs page). Estimated totals include tuition, registration, equipment and program fees, before any aid or transfer credit.</p>
- </div></section>
+  <section class="section" id="programs" aria-labelledby="programs-h">
+    <div class="wrap">
+        <div class="grid grid--top">
+          <div class="span-5 stack-6">
+            <div class="section-head"><h2 id="programs-h">Degrees and certificates by subject</h2><p>Thirteen programs in five areas. Each total covers tuition, registration, equipment and program fees, before aid or transfer credit.</p></div>
+            <ul class="rows">
+              <li><span class="rows__name">Technology</span><p>Cyber Security, Information Technology</p><span class="rows__value">from $46,250</span></li>
+              <li><span class="rows__name">Business</span><p>Business Administration, AS and BS</p><span class="rows__value">from $46,250</span></li>
+              <li><span class="rows__name">Healthcare</span><p>Healthcare Management, occupational associate</p><span class="rows__value">$46,250</span></li>
+              <li><span class="rows__name">Audio and video</span><p>Audio Video Production, AS and BS</p><span class="rows__value">from $50,800</span></li>
+              <li><span class="rows__name">One-year certificates</span><p>Five programs, from VIBE Coding to Casino and Gaming Management</p><span class="rows__value">$25,050</span></li>
+            </ul>
+          </div>
+          <div class="frame frame--photo frame--split span-6 start-7">
+            <img class="frame__img" src="img/funding-hero-1200.jpg" width="1200" height="675" alt="Laurus College graduates seated in rows at commencement" loading="lazy" style="object-position: 40% 50%" data-source="client" data-subject="Laurus graduates">
+          </div>
+        </div>
+    </div>
+  </section>
 
- <section class="block" style="background:#fff;border-block:1px solid var(--line)"><div class="wrap">
-  <h2>Your next step, in four clicks or less</h2>
-  <div class="tasks">
-   <a class="task" href="#programs-list"><span class="n">1 · Choose</span><h3>Pick a program</h3><p>Compare length, credits and cost side by side.</p></a>
-   <a class="task" href="#cost"><span class="n">2 · Plan</span><h3>See cost &amp; aid</h3><p>Program totals, FAFSA code 041414, military benefits.</p></a>
-   <a class="task" href="#where"><span class="n">3 · Visit</span><h3>Online + on-site</h3><p>Six locations with labs, internet and advising.</p></a>
-   <a class="task" href="#request"><span class="n">4 · Talk</span><h3>Request info</h3><p>Four fields. An advisor follows up.</p></a>
-  </div>
- </div></section>
+  <section class="section" id="costs" aria-labelledby="costs-h" style="--h: 2">
+    <div class="wrap stack-8">
+        <div class="grid grid--top">
+          <div class="span-5 stack-6">
+            <div class="section-head"><h2 id="costs-h">Total cost of every degree and certificate</h2><p>Tuition, registration, equipment and program fees in one number, before aid or transfer credit.</p></div>
+            <div>
+              <p class="t-label muted">Bachelor’s degrees, 4 years, 190 credits</p>
+              <ul class="rows">
+                <li><a class="rows__name link" href="program.html">BS Business Administration</a><span class="rows__value">$85,650</span></li>
+                <li><span class="rows__name">BS Information Technology</span><span class="rows__value">$85,650</span></li>
+                <li><span class="rows__name">BS Audio Video Production</span><span class="rows__value">$90,000</span></li>
+              </ul>
+            </div>
+            <div>
+              <p class="t-label muted">Associate degrees, 2 years, 100 credits</p>
+              <ul class="rows">
+                <li><span class="rows__name">AS Cyber Security</span><span class="rows__value">$46,450</span></li>
+                <li><span class="rows__name">AS Information Technology</span><span class="rows__value">$46,250</span></li>
+                <li><span class="rows__name">AS Business Administration</span><span class="rows__value">$46,250</span></li>
+                <li><span class="rows__name">OA Healthcare Management</span><span class="rows__value">$46,250</span></li>
+                <li><span class="rows__name">AS Audio Video Production</span><span class="rows__value">$50,800</span></li>
+              </ul>
+            </div>
+          </div>
+          <div class="frame frame--photo costs__photo span-6 start-7">
+            <img class="frame__img" src="img/alumni-gallery-5-800.jpg" width="800" height="600" alt="Laurus graduates in caps and gowns lined up in a hallway before commencement" loading="lazy" style="object-position: 60% 35%" data-source="client">
+          </div>
+        </div>
+        <div class="grid grid--top">
+          
+          <div class="span-5 stack-6">
+            <div>
+              <p class="t-label muted">One-year certificates, 50 credits each</p>
+              <ul class="rows">
+                <li><span class="rows__name">VIBE Coding</span><span class="rows__value">$25,050</span></li>
+                <li><span class="rows__name">Help Desk and Support</span><span class="rows__value">$25,050</span></li>
+                <li><span class="rows__name">Hospitality Management</span><span class="rows__value">$25,050</span></li>
+                <li><span class="rows__name">Agricultural Business Management</span><span class="rows__value">$25,050</span></li>
+                <li><span class="rows__name">Casino and Gaming Management</span><span class="rows__value">$25,050</span></li>
+              </ul>
+            </div>
+            <p class="t-small">Certificates are not yet approved for federal financial aid, VA funding or students in Nevada. Degree programs accept FAFSA (school code 041414) and military benefits.</p>
+          </div>
+          <div class="frame frame--photo costs__photo costs__photo--b span-6 start-7">
+            <img class="frame__img" src="img/alumni-gallery-1-800.jpg" width="800" height="600" alt="Laurus graduates in caps and gowns outside commencement" loading="lazy" style="object-position: 50% 40%" data-source="client">
+          </div>
+        </div>
+    </div>
+  </section>
 
- <section class="block" id="cost"><div class="wrap split">
-  <div>
-   <h2>Cost &amp; aid, in one place</h2>
-   <p class="sub">Today each price sits at the bottom of its own program page. Here every total lives in one table, next to how to pay for it.</p>
-   <table aria-label="Estimated program totals">
-    <thead><tr><th>Program type</th><th>Length</th><th>Estimated total</th></tr></thead>
-    <tbody>
-     <tr><td>1-year certificates (5 programs)</td><td>1 yr · 50 credits</td><td>$25,050</td></tr>
-     <tr><td>Associate degrees (AS, OA)</td><td>2 yrs · 100 credits</td><td>$46,250 – $50,800</td></tr>
-     <tr><td>Bachelor’s degrees (BS)</td><td>4 yrs · 190 credits</td><td>$85,650 – $90,000</td></tr>
-    </tbody>
-   </table>
-  </div>
-  <div class="panel">
-   <h3 style="font-family:Inter;font-size:19px">Paying for your degree</h3>
-   <ol class="steps">
-    <li><b>Complete the FAFSA</b> at studentaid.gov with school code <b>041414</b>.</li>
-    <li><b>Meet with financial planning</b> to review your results.</li>
-    <li><b>Confirm your funding</b>: aid, military benefits and payment options.</li>
-   </ol>
-   <a class="btn primary" href="#request">Build my funding plan</a>
-  </div>
- </div></section>
+  <section class="section" id="admissions" aria-labelledby="admissions-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="admissions-h">Admissions in 3 steps</h2><p>The requirements from the catalog, in the order an advisor takes you through them.</p></div>
+      <div class="grid">
+        <article class="card card--row span-4">
+          <span class="step-num">1</span>
+          <h3>Talk to an advisor</h3>
+          <p>Pick a program and a start date with an admissions advisor, online or at a location.</p>
+          <div class="panel"><img class="frame__img" src="img/programs-hero-800.jpg" width="800" height="450" alt="A Laurus advisor laughing with students outdoors" loading="lazy" style="object-position: 50% 85%" data-source="client"></div>
+        </article>
+        <article class="card card--row span-4">
+          <span class="step-num">2</span>
+          <h3>Send your diploma and transcripts</h3>
+          <p>A high school diploma or equivalent, and transcripts for any credit you can transfer.</p>
+          <div class="panel"><img class="frame__img" src="img/home-support-800.jpg" width="800" height="1000" alt="A Laurus College student in a Laurus T-shirt smiling outdoors" loading="lazy" style="object-position: 50% 30%" data-source="client"></div>
+        </article>
+        <article class="card card--row span-4">
+          <span class="step-num">3</span>
+          <h3>Set up your funding</h3>
+          <p>Complete the FAFSA with code 041414 and review aid and military benefits with financial planning.</p>
+          <div class="panel"><img class="frame__img" src="img/military-hero-800.jpg" width="800" height="450" alt="Two Laurus graduates in caps and gowns giving a thumbs up" loading="lazy" data-source="client"></div>
+        </article>
+      </div>
+    </div>
+  </section>
 
- <section class="block" id="admissions" style="background:#fff;border-block:1px solid var(--line)"><div class="wrap split">
-  <div>
-   <h2>Admissions, step by step</h2>
-   <p class="sub">Today the requirements live inside a 3,800-word Academic Policies page. Here they get their own short page.</p>
-   <ol class="steps">
-    <li><b>Talk to an admissions advisor</b> about your goals and program.</li>
-    <li><b>Show high school completion</b> (diploma or equivalent; alternatives such as a DD-214 are listed in the catalog).</li>
-    <li><b>Send transcripts</b> for eligible transfer credit and finish faster.</li>
-    <li><b>Set up funding</b> and choose your start date.</li>
-   </ol>
-   <p class="note">Steps summarized from the Laurus Academic Policies and Financial Aid pages. Laurus admissions to confirm the exact order.</p>
-  </div>
-  <div class="panel" id="tour">
-   <figure class="tour-photo"><picture><source type="image/webp" srcset="img/programs-hero-800.webp 800w, img/programs-hero-1200.webp 1200w" sizes="(min-width:901px) 460px, 100vw"><img src="img/programs-hero-800.jpg" srcset="img/programs-hero-800.jpg 800w, img/programs-hero-1200.jpg 1200w" sizes="(min-width:901px) 460px, 100vw" width="800" height="450" loading="lazy" decoding="async" alt="Laurus College students collaborating on coursework"></picture></figure>
-   <h3 style="font-family:Inter;font-size:19px">Prefer to see it in person?</h3>
-   <p>Book a visit to any on-site location, or take the 360° virtual tour when <em>you</em> choose to open it.</p>
-   <a class="btn ghost" href="#request">Book a tour</a>
-  </div>
- </div></section>
+  <section class="section ground-inverse" id="locations" aria-labelledby="locations-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="locations-h">Six locations near you. <span class="muted">Classes stay 100% online.</span></h2><p>Each location has computer labs, high-speed internet and in-person advising, for the days you want help face to face.</p></div>
+      <div class="grid">
+        <div class="tile span-2"><div class="tile__media"><img src="img/locimg-slo.jpg" alt="The Laurus College storefront in San Luis Obispo" loading="lazy" data-source="client"></div><div class="tile__head"><h3>San Luis Obispo, CA</h3></div></div>
+        <div class="tile span-2"><div class="tile__media"><img src="img/locimg-atascadero.jpg" alt="The Laurus College building in Atascadero" loading="lazy" data-source="client"></div><div class="tile__head"><h3>Atascadero, CA</h3></div></div>
+        <div class="tile span-2"><div class="tile__media"><img src="img/locimg-santa-maria.jpg" alt="The Laurus College building in Santa Maria" loading="lazy" data-source="client"></div><div class="tile__head"><h3>Santa Maria, CA</h3></div></div>
+        <div class="tile span-2"><div class="tile__media"><img src="img/locimg-oxnard.jpg" alt="The Laurus College building in Oxnard" loading="lazy" data-source="client"></div><div class="tile__head"><h3>Oxnard, CA</h3></div></div>
+        <div class="tile span-2"><div class="tile__media"><img src="img/locimg-chula-vista.jpg" alt="The glass office building that houses Laurus College in Chula Vista" loading="lazy" data-source="client"></div><div class="tile__head"><h3>Chula Vista, CA</h3></div></div>
+        <div class="tile span-2"><div class="tile__media"><img src="img/locimg-las-vegas.jpg" alt="The Laurus College building in Las Vegas" loading="lazy" data-source="client"></div><div class="tile__head"><h3>Las Vegas, NV</h3></div></div>
+      </div>
+    </div>
+  </section>
 
- <section class="block" id="where"><div class="wrap split">
-  <div>
-   <h2>100% online. Real people nearby.</h2>
-   <p class="sub">Study on your schedule. When you want face-to-face help, use computer labs, high-speed internet and in-person advising.</p>
-   <div class="locs"><span>San Luis Obispo, CA</span><span>Atascadero, CA</span><span>Santa Maria, CA</span><span>Oxnard, CA</span><span>Chula Vista, CA</span><span>Las Vegas, NV</span></div>
-   <blockquote class="mission" id="about">
-    <h3>Our mission</h3>
-    <p>“Laurus College provides high-quality, flexible online learning through guided pathways that equip students with knowledge and skills aligned with evolving workforce needs.”</p>
-   </blockquote>
-  </div>
-  <figure class="where-photo">
-   <picture><source type="image/webp" srcset="img/home-support-480.webp 480w, img/home-support-800.webp 800w" sizes="(min-width:901px) 40vw, 100vw"><img src="img/home-support-800.jpg" srcset="img/home-support-480.jpg 480w, img/home-support-800.jpg 800w" sizes="(min-width:901px) 40vw, 100vw" width="800" height="1000" loading="lazy" decoding="async" alt="A Laurus College student in a Laurus T-shirt smiling while studying outdoors"></picture>
-   <figcaption>Study online, with an advisor who knows your name.</figcaption>
-  </figure>
- </div></section>
+  <section class="section statement" id="about" data-moment="word-highlight" aria-label="The Laurus College mission">
+    <div class="wrap">
+      <p class="t-label">Our mission, since 2006</p>
+      <p class="mo-wh__text">Laurus College provides high-quality, flexible online learning through <strong>guided pathways</strong> that equip students with knowledge and skills aligned with evolving workforce needs.</p>
+    </div>
+  </section>
 
- <section class="cta-band" aria-labelledby="cta-h"><div class="wrap">
-  <div class="cta-copy">
-   <h2 id="cta-h">Graduation is the goal. Let’s plan yours.</h2>
-   <p>Talk to an admissions advisor, or ask Leo anything about programs, cost and locations.</p>
-   <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn gold" href="#request">Request info</a><a class="btn ghost-dark" href="tel:+18052671690">(805) 267-1690</a></div>
-  </div>
-  <img class="leo" src="img/leo-cutout.png" srcset="img/leo-cutout.png 1x, img/leo-cutout@2x.png 2x" width="300" height="347" loading="lazy" decoding="async" alt="Leo, the Laurus College lion mascot, giving a thumbs up">
- </div></section>
+  <section class="section" id="leo" aria-labelledby="leo-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-5 stack-6">
+          <div class="section-head"><h2 id="leo-h">Ask Leo about programs and cost</h2><p>Leo, the Laurus lion, answers from lauruscollege.edu and the catalog, names the page each answer comes from, and passes anything else to admissions.</p></div>
+          <div class="leo-qs" id="leo-qs" aria-label="Questions to ask Leo"></div>
+        </div>
+        <div class="frame frame--split span-6 start-7">
+          <div class="leo-stage">
+            <img class="leo-pic" src="img/leo-cutout.png" srcset="img/leo-cutout.png 1x, img/leo-cutout@2x.png 2x" width="300" height="347" alt="Leo, the Laurus College lion mascot, giving a thumbs up" loading="lazy" data-source="client">
+            <div class="ui ui-panel ui-chat" data-ui="chat">
+              <div class="ui-head"><img class="ui-agent" src="img/leo-head.png" width="160" height="160" alt=""><div class="ui-title">Leo</div><span class="ui-spacer"></span></div>
+              <div class="ui-chat__body" id="leo-log" aria-live="polite">
+                <div class="ui-msg ui-msg--bot"><span class="ui-msg__col"><span class="ui-chat__answer">Hi, I’m Leo. Ask me about programs, cost, aid or locations. If the website doesn’t say, I’ll tell you and connect you with an advisor.</span></span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="questions" aria-labelledby="questions-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-5 stack-4">
+          <h2 id="questions-h">Questions about Laurus College</h2>
+          <p>What students ask admissions most, answered from the catalog.</p>
+          <a class="link" href="#request">Send your own question</a>
+          <div class="frame frame--photo questions__photo"><img class="frame__img" src="img/alumni-gallery-4-800.jpg" width="800" height="600" alt="Laurus graduates in caps and gowns celebrating outdoors" loading="lazy" style="object-position: 50% 40%" data-source="client"></div>
+        </div>
+        <div class="faq span-6 start-7">
+          <div class="faq__item"><h3>Is Laurus College accredited?</h3><p>Yes. Laurus is accredited by DEAC, the Distance Education Accrediting Commission, and approved by California’s BPPE.</p></div>
+          <div class="faq__item"><h3>Do I ever need to come to a Laurus location?</h3><p>No. Coursework is 100% online. The six locations are there for labs, internet and advising when you want them.</p></div>
+          <div class="faq__item"><h3>Can I use federal aid or VA benefits?</h3><p>For degree programs, yes: FAFSA school code 041414 and military benefits. Certificates are not yet approved for either.</p></div>
+          <div class="faq__item"><h3>Can I transfer credit into a Laurus degree?</h3><p>Send your transcripts during admissions. Eligible credit counts toward your program, so you finish sooner.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="request" aria-labelledby="request-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-5">
+          <div class="section-head"><h2 id="request-h">Request info about a degree or certificate</h2><p>Four fields. Your request goes to admissions by email straight away, and an advisor calls or texts you back.</p></div>
+          <div class="frame frame--photo frame--split request__photo"><img class="frame__img" src="img/alumni-gallery-2-800.jpg" width="800" height="600" alt="Laurus College graduates celebrating outdoors in caps and gold stoles" loading="lazy" data-source="client"></div>
+        </div>
+        <div class="span-6 start-7">
+          <form class="form" action="mailto:admissions@laurus.example" method="post" enctype="text/plain" data-endpoint="" data-sent="Your info request is in. An admissions advisor will be in touch." novalidate>
+            <div class="field field--full"><label for="f-program">Program</label>
+              <select id="f-program" name="program" required aria-describedby="f-program-err">
+                <option value="">Choose a program</option>
+                <option>BS Business Administration</option><option>BS Information Technology</option><option>BS Audio Video Production</option>
+                <option>AS Cyber Security</option><option>AS Information Technology</option><option>AS Business Administration</option>
+                <option>OA Healthcare Management</option><option>AS Audio Video Production</option>
+                <option>Certificate: VIBE Coding</option><option>Certificate: Help Desk and Support</option><option>Certificate: Hospitality Management</option>
+                <option>Certificate: Agricultural Business Management</option><option>Certificate: Casino and Gaming Management</option>
+                <option>Not sure yet</option>
+              </select>
+              <p class="field__error" id="f-program-err" hidden>Choose a program, or “Not sure yet”.</p></div>
+            <div class="field"><label for="f-name">First name</label>
+              <input id="f-name" name="first-name" type="text" autocomplete="given-name" required aria-describedby="f-name-err">
+              <p class="field__error" id="f-name-err" hidden>Write your first name.</p></div>
+            <div class="field"><label for="f-email">Email</label>
+              <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="f-email-err">
+              <p class="field__error" id="f-email-err" hidden>Write an email address with an @, like name@example.com.</p></div>
+            <div class="field field--full"><label for="f-phone">Mobile phone</label>
+              <input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required aria-describedby="f-phone-err">
+              <p class="field__error" id="f-phone-err" hidden>Write a mobile number an advisor can call or text.</p></div>
+            <p class="t-small">By sending, you agree that Laurus College may contact you by email, phone or text. Consent is not required to enroll.</p>
+            <div class="btn-row"><button class="btn btn--primary" type="submit">Request info</button></div>
+            <p class="form__status" role="status" data-form-status></p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
 </main>
 
-<!-- ================= PROGRAM PAGE ================= -->
-<main class="view" id="program" style="scroll-margin-top:200px">
- <section class="p-hero"><div class="wrap">
-  <div class="crumbs"><a href="#home">Home</a> / <a href="#programs-list">Programs</a> / BS Business Administration</div>
-  <h1 style="font-size:clamp(32px,5vw,52px)">BS Business Administration</h1>
-  <p class="lead" style="color:#d6deef;max-width:640px;font-size:18px">Develop the leadership, finance, marketing and strategy skills employers look for, for professional and management roles across industries.</p>
-  <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn gold" href="#request">Request info</a><a class="btn ghost-dark" href="#p-cost">See cost</a></div>
-  <div class="keyfacts">
-   <div><small>Length</small><b>4 yrs full-time</b></div>
-   <div><small>Credits</small><b>190 quarter</b></div>
-   <div><small>Format</small><b>100% online</b></div>
-   <div><small>Est. total</small><b>$85,650</b></div>
-   <div><small>On-site help</small><b>6 CA &amp; NV</b></div>
+<footer class="footer closing footer--dark ground-inverse" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--type">
+      <div class="section-head">
+        <h2 id="close-h">Talk to an admissions advisor</h2>
+        <p>Call (805) 267-1690, or send four fields and an advisor calls you.</p>
+      </div>
+      <a class="btn btn--primary btn--xl btn--wide" href="#request">Request info<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="nav__logo" href="#top"><img src="img/logo-white-h.png" width="800" height="214" alt="Laurus College"></a>
+          <p class="footer__lede">Online degrees and certificates since 2006.</p>
+        </div>
+        <div class="span-2 footer__col"><h3>Programs</h3><ul><li><a href="#programs">By subject</a></li><li><a href="program.html">BS Business</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Cost &amp; aid</h3><ul><li><a href="#costs">Program totals</a></li><li><a href="#questions">Aid questions</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Admissions</h3><ul><li><a href="#admissions">3 steps</a></li><li><a href="#request">Request info form</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>About</h3><ul><li><a href="#locations">Locations</a></li><li><a href="#about">Mission</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 Laurus College &nbsp; A redesign concept by <a href="../blueprint.html">Social Gear</a>, with facts and prices from lauruscollege.edu</span>
+      </div>
+    </div>
   </div>
- </div></section>
- <nav class="tabs" aria-label="On this page"><div class="wrap">
-  <a href="#p-overview">Overview</a><a href="#p-careers">Careers</a><a href="#p-cost">Cost &amp; aid</a><a href="#p-courses">Courses</a><a href="#p-next">How to start</a>
- </div></nav>
- <div class="p-body">
-  <div>
-   <section id="p-overview"><h2>Overview</h2>
-    <ul class="ticks"><li>Apply leadership and management skills that drive organizational success</li><li>Evaluate marketing strategies and use technology effectively</li><li>Communicate and operate with professional business tools</li></ul>
-    <details><summary>Enrolling from Nevada?</summary><p>Nevada has not yet approved this program’s name change. NV students enroll in the BS in Business Systems Management, take POL 210 (1 quarter unit, no tuition cost), for 191 total credits.</p></details>
-   </section>
-   <section id="p-careers"><h2>Where this degree can take you</h2>
-    <ul class="cols"><li>Human Resource Specialist</li><li>Market Research Analyst</li><li>Management Consultant</li><li>Project Manager</li><li>Compensation &amp; Benefits Analyst</li><li>Talent Acquisition Specialist</li><li>Social Media Manager</li><li>Logistics Manager</li><li>Entrepreneur</li></ul>
-   </section>
-   <section id="p-cost"><h2>Cost &amp; aid</h2>
-    <table><tbody>
-     <tr><td>Tuition</td><td>$76,000</td></tr><tr><td>Registration fee</td><td>$100</td></tr><tr><td>Equipment package</td><td>$2,950</td></tr><tr><td>Program fees</td><td>$6,600</td></tr><tr class="total"><td>Estimated program total</td><td>$85,650</td></tr>
-    </tbody></table>
-    <p class="note">Before financial aid or transfer credit. Figures are subject to change; the College Catalog governs. School Performance Fact Sheet available as PDF.</p>
-    <p><b>Ways to pay:</b> federal student aid (FAFSA school code 041414), military &amp; veteran benefits, and payment plans with the financial planning team.</p>
-   </section>
-   <section id="p-courses"><h2>What you’ll study</h2>
-    <details><summary>General education · 10 courses · 50 credits</summary><p>Starts with LAU100 College Orientation. Full course descriptions open from here, as they do today.</p></details>
-    <details><summary>Program core · 15 courses · 75 credits</summary><p>Course list and catalog descriptions.</p></details>
-    <details open><summary>Concentrations · choose one · 25 credits</summary><ul class="cols"><li>Strategic Leadership</li><li>Digital Marketing</li><li>Entrepreneurship</li><li>Hospitality Management</li><li>Healthcare Management</li><li>Human Resources Management</li><li>Logistics &amp; Supply Chain</li><li>UI/UX</li><li>Agricultural Business Mgmt</li><li>Smart Manufacturing</li></ul></details>
-    <details><summary>Open electives · 40 credits</summary><p>Choose from across the catalog.</p></details>
-   </section>
-   <section id="p-next"><h2>How to start</h2>
-    <ol class="steps"><li>Request info or call (805) 267-1690.</li><li>Meet your admissions advisor.</li><li>Send transcripts and complete the FAFSA.</li><li>Pick your start date.</li></ol>
-   </section>
-  </div>
-  <aside><div class="sticky-card"><div class="panel">
-   <figure class="guide-photo"><picture><source type="image/webp" srcset="img/grad-faces-480.webp 480w, img/grad-faces-800.webp 800w" sizes="(min-width:901px) 340px, 100vw"><img src="img/grad-faces-480.jpg" srcset="img/grad-faces-480.jpg 480w, img/grad-faces-800.jpg 800w" sizes="(min-width:901px) 340px, 100vw" width="480" height="320" loading="lazy" decoding="async" alt="Two Laurus College graduates smiling in caps and gowns at commencement"></picture></figure>
-   <h3>Get the BS Business Administration guide</h3>
-   <p class="note">Cost, courses and next steps, plus a call from an advisor.</p>
-   <a class="btn primary" style="width:100%" href="#request">Request info</a>
-   <a class="btn ghost" style="width:100%;margin-top:8px" href="tel:+18052671690">Call (805) 267-1690</a>
-   <hr style="border:0;border-top:1px solid var(--line);margin:16px 0">
-   <button class="btn ghost" style="width:100%" data-open-ask>Ask a question about this program</button>
-  </div></div></aside>
- </div>
-</main>
+</footer>
 
-<!-- ================= REQUEST INFO ================= -->
-<main class="view" id="request">
- <div class="form-wrap"><div class="panel">
-  <div id="step1">
-   <div class="progress"><i class="on"></i><i></i></div>
-   <div class="form-head"><img src="img/leo-head.png" width="160" height="160" alt="" class="avatar" style="background:#fff7e3"><h2 style="font-size:28px">Request information</h2></div>
-   <p class="note">Four fields. An admissions advisor gets your request by email right away and follows up.</p>
-   <form id="f1">
-    <label for="prog">Program of interest</label>
-    <select id="prog" required><option value="">Choose a program</option></select>
-    <div class="row"><div><label for="fn">First name</label><input id="fn" autocomplete="given-name" required></div><div><label for="em">Email</label><input id="em" type="email" autocomplete="email" required></div></div>
-    <label for="ph">Mobile phone</label><input id="ph" type="tel" autocomplete="tel" required>
-    <p class="consent">By submitting, you consent to Laurus College contacting you by email, phone or text, including automated technology. Consent is not required to enroll. Msg &amp; data rates may apply. (Laurus’s current consent language would be kept word for word.)</p>
-    <button class="btn primary" style="width:100%;margin-top:8px">Send my request</button>
-   </form>
-  </div>
-  <div id="step2" hidden>
-   <div class="progress"><i class="on"></i><i class="on"></i></div>
-   <h2 style="font-size:24px">✓ Sent to admissions. Two optional questions?</h2>
-   <p class="note">These help your advisor prepare. Skip if you like.</p>
-   <form id="f2">
-    <div class="row"><div><label for="zip">ZIP code</label><input id="zip" inputmode="numeric" autocomplete="postal-code"></div><div><label for="loc">Nearest location</label><select id="loc"><option>Online (not near a location)</option><option>San Luis Obispo</option><option>Atascadero</option><option>Santa Maria</option><option>Oxnard</option><option>Chula Vista</option><option>Las Vegas</option></select></div></div>
-    <label for="vet">U.S. veteran or active-duty service member?</label><select id="vet"><option>Prefer not to say</option><option>Yes</option><option>No</option></select>
-    <button class="btn primary" style="width:100%;margin-top:16px">Finish</button>
-    <a href="#home" style="display:block;text-align:center;margin-top:10px">Skip</a>
-   </form>
-  </div>
-  <div id="step3" class="done" hidden>
-   <img class="leo" src="img/leo-cutout.png" srcset="img/leo-cutout.png 1x, img/leo-cutout@2x.png 2x" width="300" height="347" loading="lazy" decoding="async" alt="Leo, the Laurus College lion mascot, giving a thumbs up"><h2 style="font-size:26px">You’re all set</h2>
-   <p>An admissions advisor will reach out. Want to keep exploring?</p>
-   <a class="btn ghost" href="#program">Back to your program</a>
-  </div>
- </div></div>
-</main>
+<nav class="actionbar" aria-label="Quick actions">
+  <a class="btn btn--secondary" href="tel:+18052671690">Call admissions</a>
+  <a class="btn btn--primary" href="#request">Request info</a>
+</nav>
 
-<footer class="site"><div class="wrap cols4">
- <div><b>Programs</b><a href="#programs-list">All programs</a><a href="#program">BS Business Administration</a><a href="#programs-list">Certificates</a></div>
- <div><b>Cost &amp; Admissions</b><a href="#cost">Cost &amp; aid</a><a href="#admissions">How to enroll</a><a href="#cost">Military &amp; veterans</a></div>
- <div><b>Current students</b><a href="#home">My Laurus Portal</a><a href="#home">Graduation</a><a href="#home">Teach-out programs</a><a href="#home">Consumer information</a></div>
- <div><b>Laurus College</b><a href="#about">About &amp; accreditation</a><a href="#home">Employers (TalentBridge)</a><a href="#home">Contact</a><a href="tel:+18052671690">(805) 267-1690</a></div>
-</div></footer>
-
-<button class="btn gold ask-fab" data-open-ask aria-controls="ask" aria-label="Ask Leo about programs"><img class="avatar" src="img/leo-head.png" width="160" height="160" alt=""><span class="fab-label">Ask Leo</span></button>
-<div class="ask" id="ask" role="dialog" aria-label="Ask Leo, the program assistant">
- <header><div class="who"><img class="avatar" src="img/leo-head.png" width="160" height="160" alt=""><div><b>Ask Leo</b><br><small style="opacity:.8">Program assistant · answers only from lauruscollege.edu</small></div></div><button aria-label="Close" id="askClose">×</button></header>
- <div class="msgs" id="msgs"><div class="m b">Hi, I’m Leo! Ask me about programs, cost, aid or locations. If the website doesn’t say, I’ll tell you and connect you with an advisor.</div></div>
- <div class="qs" id="qs"></div>
-</div>
-
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
 <script>
-const P=[
- ['Technology','AS Cyber Security','2 yrs','100 cr','$46,450'],
- ['Technology','AS Information Technology','2 yrs','100 cr','$46,250'],
- ['Technology','BS Information Technology','4 yrs','190 cr','$85,650'],
- ['Business','AS Business Administration','2 yrs','100 cr','$46,250'],
- ['Business','BS Business Administration','4 yrs','190 cr','$85,650','program'],
- ['Healthcare','OA Healthcare Management','2 yrs','100 cr','$46,250'],
- ['Audio & Video','AS Audio Video Production','2 yrs','100 cr','$50,800'],
- ['Audio & Video','BS Audio Video Production','4 yrs','190 cr','$90,000'],
- ['Certificate','VIBE Coding','1 yr','50 cr','$25,050'],
- ['Certificate','Help Desk and Support','1 yr','50 cr','$25,050'],
- ['Certificate','Hospitality Management','1 yr','50 cr','$25,050'],
- ['Certificate','Agricultural Business Management','1 yr','50 cr','$25,050'],
- ['Certificate','Casino & Gaming Management','1 yr','50 cr','$25,050']];
-const g=document.getElementById('progGrid'),sel=document.getElementById('prog');
-P.forEach(p=>{const d=document.createElement('article');d.className='prog';d.dataset.area=p[0];
- d.innerHTML=`<span class="area">${p[0]}</span><h3>${p[1]}</h3><div class="facts"><span>${p[2]}</span><span>${p[3]}</span><span>Online</span></div><span class="cost">Est. total ${p[4]}</span><a class="more" href="#${p[5]||'program'}">View program →</a>`;g.appendChild(d);
- const o=document.createElement('option');o.textContent=p[1];sel.appendChild(o)});
-sel.insertAdjacentHTML('beforeend','<option>Undecided / not sure yet</option>');
-document.getElementById('areaChips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;
- document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b));
- g.querySelectorAll('.prog').forEach(c=>c.classList.toggle('hide',b.dataset.area!=='all'&&c.dataset.area!==b.dataset.area));
- document.getElementById('programs-list').scrollIntoView({behavior:'smooth'})});
-// router: views by hash; in-page anchors fall back to home
-function route(){const h=location.hash.slice(1)||'home';const v=document.getElementById(h);let view='home';
- if(v&&v.classList.contains('view'))view=h;else if(v){view=v.closest('.view')?.id||'home'}
- document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id===view));
- if(v&&!v.classList.contains('view'))setTimeout(()=>v.scrollIntoView(),0);else setTimeout(()=>window.scrollTo(0,0),0);
- nav.classList.remove('open')}
-const nav=document.getElementById('mainNav');
-document.getElementById('menuBtn').onclick=e=>{const o=nav.classList.toggle('open');e.currentTarget.setAttribute('aria-expanded',o)};
-addEventListener('hashchange',route);route();
-document.getElementById('f1').onsubmit=e=>{e.preventDefault();step1.hidden=true;step2.hidden=false};
-document.getElementById('f2').onsubmit=e=>{e.preventDefault();step2.hidden=true;step3.hidden=false};
-// assistant demo: canned answers, each quoting its source page
-const A={
- 'How much is the BS in Business Administration?':['The estimated program total is $85,650: $76,000 tuition, $100 registration, $2,950 equipment package and $6,600 program fees, before aid or transfer credit.','Source: BS Business Administration page · Tuition & fees'],
- 'Can I use VA benefits for a certificate?':['Not right now. The programs page says certificate programs have not yet been approved for VA funding, Federal Financial Aid, or students enrolled in Nevada. Degree programs may qualify; an advisor can check your benefits.','Source: Degree Programs page · Certificate Programs'],
- 'Where are the on-site locations?':['Six: San Luis Obispo, Atascadero, Santa Maria, Oxnard and Chula Vista in California, and Las Vegas, Nevada. Each has computer labs, high-speed internet and in-person advising.','Source: On-Site Locations page'],
- 'When does the next term start?':['I can’t find a confirmed next start date on the website, so I won’t guess. Want an admissions advisor to text you the next start dates?','No source found · handed to admissions']};
-const qs=document.getElementById('qs'),msgs=document.getElementById('msgs'),ask=document.getElementById('ask');
-Object.keys(A).forEach(q=>{const b=document.createElement('button');b.textContent=q;b.onclick=()=>{msgs.insertAdjacentHTML('beforeend',`<div class="m u">${q}</div><div class="m b">${A[q][0]}<span class="src">${A[q][1]}</span></div>`);msgs.scrollTop=1e6};qs.appendChild(b)});
-document.querySelectorAll('[data-open-ask]').forEach(b=>b.onclick=()=>ask.classList.add('on'));
-document.getElementById('askClose').onclick=()=>ask.classList.remove('on');
+// Leo: a demo of the assistant, canned answers, each naming its source page
+const LEO = [
+  ['How much is the BS in Business Administration?', 'The estimated total is <b>$85,650</b>: $76,000 tuition, $100 registration, $2,950 equipment and $6,600 program fees, before aid or transfer credit.', 'BS Business Administration page'],
+  ['Can I use VA benefits for a certificate?', 'Not yet. Certificates are not approved for VA funding, federal aid or students in Nevada. Degree programs can be; an advisor can check your benefits.', 'Programs page'],
+  ['Where are the locations?', 'Six: San Luis Obispo, Atascadero, Santa Maria, Oxnard and Chula Vista in California, and Las Vegas, Nevada.', 'Locations page'],
+  ['When does the next term start?', 'The website doesn’t list a confirmed start date, so I won’t guess. An admissions advisor can text you the next dates.', 'No page found, passed to admissions']
+];
+const qs = document.getElementById('leo-qs'), log = document.getElementById('leo-log');
+LEO.forEach(([q, a, src]) => {
+  const b = document.createElement('button');
+  b.type = 'button'; b.className = 'btn btn--secondary'; b.textContent = q;
+  b.addEventListener('click', () => {
+    log.insertAdjacentHTML('beforeend', `<div class="ui-msg ui-msg--me"><span class="ui-msg__text">${q}</span></div><div class="ui-msg ui-msg--bot"><span class="ui-msg__col"><span class="ui-chat__answer">${a}</span><span class="ui-chat__srcs"><span class="ui-chat__src">${src}</span></span></span></div>`);
+    while (log.children.length > 3) log.firstElementChild.remove();
+  });
+  qs.appendChild(b);
+});
 </script>
 </body>
 </html>
