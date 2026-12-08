@@ -170,7 +170,7 @@
 
 .calendar-header span {
   font: 600 11px/1 'DM Sans';
-  color: #7b8374;
+  color: #63695d;
   text-align: center;
   text-transform: uppercase;
   letter-spacing: .5px;
@@ -237,7 +237,7 @@
 
 .booking-timezone {
   font: 400 12px/1 'DM Sans';
-  color: #7b8374;
+  color: #63695d;
   margin: 16px 0 0;
 }
 
@@ -326,7 +326,7 @@
 
 .booking-note {
   font: 400 12px/1.5 'DM Sans';
-  color: #7b8374;
+  color: #63695d;
   margin: 0;
 }
 
@@ -384,7 +384,7 @@
   align-items: center;
   justify-content: center;
   min-height: 200px;
-  color: #7b8374;
+  color: #63695d;
   font: 500 14px/1 'DM Sans';
 }
 

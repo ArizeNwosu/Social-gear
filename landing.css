@@ -69,12 +69,12 @@
 
 /* Mini interfaces: decorative, the surrounding copy carries the meaning. */
 .lx-mini{border-radius:10px;background:#fffefa;color:#25392e;border:1px solid #d9ded1;padding:14px;display:grid;gap:8px;font-size:11px;line-height:1.4;min-height:158px;align-content:start}
-.lx-mini-head{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:700;font-size:10px;letter-spacing:1px;text-transform:uppercase;color:#526747}
+.lx-mini-head{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:700;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:#526747}
 .lx-row{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:7px;background:#f4f6ee;border:1px solid #e3e8da}
 .lx-row>span:not([class]){flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .lx-bar{flex:1;height:7px;border-radius:4px;background:#dfe5d5}
 .lx-bar.s{flex:none;width:38%}.lx-bar.m{flex:none;width:62%}
-.lx-chip{flex:none;padding:3px 8px;border-radius:20px;font-size:10px;font-weight:700;background:#e2ebd6;color:#244d3d;white-space:nowrap}
+.lx-chip{flex:none;padding:3px 8px;border-radius:20px;font-size:11px;font-weight:700;background:#e2ebd6;color:#244d3d;white-space:nowrap}
 .lx-chip.lime{background:var(--lx-lime)}.lx-chip.warm{background:#f6e6c8;color:#7a4b00}.lx-chip.violet{background:#e6defa;color:#4a2f96}.lx-chip.line{background:transparent;border:1px solid #c0ccb1}
 .lx-row>.lx-bar:only-child{flex:1}
 .lx-dot{flex:none;width:8px;height:8px;border-radius:50%;background:#65834e}.lx-dot.warm{background:#d08a1c}
@@ -83,7 +83,7 @@
 .lx-actions{display:flex;gap:6px;justify-content:flex-end;margin-top:2px}
 .lx-fan{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
 .lx-fan div{padding:8px;border-radius:7px;background:#f4f6ee;border:1px solid #e3e8da;display:grid;gap:6px}
-.lx-fan b{font-size:10px}
+.lx-fan b{font-size:11px}
 .homepage .home-example-grid .lx-mini{margin-bottom:6px;background:#f7f9f1}
 .homepage .home-example-grid .lx-row,.homepage .home-example-grid .lx-fan div{background:#fffefa}
 .homepage .home-example-grid article:hover .lx-chip.lime{box-shadow:0 0 0 4px #d9fa6240}
