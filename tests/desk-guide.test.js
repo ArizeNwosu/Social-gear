@@ -117,3 +117,10 @@ test('typed reply refuses malformed conversations', async () => {
     assert.equal((await call(api, { action: 'reply', messages: [{ role: 'user', content: 'hi' }] }, { origin: 'https://evil.example' })).status, 403);
   });
 });
+
+test('voice greets from a recording and warns when the mic sends only silence', () => {
+  assert.ok(fs.existsSync(path.join(root, 'proposals/epoch-projects/desk-guide-hello.mp3')), 'greeting clip exists');
+  assert.match(guideJs, /track\.enabled = false[\s\S]*playHello\(\)[\s\S]*track\.enabled = true/, 'mic is muted while the greeting plays');
+  assert.match(guideJs, /checkMic\(voice\)/, 'silent-mic check runs once listening');
+  assert.match(guideJs, /can’t hear anything from your microphone/, 'silent mic gets a plain warning');
+});
