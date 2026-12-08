@@ -62,6 +62,15 @@
         ],
         "createdAt": "2026-12-08T05:05:25.759Z",
         "reason": "Claude: #f7f6f0 is Social Gear's established brand paper color (refinement.css --paper), kept on purpose"
+      },
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "proposals/colliers-heyn/draft/desk.css"
+        ],
+        "createdAt": "2026-12-08T19:01:14.550Z",
+        "reason": "Claude, Hallmark Rim theme: square (radius 0) selected-row and fit-row markers in a data table/list, not a side bar on a rounded card"
       }
     ]
   }
