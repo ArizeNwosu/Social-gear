@@ -407,7 +407,7 @@ test('receptionist call: her audio starts after the ringing and before the greet
   assert.ok(suspend > 0 && suspend < start && start < say, 'ring engine stops, then audio starts, then she speaks');
   for (const page of ['proposals/conejo-chamber.html', 'proposals/stone-supply-co.html', 'audit.html']) {
     const html = fs.readFileSync(path.join(__dirname, '..', page), 'utf8');
-    assert.match(html, /realtime\.js\?v=10/, page);
+    assert.match(html, /realtime\.js\?v=11/, page);
   }
 });
 
@@ -492,6 +492,50 @@ test('hold the floor: taken when a reply starts, kept while her last words play,
   assert.deepEqual(thresholds().at(-1), { type: 'threshold', t: 0.6, interrupt: true });
 });
 
+test('the caller can still interrupt, and she never answers while they are mid-sentence', async () => {
+  const R = loadRealtime();
+  const sent = [];
+  const call = { token: { vad: { threshold: 0.6, silenceMs: 500 } }, send: e => sent.push(e), setInterruptThreshold() {} };
+  const g = R.echoGuard(() => call, undefined, { holdFloor: true, log: R.transcript(), tailMs: 0, yieldMs: 30 });
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  const cancels = () => sent.filter(e => e.type === 'response.cancel').length;
+
+  // A short burst while she talks (echo, a cough, "uh-huh") does not stop her.
+  g({ type: 'response.created' }); g({ type: 'output_audio_buffer.started' });
+  g({ type: 'input_audio_buffer.speech_started' }); await wait(10); g({ type: 'input_audio_buffer.speech_stopped' });
+  await wait(40);
+  assert.equal(cancels(), 0);
+
+  // The caller keeps talking: she stops and listens.
+  g({ type: 'input_audio_buffer.speech_started' }); await wait(50);
+  assert.equal(cancels(), 1);
+  assert.ok(sent.some(e => e.type === 'output_audio_buffer.clear'));
+
+  // Something said over her is not answered while the caller is still talking, only once they stop.
+  sent.length = 0;
+  g({ type: 'response.created' }); g({ type: 'output_audio_buffer.started' });
+  g({ type: 'input_audio_buffer.speech_started' }); g({ type: 'input_audio_buffer.speech_stopped' });
+  g({ type: 'input_audio_buffer.committed', item_id: 'u1' });
+  g({ type: 'conversation.item.input_audio_transcription.completed', item_id: 'u1', transcript: 'Which floor is it on?' });
+  g({ type: 'input_audio_buffer.speech_started' }); // they carry on
+  g({ type: 'response.done', response: { status: 'completed' } }); g({ type: 'output_audio_buffer.stopped' });
+  assert.equal(sent.filter(e => e.type === 'response.create').length, 0, 'not while they are mid-sentence');
+  g({ type: 'input_audio_buffer.speech_stopped' });
+  assert.equal(sent.filter(e => e.type === 'response.create').length, 1);
+});
+
+test('a short reply that repeats her words is not erased as echo', () => {
+  const R = loadRealtime();
+  const sent = []; const call = { token: {}, send: e => sent.push(e) }; const g = R.noiseGuard(() => call, R.transcript());
+  g({ type: 'response.created' });
+  g({ type: 'response.output_audio_transcript.delta', delta: 'One Westlake and 30301 Agoura Road both fit 8,000 square feet.' });
+  g({ type: 'output_audio_buffer.started' }); g({ type: 'output_audio_buffer.stopped' });
+  g({ type: 'input_audio_buffer.speech_started', item_id: 'u1', audio_start_ms: 0 });
+  g({ type: 'input_audio_buffer.speech_stopped', item_id: 'u1', audio_end_ms: 900 });
+  g({ type: 'conversation.item.input_audio_transcription.completed', item_id: 'u1', transcript: 'One Westlake?' });
+  assert.equal(sent.length, 0);
+});
+
 test('debug panel says why each reply was cut off', () => {
   const src = require('node:fs').readFileSync(require('node:path').join(__dirname, '..', 'realtime.js'), 'utf8');
   assert.match(src, /status_details\?\.reason === 'turn_detected'/);
@@ -518,7 +562,7 @@ test('every registered receptionist has a noindex call page wired to it', () => 
     const html = fs.readFileSync(path.join(__dirname, '..', 'proposals', `${slug}.html`), 'utf8');
     assert.match(html, new RegExp(`data-business="${slug}"`), slug);
     assert.match(html, /<meta name="robots" content="noindex, nofollow">/, slug);
-    assert.match(html, /realtime\.js\?v=10/, slug); assert.match(html, /receptionist\.js\?v=11/, slug);
+    assert.match(html, /realtime\.js\?v=11/, slug); assert.match(html, /receptionist\.js\?v=11/, slug);
     assert.match(html, /Not an official/i, slug);
   }
 });
