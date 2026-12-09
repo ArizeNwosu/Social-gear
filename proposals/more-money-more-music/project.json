@@ -230,23 +230,27 @@
         },
         {
           "title": "Profile setup",
-          "status": "upcoming",
-          "note": "We set up your profile so that a new visitor knows who you help and where to go next."
+          "status": "done",
+          "note": "We set up your profile so that a new visitor knows who you help and where to go next. Ready in your Social Starter playbook.",
+          "when": "December 9"
         },
         {
           "title": "15 video ideas",
-          "status": "upcoming",
-          "note": "Fifteen ideas that you can record, written for singing teachers."
+          "status": "done",
+          "note": "Fifteen ideas that you can record, written for singing teachers. Ready in your Social Starter playbook.",
+          "when": "December 9"
         },
         {
           "title": "45-minute session",
-          "status": "upcoming",
-          "note": "We go through the profile, the ideas and how to post. We do this at the in-person meeting, unless you want a separate call."
+          "status": "active",
+          "note": "We go through the profile, the ideas and how to post. We do this at the in-person meeting, unless you want a separate call.",
+          "when": "December 9"
         },
         {
           "title": "Posting checklist",
-          "status": "upcoming",
-          "note": "A short checklist to use each time you post."
+          "status": "done",
+          "note": "A short checklist to use each time you post. Ready in your Social Starter playbook.",
+          "when": "December 9"
         }
       ]
     }
@@ -271,6 +275,11 @@
       "label": "Page draft",
       "note": "First draft, November 29",
       "href": "/proposals/more-money-more-music/draft/index.html"
+    },
+    {
+      "label": "Social Starter playbook",
+      "note": "Profile, 15 video ideas, posting plan and checklist",
+      "href": "/proposals/more-money-more-music/social-starter.html"
     }
   ],
   "costsIntro": "You pay third-party services directly, in your own accounts. Their prices can change.",

@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#000000">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000000">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/proposals/more-money-more-music/draft/favicon.svg" type="image/svg+xml">
+<title>Social Starter — More Money More Music | Social Gear</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Figtree:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="../../mobile.css">
+<style>
+:root{--ink:#000;--paper:#F6F6F1;--card:#fff;--green:#21DD3F;--greendk:#0B7A00;--soft:#4A4F4A;--line:#DCDDD3;--okbg:#E3F7E6}
+*{box-sizing:border-box}
+html{-webkit-tap-highlight-color:transparent;scroll-padding-top:150px}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:'Figtree',Arial,sans-serif;font-size:18px;line-height:1.5;-webkit-text-size-adjust:100%}
+.wrap{max-width:780px;margin:0 auto;padding:0 max(20px,env(safe-area-inset-left,0px)) 0 max(20px,env(safe-area-inset-right,0px))}
+header{background:var(--ink);color:#fff;padding:calc(30px + env(safe-area-inset-top,0px)) 0 30px}
+.eyebrow{font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--green);margin:0 0 8px}
+h1,h2,h3{font-family:'Bricolage Grotesque',Arial,sans-serif;line-height:1.08;margin:0}
+h1{font-size:clamp(32px,6.5vw,50px);font-weight:800}
+header p.lede{color:#DDE3E3;margin:14px 0 0;max-width:620px}
+nav.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+nav.toc a{color:#fff;text-decoration:none;border:1px solid #3A3F3A;border-radius:999px;padding:8px 14px;font-size:15px;min-height:40px;display:inline-flex;align-items:center}
+nav.toc a:active{background:#1A1F1A}
+main{padding:10px 0 calc(60px + env(safe-area-inset-bottom,0px))}
+section{padding:36px 0 6px}
+h2{font-size:clamp(26px,4.5vw,34px);font-weight:800;margin-bottom:6px}
+h2 .n{color:var(--greendk)}
+.sub{color:var(--soft);margin:6px 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 18px 16px;margin-bottom:12px}
+.card h3{font-size:20px;font-weight:700;margin-bottom:6px}
+.label{font-size:13px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--soft);margin:0 0 6px}
+.copybox{background:var(--paper);border:1px dashed var(--line);border-radius:12px;padding:12px 14px;white-space:pre-line;font-size:17px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px;flex-wrap:wrap}
+.chars{font-size:14px;color:var(--soft)}
+button.copy{font:inherit;font-size:15px;font-weight:700;background:var(--ink);color:#fff;border:0;border-radius:999px;padding:10px 18px;min-height:44px;cursor:pointer;touch-action:manipulation}
+button.copy.ok{background:var(--greendk)}
+.grp{font-family:'Bricolage Grotesque',Arial,sans-serif;font-size:21px;font-weight:700;margin:26px 0 10px}
+.idea{display:grid;grid-template-columns:44px 1fr;gap:12px}
+.idea .num{width:40px;height:40px;border-radius:50%;background:var(--ink);color:var(--green);display:grid;place-items:center;font-weight:700}
+.hook{font-weight:700;font-size:19px}
+.idea dl{margin:8px 0 0;display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:16px}
+.idea dt{font-weight:700;color:var(--soft)}
+.idea dd{margin:0}
+.note{background:var(--okbg);border-radius:14px;padding:14px 16px;font-size:16px;margin:14px 0}
+.plan{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.plan .card{margin:0}
+.big{font-family:'Bricolage Grotesque',Arial,sans-serif;font-size:30px;font-weight:800;color:var(--greendk)}
+ul.plain{margin:8px 0 0;padding-left:20px}
+ul.plain li{margin:6px 0}
+.check{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-bottom:12px}
+.check h3{font-size:19px;padding:14px 18px;background:#ECEDE4;margin:0}
+.check.done{border-color:var(--greendk)}
+.check.done h3{background:var(--okbg);color:var(--greendk)}
+.check ul{list-style:none;margin:0;padding:0}
+.check li+li{border-top:1px solid var(--line)}
+.check label{display:flex;gap:14px;align-items:flex-start;padding:14px 18px;cursor:pointer;min-height:54px;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+.check input{position:absolute;opacity:0;width:1px;height:1px}
+.box{flex:none;width:28px;height:28px;border:2.5px solid var(--greendk);border-radius:8px;display:grid;place-items:center}
+.box svg{width:18px;height:18px;opacity:0}
+.check input:checked+.box{background:var(--greendk)}
+.check input:checked+.box svg{opacity:1}
+.check input:focus-visible+.box{outline:3px solid var(--green);outline-offset:3px}
+.check input:checked~.txt{text-decoration:line-through;color:#80857F}
+.reset{display:block;margin:16px auto 0;background:none;border:2px solid var(--line);border-radius:999px;padding:12px 22px;font:inherit;font-size:15px;font-weight:700;color:var(--soft);cursor:pointer;min-height:48px}
+.back{display:block;text-align:center;margin-top:24px;font-size:15px;color:var(--greendk);padding:12px}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <p class="eyebrow">Social Starter · Angela Michael</p>
+    <h1>Your social media playbook</h1>
+    <p class="lede">Everything we cover in today's session, in one place: your profile, 15 video ideas you can film on your phone, when to post, and a checklist for every video.</p>
+    <nav class="toc" aria-label="Sections">
+      <a href="#profile">1 · Profile</a><a href="#ideas">2 · 15 video ideas</a><a href="#plan">3 · Posting plan</a><a href="#checklist">4 · Checklist</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="profile" aria-labelledby="h-profile">
+    <h2 id="h-profile"><span class="n">1.</span> Profile setup</h2>
+    <p class="sub">Use the same photo and the same promise on both apps, so people recognize you.</p>
+    <div id="profile-cards"></div>
+    <div class="note"><b>Photo:</b> use the black-and-white piano photo from your website, cropped to your face and shoulders. It reads well as a small circle. <b>Link:</b> moremoneymoremusic.com in both apps. The link goes straight to the Founding List.</div>
+  </section>
+
+  <section id="ideas" aria-labelledby="h-ideas">
+    <h2 id="h-ideas"><span class="n">2.</span> 15 video ideas</h2>
+    <p class="sub">Each idea is 20 to 45 seconds, filmed on your phone in your studio. Say the hook out loud in the first 2 seconds, and put it on screen as text too.</p>
+    <div id="idea-list"></div>
+    <div class="note"><b>Students on camera:</b> only film a child with a parent's written permission. Ask for it once, in writing, and keep it. Hands-on-keys shots (no faces) are a safe default.</div>
+  </section>
+
+  <section id="plan" aria-labelledby="h-plan">
+    <h2 id="h-plan"><span class="n">3.</span> Posting plan</h2>
+    <p class="sub">Consistency beats volume. Pick a rhythm you can keep for 8 weeks.</p>
+    <div class="plan">
+      <div class="card"><p class="label">How often</p><p class="big">3 a week</p><p>Monday, Wednesday and Friday. The same video goes on TikTok and Instagram Reels.</p></div>
+      <div class="card"><p class="label">How to film</p><p class="big">1 hour</p><p>Film 3 to 6 videos in one session, once a week. Same outfit is fine; change your top between videos if you like.</p></div>
+      <div class="card"><p class="label">Every video ends with</p><p class="big">One ask</p><p>“Join the Founding List. The link is in my bio.”</p></div>
+    </div>
+    <div class="card" style="margin-top:12px">
+      <h3>Weeks 1 to 8</h3>
+      <ul class="plain">
+        <li><b>Weeks 1 to 2:</b> ideas 1, 6, 11, then 2, 7, 12. Mix one teaching video, one money video and one personality video each week.</li>
+        <li><b>Weeks 3 to 5:</b> ideas 3 to 5, 8 to 10 and 13 to 14.</li>
+        <li><b>Week 6 onward:</b> re-film your 3 best videos with a new hook, and answer comments with video replies (idea 14).</li>
+        <li><b>Launch week:</b> idea 15, the course announcement, on all 3 posting days.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="checklist" aria-labelledby="h-checklist">
+    <h2 id="h-checklist"><span class="n">4.</span> Checklist for every video</h2>
+    <p class="sub">Tick as you go. It clears for the next video.</p>
+    <div id="check-list"></div>
+    <button class="reset" id="reset" type="button">Clear for the next video</button>
+  </section>
+
+  <a class="back" href="/proposals/more-money-more-music/">Back to the project dashboard</a>
+</main>
+
+<script>
+(function(){
+  'use strict';
+  var PROFILE=[
+    ['TikTok bio', 80, 'Voice teacher who teaches beginner piano. Add piano to your studio 🎹'],
+    ['Instagram name (searchable)', 30, 'Angela | Voice + Piano Teacher'],
+    ['Instagram bio', 150, 'Voice coach + beginner piano teacher in LA 🎤🎹\nI help voice teachers add piano lessons and a 2nd income\nJoin the Founding List ↓'],
+    ['Link (both apps)', 0, 'https://www.moremoneymoremusic.com']
+  ];
+  var IDEAS=[
+    ['Show you can teach it', [
+      ['What I teach in a beginner\'s very first piano lesson.', 'You at the keyboard. Count down 3 things on your fingers, and play each one.', 'Your first lesson is easier than you think.'],
+      ['You don\'t need to be a concert pianist to teach this.', 'Play a 5-finger C position melody, slowly, with a smile.', 'If you can play this, you can teach a beginner.'],
+      ['The rhythm game my youngest students love.', 'Clap or tap a rhythm, then show the card that goes with it.', 'Kids learn rhythm before they learn notes.'],
+      ['How I explain the black keys to a 5-year-old.', 'Close-up of hands on the keys. Use the exact words you use in lessons.', 'Simple words make the best teachers.'],
+      ['What a 30-minute voice-and-piano combo looks like.', 'Two quick clips: 15 seconds of singing, 15 seconds at the piano.', 'One student, two services.']
+    ]],
+    ['Show the money', [
+      ['What 5 piano students could add to a voice studio.', 'Talk to camera. Put the math on screen: 5 × $35 × 4 weeks = $700.', 'Five students. $700 a month.'],
+      ['I almost said no to teaching piano.', 'Talk to camera. The story of your first piano student, in 30 seconds.', 'The yes that changed my studio.'],
+      ['What I tell parents in the first lesson.', 'Say your line: “My job is to give a strong start…” Then their reaction.', 'Be honest about what you teach.'],
+      ['The sibling in your waiting room is your next student.', 'Point the camera at your lobby chair. Tell the sibling story.', 'Your next student is already in your studio.'],
+      ['How I price a voice-and-piano combo.', 'Talk to camera. Show your three lesson types on screen.', 'Price it so it\'s easy to say yes.']
+    ]],
+    ['Show who you are', [
+      ['A day in my studio, in 30 seconds.', 'Quick clips: coffee, warm-ups, a lesson, piano, lights off.', 'Voice teacher by day. Piano teacher too.'],
+      ['From the stage to my studio.', 'One photo from a performance, then you in the studio today.', 'Everything I learned on stage, I teach here.'],
+      ['Myth: you need a piano degree to teach beginners.', 'Hold up a sign or use on-screen text: MYTH, then FACT.', 'Beginners need a great start, not a concerto.'],
+      ['Answering your questions.', 'Use TikTok\'s “reply to comment with video”. Pick one real question.', 'Ask me anything about teaching beginners.'],
+      ['I made a course for voice teachers.', 'Talk to camera: who it\'s for, the $49 founding price, the Founding List.', 'Join the Founding List. Link in bio.']
+    ]]
+  ];
+  var CHECK=[
+    ['Before you film',[
+      'Pick the idea and write the hook in under 10 words',
+      'Good light: face a window, or turn on a lamp in front of you',
+      'Phone upright (vertical), at eye level, lens wiped clean',
+      'Quiet room: phones on silent, no fan or AC noise'
+    ]],
+    ['While you film',[
+      'Say the hook in the first 2 seconds',
+      'Keep it to 20 to 45 seconds',
+      'End with: “Join the Founding List. The link is in my bio.”',
+      'Film 2 takes, then pick the better one'
+    ]],
+    ['Before you post',[
+      'Hook as on-screen text at the top',
+      'Captions on (auto-captions in the app, then fix any errors)',
+      'Caption: 1 or 2 sentences, plus 3 to 5 hashtags (#voiceteacher #pianoteacher #musicteacher)',
+      'Same video on TikTok and Instagram Reels'
+    ]],
+    ['After you post',[
+      'Reply to every comment in the first hour',
+      'Note which video got the most comments and saves',
+      'Add any good question from the comments to your idea list'
+    ]]
+  ];
+  var TICK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  function el(t,c,txt){var e=document.createElement(t); if(c)e.className=c; if(txt!=null)e.textContent=txt; return e;}
+
+  var pc=document.getElementById('profile-cards');
+  PROFILE.forEach(function(p){
+    var c=el('div','card'); c.appendChild(el('p','label',p[0]));
+    c.appendChild(el('div','copybox',p[2]));
+    var r=el('div','row');
+    r.appendChild(el('span','chars',p[1]?([...p[2]].length+' of '+p[1]+' characters'):''));
+    var b=el('button','copy','Copy'); b.type='button';
+    b.addEventListener('click',function(){
+      var done=function(){b.textContent='Copied'; b.classList.add('ok'); setTimeout(function(){b.textContent='Copy'; b.classList.remove('ok');},1600);};
+      if(navigator.clipboard){ navigator.clipboard.writeText(p[2]).then(done,function(){}); }
+    });
+    r.appendChild(b); c.appendChild(r); pc.appendChild(c);
+  });
+
+  var il=document.getElementById('idea-list'), n=0;
+  IDEAS.forEach(function(g){
+    il.appendChild(el('p','grp',g[0]));
+    g[1].forEach(function(i){
+      n++; var c=el('div','card idea'); c.appendChild(el('div','num',String(n)));
+      var body=el('div'); body.appendChild(el('p','hook','“'+i[0]+'”'));
+      var dl=el('dl'); dl.appendChild(el('dt',null,'Film')); dl.appendChild(el('dd',null,i[1]));
+      dl.appendChild(el('dt',null,'Text')); dl.appendChild(el('dd',null,i[2]));
+      body.appendChild(dl); c.appendChild(body); il.appendChild(c);
+    });
+  });
+
+  var KEY='mmmm-social-checklist', state={};
+  try{ state=JSON.parse(localStorage.getItem(KEY)||'{}')||{}; }catch(e){ state={}; }
+  function save(){ try{ localStorage.setItem(KEY,JSON.stringify(state)); }catch(e){} }
+  var cl=document.getElementById('check-list'), boxes=[];
+  CHECK.forEach(function(sec,si){
+    var s=el('div','check'); s.appendChild(el('h3',null,sec[0])); var ul=el('ul');
+    sec[1].forEach(function(t,ii){
+      var id=si+'-'+ii, li=el('li'), lab=el('label'), cb=document.createElement('input');
+      cb.type='checkbox'; cb.checked=!!state[id];
+      var box=el('span','box'); box.innerHTML=TICK;
+      cb.addEventListener('change',function(){ if(cb.checked)state[id]=1; else delete state[id]; save(); update(); });
+      lab.appendChild(cb); lab.appendChild(box); lab.appendChild(el('span','txt',t)); li.appendChild(lab); ul.appendChild(li);
+      boxes.push({cb:cb,s:s});
+    });
+    s.appendChild(ul); cl.appendChild(s);
+  });
+  function update(){
+    var m=new Map(); boxes.forEach(function(b){var a=m.get(b.s)||[0,0]; a[1]++; if(b.cb.checked)a[0]++; m.set(b.s,a);});
+    m.forEach(function(a,s){ s.classList.toggle('done',a[0]===a[1]); });
+  }
+  document.getElementById('reset').addEventListener('click',function(){ state={}; save(); boxes.forEach(function(b){b.cb.checked=false;}); update(); });
+  update();
+})();
+</script>
+</body>
+</html>
