@@ -13,6 +13,33 @@
   const tick = () => { $('clock').textContent = new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }).replace(/\s?[AP]M/, ''); };
   tick(); setInterval(tick, 20000);
 
+  // ---------- Who is trying the demo ----------
+  // Each prospect gets a link with a code (?r=matt). The code is remembered on this device for this demo, so a later
+  // visit without it still counts. Codes riz/test mark this browser as Social Gear's own: nothing from it is tracked.
+  const REF = (() => {
+    const key = `sg-demo-ref:${BUSINESS}`, valid = v => /^[a-z0-9][a-z0-9-]{0,39}$/.test(v || '');
+    let ref = (new URLSearchParams(location.search).get('r') || '').trim().toLowerCase();
+    try {
+      if (['riz', 'test', 'internal', 'socialgear', 'social-gear'].includes(ref)) localStorage.setItem('sg-demo-internal', '1');
+      if (valid(ref)) localStorage.setItem(key, ref); else ref = localStorage.getItem(key) || '';
+    } catch {}
+    return valid(ref) ? ref : '';
+  })();
+  const INTERNAL = (() => { try { return localStorage.getItem('sg-demo-internal') === '1'; } catch { return false; } })();
+  const DEVICE = () => (Realtime.isPhone() ? 'phone' : 'computer');
+  function track(event, extra = {}) {
+    if (INTERNAL) return;
+    fetch('/api/receptionist', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ action: 'track', business: BUSINESS, event, ref: REF, device: DEVICE(), ...extra }) }).catch(() => {});
+  }
+  (() => {
+    let first = false;
+    try { const k = `sg-demo-opened:${BUSINESS}:${REF}`; first = !localStorage.getItem(k); localStorage.setItem(k, '1'); } catch {}
+    let referrer = ''; try { referrer = document.referrer ? new URL(document.referrer).hostname : ''; } catch {}
+    track('open', { first, referrer });
+  })();
+  const callSeconds = () => (startedAt ? Math.round((Date.now() - startedAt) / 1000) : 0);
+
   async function api(body) {
     const res = await fetch('/api/receptionist', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...body, business: BUSINESS }) });
     if (!res.ok) { let msg = 'The line dropped.'; try { msg = (await res.json()).error || msg; } catch {} throw new Error(msg); }
@@ -167,6 +194,7 @@
     log = Realtime.transcript(); guard = Realtime.noiseGuard(() => call, log, { onErase: () => { caption(''); setState('listening', 'Listening…'); } });
     echo = Realtime.echoGuard(() => call, undefined, { holdFloor: true, log, onErase: () => setState('listening', 'Listening…') }); debug = debug || Realtime.debugPanel(() => call);
     closer = Realtime.closingGuard(() => call, 'end_call', `Reply warmly and specifically to what the caller just said. Only if they gave you a mobile number, tell them their summary text is on its way; otherwise tell them how to reach the team. Then say a friendly goodbye that fits the time of day (it is ${Realtime.partOfDay()} now), such as 'Have a wonderful ${{ morning: 'morning', afternoon: 'afternoon', evening: 'evening', night: 'night' }[Realtime.partOfDay()]}!'. Two short sentences, spoken naturally, no narration.`, undefined, { beforeEnd: contactCheck }); active = true; endingAfterGoodbye = false; saidGoodbye = false; goodbyeNudges = 0; playing = false; closingMode = false; callerTalking = false; reopened = 0; reopening = false; lastGoodbye = ''; spokeDuringReply = []; greetingStarted = false; onGreetingDone = null; liveCaption = ''; startedAt = 0;
+    track('call_start');
     show('call'); $('hangup').hidden = false; $('call-name').textContent = CALLER_ID; $('call-status').textContent = 'calling…'; caption(''); setState(null);
     screens.call.classList.add('ringing');
 
@@ -225,6 +253,7 @@
   async function endCall() {
     if (!active) return; active = false;
     clearTimeout(hangupTimer); clearTimeout(maxTimer); clearInterval(timerId);
+    const seconds = callSeconds(); track('call_end', { seconds });
     if (call) { call.quality().then(q => { if (q) console.info('Call audio quality', q); window.__lastCallQuality = q; }); await sleep(50); call.close(); call = null; }
     stream && stream.getTracks().forEach(t => t.stop());
     setState(null); screens.call.classList.remove('ringing'); caption('');
@@ -236,7 +265,7 @@
     const messages = log.messages().filter((m, i) => !(i === 0 && m.role === 'assistant')); // the scripted greeting is added server-side
     if (!messages.some(m => m.role === 'user')) { show('idle'); return; }
     let sum;
-    try { sum = await api({ action: 'summary', messages }); } catch { show('idle'); return; }
+    try { sum = await api({ action: 'summary', messages, ref: INTERNAL ? 'riz' : REF, device: DEVICE(), seconds }); } catch { show('idle'); return; }
     renderMessage(sum, messages);
     $('notification-text').textContent = sum.message;
     $('notification').hidden = false;
