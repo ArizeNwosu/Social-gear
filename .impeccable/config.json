@@ -1,7 +1,9 @@
 {
   "detector": {
     "ignoreRules": [],
-    "ignoreFiles": [],
+    "ignoreFiles": [
+      "proposals/jsl-mastery-paving/draft/assets/**"
+    ],
     "ignoreValues": [
       {
         "rule": "overused-font",
@@ -62,6 +64,15 @@
         ],
         "createdAt": "2026-12-08T05:05:25.759Z",
         "reason": "Claude: #f7f6f0 is Social Gear's established brand paper color (refinement.css --paper), kept on purpose"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "proposals/jsl-mastery-paving/draft/v2.html"
+        ],
+        "createdAt": "2026-12-08T17:07:40.080Z",
+        "reason": "Claude: rows have 16px block padding above a 1px row rule, and #work is a full-bleed dark band whose content sits on the 80px/24px .wrap gutter (checked computed styles in browser at 1440 and 390, 2026-12-08)"
       },
       {
         "rule": "side-tab",
