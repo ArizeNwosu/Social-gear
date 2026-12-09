@@ -549,7 +549,7 @@ test('receptionist never sits in silence after a goodbye', () => {
   assert.match(js, /else if \(closing === null\) goodbyeWithoutHangUp\(ev\)/);
   // end_call after her audio already finished: hang up now instead of waiting for an event that already happened.
   assert.match(js, /if \(endingAfterGoodbye && !playing && !callerTalking\) hangUpWhenQuiet\(\)/);
-  for (const page of ['proposals/conejo-chamber.html', 'proposals/stone-supply-co.html']) assert.match(fs.readFileSync(path.join(__dirname, '..', page), 'utf8'), /receptionist\.js\?v=11/);
+  for (const page of ['proposals/conejo-chamber.html', 'proposals/stone-supply-co.html']) assert.match(fs.readFileSync(path.join(__dirname, '..', page), 'utf8'), /receptionist\.js\?v=12/);
 });
 
 test('every registered receptionist has a noindex call page wired to it', () => {
@@ -562,7 +562,7 @@ test('every registered receptionist has a noindex call page wired to it', () => 
     const html = fs.readFileSync(path.join(__dirname, '..', 'proposals', `${slug}.html`), 'utf8');
     assert.match(html, new RegExp(`data-business="${slug}"`), slug);
     assert.match(html, /<meta name="robots" content="noindex, nofollow">/, slug);
-    assert.match(html, /realtime\.js\?v=11/, slug); assert.match(html, /receptionist\.js\?v=11/, slug);
+    assert.match(html, /realtime\.js\?v=11/, slug); assert.match(html, /receptionist\.js\?v=12/, slug);
     assert.match(html, /Not an official/i, slug);
   }
 });
@@ -626,4 +626,43 @@ test('receptionists use female American voices and greet for the time of day in 
   const { partOfDay } = require('../lib/receptionists/common');
   assert.equal(partOfDay(new Date('2026-12-06T06:00:00Z')), 'night'); // 10 PM
   assert.equal(partOfDay(new Date('2026-12-06T01:00:00Z')), 'evening'); // 5 PM
+});
+
+test('demo tracking: tracked link opens email once per device, steps are logged, own tests and bad codes are ignored', async () => {
+  process.env.OPENAI_API_KEY = 'test'; delete process.env.AUDIT_LEADS_SHEET_ID;
+  const mail = captureMail();
+  const logs = []; const orig = console.log; console.log = (...a) => logs.push(a.join(' '));
+  try {
+    const api = require('../api/receptionist');
+    let r = await call(api, { action: 'track', business: 'colliers-heyn', event: 'open', ref: 'Matt', first: true, device: 'phone', referrer: 'mail.google.com' });
+    assert.equal(r.status, 200); assert.equal(r.body.logged, true);
+    assert.equal(mail.sent.length, 1); assert.match(mail.sent[0].subject, /Demo opened: Nora .* via link "matt"/);
+    assert.ok(logs.some(l => /DEMO_ACTIVITY/.test(l) && /"Link code":"matt"/.test(l) && /page opened/.test(l)));
+    await call(api, { action: 'track', business: 'colliers-heyn', event: 'open', ref: 'matt', first: false });
+    await call(api, { action: 'track', business: 'colliers-heyn', event: 'call_end', ref: 'matt', seconds: 95 });
+    assert.equal(mail.sent.length, 1, 'repeat opens and call steps do not email');
+    assert.ok(logs.some(l => /call ended/.test(l) && /"Call length \(s\)":95/.test(l)));
+    r = await call(api, { action: 'track', business: 'colliers-heyn', event: 'open', ref: 'riz', first: true });
+    assert.equal(r.body.logged, false); assert.equal(mail.sent.length, 1);
+    r = await call(api, { action: 'track', business: 'colliers-heyn', event: 'hack' });
+    assert.equal(r.status, 400);
+    const { toRow, cleanRef } = require('../lib/demo-activity');
+    assert.equal(cleanRef('=cmd|x'), ''); assert.equal(toRow({ business: 'X', event: 'open', ref: '' })[3], '(no code)');
+    assert.equal(toRow({ business: '=HYPERLINK("x")', event: 'open' })[1][0], "'");
+  } finally { mail.restore(); console.log = orig; }
+});
+
+test('call emails name the link code; the page sends its code with each step', async () => {
+  process.env.OPENAI_API_KEY = 'test';
+  const mail = captureMail(); const orig = console.log; console.log = () => {};
+  try {
+    const api = require('../api/receptionist');
+    global.fetch = async () => Response.json({ choices: [{ message: { content: JSON.stringify({ caller_name: 'Matt', message: 'Thanks Matt' }) } }] });
+    await call(api, { action: 'summary', business: 'colliers-heyn', ref: 'matt', seconds: 120, messages: [{ role: 'user', content: 'Hi, Matt here.' }] });
+    assert.match(mail.sent[0].subject, /New call to Nora .*: Matt via link "matt"/);
+    assert.match(mail.sent[0].text, /Link code: matt/);
+  } finally { mail.restore(); console.log = orig; }
+  const js = require('node:fs').readFileSync(require('node:path').join(__dirname, '..', 'receptionist.js'), 'utf8');
+  for (const ev of ["track('open'", "track('call_start')", "track('call_end'"]) assert.ok(js.includes(ev), ev);
+  assert.match(js, /keepalive: true/);
 });
