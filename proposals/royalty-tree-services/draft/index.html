@@ -9,20 +9,25 @@
   - CSLB licence record https://www.cslb.ca.gov/1096330 (data current 12/4/2026): Royalty Tree Service Inc, Reseda,
     C-27 Landscaping, active, bonded, workers' compensation on file.
   - HomeAdvisor profile (seen only as a search listing; the page blocks fetching): free estimates.
-  No photos: the archived site's images are not available, so this concept uses a typographic treatment.
+  No logo or original photos: the archived site's logo and photographs were never captured by the Wayback Machine
+  (checked 2026-12-08, every image URL returns 404), and Instagram is not scraped. At Riz's request the page uses
+  free Unsplash stock photos (Unsplash License, checked 2026-12-08), each captioned as stock so none reads as Royalty's own work:
+  img/palm-trim.webp (unsplash.com/photos/f3wCXfJoTqM, @john_cameron), img/removal-chainsaw.webp (ZG-1o1R2YQ0, @masters25),
+  img/trim-over-house.webp (SAgO9i9Mzvo, @masters25), img/removal-cut.webp (DZJ3XHuqD1E, @pattib).
+  The design reads like a local broadsheet notice, with a typographic wordmark instead of a logo.
 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#13261b">
+<meta name="theme-color" content="#ece9e1">
 <meta name="robots" content="noindex, nofollow">
-<title>Royalty Tree Services homepage concept · Social Gear</title>
+<title>Royalty Tree Services homepage concept, by Social Gear</title>
 <meta name="description" content="Family owned tree service in Reseda serving Los Angeles homeowners, 24/7. Website concept by Social Gear AI.">
 <link rel="canonical" href="https://www.social-gear.com/proposals/royalty-tree-services/draft/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Figtree:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@700&family=Spectral:ital,wght@0,400;0,500;1,400&family=Libre+Franklin:wght@500&display=swap">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -39,214 +44,283 @@
 }
 </script>
 <style>
+/* Hallmark · shape: Broadsheet Front · genre: editorial · theme: Newsprint (deal 3/3, seed local-family-owned-tree-service-f82a·bd1b31ba·2026-12-08·r0) · redesign: full
+ * hero: front page, head left over the agate listing right · nav: nameplate, four links and the call · footer: a mast line · imagery: none (no original photos exist) · signature: the phone number set at display size in the ink band, the storm notice
+ * axes: light/slab-serif/warm · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H5 E4 S4 R5 V4 · weakest: E, no photographs; carried the page on type, rules and the real numbers instead of stock */
 :root{
-  --forest:#13261b; --forest2:#1c3627; --moss:#2c5a3c; --leaf:#8fbf7a;
-  --gold:#d9a93c; --gold-l:#efc767; --cream:#f7f2e7; --paper:#fffdf8;
-  --ink:#16201a; --soft:#4f5a52; --line:#e3dccb; --alert:#b3261e;
-  --serif:"DM Serif Display", Georgia, serif; --sans:"Figtree", system-ui, sans-serif;
+  color-scheme: light;
+  --space-3xs:2px; --space-2xs:4px; --space-xs:8px; --space-sm:12px; --space-md:16px; --space-lg:24px; --space-xl:40px; --space-2xl:64px; --space-3xl:96px;
+  --text-xs:.8125rem; --text-sm:.875rem; --text-md:1.0625rem; --text-lg:1.25rem; --text-xl:1.5625rem; --text-2xl:1.953rem;
+  --text-display:clamp(2.75rem, 5.2vw + 1rem, 5.5rem);
+  --text-section:clamp(2rem, 2.6vw + 1rem, 3.5rem);
+  --text-title:clamp(1.25rem, .75vw + .875rem, 1.625rem);
+  --text-lead:clamp(1.125rem, .35vw + 1rem, 1.375rem);
+  --text-number:clamp(2.6rem, 8vw + .5rem, 7.5rem);
+  --ease-out:cubic-bezier(.23, 1, .32, 1);
+  --dur-micro:140ms; --dur-short:220ms;
+  --container:1240px; --gutter:48px; --gap-columns:40px; --section-gap:120px;
+  --color-paper:oklch(94% .011 92); --color-paper-2:oklch(90.5% .015 88); --color-paper-3:oklch(87% .017 86); --color-white:oklch(98.5% .006 92);
+  --color-ink:oklch(17% .012 60); --color-ink-2:oklch(27% .012 58); --color-muted:oklch(44% .014 60);
+  --color-rule:oklch(68% .016 75); --color-ghost:oklch(56% .02 75); --color-rule-2:oklch(34% .012 60);
+  --color-accent:oklch(44% .13 32); --color-accent-ink:oklch(95% .012 90); --color-focus:oklch(48% .17 32);
+  --color-on-ink:oklch(94% .011 92); --color-on-ink-muted:oklch(80% .014 80); --color-on-ink-rule:oklch(42% .012 60); --color-on-ink-accent:oklch(74% .11 45);
+  --color-gold:oklch(78% .12 80); --color-gold-ink:oklch(22% .04 70);
+  --font-display:"Zilla Slab", ui-serif, Georgia, serif; --font-body:"Spectral", ui-serif, Georgia, serif;
+  --font-outlier:"Libre Franklin", ui-sans-serif, system-ui, sans-serif;
+  --rule-hair:1px; --tracking-display:-.02em;
 }
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;overflow-x:clip;-webkit-text-size-adjust:100%}
-body{margin:0;font-family:var(--sans);color:var(--ink);background:var(--cream);font-size:16px;line-height:1.6;padding-top:44px}
-@media(min-width:640px){body{padding-top:32px}}
-a{color:var(--moss)}
-:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (max-width:60rem){ :root{ --gutter:24px; --section-gap:88px; --gap-columns:28px; } }
+@media (max-width:40rem){ :root{ --gutter:18px; --section-gap:64px; --gap-columns:20px; } }
 
-.concept{position:fixed;top:0;left:0;right:0;z-index:50;background:var(--gold);color:#1d1503;font-size:12.5px;line-height:1.3;text-align:center;padding:7px 12px;font-weight:600}
-.concept a{color:#1d1503}
+*,*::before,*::after{box-sizing:border-box}
+html,body{overflow-x:clip}
+html{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;touch-action:manipulation;scrollbar-color:var(--color-muted) var(--color-paper);scroll-padding-top:96px}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--color-paper);color:var(--color-ink);font-family:var(--font-body);font-size:var(--text-md);line-height:1.55;-webkit-font-smoothing:antialiased;caret-color:var(--color-accent)}
+::selection{background:color-mix(in oklab, var(--color-accent) 22%, transparent)}
+:focus-visible{outline:2px solid var(--color-focus);outline-offset:3px}
+a{color:var(--color-accent);text-decoration-thickness:1px;text-underline-offset:.16em;text-decoration-color:currentColor}
+@media (hover:hover) and (pointer:fine){a:hover{text-decoration-thickness:2px}}
+h1,h2,h3{margin:0;font-family:var(--font-display);font-weight:700;font-synthesis:none;letter-spacing:var(--tracking-display);line-height:1.05;overflow-wrap:break-word;min-width:0}
+h2{font-size:var(--text-section);max-width:22ch;text-wrap:balance}
+h3{font-size:var(--text-title);line-height:1.15}
+p{margin:0;text-wrap:pretty}
+.container{width:100%;max-width:var(--container);margin-inline:auto;padding-inline:var(--gutter)}
+.skip{position:absolute;left:var(--space-md);top:-100px;z-index:100;background:var(--color-ink);color:var(--color-on-ink);padding:var(--space-sm) var(--space-md);min-height:44px;display:inline-flex;align-items:center}
+.skip:focus{top:var(--space-md)}
+.rule-double{display:block;height:2px;border:0;margin:0;border-block:var(--rule-hair) solid var(--color-rule-2)}
+.agate{font-family:var(--font-outlier);font-weight:500;font-variant-numeric:tabular-nums lining-nums}
 
-header.site{position:sticky;top:44px;z-index:40;background:var(--forest);color:var(--cream);border-bottom:1px solid #2a4636}
-@media(min-width:640px){header.site{top:32px}}
-.bar{max-width:1160px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:10px 16px}
-.mark{display:flex;align-items:center;gap:10px;color:var(--cream);text-decoration:none;line-height:1}
-.mark svg{flex:none}
-.mark b{font-family:var(--serif);font-weight:400;font-size:21px;letter-spacing:.01em;display:block}
-.mark small{display:block;white-space:nowrap;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-top:4px;font-weight:700}
-nav.main{display:none;margin-left:auto;gap:2px}
-nav.main a{color:#dfe6dc;text-decoration:none;font-weight:600;font-size:14.5px;padding:10px 12px;border-radius:8px}
-nav.main a:hover{background:var(--forest2)}
-.hdr-call{margin-left:auto}
-@media(max-width:420px){.hdr-call span{display:none}.hdr-call{padding-inline:14px}}
-@media(min-width:960px){nav.main{display:flex}.hdr-call{margin-left:8px}}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:700 15.5px/1 var(--sans);border-radius:999px;padding:14px 22px;text-decoration:none;border:2px solid transparent;cursor:pointer;min-height:48px;white-space:nowrap}
-.btn.gold{background:var(--gold);color:#1d1503}
-.btn.gold:hover{background:var(--gold-l)}
-.btn.line{border-color:rgba(247,242,231,.45);color:var(--cream)}
-.btn.line:hover{border-color:var(--cream)}
-.btn.sm{padding:10px 16px;min-height:44px;font-size:14.5px}
-.btn svg{width:18px;height:18px}
-
-/* hero with tree-ring rings */
-.hero{position:relative;background:radial-gradient(120% 90% at 85% 10%,#24452f 0%,var(--forest) 60%);color:var(--cream);overflow:hidden}
-.rings{position:absolute;right:-180px;top:-120px;width:620px;height:620px;opacity:.22;pointer-events:none}
-@media(min-width:900px){.rings{right:-120px;top:-160px;width:860px;height:860px;opacity:.28}}
-.hero-in{position:relative;max-width:1160px;margin:0 auto;padding:56px 16px 48px}
-@media(min-width:900px){.hero-in{padding:96px 24px 80px}}
-.badge247{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(217,169,60,.5);color:var(--gold-l);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin:0 0 18px}
-.badge247 i{width:8px;height:8px;border-radius:50%;background:var(--leaf);box-shadow:0 0 0 4px rgba(143,191,122,.2)}
-.hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(42px,11vw,82px);line-height:1;margin:0 0 20px;max-width:13ch;letter-spacing:-.01em}
-.hero h1 em{color:var(--gold);font-style:normal}
-.hero .lede{font-size:clamp(17px,4.4vw,20px);max-width:35rem;color:#d7dfd4;margin:0 0 26px}
-.ctas{display:flex;flex-wrap:wrap;gap:10px}
-.proof{display:flex;flex-wrap:wrap;gap:10px 22px;margin:34px 0 0;padding:20px 0 0;border-top:1px solid #2e4a39;list-style:none;font-size:14.5px;color:#cbd6c7}
-.proof li{display:flex;align-items:center;gap:8px}
-.proof svg{width:18px;height:18px;flex:none}
-
-/* urgent strip */
-.urgent{background:#fff3ef;border-bottom:1px solid #f1d2c8}
-.urgent .in{max-width:1160px;margin:0 auto;padding:16px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px}
-.urgent p{margin:0;font-weight:600;color:#5c1712;flex:1 1 260px}
-.urgent p b{color:var(--alert)}
-.urgent a{color:var(--alert);font-weight:800;text-decoration:none;border-bottom:2px solid currentColor}
-
-section{padding:60px 16px}
-.wrap{max-width:1160px;margin:0 auto}
-.kicker{font-size:12px;letter-spacing:.22em;text-transform:uppercase;font-weight:800;color:var(--moss);margin:0 0 10px}
-h2{font-family:var(--serif);font-weight:400;font-size:clamp(34px,8vw,52px);line-height:1.04;margin:0 0 14px;letter-spacing:-.005em}
-p.sub{color:var(--soft);max-width:40rem;margin:0 0 30px}
-
-/* services */
-.svc{display:grid;gap:12px;grid-template-columns:1fr;counter-reset:s;margin:0;padding:0}
-@media(min-width:640px){.svc{grid-template-columns:1fr 1fr}}
-@media(min-width:1000px){.svc{grid-template-columns:repeat(4,1fr)}}
-.svc li{list-style:none;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px 20px 22px;position:relative;counter-increment:s}
-.svc li::before{content:counter(s,decimal-leading-zero);font:700 12px var(--sans);letter-spacing:.14em;color:var(--gold);display:block;margin-bottom:10px}
-.svc h3{font-family:var(--serif);font-weight:400;font-size:25px;line-height:1.1;margin:0 0 6px}
-.svc p{margin:0;color:var(--soft);font-size:15px}
-.svc li.cta{background:var(--forest);border-color:var(--forest);color:var(--cream)}
-.svc li.cta::before{color:var(--leaf)}
-.svc li.cta p{color:#cbd6c7;margin-bottom:14px}
-.svc ul{margin:0;padding:0}
-
-/* why */
-.why{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.why-grid{display:grid;gap:26px}
-@media(min-width:860px){.why-grid{grid-template-columns:1fr 1.1fr;align-items:start}}
-.big{font-family:var(--serif);font-size:clamp(30px,7vw,46px);line-height:1.08;margin:0;color:var(--forest)}
-.big em{color:var(--moss)}
-.points{display:grid;gap:12px}
-.pt{display:flex;gap:14px;align-items:flex-start;padding:16px 0;border-bottom:1px solid var(--line)}
-.pt:last-child{border-bottom:0}
-.pt .n{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--forest);color:var(--gold);font-family:var(--serif);font-size:18px}
-.pt b{display:block;font-size:17px}
-.pt span{color:var(--soft);font-size:15px}
-
-/* estimate form */
-.est{background:var(--forest);color:var(--cream)}
-.est .kicker{color:var(--gold)}
-.est h2{color:var(--cream)}
-.est p.sub{color:#cbd6c7}
-form.f{background:var(--paper);color:var(--ink);border-radius:20px;padding:18px;max-width:820px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
-@media(min-width:640px){form.f{padding:30px}}
-fieldset{border:0;margin:0 0 22px;padding:0}
-legend{font-family:var(--serif);font-size:22px;margin-bottom:10px;padding:0}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chips label{position:relative}
-.chips input{position:absolute;opacity:0;inset:0}
-.chips span{display:inline-block;border:1.5px solid var(--line);border-radius:999px;padding:10px 14px;font-weight:600;font-size:14.5px;cursor:pointer;min-height:44px;line-height:1.5;background:#fff}
-.chips input:checked+span{background:var(--forest);border-color:var(--forest);color:var(--gold-l)}
-.chips input:focus-visible+span{outline:3px solid var(--gold);outline-offset:2px}
-.urg{display:flex;gap:12px;align-items:flex-start;background:#fff3ef;border:1.5px solid #f1d2c8;border-radius:12px;padding:14px;cursor:pointer}
-.urg input{width:22px;height:22px;margin:2px 0 0;accent-color:var(--alert);flex:none}
-.urg b{color:#5c1712}
-.urg span{display:block;font-size:14px;color:#6e3a33}
-.grid2{display:grid;gap:12px}
-@media(min-width:640px){.grid2{grid-template-columns:1fr 1fr}}
-label.l{display:block;font-weight:600;font-size:14px;margin:0 0 6px}
-.f input[type=text],.f input[type=tel],.f input[type=email],.f select,.f textarea{width:100%;font:16px var(--sans);padding:12px;border:1.5px solid #cfc6b1;border-radius:10px;background:#fff;color:var(--ink);min-height:48px}
-.f textarea{min-height:90px;resize:vertical}
-.drop{border:2px dashed #c8bea6;border-radius:12px;padding:18px;text-align:center;background:#fff;color:var(--soft);font-size:14.5px}
-.drop b{color:var(--ink)}
-.hint{font-size:13.5px;color:var(--soft)}
-.submit-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
-.notice{display:none;margin:16px 0 0;background:#fff6dd;border:1px solid #f0dca3;color:#5a4300;border-radius:12px;padding:14px;font-size:15px}
-.notice.show{display:block}
-
-/* area + contact */
-.area{display:grid;gap:24px}
-@media(min-width:860px){.area{grid-template-columns:1fr 1fr;align-items:center}}
-.map{aspect-ratio:1/1;max-width:420px;width:100%;margin:0 auto}
-.cards{display:grid;gap:12px}
-@media(min-width:700px){.cards{grid-template-columns:repeat(3,1fr)}}
-.c{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px}
-.c h3{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--moss);margin:0 0 8px}
-.c p{margin:0;font-size:16px}
-.c a{color:var(--ink);font-weight:700}
-
-footer{background:#0d1a12;color:#a9b5a6;font-size:14px;padding:30px 16px 110px}
-footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
-footer a{color:#e3e9df}
-
-.callbar{position:fixed;left:0;right:0;bottom:0;z-index:45;display:flex;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(13,26,18,.96);border-top:1px solid #2e4a39}
-.callbar .btn{flex:1}
-@media(min-width:960px){.callbar{display:none}footer{padding-bottom:30px}}
-
-@media(prefers-reduced-motion:no-preference){
-  .hero h1,.hero .lede,.ctas,.proof{animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
-  .hero .lede{animation-delay:.08s}.ctas{animation-delay:.16s}.proof{animation-delay:.24s}
-  .rings{animation:turn 120s linear infinite}
-  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-  @keyframes turn{to{transform:rotate(360deg)}}
+/* buttons: one primary (ink), one secondary (ruled) */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--space-xs);min-height:52px;padding:var(--space-md) var(--space-lg);border:0;border-radius:0;font:700 1rem/1 var(--font-display);letter-spacing:0;text-decoration:none;cursor:pointer;white-space:nowrap;transition:transform var(--dur-micro) var(--ease-out), background-color var(--dur-short) ease, color var(--dur-short) ease}
+.btn:active{transform:scale(.97)}
+.btn:disabled,.btn[aria-disabled=true]{opacity:.5;cursor:not-allowed;transform:none}
+.f input:disabled,.f select:disabled,.f textarea:disabled{background:var(--color-paper-3);color:var(--color-muted);cursor:not-allowed}
+.btn svg{width:18px;height:18px;flex:none}
+.btn--primary{background:var(--color-ink);color:var(--color-on-ink)}
+.btn--secondary{background:transparent;color:var(--color-ink);border-block:var(--rule-hair) solid var(--color-ink)}
+@media (hover:hover) and (pointer:fine){
+  .btn--primary:hover{background:var(--color-ink-2)}
+  .btn--secondary:hover{background:var(--color-paper-2)}
 }
-.hero-meta{font-weight:600;font-size:1.05rem;letter-spacing:0;text-transform:none;margin:.75rem 0 1rem;opacity:.9}
-/* lock sideways scrolling on phones: nothing may pan the page horizontally */
-html,body{overflow-x:hidden;overflow-x:clip;max-width:100%}
+
+/* concept line (Social Gear) */
+.concept{background:var(--color-gold);color:var(--color-gold-ink);font-size:var(--text-sm);line-height:1.35;text-align:center;padding:var(--space-2xs) var(--space-md)}
+.concept a{color:inherit;font-weight:500;display:inline-flex;align-items:center;min-height:44px}
+
+/* nameplate header */
+header.site{position:sticky;top:0;z-index:40;background:var(--color-paper);border-bottom:var(--rule-hair) solid var(--color-rule-2)}
+.bar{display:flex;align-items:center;gap:var(--space-md);min-height:68px}
+.wordmark{display:flex;flex-direction:column;color:var(--color-ink);text-decoration:none;line-height:1;padding-block:var(--space-xs)}
+.wordmark b{font:700 clamp(1.25rem, 1vw + 1rem, 1.6rem)/1 var(--font-display);letter-spacing:-.01em}
+.wordmark span{font-size:var(--text-xs);color:var(--color-muted);margin-top:var(--space-2xs)}
+nav.main{display:none;margin-left:auto;gap:var(--space-2xs)}
+nav.main a{color:var(--color-ink);text-decoration:none;font-weight:500;font-size:var(--text-sm);padding:var(--space-sm);min-height:44px;display:inline-flex;align-items:center;text-underline-offset:.3em}
+@media (hover:hover) and (pointer:fine){nav.main a:hover{text-decoration:underline;text-decoration-color:var(--color-accent)}}
+.hdr-call{margin-left:auto;min-height:44px;padding:var(--space-sm) var(--space-md);font-size:.9375rem}
+@media (min-width:62rem){nav.main{display:flex}.hdr-call{margin-left:var(--space-md)}}
+@media (max-width:26rem){.hdr-call .long{display:none}}
+@media (min-width:26.01rem){.hdr-call .short{display:none}}
+
+/* hero: the front page */
+.front{padding-block:var(--space-2xl) var(--space-3xl)}
+.front-grid{display:grid;gap:var(--space-xl) var(--space-2xl);align-items:end}
+@media (min-width:62rem){.front-grid{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);min-height:min(66dvh, 620px)}}
+.front h1{font-size:var(--text-display);line-height:.98;max-width:15ch;margin-bottom:var(--space-lg)}
+.front .lead{font-size:var(--text-lead);line-height:1.45;max-width:34ch;color:var(--color-ink-2);margin-bottom:var(--space-xl)}
+.actions{display:flex;flex-wrap:wrap;gap:var(--space-sm)}
+@media (max-width:30rem){.actions .btn{flex:1 1 100%}}
+.listing{margin:0;border-top:3px double var(--color-rule-2)}
+.listing div{display:grid;grid-template-columns:minmax(0,6.25rem) minmax(0,1fr);gap:var(--space-md);padding:var(--space-sm) 0;border-bottom:var(--rule-hair) solid var(--color-rule)}
+.listing dt{font-weight:500;color:var(--color-muted);font-size:var(--text-sm);padding-top:.15em}
+.listing dd{margin:0;font-weight:500}
+.listing dd .agate{font-size:.95em}
+
+/* ink band: storm notice, the signature */
+.notice-band{background:var(--color-ink);color:var(--color-on-ink);padding-block:var(--space-2xl)}
+.notice-grid{display:grid;gap:var(--space-lg) var(--space-2xl)}
+@media (min-width:62rem){.notice-grid{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);align-items:end}.notice-grid .bignum{grid-column:1 / -1}}
+.notice-band h2{color:var(--color-on-ink);max-width:20ch}
+.notice-grid .bignum{justify-self:start;margin-top:var(--space-md)}
+.bignum{display:inline-block;font:700 var(--text-number)/.95 var(--font-outlier);font-variant-numeric:tabular-nums lining-nums;letter-spacing:-.03em;color:var(--color-on-ink);text-decoration:none;white-space:nowrap;border-bottom:2px solid var(--color-on-ink-accent);padding-bottom:var(--space-2xs);transition:transform var(--dur-micro) var(--ease-out), border-color var(--dur-short) ease}
+.bignum:active{transform:scale(.985)}
+@media (hover:hover) and (pointer:fine){.bignum:hover{border-color:var(--color-on-ink)}}
+.notice-band p{color:var(--color-on-ink-muted);max-width:46ch}
+.notice-band p b{color:var(--color-on-ink);font-weight:500}
+.notice-side{border-top:var(--rule-hair) solid var(--color-on-ink-rule);padding-top:var(--space-md)}
+.notice-side a{color:var(--color-on-ink)}
+
+/* sections */
+section.s{padding-block:var(--section-gap)}
+.s-head{display:grid;gap:var(--space-md);margin-bottom:var(--space-xl)}
+@media (min-width:62rem){.s-head{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);align-items:end}}
+.s-head p{color:var(--color-muted);max-width:40ch}
+
+/* services as listings */
+.svc{list-style:none;margin:0;padding:0;display:grid;column-gap:var(--gap-columns);border-top:3px double var(--color-rule-2)}
+@media (min-width:48rem){.svc{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.svc li{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-2xs);padding:var(--space-lg) 0;border-bottom:var(--rule-hair) solid var(--color-rule)}
+@media (min-width:36rem){.svc li{grid-template-columns:minmax(0,12rem) minmax(0,1fr);gap:var(--space-md);align-items:baseline}}
+.svc p{color:var(--color-ink-2);max-width:40ch}
+.svc li.ask{align-items:center}
+.svc li.ask p{color:var(--color-ink)}
+.svc li.ask a{font-weight:500}
+
+/* why: front page in columns */
+.why{border-top:var(--rule-hair) solid var(--color-rule)}
+.why h2{max-width:20ch;margin-bottom:var(--space-xl)}
+.cols{display:grid;gap:var(--space-lg) var(--gap-columns);hyphens:auto;-webkit-hyphens:auto;padding-top:var(--space-lg);border-top:3px double var(--color-rule-2)}
+@media (min-width:56rem){.cols{grid-template-columns:repeat(3,minmax(0,1fr));text-align:justify;hyphens:auto;-webkit-hyphens:auto}.cols p+p{border-left:var(--rule-hair) solid var(--color-rule);padding-left:var(--gap-columns)}}
+.cols p{max-width:none;font-size:var(--text-lead);line-height:1.5}
+.cols p:first-child::first-letter{float:left;font:700 3.6em/.8 var(--font-display);padding:.06em .08em 0 0;color:var(--color-ink)}
+.cols b{font-weight:500}
+
+/* estimate: the well */
+.est{background:var(--color-paper-2);border-block:var(--rule-hair) solid var(--color-rule)}
+.est-grid{display:grid;gap:var(--space-xl) var(--space-2xl)}
+@media (min-width:62rem){.est-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);align-items:start}.est-intro{position:sticky;top:110px}}
+.est-intro h2{margin-bottom:var(--space-md)}
+.est-intro p{color:var(--color-ink-2);max-width:34ch;margin-bottom:var(--space-lg)}
+form.f{display:grid;gap:var(--space-xl)}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+legend{font:700 var(--text-xl)/1.15 var(--font-display);letter-spacing:-.01em;padding:0;margin-bottom:var(--space-md)}
+.chips{display:flex;flex-wrap:wrap;gap:var(--space-xs)}
+.chips label{position:relative;display:inline-flex}
+.chips input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.chips span{display:inline-flex;align-items:center;min-height:44px;padding:var(--space-xs) var(--space-md);border:var(--rule-hair) solid var(--color-rule-2);background:var(--color-white);font-weight:500;font-size:var(--text-sm);cursor:pointer;transition:background-color var(--dur-short) ease, color var(--dur-short) ease, transform var(--dur-micro) var(--ease-out)}
+.chips label:active span{transform:scale(.97)}
+.chips input:checked+span{background:var(--color-ink);color:var(--color-on-ink);border-color:var(--color-ink)}
+.chips input:focus-visible+span{outline:2px solid var(--color-focus);outline-offset:3px}
+@media (hover:hover) and (pointer:fine){.chips label:hover input:not(:checked)+span{background:var(--color-paper-3)}}
+.urg{display:flex;gap:var(--space-sm);align-items:flex-start;padding:var(--space-md);border:var(--rule-hair) solid var(--color-accent);background:var(--color-white);cursor:pointer}
+.urg input{width:22px;height:22px;margin:var(--space-2xs) 0 0;accent-color:var(--color-accent);flex:none}
+.urg b{display:block;font-weight:500}
+.urg span{display:block;font-size:var(--text-sm);color:var(--color-muted)}
+.grid2{display:grid;gap:var(--space-md)}
+@media (min-width:40rem){.grid2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+label.l{display:block;font-weight:500;font-size:var(--text-sm);margin:0 0 var(--space-2xs)}
+.f input[type=text],.f input[type=tel],.f input[type=email],.f select,.f textarea{width:100%;font:1rem/1.4 var(--font-body);padding:var(--space-sm);border:var(--rule-hair) solid var(--color-rule-2);border-radius:0;background:var(--color-white);color:var(--color-ink);min-height:48px}
+.f input::placeholder,.f textarea::placeholder{color:var(--color-muted);opacity:1}
+.f textarea{min-height:96px;resize:vertical}
+.f .full{margin-top:var(--space-md)}
+.drop{border:var(--rule-hair) dashed var(--color-rule-2);padding:var(--space-lg);background:var(--color-white);color:var(--color-ink-2);font-size:var(--text-sm)}
+.drop b{display:block;color:var(--color-ink);font-weight:500;font-size:var(--text-md)}
+.submit-row{display:flex;flex-wrap:wrap;gap:var(--space-md);align-items:center;padding-top:var(--space-lg);border-top:3px double var(--color-rule-2)}
+.hint{font-size:var(--text-sm);color:var(--color-muted)}
+.sent{margin:0;padding:var(--space-md);border-block:var(--rule-hair) solid var(--color-rule-2);background:var(--color-white);font-size:var(--text-md)}
+
+/* area and contact */
+.area-grid{display:grid;gap:var(--space-xl) var(--space-2xl)}
+@media (min-width:62rem){.area-grid{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:start}}
+.area h2{margin-bottom:var(--space-md)}
+.area p.sub{color:var(--color-ink-2);max-width:40ch}
+.place{font:700 clamp(4rem, 14vw, 11rem)/.85 var(--font-display);letter-spacing:-.04em;color:var(--color-ghost);margin-top:var(--space-xl)}
+.contact{margin:0;border-top:3px double var(--color-rule-2)}
+.contact div{display:grid;grid-template-columns:minmax(0,6.5rem) minmax(0,1fr);gap:var(--space-md);padding:var(--space-md) 0;border-bottom:var(--rule-hair) solid var(--color-rule);align-items:baseline}
+.contact dt{font-size:var(--text-sm);color:var(--color-muted);font-weight:500}
+.contact dd{margin:0;font-weight:500}
+.contact dd a{display:inline-flex;align-items:center;min-height:44px}
+.contact dd a.agate{font-size:1.15rem}
+
+footer{background:var(--color-ink);color:var(--color-on-ink-muted);font-size:var(--text-sm);padding:var(--space-xl) 0 120px}
+footer .container{display:flex;flex-wrap:wrap;gap:var(--space-sm) var(--space-xl);justify-content:space-between;align-items:center}
+footer a{color:var(--color-on-ink);display:inline-flex;align-items:center;min-height:44px}
+
+.callbar{position:fixed;left:0;right:0;bottom:0;z-index:45;display:flex;gap:var(--space-xs);padding:var(--space-xs) var(--space-sm) calc(var(--space-xs) + env(safe-area-inset-bottom));background:var(--color-paper);border-top:var(--rule-hair) solid var(--color-rule-2)}
+.callbar .btn{flex:1;min-width:0;padding-inline:var(--space-sm)}
+@media (min-width:62rem){.callbar{display:none}footer{padding-bottom:var(--space-xl)}}
+
+/* the one authored moment: the front page sets like a press run; visible by default, CSS only */
+@media (prefers-reduced-motion:no-preference){
+  .front h1{animation:press 900ms var(--ease-out) both}
+  .front .lead,.front .actions{animation:settle 700ms var(--ease-out) both}
+  .front .lead{animation-delay:160ms}.front .actions{animation-delay:240ms}
+  .listing div{animation:settle 600ms var(--ease-out) both}
+  .listing div:nth-child(1){animation-delay:300ms}.listing div:nth-child(2){animation-delay:350ms}.listing div:nth-child(3){animation-delay:390ms}
+  .listing div:nth-child(4){animation-delay:420ms}.listing div:nth-child(5){animation-delay:450ms}.listing div:nth-child(6){animation-delay:470ms}
+  @keyframes press{from{clip-path:inset(0 0 100% 0);transform:translateY(14px)}to{clip-path:inset(0 0 -10% 0);transform:none}}
+  @keyframes settle{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+}
+.plate{padding-bottom:var(--section-gap)}
+.plate-grid,.svc-photos{display:grid;gap:var(--gap-columns)}
+@media (min-width:48rem){.plate-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.7fr)}.svc-photos{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.plate figure,.svc-photos figure{margin:0}
+.plate img,.svc-photos img{display:block;width:100%;height:clamp(240px,40vw,540px);object-fit:cover;border:var(--rule-hair) solid var(--color-rule-2);background:var(--color-paper-2)}
+.svc-photos{margin-top:var(--space-xl)}
+.svc-photos img{height:clamp(240px,32vw,440px)}
+.plate figcaption,.svc-photos figcaption{display:flex;justify-content:space-between;gap:var(--space-md);padding-top:var(--space-xs);font-size:var(--text-sm);color:var(--color-ink-2)}
+.plate figcaption b,.svc-photos figcaption b{font-weight:500;color:var(--color-ink)}
 </style>
 </head>
 <body>
-<div class="concept">Concept by Social Gear AI for Royalty Tree Services · not the live site · <a href="../../royalty-tree-services.html">Try the AI receptionist demo</a></div>
+<a class="skip" href="#main">Skip to content</a>
+<div class="concept">Concept by Social Gear AI for Royalty Tree Services, not the live site. <a href="../../royalty-tree-services.html">Try the AI receptionist demo</a></div>
 
 <header class="site">
-  <div class="bar">
-    <a class="mark" href="#top" aria-label="Royalty Tree Services home">
-      <svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="none" stroke="#d9a93c" stroke-width="1.5"/><circle cx="20" cy="20" r="13.5" fill="none" stroke="#d9a93c" stroke-width="1.2" opacity=".7"/><circle cx="20" cy="20" r="8" fill="none" stroke="#d9a93c" stroke-width="1" opacity=".5"/><circle cx="20" cy="20" r="3" fill="#d9a93c"/></svg>
-      <span><b>Royalty Tree Services</b><small>Reseda · Los Angeles</small></span>
+  <div class="container bar">
+    <a class="wordmark" href="#main" aria-label="Royalty Tree Services, back to top">
+      <b translate="no">Royalty Tree Services</b>
+      <span>Reseda, Los Angeles</span>
     </a>
     <nav class="main" aria-label="Main"><a href="#services">Services</a><a href="#why">Why Royalty</a><a href="#area">Service area</a><a href="#estimate">Free estimate</a></nav>
-    <a class="btn gold sm hdr-call" href="tel:+18188621229" aria-label="Call Royalty Tree Services at (818) 862-1229">
+    <a class="btn btn--primary hdr-call" href="tel:+18188621229" aria-label="Call Royalty Tree Services at (818) 862-1229">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
-      <span>(818) 862-1229</span></a>
+      <span class="long agate">(818) 862-1229</span><span class="short">Call</span></a>
   </div>
 </header>
 
-<main id="top">
-  <section class="hero" style="padding:0" aria-labelledby="h1">
-    <svg class="rings" viewBox="0 0 400 400" aria-hidden="true" fill="none" stroke="#d9a93c">
-      <path d="M200 30c95 3 168 78 170 170 2 96-74 170-170 172-96 0-170-78-170-172C30 104 108 27 200 30z" stroke-width="1.4"/>
-      <path d="M200 58c80 2 141 66 142 143 2 80-63 142-142 143-80 1-142-64-142-144 0-79 64-144 142-142z" stroke-width="1.2"/>
-      <path d="M200 86c64 1 114 52 114 115 1 64-50 114-114 114-64 1-114-52-114-115 0-64 52-115 114-114z" stroke-width="1.1"/>
-      <path d="M200 113c49 0 87 40 87 88 0 48-38 86-87 87-49 0-87-39-87-88 0-48 39-87 87-87z" stroke-width="1"/>
-      <path d="M200 140c34 0 60 27 60 61 0 33-27 59-60 60-34 0-60-27-60-61 0-33 27-60 60-60z" stroke-width=".9"/>
-      <path d="M200 166c19 0 34 15 34 34 0 20-15 35-34 35-19 0-34-16-34-35 0-19 15-34 34-34z" stroke-width=".8"/>
-      <circle cx="200" cy="200" r="9" fill="#d9a93c" stroke="none"/>
-    </svg>
-    <div class="hero-in">
-      <h1 id="h1">Tree trimming &amp; removal for <em>Los Angeles</em> homes</h1>
-<p class="hero-meta">Open 24 hours · 7 days · holidays too</p>
-      <p class="lede">A family owned tree service from Reseda, caring for LA yards for over two decades. Trimming, topping, lacing, removal, stump grinding and brush clearing, any day, any hour.</p>
-      <div class="ctas">
-        <a class="btn gold" href="#estimate">Request a free estimate</a>
-        <a class="btn line" href="tel:+18188621229">Call (818) 862-1229</a>
+<main id="main">
+  <section class="front" aria-labelledby="h1">
+    <div class="container front-grid">
+      <div>
+        <h1 id="h1">Los Angeles tree trimming and removal.</h1>
+        <p class="lead">Family owned in Reseda, open 24 hours a day, holidays included.</p>
+        <div class="actions">
+          <a class="btn btn--primary" href="#estimate">Request a free estimate</a>
+          <a class="btn btn--secondary" href="tel:+18188621229"><span>Call <span class="agate">(818) 862-1229</span></span></a>
+        </div>
       </div>
-      <ul class="proof">
-        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#8fbf7a" d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>Family owned &amp; operated</li>
-        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#8fbf7a" d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>CA licence #1096330 (C-27)</li>
-        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#8fbf7a" d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>Bonded, workers’ comp on file</li>
-      </ul>
+      <dl class="listing" aria-label="Royalty Tree Services at a glance">
+        <div><dt>Hours</dt><dd>24 hours, 7 days, holidays too</dd></div>
+        <div><dt>In the trade</dt><dd>Over two decades</dd></div>
+        <div><dt>Owned</dt><dd>Family owned and operated</dd></div>
+        <div><dt>Licence</dt><dd>California <span class="agate">#1096330</span>, C-27</dd></div>
+        <div><dt>Cover</dt><dd>Bonded, workers’ comp on file</dd></div>
+        <div><dt>Estimates</dt><dd>Free</dd></div>
+      </dl>
     </div>
   </section>
 
-  <div class="urgent" role="note">
-    <div class="in">
-      <p><b>Tree down or storm damage?</b> Call any hour and tell us the address. If a tree is on a power line, stay well away and call your utility; if anyone is hurt, call 911.</p>
-      <a href="tel:+18188621229">Call (818) 862-1229</a>
+  <section class="plate" aria-label="Tree trimming and removal">
+    <div class="container plate-grid">
+      <figure>
+        <img src="img/palm-trim.webp" width="1100" height="1468" alt="An arborist in a harness and helmet trimming a tall palm tree against a blue sky" decoding="async" style="object-position:50% 30%">
+        <figcaption><b>Trimming</b><span>Stock photo, Unsplash</span></figcaption>
+      </figure>
+      <figure>
+        <img src="img/removal-chainsaw.webp" width="1400" height="934" alt="A climber in a helmet and harness cutting through a tree trunk with a chainsaw" decoding="async">
+        <figcaption><b>Removal</b><span>Stock photo, Unsplash</span></figcaption>
+      </figure>
     </div>
-  </div>
+  </section>
 
-  <section id="services" aria-labelledby="svc-h">
-    <div class="wrap">
-      <h2 id="svc-h">Everything your trees need</h2>
-      <p class="sub">We help homeowners keep a neat, safe yard all year round.</p>
+  <section class="notice-band" aria-labelledby="storm-h">
+    <div class="container notice-grid">
+      <h2 id="storm-h">Tree down or storm damage? Call any hour.</h2>
+      <div class="notice-side">
+        <p><b>Tell us the address.</b> If a tree is on a power line, stay well away and call your utility. If anyone is hurt, call 911.</p>
+      </div>
+      <a class="bignum" href="tel:+18188621229" aria-label="Call (818) 862-1229">(818) 862-1229</a>
+    </div>
+  </section>
+
+  <section class="s" id="services" aria-labelledby="svc-h">
+    <div class="container">
+      <div class="s-head">
+        <h2 id="svc-h">Everything your trees need.</h2>
+        <p>We help homeowners keep a neat, safe yard all year round.</p>
+      </div>
       <ul class="svc">
         <li><h3>Tree trimming</h3><p>Regular trimming to keep trees tidy, healthy and clear of the house.</p></li>
         <li><h3>Tree topping</h3><p>Reducing the height of a tree that has grown too tall.</p></li>
@@ -255,29 +329,39 @@ html,body{overflow-x:hidden;overflow-x:clip;max-width:100%}
         <li><h3>Stump grinding</h3><p>Grinding out the stump so the space can be used again.</p></li>
         <li><h3>Brush clearing</h3><p>Clearing overgrown brush from the yard.</p></li>
         <li><h3>Landscaping</h3><p>Yard and landscaping work alongside your tree care.</p></li>
-        <li class="cta"><h3>Not sure what you need?</h3><p>Send us the address and a few photos. We’ll take a look and tell you.</p><a class="btn gold sm" href="#estimate">Get a free estimate</a></li>
+        <li class="ask"><h3>Not sure what you need?</h3><p>Send us the address and a few photos. We’ll take a look and tell you. <a href="#estimate">Get a free estimate</a></p></li>
       </ul>
-    </div>
-  </section>
-
-  <section class="why" id="why" aria-labelledby="why-h">
-    <div class="wrap why-grid">
-      <div>
-        <h2 id="why-h" class="big">Your home is your refuge. <em>We keep the yard that way.</em></h2>
-      </div>
-      <div class="points">
-        <div class="pt"><span class="n" aria-hidden="true">20+</span><div><b>Over two decades in tree service</b><span>Serving homeowners in Los Angeles.</span></div></div>
-        <div class="pt"><span class="n" aria-hidden="true">24</span><div><b>Open 24 hours, 7 days a week</b><span>Including holidays.</span></div></div>
-        <div class="pt"><span class="n" aria-hidden="true">F</span><div><b>Family owned and operated</b><span>We take pride in our work.</span></div></div>
-        <div class="pt"><span class="n" aria-hidden="true">L</span><div><b>Licensed contractor</b><span>California licence #1096330, C-27 Landscaping. Active, bonded, with workers’ compensation on file. <a href="https://www.cslb.ca.gov/1096330">Check it on the CSLB site</a>.</span></div></div>
+      <div class="svc-photos">
+        <figure>
+          <img src="img/trim-over-house.webp" width="1000" height="1500" alt="A climber high in a leafy tree above a brick house, trimming branches back from the roof" loading="lazy" decoding="async" style="object-position:50% 8%">
+          <figcaption><b>Clear of the house</b><span>Stock photo, Unsplash</span></figcaption>
+        </figure>
+        <figure>
+          <img src="img/removal-cut.webp" width="1400" height="934" alt="A worker cutting into the base of a large tree trunk with a chainsaw, sawdust flying" loading="lazy" decoding="async">
+          <figcaption><b>Taking a tree down</b><span>Stock photo, Unsplash</span></figcaption>
+        </figure>
       </div>
     </div>
   </section>
 
-  <section class="est" id="estimate" aria-labelledby="est-h">
-    <div class="wrap">
-      <h2 id="est-h">Tell us about your trees</h2>
-      <p class="sub">A minute or two here saves a lot of back and forth. We’ll call you back to arrange a look.</p>
+  <section class="s why" id="why" aria-labelledby="why-h">
+    <div class="container">
+      <h2 id="why-h">Your home is your refuge. We keep the yard that way.</h2>
+      <div class="cols">
+        <p>Royalty Tree Services is <b>family owned and operated</b>, and has worked in tree service for <b>over two decades</b>, caring for Los Angeles yards from its base in Reseda. We take pride in our work.</p>
+        <p>We are <b>open 24 hours a day, 7 days a week</b>, holidays included.</p>
+        <p>Royalty Tree Service Inc holds <b>California contractor licence #1096330</b>, C-27 Landscaping. The licence is active and bonded, with workers’ compensation on file. <a href="https://www.cslb.ca.gov/1096330">Check it on the CSLB site</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="s est" id="estimate" aria-labelledby="est-h">
+    <div class="container est-grid">
+      <div class="est-intro">
+        <h2 id="est-h">Tell us about your trees.</h2>
+        <p>A minute or two here saves a lot of back and forth. We’ll call you back to arrange a look.</p>
+        <a class="btn btn--secondary" href="tel:+18188621229"><span>Or call <span class="agate">(818) 862-1229</span>, 24/7</span></a>
+      </div>
       <form class="f" id="estform" novalidate>
         <fieldset>
           <legend>What do you need?</legend>
@@ -294,79 +378,75 @@ html,body{overflow-x:hidden;overflow-x:clip;max-width:100%}
         </fieldset>
         <fieldset>
           <legend>Is it urgent?</legend>
-          <label class="urg"><input type="checkbox" name="urgent"><div><b>Yes, a tree or limb is down, cracked or leaning</b><span>We’ll flag it urgent. For the fastest help, call (818) 862-1229 any hour.</span></div></label>
+          <label class="urg"><input type="checkbox" name="urgent"><span><b>Yes, a tree or limb is down, cracked or leaning</b><span>We’ll flag it urgent. For the fastest help, call (818) 862-1229 any hour.</span></span></label>
         </fieldset>
         <fieldset>
           <legend>Where and how many?</legend>
           <div class="grid2">
-            <div><label class="l" for="addr">Property address</label><input type="text" id="addr" name="address" autocomplete="street-address" placeholder="Street, city"></div>
+            <div><label class="l" for="addr">Property address</label><input type="text" id="addr" name="address" autocomplete="street-address" placeholder="Street, city…"></div>
             <div><label class="l" for="count">Number of trees</label><select id="count" name="trees"><option value="">Choose one</option><option>1</option><option>2 to 3</option><option>4 to 10</option><option>More than 10</option></select></div>
           </div>
         </fieldset>
         <fieldset>
           <legend>Photos</legend>
-          <div class="drop" role="group" aria-label="Photo upload placeholder"><b>Add photos of the trees</b><br>Photo upload goes here on the live site. For now, text photos to (818) 862-1229.</div>
+          <div class="drop" role="group" aria-label="Photo upload placeholder"><b>Add photos of the trees</b>Photo upload goes here on the live site. For now, text photos to (818) 862-1229.</div>
         </fieldset>
         <fieldset>
           <legend>Your details</legend>
           <div class="grid2">
             <div><label class="l" for="name">Name</label><input type="text" id="name" name="name" autocomplete="name"></div>
             <div><label class="l" for="tel">Mobile</label><input type="tel" id="tel" name="phone" autocomplete="tel" inputmode="tel"></div>
-            <div><label class="l" for="em">Email</label><input type="email" id="em" name="email" autocomplete="email"></div>
-            <div><label class="l" for="when">Best time to come look</label><input type="text" id="when" name="when" placeholder="e.g. weekday mornings"></div>
+            <div><label class="l" for="em">Email</label><input type="email" id="em" name="email" autocomplete="email" spellcheck="false"></div>
+            <div><label class="l" for="when">Best time to come look</label><input type="text" id="when" name="when" placeholder="e.g. weekday mornings…"></div>
           </div>
-          <div style="margin-top:12px"><label class="l" for="notes">Anything else? (gate code, pets, access)</label><textarea id="notes" name="notes"></textarea></div>
+          <div class="full"><label class="l" for="notes">Anything else? (gate code, pets, access)</label><textarea id="notes" name="notes"></textarea></div>
         </fieldset>
         <div class="submit-row">
-          <button class="btn gold" type="submit">Request my free estimate</button>
+          <button class="btn btn--primary" type="submit">Request my free estimate</button>
           <span class="hint">Or call (818) 862-1229, 24/7.</span>
         </div>
-        <p class="notice" id="notice" role="status">This is a design concept, so nothing was sent. On the live site this request would reach Royalty Tree Services right away, with urgent jobs flagged. To reach them now, call <a href="tel:+18188621229">(818) 862-1229</a>.</p>
+        <p class="sent" id="notice" role="status" hidden>This is a design concept, so nothing was sent. On the live site this request would reach Royalty Tree Services right away, with urgent jobs flagged. To reach them now, call <a href="tel:+18188621229">(818) 862-1229</a>.</p>
       </form>
     </div>
   </section>
 
-  <section id="area" aria-labelledby="area-h">
-    <div class="wrap area">
+  <section class="s area" id="area" aria-labelledby="area-h">
+    <div class="container area-grid">
       <div>
-        <h2 id="area-h">Based in Reseda, serving Los Angeles homeowners</h2>
-        <p class="sub" style="margin-bottom:20px">Not sure if we come to your street? Call or send the address with your estimate request and we’ll let you know.</p>
-        <div class="cards">
-          <div class="c"><h3>Call</h3><p><a href="tel:+18188621229">(818) 862-1229</a><br><a href="tel:+18188739001">(818) 873-9001</a></p></div>
-          <div class="c"><h3>Hours</h3><p>24 hours, 7 days a week, holidays included</p></div>
-          <div class="c"><h3>Follow</h3><p><a href="https://www.instagram.com/royalty_treeservice/">@royalty_treeservice</a></p></div>
-        </div>
+        <h2 id="area-h">Based in Reseda, serving Los Angeles homeowners.</h2>
+        <p class="sub">Not sure if we come to your street? Call or send the address with your estimate request and we’ll let you know.</p>
+        <p class="place" aria-hidden="true">Reseda</p>
       </div>
-      <svg class="map" viewBox="0 0 300 300" role="img" aria-label="Illustration: Reseda at the centre of rings reaching across Los Angeles">
-        <circle cx="150" cy="150" r="140" fill="#e9e1cd"/>
-        <circle cx="150" cy="150" r="104" fill="none" stroke="#c9bb97" stroke-dasharray="3 6"/>
-        <circle cx="150" cy="150" r="68" fill="none" stroke="#b5a57c" stroke-dasharray="3 6"/>
-        <circle cx="150" cy="138" r="32" fill="#2c5a3c" opacity=".18"/>
-        <circle cx="150" cy="138" r="8" fill="#13261b"/>
-        <text x="150" y="196" text-anchor="middle" font-family="DM Serif Display, Georgia, serif" font-size="20" fill="#13261b">Reseda</text>
-        <text x="150" y="262" text-anchor="middle" font-family="Figtree, sans-serif" font-size="11" letter-spacing="3" fill="#4f5a52">LOS ANGELES</text>
-      </svg>
+      <dl class="contact">
+        <div><dt>Call</dt><dd><a class="agate" href="tel:+18188621229">(818) 862-1229</a></dd></div>
+        <div><dt>Or</dt><dd><a class="agate" href="tel:+18188739001">(818) 873-9001</a></dd></div>
+        <div><dt>Hours</dt><dd>24 hours, 7 days a week, holidays included</dd></div>
+        <div><dt>Follow</dt><dd><a href="https://www.instagram.com/royalty_treeservice/">@royalty_treeservice</a></dd></div>
+        <div><dt>Licence</dt><dd><a href="https://www.cslb.ca.gov/1096330"><span>CSLB <span class="agate">#1096330</span></span></a></dd></div>
+      </dl>
     </div>
   </section>
 </main>
 
 <footer>
-  <div class="wrap">
-    <span>© <span id="yr">2026</span> Royalty Tree Service Inc · CSLB #1096330</span>
+  <div class="container">
+    <span>© <span id="yr">2026</span> Royalty Tree Service Inc, CSLB #1096330</span>
     <span>Website concept by <a href="https://www.social-gear.com">Social Gear AI</a>. Not the live site.</span>
   </div>
 </footer>
 
 <div class="callbar">
-  <a class="btn gold" href="tel:+18188621229">Call 24/7</a>
-  <a class="btn line" href="#estimate">Free estimate</a>
+  <a class="btn btn--primary" href="tel:+18188621229">Call 24/7</a>
+  <a class="btn btn--secondary" href="#estimate">Free estimate</a>
 </div>
 
 <script>
 document.getElementById('yr').textContent = new Date().getFullYear();
 document.getElementById('estform').addEventListener('submit', function (e) {
   e.preventDefault();
-  var n = document.getElementById('notice'); n.classList.add('show'); n.scrollIntoView({behavior:'smooth', block:'center'});
+  var n = document.getElementById('notice');
+  n.hidden = false;
+  n.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center'});
 });
 </script>
 </body>

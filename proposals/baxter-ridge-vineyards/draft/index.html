@@ -6,20 +6,22 @@
      /product/2022-cinque-elimenti-coming-soon-48-sangiovese-22-cabernet-sauvignon-12-syrah-9-malbec-9-merlot/ ,
      /product/2022-la-mistura-50-sangiovese-25-cabernet-sauvignon-12-5-petit-verdot-12-5-malbec/ ,
      /product/wine-clubs-the-blake/ , /product/wine-clubs-the-karis/ , /product/wine-clubs-the-baxter/ .
-     Not on the site (so not shown): phone number, street address, tasting room hours, club discount percentages. -->
+     Not on the site (so not shown): phone number, street address, tasting room hours, club discount percentages.
+     Visual world: the tasting sheet. White paper, the brand's own wine-glass ring as the only ornament,
+     Sangiovese red for type, engraved roman capitals for headings. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#2a0f1a">
+<meta name="theme-color" content="#fbf8f4">
 <meta name="robots" content="noindex, nofollow">
 <title>Baxter Ridge Vineyards homepage concept · Social Gear</title>
 <meta name="description" content="A homepage concept for Baxter Ridge Vineyards by Social Gear AI, built from baxterridge.com. Not the live site.">
 <link rel="canonical" href="https://www.social-gear.com/proposals/baxter-ridge-vineyards/draft/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="preload" as="image" href="img/vineyard-sunrise.jpg" fetchpriority="high">
+<link rel="preload" as="image" href="img/vineyard-sunrise.webp" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+SC:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Commissioner:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus+SC&family=Albert+Sans:wght@400;500;600&display=swap">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -42,184 +44,225 @@
 }
 </script>
 <style>
+/* Hallmark · custom: the tasting sheet (white paper, the brand's wine-glass ring, Sangiovese red, engraved capitals) · genre editorial · job: join the club, the action in the hero, the header and the club band · hero: split, type on paper left, the sunrise photograph right · nav: logo ring and wordmark left, links, one action · footer: logo ring over contact and links · signature: the real glass-ring logo drawing itself round on load · copy: verbatim (client facts) */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: H, a split hero is familiar; the ring drawing in and the logo set large make it this winery's and nobody else's */
+/* Hallmark · waive 44c · the sunrise photograph bleeds full height beside the type column · the vineyard photograph is a bleed, not an object to centre on the headline */
+/* Hallmark · waive 59 · the medal line sits flush under the hero as a band · the award ribbon belongs to the hero rather than standing as its own section */
+/* Hallmark · dismissed 11 · wine label thumbnails zoom inside a fixed frame on hover, the frame stays still and the row is the link */
+/* Hallmark · dismissed F4 · the second hero action is outlined, only Join the wine club is filled */
+/* Hallmark · dismissed 41 · the hero photo figure holds no text, only the vineyard image */
 :root{
- --paper:#f6f0e6;--paper2:#efe6d8;--card:#fffdf9;--ink:#1f1a17;--soft:#5b5048;--line:#ddd0bd;
- --stain:#b42f5c;--stain-d:#8e1f45;--wine:#2a0f1a;--wine2:#41182a;--gold:#c9a45a;
- --serif:"Cormorant Garamond",Georgia,serif;--sc:"Cormorant SC","Cormorant Garamond",Georgia,serif;--sans:Commissioner,"Segoe UI",sans-serif;
+ --paper:#fbf8f4;--sheet:#fffcfa;--blush:#f7eef0;--ink:#221a1c;--soft:#5e5154;--line:#e6dcd8;--line2:#d4c6c2;--field:#8c7a7e;
+ --red:#9c1d4a;--red-d:#7d143a;--stain:#d4466f;--cellar:#2b0f19;--cellar2:#3a1522;--on-cellar:#f6ecee;--on-cellar-soft:#dcc8cd;
+ --mask:#000;--banner:#fff4d6;--banner-ink:#4d3a00;--banner-line:#ecd9a2;--white:#fffdfb;
+ --display:"Marcellus SC","Marcellus",Georgia,serif;--sans:"Albert Sans","Segoe UI",system-ui,sans-serif;
+ --ease-out:cubic-bezier(.23,1,.32,1);--ease-io:cubic-bezier(.77,0,.175,1);
+ --cb:44px;--wrap:1200px;--gut:clamp(20px,4vw,48px);
 }
+@media(min-width:640px){:root{--cb:32px}}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:110px}
-body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+html{scroll-behavior:smooth;scroll-padding-top:120px;overflow-x:clip;scrollbar-color:var(--red) var(--paper)}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip;caret-color:var(--red)}
+::selection{background:var(--stain);color:var(--white)}
 img{max-width:100%;height:auto;display:block}
-a{color:var(--stain-d)}
-.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+a{color:var(--red);text-underline-offset:.2em;text-decoration-thickness:1px}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px;border-radius:4px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--gut)}
+h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.05;margin:0;letter-spacing:0;overflow-wrap:break-word;min-width:0;text-wrap:balance}
+h2{font-size:clamp(34px,5vw,56px);margin:0 0 20px}
+p{text-wrap:pretty}
+.skip{position:absolute;left:12px;top:-60px;z-index:100;background:var(--ink);color:var(--white);padding:12px 16px;border-radius:6px}
+.skip:focus{top:calc(var(--cb) + 8px)}
 
-/* concept banner */
-:root{--cb:44px}@media(min-width:640px){:root{--cb:32px}}
-.concept{position:fixed;inset:0 0 auto 0;z-index:60;height:var(--cb);display:flex;align-items:center;justify-content:center;background:#fff4d6;color:#4d3a00;font-size:12.5px;line-height:1.35;text-align:center;padding:7px 14px;border-bottom:1px solid #ecd9a2}
+/* concept banner (required) */
+.concept{position:fixed;inset:0 0 auto 0;z-index:60;height:var(--cb);display:flex;align-items:center;justify-content:center;background:var(--banner);color:var(--banner-ink);font-size:12.5px;line-height:1.35;text-align:center;padding:8px 16px;border-bottom:1px solid var(--banner-line)}
 
 /* header */
-header.site{position:sticky;top:var(--cb);z-index:50;margin-top:var(--cb);background:rgba(246,240,230,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.bar{display:flex;align-items:center;gap:16px;padding:10px 20px;max-width:1160px;margin:0 auto}
-.mark{text-decoration:none;color:var(--ink);font-family:var(--sc);font-weight:700;font-size:21px;letter-spacing:.03em;line-height:1}
-.mark span{display:block;font-size:12px;letter-spacing:.32em;color:var(--stain-d);margin-top:3px}
+header.site{position:sticky;top:var(--cb);z-index:50;margin-top:var(--cb);background:color-mix(in srgb,var(--paper) 94%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:16px;padding:8px var(--gut);max-width:var(--wrap);margin:0 auto;min-height:64px}
+.mark{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);font:400 19px/1.05 var(--display)}
+.mark img{width:46px;height:46px;object-fit:cover;object-position:50% 46%;border-radius:50%;mix-blend-mode:multiply}
+.mark small{display:block;font:500 13px/1.2 var(--sans);color:var(--soft);margin-top:2px}
+@media(max-width:359px){.mark .wm{display:none}}
 nav.main{display:none;gap:2px;margin-left:auto}
-nav.main a{color:var(--ink);text-decoration:none;font-size:14.5px;font-weight:500;padding:8px 12px;border-radius:999px}
-nav.main a:hover{background:var(--paper2)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border-radius:999px;font:600 15px/1 var(--sans);text-decoration:none;border:1.5px solid transparent;cursor:pointer;transition:transform .15s ease,background .15s ease}
-.btn:active{transform:scale(.98)}
-.btn-primary{background:var(--stain);color:#fff}
-.btn-primary:hover{background:var(--stain-d)}
-.btn-ghost{border-color:currentColor;color:inherit;background:transparent}
-.bar .btn{margin-left:auto;min-height:40px;padding:0 16px;font-size:14px}
-@media(min-width:900px){nav.main{display:flex}.bar .btn{margin-left:8px}}
-
-/* hero */
-.hero{position:relative;min-height:min(88vh,760px);display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:var(--wine)}
-.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(30,10,18,.25) 0%,rgba(30,10,18,.45) 35%,rgba(24,8,15,.9) 100%),linear-gradient(90deg,rgba(24,8,15,.55) 0%,rgba(24,8,15,0) 70%)}
-.hero .wrap{position:relative;z-index:1;padding-top:120px;padding-bottom:44px;width:100%}
-.eyebrow{font:600 12px/1.2 var(--sans);letter-spacing:.22em;text-transform:uppercase}
-.hero .eyebrow{color:#f3d7a0}
-h1,h2,h3{font-family:var(--sc);font-weight:600;line-height:1.02;margin:0;letter-spacing:.01em}
-.hero h1{text-shadow:0 2px 24px rgba(0,0,0,.35);font-size:clamp(40px,9.5vw,80px);max-width:13ch;margin:12px 0 16px;text-wrap:balance}
-.hero p.lead{font:500 clamp(19px,2.6vw,24px)/1.4 var(--serif);max-width:34ch;margin:0 0 26px;color:#f7eee6}
-.hero .ctas{display:flex;flex-wrap:wrap;gap:12px}
-.hero .btn-ghost{color:#fff}
-.hero .btn-ghost:hover{background:rgba(255,255,255,.12)}
-@media(prefers-reduced-motion:no-preference){
- .hero img{animation:drift 18s ease-out both}
- .hero .wrap>*{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
- .hero .wrap>*:nth-child(2){animation-delay:.08s}.hero .wrap>*:nth-child(3){animation-delay:.16s}.hero .wrap>*:nth-child(4){animation-delay:.24s}
+nav.main a{color:var(--ink);text-decoration:none;font-size:15px;font-weight:500;min-height:44px;display:inline-flex;align-items:center;padding:0 12px;border-radius:6px;transition:color .2s ease,background-color .2s ease}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:6px;font:600 15.5px/1 var(--sans);text-decoration:none;white-space:nowrap;border:1.5px solid transparent;cursor:pointer;transition:transform .16s var(--ease-out),background-color .2s ease,color .2s ease,border-color .2s ease;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.btn:active{transform:scale(.97)}
+.btn:disabled,.btn[aria-disabled="true"]{opacity:.5;cursor:not-allowed;transform:none}
+.btn-primary{background:var(--red);color:var(--white)}
+.btn-ghost{border-color:currentColor;color:var(--red);background:transparent}
+.bar .btn{margin-left:auto;min-height:44px;padding:0 20px;font-size:14.5px}
+@media(hover:hover) and (pointer:fine){
+ nav.main a:hover{color:var(--red);background:var(--blush)}
+ .btn-primary:hover{background:var(--red-d)}
+ .btn-ghost:hover{background:var(--blush)}
 }
-@keyframes drift{from{transform:scale(1.08)}to{transform:scale(1)}}
-@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@media(min-width:960px){nav.main{display:flex}.bar .btn{margin-left:8px}}
 
-/* medal ribbon */
-.ribbon{background:var(--wine);color:#f3e6d8;border-top:1px solid rgba(201,164,90,.35)}
-.ribbon ul{list-style:none;margin:0 auto;padding:16px 20px;max-width:1160px;display:grid;gap:10px}
-.ribbon li{display:flex;gap:10px;align-items:baseline;font-size:14px}
-.ribbon b{font-family:var(--sc);font-size:18px;color:var(--gold);letter-spacing:.04em;white-space:nowrap}
-@media(min-width:820px){.ribbon ul{grid-template-columns:repeat(3,1fr)}}
+/* hero: the tasting sheet beside the hillside */
+.hero{display:grid;grid-template-columns:minmax(0,1fr);background:var(--paper)}
+.hero .copy{padding:28px var(--gut) 40px;display:flex;flex-direction:column;justify-content:center}
+.ring{width:clamp(150px,22vw,210px);aspect-ratio:600/566;margin:0 0 20px -8px;mix-blend-mode:multiply}
+.ring img{width:100%;height:100%}
+.hero h1{font-size:clamp(36px,4.4vw,58px);max-width:16ch;margin:0 0 20px}
+.hero .lead{font-size:clamp(17px,1.5vw,19px);max-width:40ch;color:var(--soft);margin:0 0 28px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.hero .photo{margin:0;position:relative;overflow:hidden;aspect-ratio:4/3;background:var(--cellar)}
+.hero .photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:40% 50%}
+@media(min-width:900px){
+ .hero{grid-template-columns:minmax(0,5fr) minmax(0,6fr);min-height:calc(100svh - var(--cb) - 65px);max-height:860px}
+ .hero .copy{padding:40px 48px 48px max(var(--gut),calc((100vw - var(--wrap))/2 + var(--gut)))}
+ .hero .photo{aspect-ratio:auto}
+}
 
-section{padding:72px 0}
-.kicker{color:var(--stain-d)}
-h2{font-size:clamp(34px,6vw,54px);margin:10px 0 18px;text-wrap:balance}
-.prose p{font-size:17px;color:var(--soft);max-width:60ch}
-.prose p.big{font:500 22px/1.45 var(--serif);color:var(--ink)}
+/* the authored moment: the glass ring draws round, the way a glass leaves it */
+@property --sweep{syntax:"<angle>";inherits:false;initial-value:360deg}
+@media(prefers-reduced-motion:no-preference){
+ .ring{-webkit-mask:conic-gradient(from 200deg,var(--mask) var(--sweep),transparent 0);mask:conic-gradient(from 200deg,var(--mask) var(--sweep),transparent 0);animation:pour 1.5s var(--ease-io) .15s both}
+ .hero h1,.hero .lead,.hero .ctas{animation:settle .8s var(--ease-out) both}
+ .hero .lead{animation-delay:.08s}.hero .ctas{animation-delay:.16s}
+ .hero .photo img{animation:clear 1.4s var(--ease-out) both}
+}
+@keyframes pour{from{--sweep:0deg}to{--sweep:360deg}}
+@keyframes settle{from{opacity:0;transform:translateY(12px)}}
+@keyframes clear{from{opacity:.4;transform:scale(1.04);filter:blur(6px)}}
+
+/* medal line */
+.medals{border-block:1px solid var(--line);background:var(--sheet)}
+.medals ul{list-style:none;margin:0 auto;padding:20px var(--gut);max-width:var(--wrap);display:grid;gap:12px}
+.medals li{font-size:15px;color:var(--soft)}
+.medals b{font:400 19px/1.2 var(--display);color:var(--red);margin-right:8px}
+@media(min-width:860px){.medals ul{grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}.medals li+li{border-left:1px solid var(--line);padding-left:28px}}
+
+section{padding:clamp(72px,9vw,120px) 0}
+.prose p{color:var(--soft);max-width:62ch;margin:0 0 16px}
+.prose p.big{font-size:clamp(20px,2vw,23px);line-height:1.5;color:var(--ink)}
 
 /* story */
-.story .grid{display:grid;gap:36px;align-items:center}
-.story figure{margin:0 auto;position:relative;max-width:440px}
-.story figure img{border-radius:4px;box-shadow:0 22px 50px -24px rgba(42,15,26,.55)}
-.story figure .stamp{position:absolute;right:0;bottom:10px;width:120px;height:auto;box-shadow:none;border-radius:50%;mix-blend-mode:multiply;transform:rotate(-8deg)}
-figcaption{font:italic 500 15px/1.4 var(--serif);color:var(--soft);margin-top:12px}
-@media(min-width:880px){.story .grid{grid-template-columns:5fr 6fr;gap:64px}}
+.story .grid{display:grid;grid-template-columns:minmax(0,1fr);gap:40px;align-items:center}
+.story figure{margin:0;max-width:440px;overflow:hidden;border-radius:4px}
+.story figure img{width:100%}
+@media(min-width:880px){.story .grid{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:80px}}
 
 /* approach */
-.approach{background:var(--paper2)}
-.approach .grid{display:grid;gap:36px}
-.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:26px 0 8px}
-.fact{border-top:2px solid var(--stain);padding-top:10px}
-.fact b{display:block;font:600 clamp(28px,5vw,40px)/1 var(--sc);color:var(--ink)}
-.fact span{font-size:13px;color:var(--soft);line-height:1.35;display:block;margin-top:6px}
-.duo{display:grid;grid-template-columns:3fr 2fr;gap:12px}
-.duo img{width:100%;height:100%;object-fit:cover;border-radius:4px;aspect-ratio:3/4}
-.duo img:first-child{aspect-ratio:auto}
-.duo img:nth-child(3){grid-column:1/-1;aspect-ratio:16/7;height:auto}
-/* full-bleed vineyard view */
-.vista{margin:0;height:clamp(240px,46vw,560px);overflow:hidden;background:var(--ink)}
+.approach{background:var(--sheet);border-block:1px solid var(--line)}
+.approach .grid{display:grid;grid-template-columns:minmax(0,1fr);gap:40px}
+.sheet{margin:28px 0 8px;display:grid;grid-template-columns:minmax(0,1fr);border-top:1px solid var(--line2)}
+.sheet div{display:grid;grid-template-columns:minmax(0,9ch) minmax(0,1fr);gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}
+.sheet dt{font:400 22px/1.2 var(--display);color:var(--red);font-variant-numeric:tabular-nums}
+.sheet dd{margin:0;color:var(--soft);align-self:center}
+blockquote{margin:32px 0 0;padding:24px;background:var(--blush);border-radius:6px;font:italic 500 clamp(18px,1.7vw,21px)/1.5 var(--sans);color:var(--ink)}
+blockquote p{margin:0}
+blockquote cite{display:block;font:500 14px/1.4 var(--sans);font-style:normal;color:var(--soft);margin-top:12px}
+.trio{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:12px}
+.trio img{width:100%;height:100%;object-fit:cover;border-radius:4px}
+.trio img:first-child{aspect-ratio:9/8}.trio img:nth-child(2){aspect-ratio:3/4}
+.trio img:nth-child(3){grid-column:1/-1;aspect-ratio:16/7;height:auto}
+@media(min-width:880px){.approach .grid{grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:80px;align-items:center}}
+.vista{margin:0;height:clamp(240px,44vw,560px);overflow:hidden;background:var(--ink)}
 .vista img{width:100%;height:100%;object-fit:cover;object-position:50% 55%}
-@media(min-width:880px){.approach .grid{grid-template-columns:6fr 5fr;gap:64px;align-items:center}}
-blockquote{margin:28px 0 0;padding:0 0 0 18px;border-left:2px solid var(--gold);font:italic 500 21px/1.45 var(--serif)}
-blockquote cite{display:block;font:500 13px/1.4 var(--sans);font-style:normal;color:var(--soft);margin-top:8px;letter-spacing:.04em}
 
 /* club */
-.club{background:var(--wine);color:#f6ece3;position:relative;overflow:hidden}
-.club::before{content:"";position:absolute;width:520px;height:520px;right:-180px;top:-160px;border-radius:50%;border:26px solid rgba(180,47,92,.18);filter:blur(1px)}
-.club .kicker{color:var(--gold)}
-.club h2{color:#fff}
-.club .intro{max-width:56ch;color:#e6d6cb;font-size:17px}
-.tiers{display:grid;gap:18px;margin-top:34px;position:relative}
-.tier{background:var(--card);color:var(--ink);border-radius:6px;padding:22px;display:grid;grid-template-columns:92px 1fr;gap:4px 18px;align-items:start}
-.tier img{width:92px;height:92px;object-fit:contain;grid-row:span 3}
-.tier h3{font-size:30px}
-.tier .price{font:600 15px/1.3 var(--sans);color:var(--stain-d)}
-.tier .price small{color:var(--soft);font-weight:500}
-.tier ul{grid-column:1/-1;margin:14px 0 18px;padding:0;list-style:none;font-size:15px;color:var(--soft)}
-.tier li{padding:6px 0 6px 22px;position:relative;border-top:1px solid #efe4d6}
-.tier li::before{content:"";position:absolute;left:4px;top:14px;width:8px;height:8px;border-radius:50%;background:var(--stain)}
-.tier .btn{grid-column:1/-1;width:100%}
-.tier.feature{outline:3px solid var(--gold)}
-.tier .tag{grid-column:1/-1;justify-self:start;font:600 11px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;background:var(--gold);color:var(--wine);padding:6px 9px;border-radius:999px;margin-bottom:10px}
-.club .note{position:relative;margin-top:22px;font-size:14px;color:#d9c6ba}
-@media(min-width:900px){.tiers{grid-template-columns:repeat(3,1fr)}.tier{grid-template-columns:1fr;text-align:left}.tier img{grid-row:auto;width:120px;height:120px;margin-bottom:8px}}
+.club{background:var(--cellar);color:var(--on-cellar)}
+.club h2{color:var(--white);max-width:18ch}
+.club .intro{max-width:58ch;color:var(--on-cellar-soft);margin:0}
+.tiers{display:grid;grid-template-columns:minmax(0,1fr);margin-top:40px;background:var(--sheet);color:var(--ink);border-radius:8px;overflow:hidden}
+.tier{padding:28px clamp(20px,2.4vw,32px) 32px;display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.tier:first-child{border-top:0}
+.tier .emb{width:104px;height:104px;object-fit:contain;margin:0 0 8px -8px;mix-blend-mode:multiply}
+.tier h3{font-size:32px}
+.tier .price{font:400 30px/1.2 var(--display);color:var(--red);margin:12px 0 0;font-variant-numeric:tabular-nums}
+.tier .price span{display:block;font:500 15px/1.4 var(--sans);color:var(--soft)}
+.tier ul{margin:20px 0 24px;padding:0;list-style:none;color:var(--soft);font-size:16px;flex:1}
+.tier li{padding:8px 0 8px 28px;position:relative;border-top:1px solid var(--line)}
+.tier li::before{content:"";position:absolute;left:3px;top:16px;width:12px;height:12px;border-radius:50%;border:2px solid var(--stain)}
+.tier .btn{width:100%}
+.tier.feature{background:var(--blush)}
+.tier .tag{align-self:flex-start;font:600 13.5px/1 var(--sans);background:var(--red);color:var(--white);padding:8px 12px;border-radius:4px;margin-bottom:12px}
+.club .note{margin:24px 0 0;font-size:15px;color:var(--on-cellar-soft)}
+@media(min-width:900px){.tiers{grid-template-columns:repeat(3,minmax(0,1fr))}.tier{border-top:0;border-left:1px solid var(--line)}.tier:first-child{border-left:0}.tier:not(.feature){padding-top:56px}}
 
-/* wines */
-.wines h3.group{font-size:26px;margin:44px 0 6px;display:flex;align-items:baseline;gap:12px}
-.wines h3.group small{font:500 13px var(--sans);color:var(--soft);letter-spacing:.02em}
-.shelf{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:14px}
-.bottle{background:var(--card);border:1px solid var(--line);border-radius:6px;overflow:hidden;display:flex;flex-direction:column;text-decoration:none;color:inherit;transition:transform .2s ease,box-shadow .2s ease}
-.bottle:hover{transform:translateY(-3px);box-shadow:0 14px 30px -18px rgba(42,15,26,.5)}
-.bottle img{aspect-ratio:1;object-fit:cover;width:100%;height:auto;background:#fff}
-.bottle .b{padding:12px 14px 14px;display:flex;flex-direction:column;gap:4px;flex:1}
-.bottle .yr{font:600 11px/1 var(--sans);letter-spacing:.16em;color:var(--stain-d)}
-.bottle .nm{font:600 22px/1.05 var(--sc)}
-.bottle .ds{font-size:13px;color:var(--soft);line-height:1.45;flex:1}
-.bottle .pr{font-weight:600;font-size:15px;margin-top:6px}
-@media(min-width:700px){.shelf{grid-template-columns:repeat(3,1fr);gap:20px}}
-.ship{margin-top:22px;font-size:14px;color:var(--soft)}
+/* wines: a wine list, not a product grid */
+.wines .head{display:grid;grid-template-columns:minmax(0,1fr);gap:8px 64px;align-items:end}
+@media(min-width:880px){.wines .head{grid-template-columns:minmax(0,6fr) minmax(0,5fr)}.wines .head p{margin-bottom:24px}}
+.list{margin-top:36px}
+.grp{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;padding:28px 0 12px;border-bottom:1px solid var(--line2)}
+.grp h3{font-size:26px}
+.grp p{margin:0;font:500 15px/1.3 var(--sans);color:var(--soft)}
+.list ul{list-style:none;margin:0;padding:0}
+.wine{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:8px 20px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line);text-decoration:none;color:inherit;min-height:44px}
+.wine .lbl{width:72px;height:72px;overflow:hidden;border-radius:4px;background:var(--sheet);border:1px solid var(--line)}
+.wine .lbl img{width:100%;height:100%;object-fit:cover;transition:transform .35s var(--ease-out)}
+.wine .nm{font:400 23px/1.1 var(--display);color:var(--ink)}
+.wine .vy{display:block;font:500 14px/1.3 var(--sans);color:var(--red);margin-top:4px}
+.wine .ds{display:block;font-size:15px;color:var(--soft);line-height:1.45;margin-top:4px}
+.wine .pr{font:400 24px/1 var(--display);color:var(--ink);font-variant-numeric:tabular-nums;text-align:right}
+.wine .nmline{text-decoration:underline;text-decoration-color:transparent;text-underline-offset:.18em;transition:text-decoration-color .2s ease}
+@media(hover:hover) and (pointer:fine){
+ .wine:hover .lbl img{transform:scale(1.04)}
+ .wine:hover .nmline{text-decoration-color:var(--red)}
+}
+@media(min-width:760px){.wine{grid-template-columns:96px minmax(0,1fr) auto;gap:8px 28px}.wine .lbl{width:96px;height:96px}}
+.ship{margin-top:24px;font-size:15px;color:var(--soft)}
 
 /* awards */
-.awards .grid{display:grid;gap:32px;align-items:start}
-.awards img{border-radius:6px;max-width:420px;width:100%}
-.awards ol{list-style:none;margin:0;padding:0}
-.awards li{display:grid;grid-template-columns:62px 1fr;gap:12px;padding:12px 0;border-top:1px solid var(--line);font-size:15px;color:var(--soft)}
-.awards li b{font:600 20px/1.2 var(--sc);color:var(--ink)}
+.awards{background:var(--sheet);border-block:1px solid var(--line)}
+.awards .grid{display:grid;grid-template-columns:minmax(0,1fr);gap:40px;align-items:start}
+.awards figure{margin:0;max-width:440px;border-radius:6px;overflow:hidden}
+.awards ol{list-style:none;margin:0;padding:0;border-top:1px solid var(--line2)}
+.awards li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px;padding:16px 0;border-bottom:1px solid var(--line);color:var(--soft)}
+.awards li b{font:400 22px/1.2 var(--display);color:var(--red);font-variant-numeric:tabular-nums}
 .awards li strong{color:var(--ink);font-weight:600}
-@media(min-width:880px){.awards .grid{grid-template-columns:4fr 7fr;gap:64px}}
+@media(min-width:880px){.awards .grid{grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:80px}}
 
 /* visit */
-.visit{background:var(--paper2)}
-.visit .grid{display:grid;gap:32px}
-@media(min-width:880px){.visit .grid{grid-template-columns:5fr 6fr;gap:64px}}
-form{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:22px;display:grid;gap:14px}
-label{font-size:13.5px;font-weight:600;display:grid;gap:6px}
-input,select,textarea{font:400 16px/1.4 var(--sans);padding:12px 13px;border:1.5px solid #cdbda6;border-radius:6px;background:#fff;color:var(--ink);width:100%}
-input:focus,select:focus,textarea:focus{outline:3px solid rgba(180,47,92,.25);border-color:var(--stain)}
-.two{display:grid;gap:14px}
-@media(min-width:560px){.two{grid-template-columns:1fr 1fr}}
-.formnote{font-size:12.5px;color:var(--soft);margin:0}
-.done{display:none;background:#fdf1f4;border:1px solid #f0c3d1;color:var(--stain-d);padding:12px 14px;border-radius:6px;font-size:14.5px}
+.visit .grid{display:grid;grid-template-columns:minmax(0,1fr);gap:40px}
+@media(min-width:880px){.visit .grid{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:80px}}
+form{background:var(--sheet);border:1px solid var(--line);border-radius:8px;padding:clamp(20px,3vw,32px);display:grid;gap:16px}
+label{font-size:14.5px;font-weight:600;display:grid;gap:8px}
+label .opt{font-weight:400;color:var(--soft)}
+input,select,textarea{font:400 16px/1.4 var(--sans);padding:12px;min-height:48px;border:1.5px solid var(--field);border-radius:6px;background:var(--white);color:var(--ink);width:100%;accent-color:var(--red);transition:border-color .2s ease}
+input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid color-mix(in srgb,var(--red) 30%,transparent);outline-offset:0;border-color:var(--red)}
+textarea{resize:vertical}
+.err{font-size:13.5px;font-weight:500;color:var(--red-d);min-height:1lh}
+input[aria-invalid="true"]{border-color:var(--red-d)}
+.two{display:grid;gap:16px}
+@media(min-width:560px){.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.formnote{font-size:13.5px;color:var(--soft);margin:0}
+.done{display:none;background:var(--blush);border:1px solid var(--line2);color:var(--red-d);padding:12px 16px;border-radius:6px;font-size:15px;margin:0}
 .done.show{display:block}
-.contact-line{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
-.contact-line a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;background:var(--card);border:1px solid var(--line);text-decoration:none;color:var(--ink);font-weight:500;font-size:15px}
+.contact-line{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.contact-line a{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 20px;border-radius:6px;background:var(--sheet);border:1px solid var(--line2);text-decoration:none;color:var(--ink);font-weight:500;font-size:15.5px;transition:border-color .2s ease,transform .16s var(--ease-out)}
+.contact-line a:active{transform:scale(.97)}
+.contact-line svg{width:18px;height:18px;flex:none;stroke:var(--red);fill:none;stroke-width:1.6}
+@media(hover:hover) and (pointer:fine){.contact-line a:hover{border-color:var(--red)}}
 
-footer{background:var(--wine);color:#e8d9cf;padding:48px 0 90px;font-size:14px}
-footer .grid{display:grid;gap:26px}
-footer a{color:#fff}
-footer .mark{color:#fff}
-footer .mark span{color:var(--gold)}
-footer small{color:#bfa9a0;display:block;margin-top:20px;font-size:12px}
-@media(min-width:800px){footer .grid{grid-template-columns:2fr 1fr 1fr}}
+footer{background:var(--cellar);color:var(--on-cellar-soft);padding:56px 0 100px;font-size:15px}
+footer .grid{display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
+footer a{color:var(--white)}
+footer .grid p a{display:inline-flex;align-items:center;min-height:44px}
+footer .fmark{display:flex;align-items:center;gap:16px;color:var(--white);text-decoration:none;font:400 22px/1.1 var(--display)}
+footer .fmark img{width:64px;height:64px;border-radius:50%;object-fit:cover;object-position:50% 46%;background:var(--white)}
+footer b{color:var(--white);font-weight:600}
+footer small{color:var(--on-cellar-soft);display:block;margin-top:28px;font-size:13px;border-top:1px solid var(--cellar2);padding-top:20px}
+@media(min-width:800px){footer .grid{grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr)}}
 
-/* sticky mobile CTA */
-.dock{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(42,15,26,.96);backdrop-filter:blur(6px)}
-.dock .btn{flex:1;min-height:46px;font-size:14.5px}
-.dock .btn-ghost{color:#fff}
-@media(min-width:900px){.dock{display:none}footer{padding-bottom:48px}}
-.hero-meta{font-weight:600;font-size:1.05rem;letter-spacing:0;text-transform:none;margin:.75rem 0 1rem;opacity:.9}
-/* lock sideways scrolling on phones: nothing may pan the page horizontally */
-html,body{overflow-x:hidden;overflow-x:clip;max-width:100%}
+/* sticky mobile actions */
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;gap:12px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--cellar) 96%,transparent);backdrop-filter:blur(6px)}
+.dock .btn{flex:1;min-height:48px;font-size:14.5px;padding:0 12px;white-space:nowrap}
+@media(max-width:359px){.dock .btn{font-size:13.5px;padding:0 8px}}
+.dock .btn-ghost{color:var(--white)}
+@media(min-width:960px){.dock{display:none}footer{padding-bottom:56px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition-duration:.01ms!important}}
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <div class="concept" role="note">Concept by Social Gear AI for Baxter Ridge Vineyards · not the live site</div>
 
 <header class="site">
  <div class="bar">
-  <a class="mark" href="#top" aria-label="Baxter Ridge Vineyards, home">Baxter Ridge<span>Vineyards</span></a>
+  <a class="mark" href="#top" aria-label="Baxter Ridge Vineyards, home"><img src="img/logo-stain.jpg" alt="" width="600" height="566"><span class="wm">Baxter Ridge</span></a>
   <nav class="main" aria-label="Main">
    <a href="#story">Our story</a><a href="#approach">The vineyard</a><a href="#wines">Wines</a><a href="#awards">Awards</a><a href="#visit">Taste with us</a>
   </nav>
@@ -227,36 +270,32 @@ html,body{overflow-x:hidden;overflow-x:clip;max-width:100%}
  </div>
 </header>
 
-<main id="top">
- <section class="hero" aria-labelledby="h1" style="padding:0">
-  <img src="img/vineyard-sunrise.jpg" alt="Sangiovese vines with autumn leaves on the Baxter Ridge hillside at sunrise, with fog in the valley below" width="1600" height="1200" fetchpriority="high">
-  <div class="wrap">
+<main id="main">
+ <section class="hero" id="top" aria-labelledby="h1" style="padding:0">
+  <div class="copy">
+   <div class="ring"><img src="img/logo-stain.jpg" alt="Baxter Ridge Vineyards logo: a wine-glass stain ring around the words Award Winning Super Tuscans" width="600" height="566" fetchpriority="high"></div>
    <h1 id="h1">Award-winning Super Tuscans from Southern California</h1>
-<p class="hero-meta">A small boutique winery · Southern California</p>
    <p class="lead">Estate Sangiovese grown at 1,370 feet, blended with the finest fruit from Paso Robles, Santa Ynez and Ojai, and made without shortcuts.</p>
    <div class="ctas"><a class="btn btn-primary" href="#club">Join the wine club</a><a class="btn btn-ghost" href="#visit">Ask about a tasting</a></div>
   </div>
+  <figure class="photo"><img src="img/vineyard-sunrise.webp" alt="Sangiovese vines with autumn leaves on the Baxter Ridge hillside at sunrise, with fog in the valley below" width="1548" height="1144" fetchpriority="high"></figure>
  </section>
 
- <div class="ribbon" aria-label="Recent awards">
+ <div class="medals" aria-label="Recent awards">
   <ul>
-   <li><b>Gold</b> San Francisco International Wine Competition, 2025</li>
-   <li><b>Platinum</b> Texas International Wine Competition, 2025</li>
-   <li><b>Double Gold</b> Orange County Wine Society, highest-rated Sangiovese, 2023</li>
+   <li><b>Gold</b>San Francisco International Wine Competition, 2025</li>
+   <li><b>Platinum</b>Texas International Wine Competition, 2025</li>
+   <li><b>Double Gold</b>Orange County Wine Society, highest-rated Sangiovese, 2023</li>
   </ul>
  </div>
 
  <section class="story" id="story">
   <div class="wrap grid">
-   <figure>
-    <img src="img/lab.jpg" alt="A yellow Labrador standing between rows of vines at Baxter Ridge" width="720" height="900" loading="lazy">
-    <img class="stamp" src="img/logo-stain.jpg" alt="" width="600" height="566" loading="lazy">
-    <figcaption>Every bottle carries the name of a very good dog.</figcaption>
-   </figure>
+   <figure><img src="img/lab.webp" alt="A yellow Labrador standing between rows of vines at Baxter Ridge" width="552" height="816" loading="lazy"></figure>
    <div class="prose">
     <h2>Named for Baxter</h2>
     <p class="big">Baxter Ridge is named after our late yellow Labrador Retriever, Baxter, a perfect gentleman of a dog. Our new lab, Blake, carries the torch forward in his honor and is active in all parts of the winemaking process.</p>
-    <p>We are a small, hands-on private winery making Super Tuscan style wines, and a proud member of the Greater Conejo Valley Chamber of Commerce. Every vintage is a new chance to raise the bar on what a Sangiovese can be.</p>
+    <p>We are a small boutique winery in Southern California: hands-on, private, and making Super Tuscan style wines. A proud member of the Greater Conejo Valley Chamber of Commerce, we treat every vintage as a new chance to raise the bar on what a Sangiovese can be.</p>
    </div>
   </div>
  </section>
@@ -267,15 +306,15 @@ html,body{overflow-x:hidden;overflow-x:clip;max-width:100%}
     <h2>Slow is fast</h2>
     <p>Sangiovese, “the blood of Jove,” thrives on warm, south-facing slopes around 1,350 feet in Tuscany. Our vines sit at 1,370 feet, with long sunny days, summer afternoons in the 90s and cool ocean breezes bringing nights down into the 50s.</p>
     <p>In the cellar we take our time. Every wine cold-soaks before fermentation and rests on its skins again afterwards, for more flavor and depth. Shortcuts make marginal wine.</p>
-    <div class="facts">
-     <div class="fact"><b>1,370 ft</b><span>vineyard elevation</span></div>
-     <div class="fact"><b>10+ days</b><span>cold soak before fermentation</span></div>
-     <div class="fact"><b>30–45</b><span>days of total skin contact</span></div>
-    </div>
-    <blockquote>“For a small, hands-on winery like ours, winning in San Francisco is like an athlete taking home gold at the Olympics.”<cite>Mark Serjak, Wine Maker and Proprietor, July 2025</cite></blockquote>
+    <dl class="sheet">
+     <div><dt>1,370 ft</dt><dd>Vineyard elevation</dd></div>
+     <div><dt>10+ days</dt><dd>Cold soak before fermentation</dd></div>
+     <div><dt>30 to 45</dt><dd>Days of total skin contact</dd></div>
+    </dl>
+    <blockquote><p>“For a small, hands-on winery like ours, winning in San Francisco is like an athlete taking home gold at the Olympics.”</p><cite>Mark Serjak, Wine Maker and Proprietor, July 2025</cite></blockquote>
    </div>
-   <div class="duo">
-    <img src="img/vineyard-bw.jpg" alt="Black-and-white view over the Baxter Ridge vine rows toward the hills" width="1400" height="1050" loading="lazy">
+   <div class="trio">
+    <img src="img/vineyard-bw.webp" alt="Black-and-white view over the Baxter Ridge vine rows toward the hills" width="1214" height="888" loading="lazy">
     <img src="img/grapes-bw.jpg" alt="Black-and-white close-up of grape clusters hanging under the leaves" width="480" height="640" loading="lazy">
     <img src="img/crush.jpg" alt="Close-up of freshly crushed red grapes, skins and juice glistening" width="1400" height="921" loading="lazy" decoding="async">
    </div>
@@ -290,24 +329,24 @@ html,body{overflow-x:hidden;overflow-x:clip;max-width:100%}
    <p class="intro">Three club levels. Wine ships in fall and spring, every member enjoys discounted wines and members-only offers, and billing happens only when your wine ships.</p>
    <div class="tiers">
     <article class="tier">
-     <img src="img/club-blake.jpg" alt="The Blake club emblem: a wine-stain circle" width="303" height="299" loading="lazy">
+     <img class="emb" src="img/club-blake.jpg" alt="The Blake club emblem: a wine-stain ring" width="303" height="299" loading="lazy">
      <h3>The Blake</h3>
-     <p class="price">$240 <small>· 6 bottles a year</small></p>
+     <p class="price">$240<span>6 bottles a year</span></p>
      <ul><li>3 bottles in fall, 3 in spring</li><li>Discounted wines</li><li>“Blake Only” special release offers</li></ul>
      <a class="btn btn-ghost" href="https://baxterridge.com/product/wine-clubs-the-blake/">Join The Blake</a>
     </article>
     <article class="tier">
-     <img src="img/club-karis.jpg" alt="The Karis club emblem: a wine-stain circle" width="289" height="301" loading="lazy">
+     <img class="emb" src="img/club-karis.jpg" alt="The Karis club emblem: a wine-stain ring" width="289" height="301" loading="lazy">
      <h3>The Karis</h3>
-     <p class="price">$480 <small>· 12 bottles a year</small></p>
+     <p class="price">$480<span>12 bottles a year</span></p>
      <ul><li>6 bottles in fall, 6 in spring</li><li>Discounted wines</li><li>“Karis Only” special offers</li></ul>
      <a class="btn btn-ghost" href="https://baxterridge.com/product/wine-clubs-the-karis/">Join The Karis</a>
     </article>
     <article class="tier feature">
      <span class="tag">Includes private tastings</span>
-     <img src="img/club-baxter.jpg" alt="The Baxter club emblem: a wine-stain circle" width="293" height="305" loading="lazy">
+     <img class="emb" src="img/club-baxter.jpg" alt="The Baxter club emblem: a wine-stain ring" width="293" height="305" loading="lazy">
      <h3>The Baxter</h3>
-     <p class="price">$960 <small>· 2 cases a year</small></p>
+     <p class="price">$960<span>2 cases a year</span></p>
      <ul><li>1 case in fall, 1 case in spring</li><li>Discounted wines and “Baxter Only” special releases</li><li>Invitations to private tastings</li><li>Baxter Ridge bling</li></ul>
      <a class="btn btn-primary" href="https://baxterridge.com/product/wine-clubs-the-baxter/">Join The Baxter</a>
     </article>
@@ -318,28 +357,32 @@ html,body{overflow-x:hidden;overflow-x:clip;max-width:100%}
 
  <section class="wines" id="wines">
   <div class="wrap">
-   <h2>Sangiovese, at the heart of every blend</h2>
-   <div class="prose"><p>Our estate Sangiovese is blended with Cabernet Sauvignon, Syrah, Merlot, Petit Verdot and Cabernet Franc from growers who share our obsession with fruit, terroir and climate.</p></div>
-
-   <h3 class="group">New releases <small>2023 vintage</small></h3>
-   <div class="shelf">
-    <a class="bottle" href="https://baxterridge.com/product/2023-oltre-la-tempesta/"><img src="img/2023-oltre-la-tempesta.jpg" alt="Oltre la Tempesta label, 2023 Proprietor's Reserve" width="334" height="333" loading="lazy"><div class="b"><span class="yr">2023 · PROPRIETOR'S RESERVE</span><span class="nm">Oltre la Tempesta</span><span class="ds">The Tuscan classic reborn in California. Our first 100% Sangiovese release.</span><span class="pr">$50</span></div></a>
-    <a class="bottle" href="https://baxterridge.com/product/2023-lunita/"><img src="img/2023-lunita.jpg" alt="L'Unita label, 2023 Super Tuscan" width="334" height="335" loading="lazy"><div class="b"><span class="yr">2023 · SUPER TUSCAN</span><span class="nm">L’Unita</span><span class="ds">Elegant and fruit-forward: ripe cherries, plum, blackberry, subtle cocoa and violet.</span><span class="pr">$45</span></div></a>
-    <a class="bottle" href="https://baxterridge.com/product/2023-quattro-elementi/"><img src="img/2023-quattro-elementi.jpg" alt="Quattro Elementi label, 2023 Super Tuscan" width="333" height="332" loading="lazy"><div class="b"><span class="yr">2023 · SUPER TUSCAN</span><span class="nm">Quattro Elementi</span><span class="ds">Rich and full-bodied: dark cherry, blueberry, blackberry, tobacco and velvety tannins.</span><span class="pr">$45</span></div></a>
+   <div class="head">
+    <h2>Sangiovese, at the heart of every blend</h2>
+    <div class="prose"><p>Our estate Sangiovese is blended with Cabernet Sauvignon, Syrah, Merlot, Petit Verdot and Cabernet Franc from growers who share our obsession with fruit, terroir and climate.</p></div>
    </div>
 
-   <h3 class="group">2022 releases</h3>
-   <div class="shelf">
-    <a class="bottle" href="https://baxterridge.com/product/2022-cinque-elimenti-coming-soon-48-sangiovese-22-cabernet-sauvignon-12-syrah-9-malbec-9-merlot/"><img src="img/2022-cinque-elementi.jpg" alt="Two bottles of 2022 Cinque Elementi" width="600" height="600" loading="lazy"><div class="b"><span class="yr">2022 · GOLD MEDAL, SF 2025</span><span class="nm">Cinque Elementi</span><span class="ds">Bold and complex: dark fruit, black pepper, clove and a hint of smoke.</span><span class="pr">$45</span></div></a>
-    <a class="bottle" href="https://baxterridge.com/shop/"><img src="img/2022-il-mosaico.jpg" alt="Two bottles of 2022 Il Mosaico" width="600" height="600" loading="lazy"><div class="b"><span class="yr">2022</span><span class="nm">Il Mosaico</span><span class="ds">A bold, complex red with remarkable depth and a lingering finish.</span><span class="pr">$45</span></div></a>
-    <a class="bottle" href="https://baxterridge.com/product/2022-la-mistura-50-sangiovese-25-cabernet-sauvignon-12-5-petit-verdot-12-5-malbec/"><img src="img/2022-la-mistura.jpg" alt="Two bottles of 2022 La Mistura" width="600" height="600" loading="lazy" decoding="async"><div class="b"><span class="yr">2022</span><span class="nm">La Mistura</span><span class="ds">Elegant and richly layered: ripe cherries, blackberry, chocolate and leather.</span><span class="pr">$45</span></div></a>
-   </div>
+   <div class="list">
+    <div class="grp"><h3>New releases</h3><p>2023 vintage</p></div>
+    <ul>
+     <li><a class="wine" href="https://baxterridge.com/product/2023-oltre-la-tempesta/"><span class="lbl"><img src="img/2023-oltre-la-tempesta.jpg" alt="Oltre la Tempesta label" width="334" height="333" loading="lazy"></span><span><span class="nm nmline">Oltre la Tempesta</span><span class="vy">2023 Proprietor’s Reserve</span><span class="ds">The Tuscan classic reborn in California. Our first 100% Sangiovese release.</span></span><span class="pr">$50</span></a></li>
+     <li><a class="wine" href="https://baxterridge.com/product/2023-lunita/"><span class="lbl"><img src="img/2023-lunita.jpg" alt="L’Unita label" width="334" height="335" loading="lazy"></span><span><span class="nm nmline">L’Unita</span><span class="vy">2023 Super Tuscan</span><span class="ds">Elegant and fruit-forward: ripe cherries, plum, blackberry, subtle cocoa and violet.</span></span><span class="pr">$45</span></a></li>
+     <li><a class="wine" href="https://baxterridge.com/product/2023-quattro-elementi/"><span class="lbl"><img src="img/2023-quattro-elementi.jpg" alt="Quattro Elementi label" width="333" height="332" loading="lazy"></span><span><span class="nm nmline">Quattro Elementi</span><span class="vy">2023 Super Tuscan</span><span class="ds">Rich and full-bodied: dark cherry, blueberry, blackberry, tobacco and velvety tannins.</span></span><span class="pr">$45</span></a></li>
+    </ul>
 
-   <h3 class="group">The Library <small>rare and limited</small></h3>
-   <div class="shelf">
-    <a class="bottle" href="https://baxterridge.com/shop/"><img src="img/2021-la-mistura.jpg" alt="Two bottles of 2021 La Mistura" width="600" height="600" loading="lazy"><div class="b"><span class="yr">2021</span><span class="nm">La Mistura</span><span class="ds">Sangiovese, Cabernet Sauvignon, Petit Verdot and Syrah.</span><span class="pr">$50</span></div></a>
-    <a class="bottle" href="https://baxterridge.com/shop/"><img src="img/2021-la-mistura-b.jpg" alt="Two bottles of 2021 La Mistura" width="600" height="600" loading="lazy"><div class="b"><span class="yr">2021</span><span class="nm">La Mistura</span><span class="ds">Sangiovese and Syrah: dark cherries, lavender, rosemary.</span><span class="pr">$65</span></div></a>
-    <a class="bottle" href="https://baxterridge.com/shop/"><img src="img/2020-la-mistura.jpg" alt="Two bottles of 2020 La Mistura" width="600" height="600" loading="lazy"><div class="b"><span class="yr">2020</span><span class="nm">La Mistura</span><span class="ds">Sangiovese and Syrah: dark cherries, dried cranberry, floral notes.</span><span class="pr">$95</span></div></a>
+    <div class="grp"><h3>2022 releases</h3></div>
+    <ul>
+     <li><a class="wine" href="https://baxterridge.com/product/2022-cinque-elimenti-coming-soon-48-sangiovese-22-cabernet-sauvignon-12-syrah-9-malbec-9-merlot/"><span class="lbl"><img src="img/2022-cinque-elementi.jpg" alt="Two bottles of 2022 Cinque Elementi" width="600" height="600" loading="lazy"></span><span><span class="nm nmline">Cinque Elementi</span><span class="vy">2022, Gold Medal, San Francisco 2025</span><span class="ds">Bold and complex: dark fruit, black pepper, clove and a hint of smoke.</span></span><span class="pr">$45</span></a></li>
+     <li><a class="wine" href="https://baxterridge.com/shop/"><span class="lbl"><img src="img/2022-il-mosaico.jpg" alt="Two bottles of 2022 Il Mosaico" width="600" height="600" loading="lazy"></span><span><span class="nm nmline">Il Mosaico</span><span class="vy">2022</span><span class="ds">A bold, complex red with remarkable depth and a lingering finish.</span></span><span class="pr">$45</span></a></li>
+     <li><a class="wine" href="https://baxterridge.com/product/2022-la-mistura-50-sangiovese-25-cabernet-sauvignon-12-5-petit-verdot-12-5-malbec/"><span class="lbl"><img src="img/2022-la-mistura.jpg" alt="Two bottles of 2022 La Mistura" width="600" height="600" loading="lazy" decoding="async"></span><span><span class="nm nmline">La Mistura</span><span class="vy">2022</span><span class="ds">Elegant and richly layered: ripe cherries, blackberry, chocolate and leather.</span></span><span class="pr">$45</span></a></li>
+    </ul>
+
+    <div class="grp"><h3>The Library</h3><p>Rare and limited</p></div>
+    <ul>
+     <li><a class="wine" href="https://baxterridge.com/shop/"><span class="lbl"><img src="img/2021-la-mistura.jpg" alt="Two bottles of 2021 La Mistura" width="600" height="600" loading="lazy"></span><span><span class="nm nmline">La Mistura</span><span class="vy">2021</span><span class="ds">Sangiovese, Cabernet Sauvignon, Petit Verdot and Syrah.</span></span><span class="pr">$50</span></a></li>
+     <li><a class="wine" href="https://baxterridge.com/shop/"><span class="lbl"><img src="img/2021-la-mistura-b.jpg" alt="Two bottles of 2021 La Mistura" width="600" height="600" loading="lazy"></span><span><span class="nm nmline">La Mistura</span><span class="vy">2021</span><span class="ds">Sangiovese and Syrah: dark cherries, lavender, rosemary.</span></span><span class="pr">$65</span></a></li>
+     <li><a class="wine" href="https://baxterridge.com/shop/"><span class="lbl"><img src="img/2020-la-mistura.jpg" alt="Two bottles of 2020 La Mistura" width="600" height="600" loading="lazy"></span><span><span class="nm nmline">La Mistura</span><span class="vy">2020</span><span class="ds">Sangiovese and Syrah: dark cherries, dried cranberry, floral notes.</span></span><span class="pr">$95</span></a></li>
+    </ul>
    </div>
    <p class="ship">All prices include shipping within the 48 continental states. <a href="https://baxterridge.com/shop/">See every wine in the shop</a>.</p>
   </div>
@@ -347,7 +390,7 @@ html,body{overflow-x:hidden;overflow-x:clip;max-width:100%}
 
  <section class="awards" id="awards">
   <div class="wrap grid">
-   <img src="img/medals.jpg" alt="A Baxter Ridge bottle draped with competition medals" width="900" height="900" loading="lazy">
+   <figure><img src="img/medals.webp" alt="A Baxter Ridge bottle draped with competition medals" width="546" height="788" loading="lazy"></figure>
    <div>
     <h2>Judged against the best</h2>
     <ol>
@@ -370,23 +413,23 @@ html,body{overflow-x:hidden;overflow-x:clip;max-width:100%}
     <p>Baxter Ridge is a private winery, so there is no walk-in tasting room. Members of The Baxter club are invited to private tastings, and we pour at local events (in 2025 we poured at the Taste of Camarillo).</p>
     <p>Tell us what you have in mind, a tasting, a large order or a gift, and we’ll reply by email.</p>
     <div class="contact-line">
-     <a href="mailto:mark@baxterridge.com">✉ mark@baxterridge.com</a>
-     <a href="https://www.instagram.com/mds_brv/">Instagram</a>
+     <a href="mailto:mark@baxterridge.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 7 8.5-7"/></svg>mark@baxterridge.com</a>
+     <a href="https://www.instagram.com/mds_brv/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6"/></svg>Instagram</a>
     </div>
    </div>
-   <form id="ask" novalidate>
+   <form id="ask" novalidate aria-describedby="formnote">
     <div class="two">
-     <label>Name<input name="name" autocomplete="name" required></label>
-     <label>Email<input name="email" type="email" autocomplete="email" required></label>
+     <label>Name<input name="name" autocomplete="name" required aria-describedby="name-err"><span class="err" id="name-err" aria-live="polite"></span></label>
+     <label>Email<input name="email" type="email" autocomplete="email" spellcheck="false" required aria-describedby="email-err"><span class="err" id="email-err" aria-live="polite"></span></label>
     </div>
     <div class="two">
-     <label>Phone <span style="font-weight:400;color:var(--soft)">(optional)</span><input name="phone" type="tel" autocomplete="tel"></label>
+     <label><span>Phone <span class="opt">(optional)</span></span><input name="phone" type="tel" autocomplete="tel"></label>
      <label>I’m interested in<select name="interest"><option>A private tasting</option><option>Joining the wine club</option><option>A large or gift order</option><option>Something else</option></select></label>
     </div>
-    <label>Message<textarea name="message" rows="4" placeholder="Dates, group size, the wines you'd like to try…"></textarea></label>
+    <label>Message<textarea name="message" rows="4" placeholder="Dates, group size, the wines you’d like to try…"></textarea></label>
     <button class="btn btn-primary" type="submit">Send my request</button>
     <p class="done" id="done" role="status">This is a concept mockup, so nothing was sent. On the live site this request would go straight to the Baxter Ridge team. For now, email mark@baxterridge.com.</p>
-    <p class="formnote">Mockup form: it does not send or store anything.</p>
+    <p class="formnote" id="formnote">Mockup form: it does not send or store anything.</p>
    </form>
   </div>
  </section>
@@ -395,8 +438,8 @@ html,body{overflow-x:hidden;overflow-x:clip;max-width:100%}
 <footer>
  <div class="wrap grid">
   <div>
-   <a class="mark" href="#top">Baxter Ridge<span>Vineyards</span></a>
-   <p style="margin-top:16px;max-width:42ch">Award-winning Super Tuscan style wines from estate Sangiovese in Southern California. A proud member of the Greater Conejo Valley Chamber of Commerce.</p>
+   <a class="fmark" href="#top"><img src="img/logo-stain.jpg" alt="" width="600" height="566" loading="lazy">Baxter Ridge Vineyards</a>
+   <p style="margin-top:18px;max-width:44ch">Award-winning Super Tuscan style wines from estate Sangiovese in Southern California. A proud member of the Greater Conejo Valley Chamber of Commerce.</p>
   </div>
   <div><p><b>Contact</b><br><a href="mailto:mark@baxterridge.com">mark@baxterridge.com</a><br><a href="https://www.instagram.com/mds_brv/">Instagram @mds_brv</a></p></div>
   <div><p><b>Explore</b><br><a href="#club">Wine club</a><br><a href="#wines">Wines</a><br><a href="#awards">Awards</a><br><a href="#visit">Taste with us</a></p></div>
@@ -407,7 +450,16 @@ html,body{overflow-x:hidden;overflow-x:clip;max-width:100%}
 <nav class="dock" aria-label="Quick actions"><a class="btn btn-primary" href="#club">Join the club</a><a class="btn btn-ghost" href="#visit">Ask about a tasting</a></nav>
 
 <script>
-document.getElementById('ask').addEventListener('submit',function(e){e.preventDefault();document.getElementById('done').classList.add('show');});
+var ask=document.getElementById('ask');
+ask.addEventListener('submit',function(e){
+ e.preventDefault();var first=null;
+ ask.querySelectorAll('[required]').forEach(function(f){
+  var err=document.getElementById(f.name+'-err');var bad=!f.value.trim()||(f.type==='email'&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.value.trim()));
+  f.setAttribute('aria-invalid',bad?'true':'false');err.textContent=bad?(f.type==='email'?'Enter an email like name@example.com so we can reply.':'Enter your name so we know who to reply to.'):'';
+  if(bad&&!first)first=f;});
+ if(first){first.focus();return;}
+ document.getElementById('done').classList.add('show');
+});
 </script>
 </body>
 </html>

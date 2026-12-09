@@ -22,12 +22,16 @@
   harmonyfamilyyoga.com/wp-content/uploads/ (aerial photos cropped from their own flyers; teacher portraits from /about/).
   Class-card images marked stock-*.jpg are the stock photos the live site already shows (iStock and similar);
   their AI-looking 2026 program illustrations were not used.
+
+  Visual world (Dec 2026 redesign): the studio's own room. The apricot entry wall meets the turquoise
+  practice wall, the lime aerial hammocks are the one bright accent, and the black brush lotus of the
+  logo is the only ink. Display face Young Serif, text face Figtree.
 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#4f5a22">
+<meta name="theme-color" content="#0a4f5c">
 <meta name="format-detection" content="telephone=no">
 <meta name="robots" content="noindex, nofollow">
 <title>Harmony Family Yoga homepage concept · Social Gear</title>
@@ -38,7 +42,8 @@
 <link rel="canonical" href="https://www.social-gear.com/proposals/harmony-family-yoga/draft/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Young+Serif&display=swap">
+<link rel="preload" as="image" href="img/studio.jpg" fetchpriority="high">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -55,103 +60,163 @@
 }
 </script>
 <style>
+/* Hallmark · redesign: full · genre: playful · theme: custom (the studio's own room: apricot wall, turquoise wall, lime hammocks, brush-lotus ink) · job: book · nav: logo left, five anchors, phone, one schedule button · footer: visit mast, logo disc over address and three short link lists · hero: Split on the seam where the two walls meet · signature: "Who's coming?" age chips that pre-set the class finder · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R5 V4 · weakest: E, the finder is long by nature; every card keeps its real dates and prices, so density stays and the rest of the page goes quiet around it */
+/* Hallmark · copy: owner facts kept; middle-dot meta strings rewritten as separate lines; kicker "Thousand Oaks · A family-inspired yoga studio" folded into the hero sentence; semester ranges "Jan 11 – Apr 26" now read "Jan 11 to Apr 26" */
+/* Hallmark · dismissed F4 · the hero call button is transparent with a 2px ink outline, not filled; the schedule button is the one filled primary */
+
 :root{
-  --olive:#4f5a22;--olive-2:#7e8846;--olive-soft:#e9ecd6;--gold:#a58251;--gold-d:#7a5c33;--sun:#ffda6b;
-  --teal:#1c8c86;--plum:#6d2fb0;
-  --ink:#24261a;--text:#393b2c;--muted:#5f604f;--line:#e3dccb;--cream:#fffcf4;--paper:#f5f0e3;--card:#fff;
-  --r:24px;--shadow:0 1px 0 rgba(36,38,26,.05),0 18px 40px -22px rgba(36,38,26,.35);
+  /* palette, taken from the studio room in img/studio.jpg and the hammocks in the aerial photos */
+  --apricot:#fbe1cc;      /* the entry wall */
+  --apricot-2:#f6cba8;
+  --wall:#2a9db4;         /* the practice-room wall, decorative only: no text sits on it */
+  --teal:#0c6676;         /* text-safe teal: links, primary buttons */
+  --teal-deep:#0a4f5c;    /* dark band */
+  --teal-ink:#083f49;
+  --lime:#c6e24b;         /* the hammocks: accent on dark only */
+  --mist:#e4f2f3;
+  --paper:#fffaf4;
+  --white:#fffefb;
+  --ink:#1c2427;
+  --text:#2d3639;
+  --muted:#56605f;
+  --line:#ead7c4;
+  --line-cool:#c9e1e4;
+  --on-dark:#f3efe6;
+  --on-dark-muted:#cfe0df;
+  --focus:var(--teal);
+
+  --f-display:"Young Serif",Georgia,"Times New Roman",serif;
+  --f-text:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
+
+  --r-lg:28px;--r-md:20px;--r-sm:12px;--r-pill:999px;
+  --ease-out:cubic-bezier(.23,1,.32,1);
+  --shadow:0 2px 4px color-mix(in srgb,var(--ink) 6%,transparent),0 20px 40px -20px color-mix(in srgb,var(--teal-ink) 35%,transparent);
+  --cb:48px;
+  --wrap:1200px;
 }
+@media (min-width:760px){:root{--cb:36px}}
+
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{margin:0;font-family:"Nunito Sans",system-ui,sans-serif;font-size:17px;line-height:1.6;color:var(--text);background:var(--cream);padding-top:var(--cb)}
+html{-webkit-text-size-adjust:100%;overflow-x:clip;scroll-padding-top:calc(var(--cb) + 80px)}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;font-family:var(--f-text);font-size:17px;line-height:1.6;color:var(--text);background:var(--paper);padding-top:var(--cb);overflow-x:clip;-webkit-tap-highlight-color:transparent;caret-color:var(--teal);scrollbar-color:var(--teal) var(--apricot)}
+::selection{background:var(--lime);color:var(--ink)}
 img{max-width:100%;height:auto;display:block}
-a{color:var(--olive)}
-h1,h2,h3{font-family:Caprasimo,Georgia,serif;font-weight:400;color:var(--ink);line-height:1.1;margin:0}
-.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
-:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:6px}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+a{color:var(--teal);text-underline-offset:.2em;text-decoration-thickness:1.5px}
+h1,h2,h3{font-family:var(--f-display);font-weight:400;color:var(--ink);line-height:1.08;margin:0;text-wrap:balance;overflow-wrap:break-word;min-width:0}
+p{text-wrap:pretty}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 20px}
+@media (min-width:900px){.wrap{padding:0 32px}}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:8px}
+.on-dark{--focus:var(--lime)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:12px;top:calc(var(--cb) + 8px);z-index:80;background:var(--ink);color:var(--white);padding:12px 16px;border-radius:var(--r-sm);transform:translateY(-200%)}
+.skip:focus-visible{transform:none}
+section[id],[id="ask"]{scroll-margin-top:calc(var(--cb) + 80px)}
 
-:root{--cb:46px}
-.concept{position:fixed;top:0;left:0;right:0;z-index:60;height:var(--cb);display:grid;place-content:center;text-align:center;background:var(--ink);color:#f3ecd8;font-size:12px;line-height:1.35;padding:0 14px}
-.concept a{color:var(--sun);font-weight:700}
-@media (min-width:760px){:root{--cb:34px}.concept{font-size:13px}}
+/* Social Gear concept line */
+.concept{position:fixed;top:0;left:0;right:0;z-index:60;height:var(--cb);display:grid;place-content:center;text-align:center;background:var(--ink);color:var(--on-dark);font-size:12px;line-height:1.35;padding:0 16px}
+@media (min-width:760px){.concept{font-size:13px}}
 
-header.site{position:sticky;top:var(--cb);z-index:50;background:rgba(255,252,244,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.bar{display:flex;align-items:center;gap:14px;max-width:1180px;margin:0 auto;padding:8px 20px}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
-.brand img{height:46px;width:auto}
-.brand span{font-family:Caprasimo,serif;font-size:19px;line-height:1}
-.brand small{display:block;font-family:"Nunito Sans";font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-top:3px}
-nav.main{display:none;margin-left:auto;gap:2px}
-nav.main a{color:var(--ink);text-decoration:none;font-weight:700;font-size:15px;padding:8px 12px;border-radius:999px}
-nav.main a:hover{background:var(--olive-soft)}
-.tel{margin-left:auto;font-weight:800;color:var(--ink);text-decoration:none;white-space:nowrap;display:inline-flex;gap:6px;align-items:center}
-.tel svg{width:18px;height:18px;color:var(--olive)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:inherit;font-weight:800;border:0;border-radius:999px;padding:14px 22px;min-height:50px;text-decoration:none;cursor:pointer;transition:transform .15s ease,background .15s ease}
-.btn:active{transform:translateY(1px)}
-.btn-primary{background:var(--olive);color:#fff}
-.btn-primary:hover{background:#3d461a}
-.btn-ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
-.btn-ghost:hover{background:var(--paper)}
-.btn-sm{min-height:40px;padding:9px 16px;font-size:15px}
-.hdr-cta{display:none}
-@media (min-width:1000px){nav.main{display:flex}.tel{margin-left:6px}.hdr-cta{display:inline-flex}}
+/* header */
+header.site{position:sticky;top:var(--cb);z-index:50;background:color-mix(in srgb,var(--paper) 94%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:16px;max-width:var(--wrap);margin:0 auto;padding:8px 20px}
+@media (min-width:900px){.bar{padding:8px 32px}}
+.brand{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink);min-height:44px}
+.brand img{height:52px;width:auto}
+.brand span{font-family:var(--f-display);font-size:20px;line-height:1}
+.brand small{display:block;font-family:var(--f-text);font-size:13px;color:var(--muted);margin-top:4px}
+nav.main{display:none;margin-left:auto;gap:4px}
+nav.main a{color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;padding:12px 12px;border-radius:var(--r-pill);transition:background-color .2s ease}
+.tel{margin-left:auto;font-weight:700;color:var(--ink);text-decoration:none;white-space:nowrap;display:inline-flex;gap:8px;align-items:center;min-height:44px}
+.tel svg{width:18px;height:18px;color:var(--teal)}
+.btn.hdr-cta{display:none}
+@media (max-width:519px){.tel{display:none}.brand{margin-right:auto}}
+@media (min-width:1080px){nav.main{display:flex}.tel{margin-left:8px}.btn.hdr-cta{display:inline-flex}}
 
-/* hero */
-.hero{position:relative;padding:28px 0 40px}
-.hero-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:26px;align-items:center}
-.kicker{font-weight:800;font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-d);margin:0 0 12px}
-.hero h1{font-size:clamp(38px,9vw,72px);letter-spacing:-.005em}
-.hero h1 .u{color:var(--olive);position:relative;white-space:nowrap}
-.hero h1 .u::after{content:"";position:absolute;left:0;right:0;bottom:.02em;height:.18em;background:var(--sun);z-index:-1;border-radius:6px}
-.lede{font-size:19px;margin:16px 0 24px;max-width:33em}
-.cta-row{display:flex;flex-wrap:wrap;gap:12px}
-.cta-row .btn{flex:1 1 210px}
-.photo{position:relative}
-.photo img{border-radius:180px 180px var(--r) var(--r);aspect-ratio:4/4.2;object-fit:cover;width:100%;box-shadow:var(--shadow)}
-.photo .tag{position:absolute;right:12px;bottom:14px;background:var(--cream);border-radius:16px;padding:10px 14px;font-size:14px;font-weight:700;box-shadow:var(--shadow);max-width:220px;line-height:1.35}
-.photo .tag b{display:block;font-family:Caprasimo,serif;font-weight:400;font-size:17px;color:var(--olive)}
-@media (min-width:900px){.hero{padding:56px 0 64px}.hero-grid{grid-template-columns:1.1fr .9fr;gap:56px}}
+/* buttons: one primary recipe, one quiet recipe */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:inherit;font-weight:700;border:0;border-radius:var(--r-pill);padding:12px 24px;min-height:52px;text-decoration:none;cursor:pointer;white-space:nowrap;transition:transform .16s var(--ease-out),background-color .2s ease,box-shadow .2s ease;touch-action:manipulation}
+.btn:active{transform:scale(.97)}
+.btn-primary{background:var(--teal);color:var(--white)}
+.btn-quiet{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.btn-lime{background:var(--lime);color:var(--ink)}
+.btn-sm{min-height:44px;padding:8px 16px;font-size:15px}
+@media (hover:hover) and (pointer:fine){
+  nav.main a:hover{background:var(--apricot)}
+  .btn-primary:hover{background:var(--teal-deep)}
+  .btn-quiet:hover{background:var(--apricot)}
+  .btn-lime:hover{background:var(--white)}
+  a:hover{text-decoration-thickness:2px}
+}
+
+/* hero: the seam where the apricot wall meets the turquoise wall */
+.hero{position:relative;background:var(--apricot);overflow:clip}
+.photo::before{content:"";position:absolute;left:-20px;right:-20px;top:28%;bottom:-40px;background:var(--wall);z-index:-1}
+.hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr);gap:32px;padding-top:36px;padding-bottom:40px}
+.hero h1{font-size:clamp(44px,11vw,92px);letter-spacing:-.015em;line-height:1}
+.lede{font-size:19px;margin:16px 0 0;max-width:30em;color:var(--text)}
+.who{margin:28px 0 0;padding:0;border:0}
+.who p{font-weight:700;color:var(--ink);margin:0 0 8px;font-size:16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.chips a{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:var(--r-pill);background:var(--paper);color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;box-shadow:inset 0 0 0 1.5px var(--apricot-2);transition:transform .16s var(--ease-out),background-color .2s ease,box-shadow .2s ease}
+.chips a:active{transform:scale(.96)}
+@media (hover:hover) and (pointer:fine){.chips a:hover{background:var(--white);box-shadow:inset 0 0 0 2px var(--teal)}}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.photo{position:relative;align-self:end;margin:0 0 0 auto;width:100%;max-width:560px}
+.photo .main{width:100%;aspect-ratio:4/4.4;object-fit:cover;object-position:38% 50%;border-radius:999px 999px var(--r-lg) var(--r-lg);box-shadow:var(--shadow);background:var(--apricot-2)}
+.photo .inset{position:absolute;left:-12px;bottom:-16px;width:38%;aspect-ratio:1;border-radius:50%;object-fit:cover;object-position:60% 40%;border:6px solid var(--paper);box-shadow:var(--shadow);background:var(--lime)}
+.addr{position:absolute;right:12px;bottom:16px;max-width:60%;margin:0;background:var(--paper);color:var(--ink);border-radius:var(--r-md);padding:12px 16px;font-size:14px;line-height:1.35;box-shadow:var(--shadow)}
+.addr b{display:block;font-family:var(--f-display);font-weight:400;font-size:18px;color:var(--teal-deep)}
+@media (min-width:640px){.hero h1{max-width:10ch}}
+@media (min-width:960px){
+  .photo::before{display:none}
+  .hero::after{content:"";position:absolute;top:0;bottom:0;right:0;width:40%;background:var(--wall);z-index:0}
+  .hero-grid{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:56px;align-items:center;padding-top:48px;padding-bottom:64px;min-height:calc(100svh - var(--cb) - 69px);max-height:820px}
+  .photo .main{aspect-ratio:4/4.6}
+}
 
 /* finder */
-.finder{padding:40px 0 64px}
-.finder-shell{background:var(--card);border-radius:32px;box-shadow:var(--shadow);border:1px solid var(--line);padding:22px}
-.finder h2{font-size:clamp(30px,6vw,46px)}
-.finder .sub{margin:8px 0 18px;color:var(--muted)}
-.filters{display:grid;gap:14px;margin-bottom:22px}
+.finder{padding:72px 0 80px;background:var(--paper)}
+.finder-head{display:grid;gap:12px;max-width:44em}
+.finder h2,.sec-h{font-size:clamp(34px,6vw,56px)}
+.sub{margin:0;color:var(--muted)}
+.filters{display:grid;gap:16px;margin:28px 0 32px}
 .fg{border:0;margin:0;padding:0;min-width:0}
-.fg legend{font-weight:800;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:8px;padding:0}
-.pills{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.fg legend{font-weight:700;font-size:16px;color:var(--ink);margin-bottom:8px;padding:0}
+.pills{display:flex;gap:8px;overflow-x:auto;padding:4px 4px 8px;margin:-4px;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
 .pills::-webkit-scrollbar{display:none}
 .pills input{position:absolute;opacity:0;pointer-events:none}
-.pills label{flex:none;cursor:pointer;border:2px solid var(--line);background:var(--cream);border-radius:999px;padding:9px 16px;font-weight:700;font-size:15px;white-space:nowrap;color:var(--ink);transition:background .15s ease,border-color .15s ease}
-.pills label:hover{border-color:var(--olive-2)}
-.pills input:checked+label{background:var(--olive);border-color:var(--olive);color:#fff}
-.pills input:focus-visible+label{outline:3px solid var(--gold);outline-offset:2px}
-.results{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
-@media (min-width:700px){.results{grid-template-columns:repeat(2,minmax(0,1fr))}.pills{flex-wrap:wrap;overflow:visible}}
-@media (min-width:1060px){.results{grid-template-columns:repeat(3,minmax(0,1fr))}.finder-shell{padding:36px}}
-.card{border-radius:20px;border:1px solid var(--line);background:var(--cream);padding:20px;display:flex;flex-direction:column;gap:10px;position:relative;overflow:hidden}
-.card{border-top:6px solid var(--c,var(--olive-2))}
-.card[data-type~="kids"]{--c:var(--sun)}
-.card[data-type~="aerial"]{--c:var(--teal)}
-.card[data-type~="family"]{--c:var(--gold)}
-.card[data-type~="gentle"]{--c:var(--olive-2)}
-.card[data-type~="meditation"]{--c:var(--plum)}
-.card[data-type~="mat"]{--c:var(--olive)}
-.card .pic{display:block;width:calc(100% + 40px);max-width:none;margin:-20px -20px 4px;aspect-ratio:16/10;object-fit:cover;background:var(--paper)}
+.pills label{flex:none;display:inline-flex;align-items:center;min-height:44px;cursor:pointer;background:var(--white);box-shadow:inset 0 0 0 1.5px var(--line);border-radius:var(--r-pill);padding:8px 16px;font-weight:600;font-size:15px;white-space:nowrap;color:var(--ink);transition:background-color .2s ease,box-shadow .2s ease,color .2s ease,transform .16s var(--ease-out)}
+.pills label:active{transform:scale(.96)}
+@media (hover:hover) and (pointer:fine){.pills label:hover{box-shadow:inset 0 0 0 2px var(--teal)}}
+.pills input:checked+label{background:var(--teal-deep);box-shadow:inset 0 0 0 2px var(--teal-deep);color:var(--white)}
+.pills input:focus-visible+label{outline:3px solid var(--focus);outline-offset:2px}
+@media (min-width:700px){.pills{flex-wrap:wrap;overflow:visible}}
+
+.results{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
+@media (min-width:700px){.results{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1080px){.results{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}}
+.card{border-radius:var(--r-lg);background:var(--white);box-shadow:inset 0 0 0 1px var(--line);display:flex;flex-direction:column;overflow:hidden;transition:transform .2s var(--ease-out),box-shadow .2s ease}
+.card .frame{overflow:hidden;aspect-ratio:16/10;background:var(--apricot)}
+.card .pic{width:100%;height:100%;object-fit:cover;transition:transform .5s var(--ease-out)}
 .card .pic[data-pos="right"]{object-position:80% 85%}
-.ages{display:flex;flex-wrap:wrap;gap:6px}
-.ages span{font-size:13px;font-weight:800;background:var(--olive-soft);color:var(--olive);border-radius:999px;padding:3px 10px}
-.card h3{font-size:24px}
+@media (hover:hover) and (pointer:fine){
+  .card:hover{transform:translateY(-2px);box-shadow:inset 0 0 0 1px var(--line),var(--shadow)}
+  .card:hover .pic{transform:scale(1.03)}
+}
+.card .body{display:flex;flex-direction:column;gap:12px;padding:20px 24px 24px;flex:1}
+.ages{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.ages li{font-size:14px;font-weight:600;background:var(--mist);color:var(--teal-ink);border-radius:var(--r-pill);padding:4px 12px}
+.card h3{font-size:26px}
 .card p{margin:0;font-size:16px}
-.when{display:grid;gap:4px;background:#fff;border-radius:14px;padding:12px 14px;font-size:15px;border:1px dashed var(--line)}
-.when b{color:var(--ink)}
+.when{display:grid;gap:4px;font-size:15px;padding-top:12px;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}
+.when b{color:var(--ink);font-weight:700}
 .when .muted{color:var(--muted)}
-.card .go{margin-top:auto;display:flex;flex-wrap:wrap;gap:8px;padding-top:4px}
-.empty{display:none;text-align:center;padding:26px;border:2px dashed var(--line);border-radius:20px;color:var(--muted)}
+.card .go{margin-top:auto;display:flex;flex-wrap:wrap;gap:8px;padding-top:8px}
+.empty{display:none;text-align:center;padding:28px;border:2px dashed var(--line);border-radius:var(--r-md);color:var(--muted);margin:0}
 .empty.show{display:block}
-.legend-note{font-size:14px;color:var(--muted);margin:18px 0 0}
+.legend-note{font-size:15px;color:var(--muted);margin:28px 0 0;max-width:60em}
 
 /* CSS-only filtering: age */
 body:has(#a-48:checked) .card:not([data-age~="a48"]),
@@ -169,100 +234,123 @@ body:has(#t-mat:checked) .card:not([data-type~="mat"]),
 body:has(#t-gentle:checked) .card:not([data-type~="gentle"]),
 body:has(#t-meditation:checked) .card:not([data-type~="meditation"]){display:none}
 
-/* next family event */
-.event{background:var(--olive);color:#f4f1e2;padding:56px 0}
-.event-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;align-items:center}
-.event h2{color:#fff;font-size:clamp(30px,6vw,48px)}
-.date{display:inline-grid;place-items:center;padding:8px 12px;background:var(--sun);color:var(--ink);border-radius:22px;width:104px;height:110px;text-align:center;line-height:1;font-weight:800}
-.date b{font-family:Caprasimo,serif;font-weight:400;font-size:48px;display:block;margin:4px 0}
-.date small{font-size:13px;letter-spacing:.12em;text-transform:uppercase}
-.event p{margin:12px 0 0;font-size:18px}
-.event .series{font-size:15px;opacity:.9}
-.event .btn-light{background:var(--sun);color:var(--ink)}
-.event ul{padding-left:20px;margin:10px 0 0;font-size:16px}
-@media (min-width:860px){.event-grid{grid-template-columns:auto 1fr auto;gap:36px}}
+/* next family event: the one dark band, the date set large */
+.event{background:var(--teal-deep);color:var(--on-dark);padding:72px 0}
+.event-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;align-items:center}
+.event .big-date{margin:0;font-family:var(--f-display);color:var(--lime);line-height:.9;font-size:clamp(80px,16vw,148px);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.big-date .d{display:block;white-space:nowrap}
+.event .big-date .t{display:block;font-family:var(--f-text);font-weight:700;font-size:18px;letter-spacing:0;color:var(--on-dark);margin-top:12px;line-height:1.3}
+.event h2{color:var(--white);font-size:clamp(32px,5vw,48px)}
+.event p{margin:16px 0 0;font-size:18px;max-width:34em}
+.event .series{font-size:16px;color:var(--on-dark-muted)}
+.event .btn{margin-top:28px}
+@media (min-width:900px){.event-grid{grid-template-columns:auto minmax(0,1fr);gap:72px}}
 
-/* why */
-.why{padding:64px 0}
-.why-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;align-items:center}
-.why img{border-radius:var(--r);aspect-ratio:1/1;object-fit:cover;width:100%}
-.why h2{font-size:clamp(30px,5.5vw,44px)}
-.points{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:14px}
-.points li{display:flex;gap:12px}
-.points li::before{content:"";flex:none;width:12px;height:12px;border-radius:50%;background:var(--gold);margin-top:8px}
+/* studio */
+.why{padding:88px 0;background:var(--paper)}
+.why-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:36px;align-items:center}
+.why .pic{border-radius:var(--r-lg);aspect-ratio:1/1;object-fit:cover;width:100%}
+.why p{margin:16px 0 0;max-width:36em}
+.points{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:0}
+.points li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;padding:16px 0;border-top:1px solid var(--line)}
+.points li:last-child{border-bottom:1px solid var(--line)}
+.points svg{width:24px;height:24px;color:var(--teal);margin-top:2px}
 .points b{color:var(--ink)}
-@media (min-width:900px){.why-grid{grid-template-columns:.9fr 1.1fr;gap:56px}}
+@media (min-width:900px){.why-grid{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:72px}}
 
-/* teachers */
-.team{padding:8px 0 64px}
-.team h2{font-size:clamp(28px,5vw,42px)}
-.team .sub{margin:8px 0 26px;color:var(--muted);max-width:40em}
-.t-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 16px}
-.t-grid li{text-align:center}
-.t-grid img{width:100%;max-width:168px;aspect-ratio:1/1;object-fit:cover;border-radius:50%;margin:0 auto 12px;box-shadow:0 0 0 5px var(--cream),0 0 0 7px var(--olive-soft)}
-.t-grid b{display:block;font-family:Caprasimo,Georgia,serif;font-weight:400;font-size:19px;color:var(--ink);line-height:1.2}
-.t-grid span{display:block;font-size:14px;color:var(--muted);margin-top:2px}
-@media (min-width:640px){.t-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
-@media (min-width:1060px){.t-grid{grid-template-columns:repeat(7,minmax(0,1fr))}}
+/* parents */
+.parents{background:var(--apricot);padding:88px 0}
+.p-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:32px;align-items:center}
+.p-grid .pic{border-radius:var(--r-lg);aspect-ratio:4/3;object-fit:cover;width:100%}
+.p-grid h2{font-size:clamp(32px,5vw,48px)}
+.p-grid p{margin:16px 0 0;max-width:32em}
+.p-grid .btn{margin-top:28px}
+@media (min-width:900px){.p-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:64px}}
 
-/* parents band */
-.parents{background:var(--paper);padding:56px 0}
-.p-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;align-items:center}
-.p-grid img{border-radius:var(--r);aspect-ratio:4/3;object-fit:cover;width:100%}
-.p-grid h2{font-size:clamp(28px,5vw,40px)}
-@media (min-width:900px){.p-grid{grid-template-columns:1.1fr .9fr;gap:48px}}
+/* teachers: the founder first and larger */
+.team{padding:88px 0;background:var(--paper)}
+.team .sub{margin:12px 0 36px;max-width:40em}
+.t-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 16px}
+.t-grid li{display:flex;flex-direction:column;align-items:flex-start;min-width:0}
+.t-grid img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:var(--r-md);margin-bottom:12px;background:var(--apricot)}
+.t-grid b{display:block;font-family:var(--f-display);font-weight:400;font-size:20px;color:var(--ink);line-height:1.2}
+.t-grid span{display:block;font-size:15px;color:var(--muted);margin-top:4px}
+.t-grid .lead{grid-column:1 / -1}
+.t-grid .lead img{aspect-ratio:4/3;object-position:50% 30%}
+.t-grid .lead b{font-size:28px}
+@media (min-width:700px){
+  .t-grid{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .t-grid .lead{grid-column:span 2;grid-row:span 2}
+  .t-grid .lead img{aspect-ratio:1/1}
+}
 
-/* visit */
-.visit{padding:64px 0}
-.v-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:22px}
-.v-card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:24px}
-.v-card h3{font-size:22px;margin-bottom:8px}
-.v-card address{font-style:normal}
-.v-card ul{padding-left:20px;margin:8px 0 0}
-@media (min-width:900px){.v-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-
-/* contact form */
-.ask{background:linear-gradient(180deg,var(--olive-soft),var(--cream));padding:64px 0}
-.ask-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
-.ask h2{font-size:clamp(28px,5vw,42px)}
-form{background:#fff;border-radius:26px;padding:22px;border:1px solid var(--line);box-shadow:var(--shadow);display:grid;gap:14px}
-.row2{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
-@media (min-width:620px){.row2{grid-template-columns:1fr 1fr}}
-label.f{display:block;font-weight:800;font-size:15px;color:var(--ink);margin-bottom:6px}
-input.i,select,textarea{width:100%;font:inherit;font-size:17px;padding:12px 14px;border:1.5px solid #d6cdb6;border-radius:12px;background:#fff;color:var(--ink)}
-textarea{min-height:100px;resize:vertical}
-input.i:focus,select:focus,textarea:focus{outline:2px solid var(--olive);outline-offset:1px;border-color:var(--olive)}
-.sent{display:none;background:#eef4e2;border:1px solid #c9d8a8;color:#3a4716;border-radius:14px;padding:14px 16px;font-size:16px;margin:0}
+/* visit and ask */
+.visit{background:var(--mist);padding:88px 0}
+.visit-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:48px}
+.facts{display:grid;gap:0;margin-top:28px}
+.fact{padding:20px 0;border-top:1px solid var(--line-cool)}
+.fact:last-child{border-bottom:1px solid var(--line-cool)}
+.fact h3{font-size:22px;margin-bottom:8px}
+.fact address{font-style:normal}
+.fact p,.fact ul{margin:0}
+.fact ul{padding-left:20px}
+.fact .more{margin-top:8px;display:inline-flex;min-height:44px;align-items:center;font-weight:700}
+.ask h2{font-size:clamp(30px,4.5vw,44px)}
+.ask > p{margin:12px 0 0}
+.ask .direct{margin:16px 0 24px;font-size:19px;display:flex;flex-wrap:wrap;gap:4px 24px}
+.ask .direct a{display:inline-flex;min-height:44px;align-items:center;font-weight:700}
+form.q{background:var(--white);border-radius:var(--r-lg);padding:24px;box-shadow:var(--shadow);display:grid;gap:16px}
+.row2{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+@media (min-width:620px){.row2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+label.f{display:block;font-weight:700;font-size:15px;color:var(--ink);margin-bottom:8px}
+input.i,select,textarea{width:100%;font:inherit;font-size:17px;min-height:48px;padding:12px 16px;border:1.5px solid var(--line);border-radius:var(--r-sm);background:var(--white);color:var(--ink);transition:border-color .2s ease}
+textarea{min-height:104px;resize:vertical}
+input.i:focus-visible,select:focus-visible,textarea:focus-visible{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px color-mix(in srgb,var(--teal) 30%,transparent)}
+form.q .btn{justify-self:start}
+.sent{display:none;background:var(--mist);border:1px solid var(--line-cool);color:var(--teal-ink);border-radius:var(--r-sm);padding:16px;font-size:16px;margin:0}
 .sent.show{display:block}
-.fine{font-size:14px;color:var(--muted);margin:0}
-@media (min-width:900px){.ask-grid{grid-template-columns:.8fr 1.2fr;gap:48px}}
+@media (min-width:960px){.visit-grid{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:72px}.ask{padding-top:4px}}
 
-footer{background:var(--ink);color:#d9d5c3;padding:44px 0 110px;font-size:15px}
-footer a{color:var(--sun)}
-.f-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:22px}
-footer h3{font-family:"Nunito Sans";font-weight:800;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#fff;margin-bottom:8px}
-footer ul{list-style:none;padding:0;margin:0}
-footer li{margin:3px 0}
-.copy{border-top:1px solid rgba(255,255,255,.14);margin-top:26px;padding-top:16px;font-size:13px;color:#b3ae98}
-@media (min-width:860px){.f-grid{grid-template-columns:1.4fr 1fr 1fr 1fr}footer{padding-bottom:44px}}
+/* footer: a visit mast */
+footer{background:var(--teal-deep);color:var(--on-dark-muted);padding:64px 0 120px;font-size:16px}
+footer a{color:var(--on-dark);display:inline-flex;min-height:44px;align-items:center}
+.mast{display:grid;grid-template-columns:minmax(0,1fr);gap:32px;align-items:start}
+.disc{width:120px;height:120px;border-radius:50%;background:var(--paper);display:grid;place-items:center;padding:12px}
+.disc img{width:100%;height:auto}
+.mast .line{font-family:var(--f-display);font-size:clamp(26px,3.6vw,36px);color:var(--white);line-height:1.15;margin:0;max-width:16em}
+.mast h3{font-family:var(--f-text);font-weight:700;font-size:16px;color:var(--white);margin:0 0 4px}
+.mast ul{list-style:none;padding:0;margin:0}
+.links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.copy{border-top:1px solid color-mix(in srgb,var(--on-dark) 20%,transparent);margin-top:40px;padding-top:16px;font-size:14px;color:var(--on-dark-muted)}
+.copy a{display:inline;min-height:0;color:var(--lime)}
+@media (min-width:900px){.mast{grid-template-columns:auto minmax(0,1fr) minmax(0,1.8fr);gap:48px}.links{grid-template-columns:repeat(3,minmax(0,1fr))}footer{padding-bottom:64px}}
 
-.dock{position:fixed;left:0;right:0;bottom:0;z-index:55;display:flex;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(255,252,244,.97);border-top:1px solid var(--line)}
-.dock .btn{flex:1;min-height:48px;padding:10px}
+/* phone dock */
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:55;display:flex;gap:12px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--paper) 97%,transparent);border-top:1px solid var(--line)}
+.dock .btn{flex:1;min-height:48px;padding:8px 12px}
 @media (min-width:860px){.dock{display:none}}
 
+/* motion: one authored moment, the hero photo drops in like a hammock unrolling; everything visible by default */
 @media (prefers-reduced-motion:no-preference){
-  .card{animation:pop .35s ease both}
-  @keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-  .hero .rise{animation:rise .7s cubic-bezier(.2,.7,.2,1) both}.d1{animation-delay:.08s}.d2{animation-delay:.16s}
+  .hero .main{animation:unroll 1.1s var(--ease-out) .1s both}
+  .hero .inset,.hero .addr{animation:settle .6s var(--ease-out) .7s both}
+  .hero h1,.hero .lede,.hero .who,.hero .cta-row{animation:rise .7s var(--ease-out) both}
+  .hero .lede{animation-delay:.08s}.hero .who{animation-delay:.14s}.hero .cta-row{animation-delay:.2s}
+  .card{animation:pop .24s var(--ease-out) both}
+  @keyframes unroll{from{clip-path:inset(0 0 100% 0 round 999px 999px 28px 28px)}to{clip-path:inset(0 0 0 0 round 999px 999px 28px 28px)}}
+  @keyframes settle{from{opacity:0;transform:translateY(8px) scale(.96)}to{opacity:1;transform:none}}
   @keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+  @keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 }
-.hero-meta{font-weight:600;font-size:1.05rem;letter-spacing:0;text-transform:none;margin:.75rem 0 1rem;opacity:.9}
-/* lock sideways scrolling on phones: nothing may pan the page horizontally */
-html,body{overflow-x:hidden;overflow-x:clip;max-width:100%}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition-duration:.01ms !important}
+}
+button:disabled,.btn[aria-disabled="true"]{opacity:.5;cursor:not-allowed;transform:none}
 </style>
 </head>
 <body>
-<div class="concept" role="note"><span>Concept by Social Gear AI for Harmony Family Yoga · not the live site</span></div>
+<a class="skip" href="#top">Skip to content</a>
+<div class="concept" role="note"><span>Concept by Social Gear AI for Harmony Family Yoga, not the live site</span></div>
 
 <header class="site">
   <div class="bar">
@@ -273,207 +361,253 @@ html,body{overflow-x:hidden;overflow-x:clip;max-width:100%}
   </div>
 </header>
 
-<main id="top">
-  <section class="hero">
+<main id="top" tabindex="-1">
+  <section class="hero" aria-labelledby="hero-h">
     <div class="wrap hero-grid">
       <div>
-        <h1 class="rise d1">Yoga for the <span class="u">whole family</span> in Thousand Oaks.</h1>
-<p class="hero-meta rise d1">Thousand Oaks · A family-inspired yoga studio</p>
-        <p class="lede rise d2">Classes for little yogis ages 4 to 8, tweens, families, moms-to-be, adults and seniors, in a traditional, non-heated, beginner-friendly studio. Pick an age below to see what fits.</p>
-        <div class="cta-row rise d2">
-          <a class="btn btn-primary" href="#finder">Find a class for my family</a>
-          <a class="btn btn-ghost" href="tel:+18055583634">Call (805) 558-3634</a>
+        <h1 id="hero-h">Yoga for the whole family.</h1>
+        <p class="lede">Non-heated, beginner-friendly yoga in Thousand Oaks, from little yogis to seniors.</p>
+        <div class="who">
+          <p id="who-h">Who’s coming?</p>
+          <ul class="chips" aria-labelledby="who-h">
+            <li><a href="#finder" data-pick="a-48">Kids 4 to 8</a></li>
+            <li><a href="#finder" data-pick="a-812">Tweens 8 to 12</a></li>
+            <li><a href="#finder" data-pick="a-fam">Parent + child</a></li>
+            <li><a href="#finder" data-pick="a-parent">Expecting &amp; new parents</a></li>
+            <li><a href="#finder" data-pick="a-adult">Adults</a></li>
+            <li><a href="#finder" data-pick="a-senior">Seniors</a></li>
+          </ul>
+        </div>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://harmonyfamilyyoga.com/book-now/">See the class schedule</a>
+          <a class="btn btn-quiet" href="tel:+18055583634">Call (805) 558-3634</a>
         </div>
       </div>
-      <div class="photo rise d1">
-        <img src="img/studio.jpg" alt="The Harmony Family Yoga studio: a bright practice room with turquoise walls and wood floors" width="1400" height="932" fetchpriority="high">
-        <p class="tag"><b>All are welcome</b>804 E. Thousand Oaks Blvd.</p>
+      <div class="photo">
+        <img class="main" src="img/studio.jpg" alt="The Harmony Family Yoga studio: a bright practice room with turquoise walls and wood floors" width="1400" height="932" fetchpriority="high">
+        <img class="inset" src="img/aerial-youth.jpg" alt="A young student flies forward in a green aerial hammock at the studio" width="520" height="465">
+        <p class="addr"><b>All are welcome</b>804 E. Thousand Oaks Blvd.</p>
       </div>
     </div>
   </section>
 
   <section class="finder" id="finder" aria-labelledby="finder-h">
     <div class="wrap">
-      <div class="finder-shell">
+      <div class="finder-head">
         <h2 id="finder-h">Find a class</h2>
         <p class="sub">Choose who is coming and what you’d like to try. Times shown are the ones published on harmonyfamilyyoga.com; for everything else, the live schedule has the current week.</p>
-        <form class="filters" id="filters" onsubmit="return false" aria-controls="results">
-          <fieldset class="fg">
-            <legend>Who’s coming?</legend>
-            <div class="pills">
-              <input type="radio" name="age" id="a-all" checked><label for="a-all">Everyone</label>
-              <input type="radio" name="age" id="a-48"><label for="a-48">Kids 4–8</label>
-              <input type="radio" name="age" id="a-812"><label for="a-812">Tweens 8–12</label>
-              <input type="radio" name="age" id="a-914"><label for="a-914">Youth 9–14</label>
-              <input type="radio" name="age" id="a-fam"><label for="a-fam">Parent + child</label>
-              <input type="radio" name="age" id="a-parent"><label for="a-parent">Expecting &amp; new parents</label>
-              <input type="radio" name="age" id="a-adult"><label for="a-adult">Over 14 &amp; adults</label>
-              <input type="radio" name="age" id="a-senior"><label for="a-senior">Seniors</label>
-            </div>
-          </fieldset>
-          <fieldset class="fg">
-            <legend>Kind of class</legend>
-            <div class="pills">
-              <input type="radio" name="type" id="t-all" checked><label for="t-all">Any</label>
-              <input type="radio" name="type" id="t-kids"><label for="t-kids">Kids programs</label>
-              <input type="radio" name="type" id="t-family"><label for="t-family">Family</label>
-              <input type="radio" name="type" id="t-aerial"><label for="t-aerial">Aerial</label>
-              <input type="radio" name="type" id="t-mat"><label for="t-mat">Mat yoga</label>
-              <input type="radio" name="type" id="t-gentle"><label for="t-gentle">Gentle &amp; chair</label>
-              <input type="radio" name="type" id="t-meditation"><label for="t-meditation">Meditation &amp; sound</label>
-            </div>
-          </fieldset>
-        </form>
+      </div>
+      <form class="filters" id="filters" onsubmit="return false" aria-controls="results">
+        <fieldset class="fg">
+          <legend>Who’s coming?</legend>
+          <div class="pills">
+            <input type="radio" name="age" id="a-all" checked><label for="a-all">Everyone</label>
+            <input type="radio" name="age" id="a-48"><label for="a-48">Kids 4 to 8</label>
+            <input type="radio" name="age" id="a-812"><label for="a-812">Tweens 8 to 12</label>
+            <input type="radio" name="age" id="a-914"><label for="a-914">Youth 9 to 14</label>
+            <input type="radio" name="age" id="a-fam"><label for="a-fam">Parent + child</label>
+            <input type="radio" name="age" id="a-parent"><label for="a-parent">Expecting &amp; new parents</label>
+            <input type="radio" name="age" id="a-adult"><label for="a-adult">Over 14 &amp; adults</label>
+            <input type="radio" name="age" id="a-senior"><label for="a-senior">Seniors</label>
+          </div>
+        </fieldset>
+        <fieldset class="fg">
+          <legend>Kind of class</legend>
+          <div class="pills">
+            <input type="radio" name="type" id="t-all" checked><label for="t-all">Any</label>
+            <input type="radio" name="type" id="t-kids"><label for="t-kids">Kids programs</label>
+            <input type="radio" name="type" id="t-family"><label for="t-family">Family</label>
+            <input type="radio" name="type" id="t-aerial"><label for="t-aerial">Aerial</label>
+            <input type="radio" name="type" id="t-mat"><label for="t-mat">Mat yoga</label>
+            <input type="radio" name="type" id="t-gentle"><label for="t-gentle">Gentle &amp; chair</label>
+            <input type="radio" name="type" id="t-meditation"><label for="t-meditation">Meditation &amp; sound</label>
+          </div>
+        </fieldset>
+      </form>
 
-        <div class="results" id="results" aria-live="polite">
-          <article class="card" data-age="a48" data-type="kids">
-            <img class="pic" src="img/stock-kids.jpg" alt="Young children sitting cross-legged with palms together during a kids yoga class" width="960" height="540" loading="lazy" decoding="async">
-            <div class="ages"><span>Ages 4–8</span><span>Semester</span></div>
+      <div class="results" id="results" aria-live="polite">
+        <article class="card" data-age="a48" data-type="kids">
+          <div class="frame"><img class="pic" src="img/stock-kids.jpg" alt="Young children sitting cross-legged with palms together during a kids yoga class" width="960" height="540" loading="lazy" decoding="async"></div>
+          <div class="body">
+            <ul class="ages"><li>Ages 4 to 8</li><li>Semester</li></ul>
             <h3>Little Yogis</h3>
             <p>A playful introduction to yoga through storytelling, imagination, creative movement and mindful breathing. Beginners welcome.</p>
-            <div class="when"><b>Mondays · 4:30–5:15 PM</b><span>Winter/Spring 2027: Jan 11 – Apr 26 · 12 weekly classes</span><span class="muted">Early registration $320 (regularly $360) by Dec 31 · $20 off each added sibling · Intro class $35</span></div>
-            <div class="go"><a class="btn btn-primary btn-sm" href="https://momence.com/l/Oeh8ezMG">Enroll</a><a class="btn btn-ghost btn-sm" href="https://harmonyfamilyyoga.com/book-now/children-classes/kidsyogaprogram/">Details</a></div>
-          </article>
+            <div class="when"><b>Mondays, 4:30 to 5:15 PM</b><span>Winter/Spring 2027: Jan 11 to Apr 26, 12 weekly classes</span><span class="muted">Early registration $320 (regularly $360) by Dec 31. $20 off each added sibling. Intro class $35.</span></div>
+            <div class="go"><a class="btn btn-primary btn-sm" href="https://momence.com/l/Oeh8ezMG">Enroll in Little Yogis</a><a class="btn btn-quiet btn-sm" href="https://harmonyfamilyyoga.com/book-now/children-classes/kidsyogaprogram/">Details</a></div>
+          </div>
+        </article>
 
-          <article class="card" data-age="a812" data-type="kids meditation">
-            <img class="pic" src="img/stock-tween-meditation.jpg" alt="Close-up of a student seated cross-legged on a mat with hands resting in a meditation pose" width="960" height="640" loading="lazy" decoding="async">
-            <div class="ages"><span>Ages 8–12</span><span>Semester</span></div>
+        <article class="card" data-age="a812" data-type="kids meditation">
+          <div class="frame"><img class="pic" src="img/stock-tween-meditation.jpg" alt="Close-up of a student seated cross-legged on a mat with hands resting in a meditation pose" width="960" height="640" loading="lazy" decoding="async"></div>
+          <div class="body">
+            <ul class="ages"><li>Ages 8 to 12</li><li>Semester</li></ul>
             <h3>Mindful Tween Yoga</h3>
             <p>Traditional yoga, breathing, meditation and life lessons that build confidence, strength and emotional awareness. Inclusive and non-religious.</p>
-            <div class="when"><b>Wednesdays · 4:30–5:15 PM</b><span>Winter &amp; Spring 2027: Jan 20 – Apr 28 · 12-class semester</span><span class="muted">Small group learning</span></div>
-            <div class="go"><a class="btn btn-primary btn-sm" href="https://momence.com/l/mXhJoZAX">Enroll</a><a class="btn btn-ghost btn-sm" href="https://harmonyfamilyyoga.com/book-now/children-classes/mindfulness-tween-yoga-program/">Details</a></div>
-          </article>
+            <div class="when"><b>Wednesdays, 4:30 to 5:15 PM</b><span>Winter &amp; Spring 2027: Jan 20 to Apr 28, 12-class semester</span><span class="muted">Small group learning</span></div>
+            <div class="go"><a class="btn btn-primary btn-sm" href="https://momence.com/l/mXhJoZAX">Enroll in Tween Yoga</a><a class="btn btn-quiet btn-sm" href="https://harmonyfamilyyoga.com/book-now/children-classes/mindfulness-tween-yoga-program/">Details</a></div>
+          </div>
+        </article>
 
-          <article class="card" data-age="a914" data-type="kids aerial">
-            <img class="pic" src="img/aerial-youth.jpg" alt="A young student flies forward in a green aerial hammock at the Harmony Family Yoga studio" width="520" height="465" loading="lazy" decoding="async" data-pos="right">
-            <div class="ages"><span>Ages 9–14</span><span>3 per class</span></div>
+        <article class="card" data-age="a914" data-type="kids aerial">
+          <div class="frame"><img class="pic" src="img/aerial-youth.jpg" alt="A young student flies forward in a green aerial hammock at the Harmony Family Yoga studio" width="520" height="465" loading="lazy" decoding="async" data-pos="right"></div>
+          <div class="body">
+            <ul class="ages"><li>Ages 9 to 14</li><li>3 per class</li></ul>
             <h3>Youth Aerial Yoga</h3>
             <p>Traditional yoga, aerial hammocks and creative movement. Each child gets their own hammock and close, personal guidance.</p>
-            <div class="when"><b>Fridays · 4:15–5:00 PM</b><span class="muted">Only three spaces per class, so semester registration is required</span></div>
-            <div class="go"><a class="btn btn-primary btn-sm" href="https://momence.com/l/x9hGPwKO">Pre-register</a><a class="btn btn-ghost btn-sm" href="https://harmonyfamilyyoga.com/tween-suspension-yoga/">Details</a></div>
-          </article>
+            <div class="when"><b>Fridays, 4:15 to 5:00 PM</b><span class="muted">Only three spaces per class, so semester registration is required</span></div>
+            <div class="go"><a class="btn btn-primary btn-sm" href="https://momence.com/l/x9hGPwKO">Pre-register</a><a class="btn btn-quiet btn-sm" href="https://harmonyfamilyyoga.com/tween-suspension-yoga/">Details</a></div>
+          </div>
+        </article>
 
-          <article class="card" data-age="fam a48 a812 a914 adult senior" data-type="family">
-            <img class="pic" src="img/stock-family.jpg" alt="Two children and two parents stretch their arms overhead together on a rug" width="960" height="788" loading="lazy" decoding="async">
-            <div class="ages"><span>Kids, parents, grandparents &amp; caregivers</span></div>
+        <article class="card" data-age="fam a48 a812 a914 adult senior" data-type="family">
+          <div class="frame"><img class="pic" src="img/stock-family.jpg" alt="Two children and two parents stretch their arms overhead together on a rug" width="960" height="788" loading="lazy" decoding="async"></div>
+          <div class="body">
+            <ul class="ages"><li>Kids, parents, grandparents &amp; caregivers</li></ul>
             <h3>Monthly Family Yoga</h3>
             <p>Playful yoga, partner poses, mindful movement and relaxation together, with a seasonal theme each month.</p>
-            <div class="when"><b>Selected Saturdays · 4:00 PM</b><span>Next: Holiday Family Yoga with Soundbath, Sat Dec 12</span></div>
+            <div class="when"><b>Selected Saturdays, 4:00 PM</b><span>Next: Holiday Family Yoga with Soundbath, Sat Dec 12</span></div>
             <div class="go"><a class="btn btn-primary btn-sm" href="https://harmonyfamilyyoga.com/book-now/family-classes/">See dates &amp; book</a></div>
-          </article>
+          </div>
+        </article>
 
-          <article class="card" data-age="fam a48 a812 a914" data-type="family aerial">
-            <img class="pic" src="img/aerial-partner.jpg" alt="A smiling child sits in a green aerial hammock while an instructor helps a parent at the Harmony studio" width="960" height="486" loading="lazy" decoding="async">
-            <div class="ages"><span>Parent + child age 4 and up</span><span>Private</span></div>
+        <article class="card" data-age="fam a48 a812 a914" data-type="family aerial">
+          <div class="frame"><img class="pic" src="img/aerial-partner.jpg" alt="A smiling child sits in a green aerial hammock while an instructor helps a parent at the Harmony studio" width="960" height="486" loading="lazy" decoding="async"></div>
+          <div class="body">
+            <ul class="ages"><li>Parent + child age 4 and up</li><li>Private</li></ul>
             <h3>Partner Aerial Yoga</h3>
             <p>Individual and partner poses in aerial hammocks: inversions, balancing and stretching. No yoga experience needed.</p>
-            <div class="when"><b>By appointment</b><span class="muted">Private family session: 2 people $160 · 3 people $180</span></div>
-            <div class="go"><a class="btn btn-primary btn-sm" href="https://momence.com/Harmony-Family-Yoga/appointment-reservation/3856?boardId=12892">Book a session</a><a class="btn btn-ghost btn-sm" href="https://harmonyfamilyyoga.com/partner-aerial-yoga/">Details</a></div>
-          </article>
+            <div class="when"><b>By appointment</b><span class="muted">Private family session: 2 people $160, 3 people $180</span></div>
+            <div class="go"><a class="btn btn-primary btn-sm" href="https://momence.com/Harmony-Family-Yoga/appointment-reservation/3856?boardId=12892">Book a session</a><a class="btn btn-quiet btn-sm" href="https://harmonyfamilyyoga.com/partner-aerial-yoga/">Details</a></div>
+          </div>
+        </article>
 
-          <article class="card" data-age="parent" data-type="gentle">
-            <img class="pic" src="img/stock-prenatal.jpg" alt="Two pregnant women do a seated side stretch on yoga mats" width="960" height="640" loading="lazy" decoding="async">
-            <div class="ages"><span>Moms-to-be</span><span>6-week series</span></div>
+        <article class="card" data-age="parent" data-type="gentle">
+          <div class="frame"><img class="pic" src="img/stock-prenatal.jpg" alt="Two pregnant women do a seated side stretch on yoga mats" width="960" height="640" loading="lazy" decoding="async"></div>
+          <div class="body">
+            <ul class="ages"><li>Moms-to-be</li><li>6-week series</li></ul>
             <h3>Prenatal Yoga Series</h3>
             <p>Breathing techniques, strength, flexibility and balance to prepare for labor and motherhood, through each trimester.</p>
             <div class="when"><b>Full 6-week series: $220</b><span class="muted">Series dates are on the live schedule</span></div>
             <div class="go"><a class="btn btn-primary btn-sm" href="https://harmonyfamilyyoga.com/services/pre-postnatal-classes/">See the series</a></div>
-          </article>
+          </div>
+        </article>
 
-          <article class="card" data-age="parent" data-type="gentle">
-            <img class="pic" src="img/stock-postpartum.jpg" alt="A woman sits cross-legged on a blue mat in soft morning light" width="960" height="564" loading="lazy" decoding="async">
-            <div class="ages"><span>New moms</span><span>Newborns welcome</span></div>
+        <article class="card" data-age="parent" data-type="gentle">
+          <div class="frame"><img class="pic" src="img/stock-postpartum.jpg" alt="A woman sits cross-legged on a blue mat in soft morning light" width="960" height="564" loading="lazy" decoding="async"></div>
+          <div class="body">
+            <ul class="ages"><li>New moms</li><li>Newborns welcome</li></ul>
             <h3>Postpartum Yoga Healing</h3>
             <p>Gentle strengthening and relaxation to support recovery after birth, with time to bond with your new baby.</p>
             <div class="when"><b>Private session</b><span class="muted">Call to arrange a time</span></div>
             <div class="go"><a class="btn btn-primary btn-sm" href="tel:+18055583634">Call (805) 558-3634</a></div>
-          </article>
+          </div>
+        </article>
 
-          <article class="card" data-age="senior adult" data-type="gentle">
-            <img class="pic" src="img/stock-seniors.jpg" alt="A group of older adults sit on mats with palms together, led by an instructor" width="960" height="640" loading="lazy" decoding="async">
-            <div class="ages"><span>Seniors &amp; all abilities</span><span>Max 10 people</span></div>
+        <article class="card" data-age="senior adult" data-type="gentle">
+          <div class="frame"><img class="pic" src="img/stock-seniors.jpg" alt="A group of older adults sit on mats with palms together, led by an instructor" width="960" height="640" loading="lazy" decoding="async"></div>
+          <div class="body">
+            <ul class="ages"><li>Seniors &amp; all abilities</li><li>Max 10 people</li></ul>
             <h3>Chair Yoga</h3>
             <p>Gentle yoga with a chair for support. Good for limited mobility or balance, and no mat needed.</p>
-            <div class="when"><b>Wednesdays · 8:30–9:30 AM</b><b>Saturdays · 11:00 AM–12:00 PM</b><span class="muted">$20 per class · 4-class package available</span></div>
+            <div class="when"><b>Wednesdays, 8:30 to 9:30 AM</b><b>Saturdays, 11:00 AM to 12:00 PM</b><span class="muted">$20 per class, 4-class package available</span></div>
             <div class="go"><a class="btn btn-primary btn-sm" href="https://momence.com/m/330183">Book chair yoga</a></div>
-          </article>
+          </div>
+        </article>
 
-          <article class="card" data-age="senior" data-type="gentle mat meditation">
-            <img class="pic" src="img/stock-restorative.jpg" alt="A woman rests in a restorative pose on the floor beside a row of candles" width="960" height="626" loading="lazy" decoding="async">
-            <div class="ages"><span>Seniors</span></div>
+        <article class="card" data-age="senior" data-type="gentle mat meditation">
+          <div class="frame"><img class="pic" src="img/stock-restorative.jpg" alt="A woman rests in a restorative pose on the floor beside a row of candles" width="960" height="626" loading="lazy" decoding="async"></div>
+          <div class="body">
+            <ul class="ages"><li>Seniors</li></ul>
             <h3>Senior Classes &amp; Care Pass</h3>
             <p>Restorative, Gentle and Hatha yoga, Chair Yoga and Yoga Nidra. The Harmony Community Care Pass works with SilverSneakers, Renew Active, One Pass and Aaptiv.</p>
             <div class="when"><span class="muted">Times are on the live schedule</span></div>
-            <div class="go"><a class="btn btn-primary btn-sm" href="https://harmonyfamilyyoga.com/services/senior-classes/">How the pass works</a><a class="btn btn-ghost btn-sm" href="https://harmonyfamilyyoga.com/book-now/">Schedule</a></div>
-          </article>
+            <div class="go"><a class="btn btn-primary btn-sm" href="https://harmonyfamilyyoga.com/services/senior-classes/">How the pass works</a><a class="btn btn-quiet btn-sm" href="https://harmonyfamilyyoga.com/book-now/">Schedule</a></div>
+          </div>
+        </article>
 
-          <article class="card" data-age="adult" data-type="mat">
-            <img class="pic" src="img/stock-mat-class.jpg" alt="Adults hold warrior pose in a bright yoga class" width="960" height="640" loading="lazy" decoding="async">
-            <div class="ages"><span>Over 14 &amp; adults</span><span>Beginner-friendly</span></div>
+        <article class="card" data-age="adult" data-type="mat">
+          <div class="frame"><img class="pic" src="img/stock-mat-class.jpg" alt="Adults hold warrior pose in a bright yoga class" width="960" height="640" loading="lazy" decoding="async"></div>
+          <div class="body">
+            <ul class="ages"><li>Over 14 &amp; adults</li><li>Beginner-friendly</li></ul>
             <h3>Adult Mat Classes</h3>
             <p>Hatha, Harmony Flow, Hatha Vinyasa, Yin/Restorative, Lunch Flow, De-stress Yoga, Rise n Shine Morning Asana and Sculpt Yoga. Non-heated.</p>
             <div class="when"><span class="muted">Weekly times are on the live schedule</span></div>
-            <div class="go"><a class="btn btn-primary btn-sm" href="https://harmonyfamilyyoga.com/book-now/">See schedule &amp; book</a><a class="btn btn-ghost btn-sm" href="https://harmonyfamilyyoga.com/class-types/">Class types</a></div>
-          </article>
+            <div class="go"><a class="btn btn-primary btn-sm" href="https://harmonyfamilyyoga.com/book-now/">See schedule &amp; book</a><a class="btn btn-quiet btn-sm" href="https://harmonyfamilyyoga.com/class-types/">Class types</a></div>
+          </div>
+        </article>
 
-          <article class="card" data-age="adult senior" data-type="meditation">
-            <img class="pic" src="img/stock-meditation.jpg" alt="Seen from above, a person meditates with hands pressed together over a yin-yang mosaic" width="960" height="640" loading="lazy" decoding="async">
-            <div class="ages"><span>Over 14 &amp; adults</span></div>
+        <article class="card" data-age="adult senior" data-type="meditation">
+          <div class="frame"><img class="pic" src="img/stock-meditation.jpg" alt="Seen from above, a person meditates with hands pressed together over a yin-yang mosaic" width="960" height="640" loading="lazy" decoding="async"></div>
+          <div class="body">
+            <ul class="ages"><li>Over 14 &amp; adults</li></ul>
             <h3>Meditation &amp; Yoga Nidra</h3>
             <p>Introduction to Meditation, Morning and Evening Meditation, and Candlelight Yoga Nidra. Good for newcomers and experienced meditators alike.</p>
             <div class="when"><span class="muted">Weekly times are on the live schedule</span></div>
             <div class="go"><a class="btn btn-primary btn-sm" href="https://harmonyfamilyyoga.com/book-now/">See schedule &amp; book</a></div>
-          </article>
+          </div>
+        </article>
 
-          <article class="card" data-age="adult" data-type="aerial">
-            <img class="pic" src="img/aerial-adult.jpg" alt="A student smiles while balancing on one leg with her foot in an aerial hammock at the Harmony studio" width="740" height="480" loading="lazy" decoding="async">
-            <div class="ages"><span>Adults</span><span>Private or small group</span></div>
+        <article class="card" data-age="adult" data-type="aerial">
+          <div class="frame"><img class="pic" src="img/aerial-adult.jpg" alt="A student smiles while balancing on one leg with her foot in an aerial hammock at the Harmony studio" width="740" height="480" loading="lazy" decoding="async"></div>
+          <div class="body">
+            <ul class="ages"><li>Adults</li><li>Private or small group</li></ul>
             <h3>Aerial Suspension Yoga</h3>
             <p>A fabric sling with handles supports backbends, twists and gentle inversions that help align the spine.</p>
-            <div class="when"><b>45-minute sessions</b><span class="muted">1 person $150 · 2 people $160 · 3 people $180</span></div>
-            <div class="go"><a class="btn btn-primary btn-sm" href="https://momence.com/Harmony-Family-Yoga/appointment-reservation/3856?boardId=12892">Reserve a swing</a><a class="btn btn-ghost btn-sm" href="https://harmonyfamilyyoga.com/aerial-yoga/">Details</a></div>
-          </article>
-        </div>
-        <p class="empty" id="empty">No class matches both choices yet. Try “Any”, or call (805) 558-3634 and the studio will help you find one.</p>
-        <p class="legend-note">Children of all ages are welcome in the age-specific kids classes and private bookings; anyone over 14 can join the community classes. Prices and dates are as published on harmonyfamilyyoga.com on Dec 4, 2026.</p>
+            <div class="when"><b>45-minute sessions</b><span class="muted">1 person $150, 2 people $160, 3 people $180</span></div>
+            <div class="go"><a class="btn btn-primary btn-sm" href="https://momence.com/Harmony-Family-Yoga/appointment-reservation/3856?boardId=12892">Reserve a swing</a><a class="btn btn-quiet btn-sm" href="https://harmonyfamilyyoga.com/aerial-yoga/">Details</a></div>
+          </div>
+        </article>
       </div>
+      <p class="empty" id="empty">No class matches both choices yet. Try “Any”, or call (805) 558-3634 and the studio will help you find one.</p>
+      <p class="legend-note">Children of all ages are welcome in the age-specific kids classes and private bookings; anyone over 14 can join the community classes. Prices and dates are as published on harmonyfamilyyoga.com on Dec 4, 2026.</p>
     </div>
   </section>
 
-  <section class="event" id="family" aria-labelledby="ev-h">
+  <section class="event on-dark" id="family" aria-labelledby="ev-h">
     <div class="wrap event-grid">
-      <div class="date" aria-hidden="true"><small>Sat · Dec</small><b>12</b><small>4:00 PM</small></div>
+      <p class="big-date"><span class="d">Dec 12</span> <span class="t">Saturday at 4:00 PM</span></p>
       <div>
         <h2 id="ev-h">Holiday Family Yoga with Soundbath</h2>
         <p>A cozy afternoon of movement, relaxation, a mini sound bath, hot cocoa and a holiday craft. Saturday, December 12 at 4:00 PM.</p>
         <p class="series">Part of the Monthly Family Yoga Series, on selected Saturdays at 4:00 PM for children, parents, grandparents and caregivers.</p>
+        <a class="btn btn-lime" href="https://harmonyfamilyyoga.com/book-now/family-classes/">Save our family’s spot</a>
       </div>
-      <a class="btn btn-light" href="https://harmonyfamilyyoga.com/book-now/family-classes/">Save our family’s spot</a>
     </div>
   </section>
 
   <section class="why" id="why" aria-labelledby="why-h">
     <div class="wrap why-grid">
-      <img src="img/class.jpg" alt="An instructor leads a group class on mats in the Harmony Family Yoga studio" width="1000" height="1000" loading="lazy">
+      <img class="pic" src="img/class.jpg" alt="An instructor leads a group class on mats in the Harmony Family Yoga studio" width="1000" height="1000" loading="lazy" decoding="async">
       <div>
-        <h2 id="why-h">A work in, not only a work out</h2>
+        <h2 id="why-h" class="sec-h">A work in, not only a work out</h2>
         <p>Harmony Family Yoga is a traditional yoga studio where children, families and the community practice together. All levels and ages are welcome, from beginners to advanced yogis.</p>
         <ul class="points">
-          <li><span><b>Non-heated and beginner-friendly.</b> If you can breathe, you can do yoga.</span></li>
-          <li><span><b>Kids programs that build week to week.</b> 12-class semesters with a learning workbook, take-home family practices and a completion certificate.</span></li>
-          <li><span><b>Small groups.</b> Youth Aerial is limited to three students; Chair Yoga to ten.</span></li>
-          <li><span><b>Mats to lend, no charge.</b> Bring water, comfortable clothes and an open mind.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20c-4-2-6-5-6-9 3 0 5 1.5 6 4 1-2.5 3-4 6-4 0 4-2 7-6 9Z"/><path d="M12 15c-1.5-2-1.5-5 0-8 1.5 3 1.5 6 0 8Z"/></svg><span><b>Non-heated and beginner-friendly.</b> If you can breathe, you can do yoga.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4Z"/><path d="M20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6Z"/></svg><span><b>Kids programs that build week to week.</b> 12-class semesters with a learning workbook, take-home family practices and a completion certificate.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="3"/><circle cx="16" cy="9" r="2.5"/><path d="M3 19c0-3 2.2-5 5-5s5 2 5 5"/><path d="M13.5 15.5c.7-.9 1.6-1.5 2.5-1.5 2.2 0 4 1.8 4 4.5"/></svg><span><b>Small groups.</b> Youth Aerial is limited to three students; Chair Yoga to ten.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="9" width="18" height="6" rx="3"/><path d="M7 9v6M17 9v6"/></svg><span><b>Mats to lend, no charge.</b> Bring water, comfortable clothes and an open mind.</span></li>
         </ul>
       </div>
     </div>
   </section>
 
+  <section class="parents" aria-labelledby="par-h">
+    <div class="wrap p-grid">
+      <div>
+        <h2 id="par-h">For moms-to-be and new parents</h2>
+        <p>Prenatal Yoga helps you prepare emotionally and physically for labor and motherhood. After birth, Postpartum Yoga Healing supports your recovery, and newborn babies are welcome.</p>
+        <a class="btn btn-primary" href="https://harmonyfamilyyoga.com/services/pre-postnatal-classes/">Pre &amp; postnatal classes</a>
+      </div>
+      <img class="pic" src="img/postnatal.jpg" alt="A mother practices postnatal yoga on a mat next to her baby in the studio" width="1100" height="825" loading="lazy" decoding="async">
+    </div>
+  </section>
+
   <section class="team" id="teachers" aria-labelledby="team-h">
     <div class="wrap">
-      <h2 id="team-h">Meet the teachers</h2>
+      <h2 id="team-h" class="sec-h">Meet the teachers</h2>
       <p class="sub">The instructors who lead classes at Harmony Family Yoga.</p>
       <ul class="t-grid">
-        <li><img src="img/teacher-cici-bo.jpg" alt="Portrait of Cici Bo" width="480" height="480" loading="lazy" decoding="async"><b>Cici Bo</b><span>Founder of Harmony Family Yoga</span></li>
+        <li class="lead"><img src="img/teacher-cici-bo.jpg" alt="Portrait of Cici Bo" width="480" height="480" loading="lazy" decoding="async"><b>Cici Bo</b><span>Founder of Harmony Family Yoga</span></li>
         <li><img src="img/teacher-kristie-covaleski.jpg" alt="Portrait of Kristie Covaleski" width="480" height="480" loading="lazy" decoding="async"><b>Kristie Covaleski</b><span>Hatha Yoga</span></li>
         <li><img src="img/teacher-chandra-gero.jpg" alt="Portrait of Chandra Gero" width="480" height="480" loading="lazy" decoding="async"><b>Chandra Gero</b><span>Therapeutic Yoga</span></li>
         <li><img src="img/teacher-lori-killion.jpg" alt="Portrait of Lori Killion" width="480" height="480" loading="lazy" decoding="async"><b>Lori Killion</b><span>Chair Yoga</span></li>
@@ -484,66 +618,55 @@ html,body{overflow-x:hidden;overflow-x:clip;max-width:100%}
     </div>
   </section>
 
-  <section class="parents" aria-labelledby="par-h">
-    <div class="wrap p-grid">
-      <div>
-        <h2 id="par-h">For moms-to-be and new parents</h2>
-        <p>Prenatal Yoga helps you prepare emotionally and physically for labor and motherhood. After birth, Postpartum Yoga Healing supports your recovery, and newborn babies are welcome.</p>
-        <div class="cta-row" style="max-width:520px"><a class="btn btn-primary" href="https://harmonyfamilyyoga.com/services/pre-postnatal-classes/">Pre &amp; postnatal classes</a></div>
-      </div>
-      <img src="img/postnatal.jpg" alt="A mother practices postnatal yoga on a mat next to her baby in the studio" width="1100" height="825" loading="lazy">
-    </div>
-  </section>
-
   <section class="visit" id="visit" aria-labelledby="visit-h">
-    <div class="wrap">
-      <h2 id="visit-h" style="font-size:clamp(28px,5vw,42px);margin-bottom:22px">Plan your first visit</h2>
-      <div class="v-grid">
-        <div class="v-card"><h3>Where</h3><address>804 E. Thousand Oaks Blvd.<br>Thousand Oaks, CA 91360</address><p style="margin:10px 0 0"><a href="https://maps.google.com/?q=804+E+Thousand+Oaks+Blvd,+Thousand+Oaks,+CA+91360">Open in Maps</a></p></div>
-        <div class="v-card"><h3>When we’re open</h3><p style="margin:0">The studio is open during scheduled classes and appointments, Monday to Saturday. Please check the class schedule before visiting.</p><p style="margin:10px 0 0"><a href="https://harmonyfamilyyoga.com/book-now/">Class schedule</a></p></div>
-        <div class="v-card"><h3>What to know</h3><ul><li>Doors open 10 minutes before class</li><li>Arrive 5 to 10 minutes early to check in</li><li>Mats to borrow at no charge</li><li>Please skip strong fragrances</li></ul><p style="margin:10px 0 0"><a href="https://harmonyfamilyyoga.com/policy/">Studio policy</a></p></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="ask" id="ask" aria-labelledby="ask-h">
-    <div class="wrap ask-grid">
+    <div class="wrap visit-grid">
       <div>
+        <h2 id="visit-h" class="sec-h">Plan your first visit</h2>
+        <div class="facts">
+          <div class="fact"><h3>Where</h3><address>804 E. Thousand Oaks Blvd.<br>Thousand Oaks, CA 91360</address><a class="more" href="https://maps.google.com/?q=804+E+Thousand+Oaks+Blvd,+Thousand+Oaks,+CA+91360">Open in Maps</a></div>
+          <div class="fact"><h3>When we’re open</h3><p>The studio is open during scheduled classes and appointments, Monday to Saturday. Please check the class schedule before visiting.</p><a class="more" href="https://harmonyfamilyyoga.com/book-now/">Class schedule</a></div>
+          <div class="fact"><h3>What to know</h3><ul><li>Doors open 10 minutes before class</li><li>Arrive 5 to 10 minutes early to check in</li><li>Mats to borrow at no charge</li><li>Please skip strong fragrances</li></ul><a class="more" href="https://harmonyfamilyyoga.com/policy/">Studio policy</a></div>
+        </div>
+      </div>
+      <div class="ask" id="ask">
         <h2 id="ask-h">Not sure which class fits?</h2>
         <p>Tell the studio who’s coming and they’ll help you choose. Studio rentals and birthday parties are available on request too.</p>
-        <p style="margin:18px 0 0;font-size:20px"><a href="tel:+18055583634"><b>(805) 558-3634</b></a><br><a href="mailto:info@harmonyfamilyyoga.com">info@HarmonyFamilyYoga.com</a></p>
+        <p class="direct"><a href="tel:+18055583634">(805) 558-3634</a><a href="mailto:info@harmonyfamilyyoga.com">info@HarmonyFamilyYoga.com</a></p>
+        <form class="q" id="ask-form" novalidate aria-labelledby="ask-h">
+          <div class="row2">
+            <div><label class="f" for="q-name">Your name</label><input class="i" id="q-name" name="name" autocomplete="name"></div>
+            <div><label class="f" for="q-phone">Mobile</label><input class="i" id="q-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel"></div>
+          </div>
+          <div class="row2">
+            <div><label class="f" for="q-email">Email</label><input class="i" id="q-email" name="email" type="email" autocomplete="email" spellcheck="false"></div>
+            <div><label class="f" for="q-who">Who’s it for?</label><select id="q-who" name="who"><option>My child (4 to 8)</option><option>My tween (8 to 12)</option><option>My child (9 to 14), aerial</option><option>Our family together</option><option>Me, pregnant or postpartum</option><option>Me, an adult</option><option>A senior</option><option>Birthday party or studio rental</option></select></div>
+          </div>
+          <div><label class="f" for="q-msg">Anything we should know?</label><textarea id="q-msg" name="message"></textarea></div>
+          <button class="btn btn-primary" type="submit">Send to the studio</button>
+          <p class="sent" id="sent" role="status">This is a design mockup, so nothing was sent. On the live site this would reach Harmony Family Yoga. For now, call (805) 558-3634 or email info@harmonyfamilyyoga.com.</p>
+        </form>
       </div>
-      <form id="ask-form" novalidate>
-        <div class="row2">
-          <div><label class="f" for="q-name">Your name</label><input class="i" id="q-name" autocomplete="name"></div>
-          <div><label class="f" for="q-phone">Mobile</label><input class="i" id="q-phone" type="tel" inputmode="tel" autocomplete="tel"></div>
-        </div>
-        <div class="row2">
-          <div><label class="f" for="q-email">Email</label><input class="i" id="q-email" type="email" autocomplete="email"></div>
-          <div><label class="f" for="q-who">Who’s it for?</label><select id="q-who"><option>My child (4–8)</option><option>My tween (8–12)</option><option>My child (9–14), aerial</option><option>Our family together</option><option>Me, pregnant or postpartum</option><option>Me, an adult</option><option>A senior</option><option>Birthday party or studio rental</option></select></div>
-        </div>
-        <div><label class="f" for="q-msg">Anything we should know?</label><textarea id="q-msg"></textarea></div>
-        <button class="btn btn-primary" type="submit">Send</button>
-        <p class="sent" id="sent" role="status">This is a design mockup, so nothing was sent. On the live site this would reach Harmony Family Yoga. For now, call (805) 558-3634 or email info@harmonyfamilyyoga.com.</p>
-      </form>
     </div>
   </section>
 </main>
 
-<footer>
+<footer class="on-dark">
   <div class="wrap">
-    <div class="f-grid">
-      <div><h3>Harmony Family Yoga</h3><p style="margin:0">A welcoming space to breathe, move, heal and grow. Harmony begins within.</p></div>
-      <div><h3>Visit</h3><ul><li>804 E. Thousand Oaks Blvd.</li><li>Thousand Oaks, CA 91360</li><li><a href="tel:+18055583634">(805) 558-3634</a></li></ul></div>
-      <div><h3>Book</h3><ul><li><a href="https://harmonyfamilyyoga.com/book-now/">Class schedule</a></li><li><a href="https://harmonyfamilyyoga.com/book-now/children-classes/">Kids &amp; tweens</a></li><li><a href="https://harmonyfamilyyoga.com/membership-class-packs/">Memberships &amp; packs</a></li><li><a href="https://harmonyfamilyyoga.com/giftcards/">Gift cards</a></li></ul></div>
-      <div><h3>Follow</h3><ul><li><a href="https://www.instagram.com/harmonyfamilyyoga/">Instagram</a></li><li><a href="http://facebook.com/yoga4family">Facebook</a></li><li><a href="mailto:info@harmonyfamilyyoga.com">Email us</a></li></ul></div>
+    <div class="mast">
+      <div class="disc"><img src="img/logo.png" alt="Harmony Family Yoga" width="300" height="277" loading="lazy" decoding="async"></div>
+      <p class="line">A welcoming space to breathe, move, heal and grow. Harmony begins within.</p>
+      <div class="links">
+        <div><h3>Visit</h3><ul><li>804 E. Thousand Oaks Blvd.</li><li>Thousand Oaks, CA 91360</li><li><a href="tel:+18055583634">(805) 558-3634</a></li></ul></div>
+        <div><h3>Book</h3><ul><li><a href="https://harmonyfamilyyoga.com/book-now/">Class schedule</a></li><li><a href="https://harmonyfamilyyoga.com/book-now/children-classes/">Kids &amp; tweens</a></li><li><a href="https://harmonyfamilyyoga.com/membership-class-packs/">Memberships &amp; packs</a></li><li><a href="https://harmonyfamilyyoga.com/giftcards/">Gift cards</a></li></ul></div>
+        <div><h3>Follow</h3><ul><li><a href="https://www.instagram.com/harmonyfamilyyoga/">Instagram</a></li><li><a href="http://facebook.com/yoga4family">Facebook</a></li><li><a href="mailto:info@harmonyfamilyyoga.com">Email us</a></li></ul></div>
+      </div>
     </div>
     <p class="copy">© <span id="yr">2026</span> Harmony Family Yoga. Homepage concept by Social Gear AI, built from harmonyfamilyyoga.com; not the live site.</p>
   </div>
 </footer>
 
 <div class="dock">
-  <a class="btn btn-ghost" href="tel:+18055583634">Call</a>
+  <a class="btn btn-quiet" href="tel:+18055583634">Call the studio</a>
   <a class="btn btn-primary" href="#finder">Find a class</a>
 </div>
 
@@ -552,6 +675,14 @@ html,body{overflow-x:hidden;overflow-x:clip;max-width:100%}
   var f=document.getElementById('filters'),e=document.getElementById('empty'),cards=[].slice.call(document.querySelectorAll('.card'));
   function upd(){var n=cards.filter(function(c){return getComputedStyle(c).display!=='none'}).length;e.classList.toggle('show',n===0)}
   f.addEventListener('change',upd);
+  // hero "Who's coming?" chips pre-set the finder's age filter, then the anchor scrolls to it
+  document.querySelectorAll('[data-pick]').forEach(function(a){
+    a.addEventListener('click',function(){
+      var r=document.getElementById(a.getAttribute('data-pick')),t=document.getElementById('t-all');
+      if(t)t.checked=true;
+      if(r){r.checked=true;upd()}
+    });
+  });
   document.getElementById('ask-form').addEventListener('submit',function(ev){ev.preventDefault();document.getElementById('sent').classList.add('show')});
   document.getElementById('yr').textContent=new Date().getFullYear();
 })();

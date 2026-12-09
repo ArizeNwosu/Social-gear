@@ -122,7 +122,8 @@
   function noiseGuard(getCall, log, { onErase } = {}) {
     const spans = new Map(), replyTo = new Map(); let lastUser = null, interrupted = false, cancellingNoise = false;
     // Her own voice leaking from the speakers back into the mic is erased the same way, so she never answers herself.
-    // Speech that starts while she is talking or just after (1.5s) is checked more strictly: two echoed words are enough.
+    // Speech that starts while she is talking or just after (1.5s) is checked more strictly: three echoed words are
+    // enough. (Two erased real answers like "One Westlake?" and left the caller in silence.)
     let aiSaid = '', prevSaid = '', aiPlaying = false, aiStoppedAt = 0;
     return ev => {
       const call = getCall(); if (!call) return;
@@ -144,7 +145,7 @@
           break;
         case 'conversation.item.input_audio_transcription.completed': {
           const sp = spans.get(ev.item_id), ms = sp && sp.end != null && sp.start != null ? sp.end - sp.start : null;
-          const echoed = isEcho(ev.transcript, `${prevSaid} ${aiSaid}`, sp && sp.nearAi ? 2 : 4);
+          const echoed = isEcho(ev.transcript, `${prevSaid} ${aiSaid}`, sp && sp.nearAi ? 3 : 4);
           if (!isNoise(ev.transcript, ms) && !echoed) break;
           const reply = replyTo.get(ev.item_id);
           if (reply) {
@@ -235,35 +236,74 @@
   // holdFloor (with `log`): while the AI is speaking nothing can cut it off, so room noise or its own echo never
   // makes it stop mid-sentence and restart. Anything the person says meanwhile is still heard: once the AI finishes,
   // it answers that (unless it was only noise, or its own voice echoed back, which is erased).
-  function echoGuard(getCall, boost = 0.25, { holdFloor = false, log, onErase } = {}) {
-    let raised = false, responding = false, said = '', lastSaid = '';
+  // With holdFloor the floor is taken as soon as a reply starts (not when its audio starts, which left a gap while
+  // the change reached the server) and kept `tailMs` after the audio stops, while the last words still play
+  // through the speaker and can echo back into the mic.
+  // The caller can still interrupt: speech that keeps going for `yieldMs` while she talks (her echo and room noise
+  // come in short bursts at the raised threshold) makes her stop and listen, and she answers once they finish.
+  // She never starts answering while the caller is still mid-sentence.
+  function echoGuard(getCall, boost = 0.25, { holdFloor = false, log, onErase, tailMs = 700, yieldMs = 800 } = {}) {
+    let raised = false, responding = false, said = '', lastSaid = '', playing = false, releaseTimer, noAudioTimer;
+    let callerSpeaking = false, yieldTimer;
     const pending = new Map(); // user turns heard while the AI was talking: item_id -> transcript (null until known)
     const busy = () => raised || responding;
     let waitTimer;
     function flush(call) {
-      if (!holdFloor || busy() || !pending.size) return;
+      if (!holdFloor || busy() || callerSpeaking || !pending.size) return;
       // Still waiting for a transcript: give it a few seconds, then answer anyway rather than leave them in silence.
       if ([...pending.values()].some(t => t === null)) { clearTimeout(waitTimer); waitTimer = setTimeout(() => { pending.forEach((t, id) => { if (t === null) pending.set(id, '?'); }); flush(call); }, 3000); return; }
       clearTimeout(waitTimer);
       const real = [...pending.values()].some(Boolean); pending.clear();
       if (real && call.autoReply !== false) call.send({ type: 'response.create' });
     }
+    function raise(call, base) {
+      clearTimeout(releaseTimer); releaseTimer = null;
+      if (!raised) { raised = true; call.setInterruptThreshold(Math.min(0.92, base + boost), !holdFloor); }
+    }
+    function lower(call, base) {
+      clearTimeout(releaseTimer); releaseTimer = null; clearTimeout(noAudioTimer);
+      if (raised) { raised = false; call.setInterruptThreshold(base, call.autoReply !== false); }
+      flush(call);
+    }
+    // Hands the floor back after the tail, unless she has started talking again by then.
+    function release(call, base) {
+      if (!holdFloor || tailMs <= 0) return lower(call, base);
+      clearTimeout(releaseTimer);
+      releaseTimer = setTimeout(() => { if (!playing && !responding) lower(call, base); }, tailMs);
+    }
     return ev => {
       const call = getCall(); if (!call) return;
       const base = (call.token.vad && call.token.vad.threshold) || 0.6;
       switch (ev.type) {
         case 'output_audio_buffer.started':
-          if (!raised) { raised = true; call.setInterruptThreshold(Math.min(0.92, base + boost), !holdFloor); }
+          playing = true; clearTimeout(noAudioTimer); raise(call, base);
           break;
         case 'output_audio_buffer.stopped': case 'output_audio_buffer.cleared':
-          if (raised) { raised = false; call.setInterruptThreshold(base, call.autoReply !== false); }
-          flush(call); break;
+          playing = false;
+          if (raised) release(call, base); else flush(call);
+          break;
         case 'response.created':
           responding = true; said = '';
+          if (holdFloor) raise(call, base);
           pending.clear(); clearTimeout(waitTimer); // the server is answering already
           break;
         case 'response.output_audio_transcript.delta': said += ev.delta || ''; break;
-        case 'response.done': responding = false; lastSaid = said || lastSaid; flush(call); break;
+        case 'response.done':
+          responding = false; lastSaid = said || lastSaid;
+          // A reply with no audio (a tool call, or cancelled before it spoke) never sends "stopped": hand the floor
+          // back once it is clear no audio is coming.
+          if (holdFloor && raised && !playing) { clearTimeout(noAudioTimer); noAudioTimer = setTimeout(() => { if (!playing && !responding) lower(call, base); }, said ? 1500 : 0); }
+          flush(call); break;
+        case 'input_audio_buffer.speech_started':
+          callerSpeaking = true; clearTimeout(yieldTimer);
+          if (holdFloor && (playing || responding) && call.autoReply !== false) yieldTimer = setTimeout(() => {
+            if (!callerSpeaking || !(playing || responding)) return;
+            call.send({ type: 'response.cancel' }); call.send({ type: 'output_audio_buffer.clear' });
+          }, yieldMs);
+          break;
+        case 'input_audio_buffer.speech_stopped':
+          callerSpeaking = false; clearTimeout(yieldTimer); flush(call);
+          break;
         case 'input_audio_buffer.committed':
           if (holdFloor && busy()) pending.set(ev.item_id, null);
           break;
@@ -292,14 +332,26 @@
     const el = document.createElement('pre');
     el.style.cssText = 'position:fixed;left:8px;bottom:8px;z-index:99;margin:0;padding:10px 12px;background:#000c;color:#d9fa62;font:12px/1.5 ui-monospace,monospace;border-radius:8px;pointer-events:none;white-space:pre';
     document.body.append(el);
-    let cutOffs = 0, turns = 0, noise = 0;
+    let cutOffs = 0, turns = 0, noise = 0, talking = false; const why = {}, recent = [];
+    const t0 = Date.now(), note = line => { recent.push(`${((Date.now() - t0) / 1000).toFixed(1).padStart(6)}s ${line}`); if (recent.length > 8) recent.shift(); };
     setInterval(async () => {
       const call = getCall(); if (!call) return;
       const q = await call.quality(); if (!q) return;
-      el.textContent = `packets lost  ${q.packetsLost} / ${q.packetsReceived}\njitter        ${q.jitterMs} ms\naudio patched ${q.concealedPct}%\nAI cut off    ${cutOffs}\nyour turns    ${turns}\nnoise dropped ${noise}`;
+      el.textContent = `packets lost  ${q.packetsLost} / ${q.packetsReceived}\njitter        ${q.jitterMs} ms\naudio patched ${q.concealedPct}%\nAI cut off    ${cutOffs}${cutOffs ? `  (${Object.entries(why).map(([k, n]) => `${k} ${n}`).join(', ')})` : ''}\nyour turns    ${turns}\nnoise dropped ${noise}${recent.length ? '\n\n' + recent.join('\n') : ''}`;
     }, 1000);
     return ev => {
-      if (ev.type === 'response.done' && ev.response?.status === 'cancelled') cutOffs++;
+      if (ev.type === 'output_audio_buffer.started') { talking = true; note('she starts'); }
+      if (ev.type === 'output_audio_buffer.stopped' || ev.type === 'output_audio_buffer.cleared') { if (talking) note(ev.type.endsWith('cleared') ? 'she is stopped' : 'she ends'); talking = false; }
+      if (ev.type === 'input_audio_buffer.speech_started') note('you start');
+      if (ev.type === 'conversation.item.deleted') note('a turn erased');
+      if (ev.type === 'conversation.item.input_audio_transcription.completed') note(`you: ${String(ev.transcript || '').trim().slice(0, 28)}`);
+      // Why each reply was cut off: the server heard speech (turn_detected) or the page cancelled it (client:
+      // a reply to noise or echo), and whether she was already talking.
+      if (ev.type === 'response.done' && ev.response?.status === 'cancelled') {
+        cutOffs++;
+        const k = `${ev.response.status_details?.reason === 'turn_detected' ? 'heard' : 'page'}${talking ? ' mid' : ' pre'}`;
+        why[k] = (why[k] || 0) + 1;
+      }
       if (ev.type === 'conversation.item.input_audio_transcription.completed') { turns++; if (isNoise(ev.transcript)) noise++; }
     };
   }

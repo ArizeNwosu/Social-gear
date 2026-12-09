@@ -1,0 +1,19 @@
+/* Hallmark · shape: Long Document · genre: modern-minimal · theme: Rim, station colourway (shared with draft/desk.css) · job: book · hero: Banner · nav: edge-aligned · footer: colophon block · imagery: none, the plan is words and figures · signature: three steps that each stand alone, with what we need from the team under each
+ * axes: dark/grotesk-sans/warm · posture: committed · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P5 H4 E4 S4 R5 V3 · weakest: V, it shares the listing desk's system on purpose so the three pages read as one offer */
+.plan-hero .container { padding-block: var(--space-3xl) var(--space-3xl); }
+.saw { margin-top: var(--space-2xl); }
+.steps { list-style: none; margin: 0; padding: 0; counter-reset: step; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: var(--rule-hair) solid var(--color-rule); }
+.steps li { counter-increment: step; padding: var(--space-xl) var(--space-lg) var(--space-xl) 0; display: grid; align-content: start; gap: var(--space-md); min-width: 0; }
+.steps li + li { border-left: var(--rule-hair) solid var(--color-rule); padding-left: var(--space-lg); }
+.steps li::before { content: counter(step); font-family: var(--font-outlier); font-size: var(--text-display-s); line-height: 1; color: var(--color-ink); }
+.steps p { color: var(--color-ink-2); }
+.steps .need { font-size: var(--text-sm); color: var(--color-muted); border-top: var(--rule-hair) solid var(--color-rule-2); padding-top: var(--space-sm); }
+.also { margin-top: var(--space-xl); color: var(--color-ink-2); }
+.split.plain { align-items: start; }
+.rules { list-style: none; margin: 0; padding: 0; border-top: var(--rule-hair) solid var(--color-rule); }
+.rules li { padding-block: var(--space-lg); border-bottom: var(--rule-hair) solid var(--color-rule-2); color: var(--color-ink-2); font-size: var(--text-lg); line-height: 1.45; }
+@media (max-width: 60rem) { .steps { grid-template-columns: minmax(0, 1fr); } .steps li + li { border-left: 0; padding-left: 0; border-top: var(--rule-hair) solid var(--color-rule); } }
+/* Top nav: the name stays on one line; on phones only the audit button shows up top (booking is in the closing band). */
+.nav .wordmark { white-space: nowrap; }
+@media (max-width: 30rem) { .nav .nav-book { display: none; } }

@@ -2,7 +2,7 @@
   "detector": {
     "ignoreRules": [],
     "ignoreFiles": [
-      "proposals/jsl-mastery-paving/draft/assets/**"
+      "proposals/jsl-mastery-paving/draft-v2/assets/**"
     ],
     "ignoreValues": [
       {
@@ -69,10 +69,19 @@
         "rule": "cramped-padding",
         "value": "*",
         "files": [
-          "proposals/jsl-mastery-paving/draft/index.html"
+          "proposals/jsl-mastery-paving/draft-v2/index.html"
         ],
         "createdAt": "2026-12-08T17:07:40.080Z",
         "reason": "Claude: rows have 16px block padding above a 1px row rule, and #work is a full-bleed dark band whose content sits on the 80px/24px .wrap gutter (checked computed styles in browser at 1440 and 390, 2026-12-08)"
+      },
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "proposals/colliers-heyn/draft/desk.css"
+        ],
+        "createdAt": "2026-12-08T19:01:14.550Z",
+        "reason": "Claude, Hallmark Rim theme: square (radius 0) selected-row and fit-row markers in a data table/list, not a side bar on a rounded card"
       }
     ]
   }

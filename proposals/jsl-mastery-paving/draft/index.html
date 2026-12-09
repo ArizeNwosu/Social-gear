@@ -1,74 +1,40 @@
 <!doctype html>
 <!--
   JSL Mastery Paving homepage concept by Social Gear AI. Not the live site.
-  Facts read 2026-12-04 and 2026-12-08 from:
+  Facts read 2026-12-04 from:
   - https://www.jslmasterypaving.com/ (home), /our-company, /industries, /press, /asphalt, /grading, /slurry-seal,
     /concrete, /striping, /chip-seal, /our-superior-work
   - https://www.cslb.ca.gov/1023534 (licence #1023534, C-12, active, data current 12/4/2026)
-  Logo (JSL-LOGO.png) and every photograph: JSL's own files from jslmasterypaving.com (Squarespace image CDN),
-  re-exported at a larger size on 2026-12-08. No stock photographs, no drawn logo.
+  Photos and logo: downloaded from jslmasterypaving.com (Squarespace image CDN), resized. Gallery photos come from the
+  home, industries, press and service pages (asphalt / our-superior-work, grading, concrete, striping, slurry-seal, chip-seal).
   Google Business / Yelp: could not be read, so nothing here comes from them.
-
-  The redesign follows the principle from the Laurus College review: same content, fewer clicks to say yes.
-  A menu built on what a property manager asks (services, work, industries, company), the phone and the
-  free-estimate button on the first screen, one short estimate form instead of six steps, a call bar on phones,
-  no popups.
+  Design direction (Dec 2026 redesign): "the plan set". The page reads like a civil drawing sheet a property manager or
+  public-works buyer already knows: paper ground, hairline rules, a title block of real licence facts, and the crew's own
+  job photos plotted large. Brand colours come from the logo: road gold and asphalt grey.
 -->
-<html lang="en" data-type="service" data-radius="soft" data-buttons="solid" data-motion>
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f1efe9">
 <meta name="robots" content="noindex, nofollow">
-<title>JSL Mastery Paving: asphalt paving contractor in Ventura County</title>
-<meta name="description" content="Paving, grading, concrete, striping and seal coat for parking lots, private roads, schools and driveways around Ventura. Homepage concept by Social Gear AI.">
-<meta property="og:type" content="website">
-<meta property="og:title" content="JSL Mastery Paving: asphalt paving in Ventura County">
-<meta property="og:description" content="Paving, grading, concrete, striping and seal coat. Free estimates, Monday to Friday.">
-<meta property="og:image" content="https://www.social-gear.com/proposals/jsl-mastery-paving/draft/share.jpg">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="img/logo.png" type="image/png">
-<meta name="theme-color" content="#f3f1ec">
+<title>JSL Mastery Paving homepage concept · Social Gear</title>
+<meta name="description" content="Asphalt paving, grading, concrete, striping and seal coat in Ventura County. Homepage concept by Social Gear AI.">
 <link rel="canonical" href="https://www.social-gear.com/proposals/jsl-mastery-paving/draft/">
-<meta name="site-kind" content="other">
-<meta name="page-type" content="service">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/system.css">
-<link rel="stylesheet" href="assets/ui/cards.css">
-<link rel="stylesheet" href="assets/motion/motion.css">
-<link rel="stylesheet" href="assets/layout/layout.css">
-<link rel="stylesheet" href="assets/icons/icon.css">
-<style>
-:root {
-  --p-bg: #f3f1ec; --p-surface: #e7e5e1; --p-ink: #232321; --p-muted: #656460;
-  --p-accent: #ecac20; --p-accent-ink: #111111; --p-action: #232321; --p-action-ink: #f3f1ec;
-  --p-inv-bg: #232321; --p-inv-surface: #2f2f2d; --p-inv-ink: #f3f1ec; --p-inv-muted: #9d9c98;
-  --p-inv-accent: #ecac20; --p-inv-accent-ink: #111111; --p-inv-action: #ecac20; --p-inv-action-ink: #111111;
-  --font-display: "Schibsted Grotesk", system-ui, sans-serif;
-  --font-text: "Schibsted Grotesk", system-ui, sans-serif;
-  --display-weight: 400;
-  --display-tracking: -0.035em;
-  --display-tracking-xl: -0.042em;
-  --ly-scale: 0.98;
-}
-</style>
-<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
-<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
-<link rel="modulepreload" href="assets/moments/moments.js">
-<link rel="modulepreload" href="assets/moments/lib.js">
-<link rel="modulepreload" href="assets/moments/picture-develops/moment.js">
-<link rel="preload" as="image" href="img/hero-paver-crew.webp" imagesrcset="img/hero-paver-crew-800.webp 800w, img/hero-paver-crew-1440.webp 1440w, img/hero-paver-crew.webp 2400w" imagesizes="(max-width: 639px) 140vw, 100vw" fetchpriority="high">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<link rel="preload" as="image" href="img/hero-paver.jpg" fetchpriority="high">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "GeneralContractor",
   "name": "JSL Mastery Paving, Inc.",
   "url": "https://www.jslmasterypaving.com",
-  "logo": "https://www.social-gear.com/proposals/jsl-mastery-paving/draft/img/logo.png",
+  "logo": "https://www.social-gear.com/proposals/jsl-mastery-paving/draft/img/logo.jpg",
   "telephone": "+1-805-293-9251",
   "email": "jsllandmarkpaving@gmail.com",
-  "address": {"@type": "PostalAddress", "addressLocality": "Ventura", "addressRegion": "CA", "addressCountry": "US"},
+  "address": {"@type": "PostalAddress", "postOfficeBoxNumber": "4962", "addressLocality": "Ventura", "addressRegion": "CA", "postalCode": "93007", "addressCountry": "US"},
   "areaServed": "Ventura County, CA",
   "foundingDate": "2016",
   "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "08:00", "closes": "17:00"}],
@@ -76,236 +42,579 @@
   "knowsAbout": ["Asphalt paving", "Asphalt resurfacing", "Grading", "Concrete", "Excavating", "Striping", "Chip seal", "Seal coat", "Slurry seal"]
 }
 </script>
-<!-- page CSS: only inside visuals (the logo's size, the photo wall, the developing photograph, the peek frame) -->
 <style>
-.nav__logo img { display: block; height: 40px; width: auto; }
-@media (max-width: 639px) { .nav__logo img { height: 32px; } }
-.footer .nav__logo img { height: 48px; }
-/* the work wall: JSL's own job photographs, square, on the column lines */
-.wall { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2px; list-style: none; margin: 0; padding: 0; }
-.wall li { margin: 0; aspect-ratio: 1; overflow: hidden; }
-.wall img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.group .wall li { aspect-ratio: 4 / 5; }
-@media (max-width: 639px) { .wall { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-/* the services peek frame */
-#services .frame { --p-h: 100%; }
-@media (max-width: 1023px) { #services .frame { aspect-ratio: 4 / 3; height: auto; } }
-/* picture-develops: the company section's one photograph, on the split's right column */
-.develop { margin: 0; border-radius: var(--r-lg); overflow: hidden; height: min(560px, var(--ly-fit, 560px)); }
-.develop > img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
-@media (max-width: 1023px) { .develop { height: auto; aspect-ratio: 4 / 3; margin-top: var(--s-7); } }
-/* phone: the call button short, the estimate button takes the rest of the bar; detail rows keep values on one line */
-@media (max-width: 639px) { .actionbar { grid-template-columns: 96px minmax(0, 1fr); } }
-@media (max-width: 479px) { #company .rows__value { max-width: none; white-space: nowrap; } }
-.estimate-photo { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--r-lg); margin-top: var(--s-6); }
-@media (max-width: 639px) { .estimate-photo { aspect-ratio: 5 / 8; margin-top: var(--s-4); } }
-/* the industries pair */
-.pair img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--r-lg); }
+/* Hallmark · redesign: full · direction: custom (the plan set) · brand: logo gold + asphalt · signature: the hero photo wall laid down strip by strip beside a title block of real licence facts */
+/* Hallmark critique · the old page was the category template (dark hero, yellow caps, stat tiles); this one is a drawing sheet: paper, rules, a title block, photos plotted big */
+/* Hallmark · waive 11 · photo zoom 1.03 inside its frame · the taste skill's hover layer asks for it on linked photos */
+:root{
+  --paper:#f1efe9; --sheet:#fdfcf9; --field-line:#9d988c; --note-bg:#fff6dd; --note-ink:#4a3600;
+  --scrim:rgb(18 19 17 / .9); --shadow:rgb(0 0 0 / .55); --bar-bg:rgb(29 30 28 / .97); --rule:#cfcac0; --rule-strong:#1d1e1c;
+  --ink:#1d1e1c; --ink-soft:#54564f; --ink-faint:#6b6d66;
+  --asphalt:#232422; --asphalt-2:#2e2f2c; --asphalt-line:#45463f; --on-asphalt:#f1efe9; --on-asphalt-soft:#bdbab0;
+  --gold:#eba91d; --gold-hi:#f6c24a; --gold-ink:#7a5200;
+  --red:#b3261e;
+  --sans:"Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono:"IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --ease-out:cubic-bezier(.23,1,.32,1);
+  --ease-in-out:cubic-bezier(.77,0,.175,1);
+  --wrap:1240px; --gut:clamp(16px,4vw,40px);
+  --r:4px;
+  --banner-h:52px; --header-h:68px;
+}
+@media(min-width:640px){:root{--banner-h:32px}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;overflow-x:clip;scroll-padding-top:calc(var(--banner-h) + var(--header-h) + 12px)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;font-family:var(--sans);color:var(--ink);background:var(--paper);font-size:17px;line-height:1.55;overflow-x:clip;max-width:100%;padding-top:var(--banner-h);-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--ink);text-decoration-color:var(--gold);text-decoration-thickness:2px;text-underline-offset:3px}
+a:hover{text-decoration-color:var(--ink)}
+::selection{background:var(--gold);color:var(--ink)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:2px}
+.on-dark :focus-visible{outline-color:var(--gold-hi)}
+h1,h2,h3{text-wrap:balance;overflow-wrap:break-word;min-width:0;margin:0}
+p{text-wrap:pretty}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--gut)}
+.skip{position:absolute;left:12px;top:-60px;z-index:100;background:var(--gold);color:var(--ink);padding:12px 16px;font-weight:700;border-radius:var(--r)}
+.skip:focus-visible{top:calc(var(--banner-h) + 8px)}
+.mono{font-family:var(--mono);font-weight:500;font-variant-numeric:tabular-nums;letter-spacing:0}
+
+/* concept banner (kept) */
+.concept{position:fixed;top:0;left:0;right:0;z-index:60;min-height:var(--banner-h);display:flex;align-items:center;justify-content:center;background:var(--ink);color:var(--on-asphalt);font-size:13px;line-height:1.3;text-align:center;padding:8px 12px;font-weight:500}
+.concept{flex-wrap:wrap;column-gap:0}
+.concept>*{padding:0 12px}
+.concept>*+*{border-left:1px solid var(--asphalt-line)}
+.concept a{color:var(--gold-hi);text-decoration-color:currentColor;position:relative}
+.concept a::after{content:"";position:absolute;left:0;right:0;top:-14px;bottom:-14px}
+@media(max-width:639px){.concept{font-size:12.5px}.concept>*:first-child{flex-basis:100%}.concept>*:nth-child(2){border-left:0}}
+
+/* header: the sheet's top border */
+header.site{position:sticky;top:var(--banner-h);z-index:50;background:var(--sheet);border-bottom:1px solid var(--rule-strong)}
+.bar{max-width:var(--wrap);margin:0 auto;padding:0 var(--gut);height:var(--header-h);display:flex;align-items:center;gap:20px}
+.brand{display:flex;align-items:center;flex:none;border-radius:var(--r)}
+.brand img{width:104px;height:auto}
+nav.main{display:none;margin-left:auto;gap:4px}
+nav.main a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;border-radius:var(--r);transition:background-color .15s ease}
+nav.main a:hover{background:var(--paper)}
+.hdr-actions{margin-left:auto;display:flex}
+@media(min-width:1000px){nav.main{display:flex}.hdr-actions{margin-left:8px}}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;font:700 16px/1 var(--sans);border-radius:var(--r);padding:0 24px;min-height:52px;text-decoration:none;border:1.5px solid transparent;cursor:pointer;white-space:nowrap;transition:transform .16s var(--ease-out),background-color .15s ease,border-color .15s ease,color .15s ease}
+.btn:active{transform:scale(.97)}
+.btn:disabled,.btn[aria-disabled="true"]{opacity:.5;cursor:not-allowed;transform:none}
+.btn .ico{width:18px;height:18px;flex:none}
+.btn.gold{background:var(--gold);color:var(--ink)}
+.btn.gold:hover{background:var(--gold-hi)}
+.btn.line{border-color:var(--ink);color:var(--ink);background:transparent}
+.btn.line:hover{background:var(--ink);color:var(--paper)}
+.on-dark .btn.line{border-color:var(--on-asphalt-soft);color:var(--on-asphalt)}
+.on-dark .btn.line:hover{background:var(--on-asphalt);color:var(--ink);border-color:var(--on-asphalt)}
+.btn.sm{min-height:44px;padding:0 16px;font-size:15px}
+.btn.dark{background:var(--ink);color:var(--paper)}
+.btn.dark:hover{background:var(--asphalt-2)}
+.on-dark .btn.dark{background:var(--on-asphalt);color:var(--ink)}
+.on-dark .btn.dark:hover{background:var(--gold)}
+
+/* section frame */
+section{padding:clamp(64px,9vw,112px) 0}
+.head{display:grid;gap:16px;margin:0 0 clamp(28px,4vw,48px);max-width:46rem}
+h2{font-weight:800;font-size:clamp(34px,5.2vw,60px);line-height:1;letter-spacing:-.03em}
+.head p{margin:0;color:var(--ink-soft);font-size:18px;max-width:40rem}
+.on-dark{background:var(--asphalt);color:var(--on-asphalt)}
+.on-dark .head p{color:var(--on-asphalt-soft)}
+.on-dark a{color:var(--on-asphalt)}
+
+/* hero */
+.hero{padding:clamp(28px,4vw,48px) 0 clamp(48px,6vw,72px);border-bottom:1px solid var(--rule)}
+.hero-grid{display:grid;gap:28px;grid-template-columns:minmax(0,1fr)}
+.hero h1{font-weight:900;font-size:clamp(40px,10.5vw,70px);line-height:.98;letter-spacing:-.04em;max-width:13ch}
+.hero .lede{font-size:clamp(18px,2.2vw,20px);color:var(--ink-soft);max-width:34rem;margin:20px 0 24px}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:12px}
+@media(max-width:520px){.hero-ctas .btn{flex:1 1 100%}}
+
+/* title block: the plan-sheet corner, real licence facts only */
+.tblock{margin:0;border:1.5px solid var(--rule-strong);background:var(--sheet);display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.tblock div{padding:12px 16px 12px;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);min-width:0}
+.tblock div:nth-child(2n){border-right:0}
+.tblock div:nth-last-child(-n+2){border-bottom:0}
+.tblock dt{font-size:13px;color:var(--ink-faint);margin:0 0 4px}
+.tblock dd{margin:0;font-family:var(--mono);font-weight:600;font-size:15px;line-height:1.3;font-variant-numeric:tabular-nums}
+.tblock dd small{display:block;font-family:var(--sans);font-weight:500;font-size:13.5px;color:var(--ink-soft);margin-top:4px}
+@media(min-width:620px){.tblock{grid-template-columns:repeat(3,minmax(0,1fr))}.tblock div:nth-child(2n){border-right:1px solid var(--rule)}.tblock div:nth-child(3n){border-right:0}.tblock div:nth-last-child(-n+2){border-bottom:1px solid var(--rule)}.tblock div:nth-last-child(-n+3){border-bottom:0}}
+
+/* the photo wall */
+.wall{display:grid;gap:8px;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));aspect-ratio:4/3.4;margin:0}
+.wall figure{margin:0;overflow:hidden;background:var(--asphalt);min-height:0}
+.wall img{width:100%;height:100%;object-fit:cover}
+.wall .w1{grid-column:1/4;grid-row:1/3}
+.wall .w2{grid-column:4/5;grid-row:1/3}
+.wall .w3{grid-column:1/3;grid-row:3/4}
+.wall .w4{grid-column:3/4;grid-row:3/4}
+.wall .w5{grid-column:4/5;grid-row:3/4}
+@media(min-width:1000px){
+  .hero-grid{grid-template-columns:minmax(0,11fr) minmax(0,13fr);grid-template-rows:auto 1fr;column-gap:48px;row-gap:32px;align-items:stretch}
+  .hero-grid>.wall{grid-column:2;grid-row:1/3}
+  .hero-grid>.tblock{grid-column:1;grid-row:2;align-self:end}
+  .wall{aspect-ratio:auto;height:100%;min-height:520px}
+}
+
+/* services: start to stripe, in site order */
+.seq{list-style:none;margin:0;padding:0;display:grid;gap:28px;grid-template-columns:minmax(0,1fr);position:relative}
+.seq li{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:16px;align-items:start;align-content:start}
+.seq .ph{overflow:hidden;border-radius:var(--r);background:var(--asphalt)}
+.seq img{width:100%;aspect-ratio:3/4;object-fit:cover;transition:transform .5s var(--ease-out)}
+.seq h3{font-weight:800;font-size:21px;line-height:1.15;letter-spacing:-.015em;margin:4px 0 8px}
+.seq p{margin:0;color:var(--ink-soft);font-size:16px}
+.seq .step{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--ink-faint);margin:0 0 8px}
+.seq .step::before{content:"";width:22px;height:0;border-top:2px dashed var(--ink)}
+@media(min-width:760px){.seq{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1100px){
+  .seq{grid-template-columns:repeat(5,minmax(0,1fr));gap:20px;padding-top:24px}
+  .seq::before{content:"";position:absolute;left:0;right:0;top:8px;border-top:2px dashed var(--ink)}
+  .seq li{grid-template-columns:minmax(0,1fr);gap:16px;position:relative}
+  .seq li::before{content:"";position:absolute;left:0;top:-24px;width:12px;height:12px;border-radius:50%;background:var(--gold);border:2px solid var(--ink)}
+  .seq .step{display:none}
+}
+@media(hover:hover) and (pointer:fine){.seq li:hover img{transform:scale(1.03)}}
+.full-list{margin:clamp(36px,5vw,56px) 0 0;padding:16px 0 0;border-top:1px solid var(--rule-strong);display:grid;gap:12px}
+.full-list h3{font-size:15px;font-weight:700;margin:0}
+.full-list ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.full-list li{border:1px solid var(--rule);background:var(--sheet);border-radius:var(--r);padding:8px 12px;font-weight:600;font-size:15px}
+
+/* work */
+.work{border-top:0}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px}
+.filters button{font:600 15px/1.2 var(--sans);border:1.5px solid var(--asphalt-line);background:transparent;color:var(--on-asphalt);border-radius:var(--r);padding:0 16px;min-height:44px;cursor:pointer;transition:background-color .15s ease,border-color .15s ease,color .15s ease,transform .16s var(--ease-out)}
+.filters button:hover{border-color:var(--on-asphalt-soft)}
+.filters button:active{transform:scale(.97)}
+.filters button[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+.filters small{font-size:13px;font-weight:500;margin-left:8px;opacity:.8;font-variant-numeric:tabular-nums}
+.gallery{list-style:none;margin:0;padding:0;display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:dense}
+.gallery li[hidden]{display:none}
+.gallery li.big{grid-column:span 2;grid-row:span 2}
+@media(min-width:700px){.gallery{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:1000px){.gallery{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.gallery button{display:block;width:100%;height:100%;padding:0;border:0;background:var(--asphalt-2);border-radius:2px;overflow:hidden;cursor:zoom-in}
+.gallery img{width:100%;height:100%;aspect-ratio:1/1;object-fit:cover;transition:transform .5s var(--ease-out),opacity .2s ease}
+@media(hover:hover) and (pointer:fine){.gallery button:hover img{transform:scale(1.03)}}
+.more-row{display:flex;justify-content:center;margin-top:28px}
+.more-row[hidden]{display:none}
+.lightbox{border:0;padding:0;background:transparent;max-width:min(96vw,1100px);width:auto;overscroll-behavior:contain}
+.lightbox::backdrop{background:var(--scrim)}
+.lightbox figure{margin:0;display:flex;flex-direction:column;align-items:center}
+.lightbox img{max-height:80vh;width:auto;max-width:100%;border-radius:2px}
+.lightbox figcaption{color:var(--on-asphalt);font-size:15px;text-align:center;padding:12px 8px 0;max-width:40rem}
+.lightbox .close{position:fixed;top:12px;right:12px;width:48px;height:48px;border-radius:50%;border:0;background:var(--gold);color:var(--ink);display:grid;place-items:center;cursor:pointer;transition:transform .16s var(--ease-out)}
+.lightbox .close:active{transform:scale(.95)}
+.lightbox .close svg{width:22px;height:22px}
+@media(prefers-reduced-motion:no-preference){
+  .lightbox[open]{animation:lb-in .28s var(--ease-out)}
+  .lightbox[open]::backdrop{animation:fade .28s ease}
+  @keyframes lb-in{from{opacity:0;transform:scale(.97)}}
+  @keyframes fade{from{opacity:0}}
+}
+
+/* who we serve */
+.serve-grid{display:grid;gap:36px;grid-template-columns:minmax(0,1fr)}
+.sectors{list-style:none;margin:0;padding:0;border-top:1.5px solid var(--rule-strong)}
+.sectors li{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--rule);font-weight:700;font-size:clamp(19px,2.2vw,24px);letter-spacing:-.015em;line-height:1.2}
+.sectors li span{font-family:var(--mono);font-weight:500;font-size:13px;color:var(--ink-faint);letter-spacing:0;white-space:nowrap}
+.serve-photos{display:grid;gap:12px;grid-template-columns:minmax(0,3fr) minmax(0,2fr);align-items:start}
+.serve-photos figure{margin:0}
+.serve-photos .ph{overflow:hidden;border-radius:var(--r)}
+.serve-photos img{width:100%;object-fit:cover;transition:transform .5s var(--ease-out)}
+.serve-photos .a img{aspect-ratio:4/3.6}
+.serve-photos .b img{aspect-ratio:3/4}
+.serve-photos figcaption{font-size:14.5px;color:var(--ink-soft);margin-top:12px;line-height:1.45}
+@media(min-width:960px){.serve-grid{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px;align-items:start}.serve-photos .a img,.serve-photos .b img{aspect-ratio:auto;height:620px}}
+
+/* about */
+.about{background:var(--sheet);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.about-grid{display:grid;gap:36px;grid-template-columns:minmax(0,1fr)}
+.about-photo{margin:0;overflow:hidden;border-radius:var(--r)}
+.about-photo img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.statement{margin:16px 0 28px;font-weight:300;font-size:clamp(24px,3vw,34px);line-height:1.2;letter-spacing:-.02em;font-style:italic;color:var(--ink)}
+.about p{margin:0 0 16px;max-width:38rem}
+.lic{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:start;border:1.5px solid var(--rule-strong);padding:16px 16px;margin-top:24px;max-width:38rem}
+.lic svg{width:28px;height:28px;color:var(--ink)}
+.lic b{display:block;font-family:var(--mono);font-weight:600;font-size:16px;margin-bottom:4px}
+.lic div{font-size:15.5px;color:var(--ink-soft)}
+@media(min-width:900px){.about-grid{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:64px;align-items:center}}
+
+/* bid form */
+.bid-grid{display:grid;gap:32px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:1000px){.bid-grid{grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:56px;align-items:start}.bid .head{position:sticky;top:calc(var(--banner-h) + var(--header-h) + 32px)}}
+.bid .head .call{display:grid;gap:4px;margin-top:12px;font-size:16px;color:var(--on-asphalt-soft)}
+.bid .head .call a{font-family:var(--mono);font-weight:600;font-size:22px;color:var(--on-asphalt)}
+.form{background:var(--sheet);color:var(--ink);border-radius:var(--r);padding:20px;box-shadow:0 24px 60px -20px var(--shadow)}
+@media(min-width:640px){.form{padding:32px}}
+fieldset{border:0;margin:0 0 24px;padding:0 0 24px;border-bottom:1px solid var(--rule)}
+fieldset:last-of-type{border-bottom:0;padding-bottom:0}
+legend{display:flex;align-items:center;gap:12px;font-weight:800;font-size:19px;letter-spacing:-.01em;margin-bottom:12px;padding:0}
+legend i{font-style:normal;display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--gold-hi);font:700 13px/1 var(--sans)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{position:relative;display:inline-flex}
+.chips input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.chips span{display:inline-flex;align-items:center;border:1.5px solid var(--rule);border-radius:var(--r);padding:0 16px;font-weight:600;font-size:15px;cursor:pointer;min-height:44px;background:var(--paper);transition:background-color .15s ease,border-color .15s ease,color .15s ease}
+.chips label:hover span{border-color:var(--ink-soft)}
+.chips input:checked+span{background:var(--ink);border-color:var(--ink);color:var(--gold-hi)}
+.chips input:focus-visible+span{outline:3px solid var(--gold);outline-offset:2px}
+.grid2{display:grid;gap:16px}
+@media(min-width:640px){.grid2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.f label.l{display:block;font-weight:600;font-size:15px;margin:0 0 8px}
+.f input,.f select,.f textarea{width:100%;font:16px var(--sans);padding:12px;border:1.5px solid var(--field-line);border-radius:var(--r);background:var(--sheet);color:var(--ink);min-height:48px;transition:border-color .15s ease}
+.f input:hover,.f select:hover,.f textarea:hover{border-color:var(--ink-soft)}
+.f input:focus-visible,.f select:focus-visible,.f textarea:focus-visible{border-color:var(--ink);outline-offset:1px}
+.f input::placeholder,.f textarea::placeholder{color:var(--ink-faint)}
+.f textarea{min-height:100px;resize:vertical}
+.hint{font-size:14.5px;color:var(--ink-soft);margin:8px 0 0}
+.drop{border:1.5px dashed var(--field-line);border-radius:var(--r);padding:20px;text-align:center;background:var(--paper);color:var(--ink-soft);font-size:15px}
+.drop b{color:var(--ink)}
+.submit-row{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin-top:8px}
+.notice{display:none;margin:16px 0 0;background:var(--note-bg);border:1.5px solid var(--gold);color:var(--note-ink);border-radius:var(--r);padding:16px 16px;font-size:15.5px}
+.notice a{color:var(--note-ink)}
+.notice.show{display:block}
+
+/* contact */
+.contact{display:grid;grid-template-columns:minmax(0,1fr);border:1.5px solid var(--rule-strong);background:var(--sheet)}
+.contact .c{padding:20px 24px;border-bottom:1px solid var(--rule);min-width:0}
+.contact .c:last-child{border-bottom:0}
+.contact h3{font-size:14px;font-weight:600;color:var(--ink-faint);margin:0 0 8px}
+.contact p{margin:0;font-size:17px;overflow-wrap:anywhere}
+.contact .big{font-family:var(--mono);font-weight:600;font-size:clamp(20px,2.4vw,26px);font-variant-numeric:tabular-nums}
+@media(min-width:820px){.contact{grid-template-columns:repeat(3,minmax(0,1fr))}.contact .c{border-bottom:0;border-right:1px solid var(--rule)}.contact .c:last-child{border-right:0}}
+.contact-foot{margin:16px 0 0;font-size:15px;color:var(--ink-soft);display:flex;flex-wrap:wrap;align-items:center;gap:0 20px}
+.contact-foot a{display:inline-flex;align-items:center;min-height:44px}
+
+footer{background:var(--asphalt);color:var(--on-asphalt-soft);font-size:14.5px;padding:28px 0 120px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;align-items:center}
+footer a{color:var(--on-asphalt);display:inline-flex;align-items:center;min-height:44px}
+
+/* mobile call bar */
+.callbar{position:fixed;left:0;right:0;bottom:0;z-index:45;display:flex;gap:8px;padding:12px 12px calc(12px + env(safe-area-inset-bottom));background:var(--bar-bg);border-top:1px solid var(--asphalt-line)}
+.callbar .btn{flex:1;min-height:48px}
+@media(min-width:1000px){.callbar{display:none}footer{padding-bottom:28px}}
+
+/* the one authored moment: the hero wall is laid down strip by strip, like a paver pulling lanes */
+@media(prefers-reduced-motion:no-preference){
+  .wall figure{animation:lay .9s var(--ease-out) both}
+  .wall .w1{animation-delay:.05s}.wall .w2{animation-delay:.17s}.wall .w3{animation-delay:.24s}.wall .w4{animation-delay:.33s}.wall .w5{animation-delay:.38s}
+  .wall figure img{animation:settle 1.3s var(--ease-out) both;animation-delay:inherit}
+  @keyframes lay{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+  @keyframes settle{from{transform:scale(1.08)}to{transform:scale(1)}}
+  .hero h1,.hero .lede,.hero-ctas,.tblock{animation:rise .7s var(--ease-out) both}
+  .hero .lede{animation-delay:.06s}.hero-ctas{animation-delay:.12s}.tblock{animation-delay:.2s}
+  @keyframes rise{from{opacity:0;transform:translateY(10px)}}
+}
 </style>
 </head>
 <body>
-<!-- type: service (an asphalt paving contractor; site-kind other)
-     deal: hero photo (data-calm left, the words in a box), nav nav-centre, close close-type, footer footer-columns,
-           rhythm dark-band (the work wall), buttons solid, mark: the client's own logo
-     palette: JSL's own logo colours through start.mjs brand (asphalt ink #232321, logo yellow #ecac20 on the dark band)
-     type: Schibsted Grotesk (dealt second: the first, Source Serif, clashes with the heavy grotesk of the JSL logo)
-     moments: picture-develops (film) on the company photograph: the crew's work comes up like a print, once
-     principle (from the Laurus College review): same content, fewer clicks to request a free estimate -->
-<header class="nav nav--centre">
-  <div class="wrap nav__bar">
-    <a class="skip-link" href="#top">Skip to content</a>
-    <a class="nav__logo" href="#top"><img src="img/logo.png" alt="JSL Paving Inc." width="480" height="212"></a>
-    <nav class="nav__links" aria-label="Main">
-      <div class="nav__item"><a class="nav__link" href="#services">Services</a></div>
-      <div class="nav__item"><a class="nav__link" href="#work">Work</a></div>
-      <div class="nav__item"><a class="nav__link" href="#industries">Industries</a></div>
-      <div class="nav__item"><a class="nav__link" href="#company">Company</a></div>
+<a class="skip" href="#top">Skip to content</a>
+<div class="concept"><span>Concept by Social Gear AI for JSL Mastery Paving</span><span>not the live site</span><a href="../../jsl-mastery-paving.html">Try the AI receptionist demo</a></div>
+
+<header class="site">
+  <div class="bar">
+    <a class="brand" href="#top" aria-label="JSL Mastery Paving home"><img src="img/logo.jpg" alt="JSL Mastery Paving Inc. logo" width="104" height="51"></a>
+    <nav class="main" aria-label="Main">
+      <a href="#services">Services</a><a href="#work">Our work</a><a href="#serve">Who we serve</a><a href="#about">Our company</a><a href="#contact">Contact</a>
     </nav>
-    <div class="nav__actions">
-      <a class="btn btn--primary" href="#estimate">Request a free estimate</a>
+    <div class="hdr-actions">
+      <a class="btn gold sm" href="tel:+18052939251" aria-label="Call the office at (805) 293-9251">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
+        <span class="mono">(805) 293-9251</span></a>
     </div>
-    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
-      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-    </button>
   </div>
 </header>
 
-<main id="top">
-  <section class="hero hero--photo" data-enter data-calm="left" aria-labelledby="hero-h">
-    <img class="hero__bg" src="img/hero-paver-crew.webp" srcset="img/hero-paver-crew-800.webp 800w, img/hero-paver-crew-1440.webp 1440w, img/hero-paver-crew.webp 2400w" sizes="(max-width: 639px) 140vw, 100vw" width="2400" height="1600" alt="A JSL crew member in an orange shirt walks ahead of the asphalt paver on a new lot between apartment buildings" style="--ly-pos: 50% 60%; --ly-pos-phone: 70% 55%" fetchpriority="high">
-    <div class="wrap"><div class="hero-text">
-      <div class="hero__text">
-        <h1 id="hero-h">Asphalt paving in Ventura County</h1>
-        <p class="hero__lead">Paving, grading, concrete, striping and seal coat for parking lots, private roads, schools and driveways. Free estimates, Monday to Friday.</p>
-        <div class="btn-row"><a class="btn btn--primary" href="#estimate">Request a free estimate<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="tel:+18052939251">Call (805) 293-9251</a></div>
+<main id="top" tabindex="-1">
+  <section class="hero" aria-labelledby="h1">
+    <div class="wrap hero-grid">
+      <div>
+        <h1 id="h1">Asphalt &amp; paving contractor in Ventura County</h1>
+        <p class="lede">Paving, grading, concrete, striping and seal coat for commercial, residential, school and public works projects.</p>
+        <div class="hero-ctas">
+          <a class="btn gold" href="#bid">Request a free estimate</a>
+          <a class="btn line" href="tel:+18052939251">Call (805) 293-9251</a>
+        </div>
       </div>
-    </div></div>
+      <div class="wall" aria-label="Photos from JSL job sites" role="group">
+        <figure class="w1"><img src="img/hero-paver.jpg" alt="JSL asphalt paving machine and dump truck on a job site" width="1600" height="900" fetchpriority="high"></figure>
+        <figure class="w2"><img src="img/striping-road.jpg" alt="Fresh double yellow lines on a newly paved curving road" width="900" height="1200"></figure>
+        <figure class="w3"><img src="img/raking-asphalt.jpg" alt="Crew raking hot asphalt by hand" width="800" height="533"></figure>
+        <figure class="w4"><img src="img/court-color.jpg" alt="Newly surfaced outdoor courts painted in green, yellow, red and blue" width="1024" height="768"></figure>
+        <figure class="w5"><img src="img/foggy-road-paving.jpg" alt="Truck and roller laying a new asphalt lane on a foggy hillside road" width="600" height="800"></figure>
+      </div>
+      <dl class="tblock" aria-label="Company facts">
+          <div><dt>Contractor licence</dt><dd>CSLB #1023534<small>C-12 Earthwork &amp; Paving</small></dd></div>
+          <div><dt>Paving since</dt><dd>2016<small>JSL Mastery Paving, Inc.</small></dd></div>
+          <div><dt>Family in asphalt</dt><dd>Since 1955<small>3rd generation</small></dd></div>
+          <div><dt>Experience</dt><dd>25+ years<small>on the team</small></dd></div>
+          <div><dt>Office hours</dt><dd>8 AM to 5 PM<small>Mon to Fri, weekends by appointment</small></dd></div>
+          <div><dt>Based in</dt><dd>Ventura, CA<small>serving Ventura County</small></dd></div>
+        </dl>
+    </div>
   </section>
 
-  <section class="section" id="services" style="--hm: 2" aria-labelledby="services-h">
+  <section id="services" aria-labelledby="svc-h">
     <div class="wrap">
-      <div class="section-head">
-        <h2 id="services-h">Paving services, start to stripe</h2>
-        <p>New construction, resurfacing and upkeep, on existing sites and new developments.</p>
+      <div class="head">
+        <h2 id="svc-h">Site work, start to stripe</h2>
+        <p>From new construction to resurfacing and maintenance, on existing sites or new developments.</p>
       </div>
-      <div class="grid grid--top fill" data-peek>
-        <ul class="rows span-6">
-          <li data-peek-to="paving" tabindex="0"><span class="rows__name">Asphalt paving and resurfacing</span><p>New paving, resurfacing and remove-and-replace, with grades corrected for drainage.</p></li>
-          <li data-peek-to="grading" tabindex="0"><span class="rows__name">Grading and excavating</span><p>Earthwork that sets the ground before paving or concrete.</p></li>
-          <li data-peek-to="concrete" tabindex="0"><span class="rows__name">Concrete</span><p>Driveways, slabs and walks as part of pavement work.</p></li>
-          <li data-peek-to="striping" tabindex="0"><span class="rows__name">Striping</span><p>Parking stalls, fire lanes, accessible stalls, arrows and court lines.</p></li>
-          <li data-peek-to="seal" tabindex="0"><span class="rows__name">Seal coat, slurry seal and chip seal</span><p>Upkeep that keeps existing asphalt in service.</p></li>
-        </ul>
-        <div class="frame frame--photo frame--fill span-6 start-7">
-          <img class="frame__img" data-peek-for="paving" src="img/raking-asphalt.webp" width="1400" height="934" alt="Crew raking hot asphalt by hand">
-          <img class="frame__img" data-peek-for="grading" src="img/grading.webp" width="1400" height="934" alt="JSL grader leveling a dirt site" hidden>
-          <img class="frame__img" data-peek-for="concrete" src="img/concrete-finishing.webp" width="1050" height="1400" alt="Crew finishing a fresh concrete slab at a home entry" hidden>
-          <img class="frame__img" data-peek-for="striping" src="img/striping-machine.webp" width="1024" height="768" alt="Crew member running a line-striping machine on fresh asphalt" hidden>
-          <img class="frame__img" data-peek-for="seal" src="img/seal-coat-edge.webp" width="863" height="1400" alt="Fresh seal coat being squeegeed up to a blue-painted curb" hidden>
-        </div>
+      <ol class="seq">
+        <li><div class="ph"><img src="img/grading.jpg" alt="JSL grader leveling a dirt site" loading="lazy" decoding="async" width="1200" height="800"></div><div><p class="step">First</p><h3>Grading &amp; excavating</h3><p>Earthwork to prepare the ground before paving or concrete.</p></div></li>
+        <li><div class="ph"><img src="img/paver-church-lot.jpg" alt="Dump truck feeding an asphalt paver as the crew paves a lot beside a church" loading="lazy" decoding="async" width="600" height="800"></div><div><p class="step">Then</p><h3>Asphalt paving &amp; resurfacing</h3><p>New paving, asphalt resurfacing and removal and replacement, with grade faults corrected for drainage and a smooth join between old and new asphalt.</p></div></li>
+        <li><div class="ph"><img src="img/concrete.jpg" alt="Newly poured concrete driveway apron beside a street" loading="lazy" decoding="async" width="1200" height="1600"></div><div><p class="step">Then</p><h3>Concrete</h3><p>Concrete work as part of pavement projects and maintenance.</p></div></li>
+        <li><div class="ph"><img src="img/striping-machine.jpg" alt="Crew member running a line-striping machine on fresh asphalt" loading="lazy" decoding="async" width="800" height="600"></div><div><p class="step">Then</p><h3>Striping</h3><p>Parking stalls, lane lines and court lines.</p></div></li>
+        <li><div class="ph"><img src="img/private-road.jpg" alt="Resurfaced private road between townhomes with striped crosswalk" loading="lazy" decoding="async" width="1200" height="1600"></div><div><p class="step">And after</p><h3>Seal coat, slurry seal &amp; chip seal</h3><p>Pavement maintenance that keeps existing asphalt in service.</p></div></li>
+      </ol>
+      <div class="full-list">
+        <h3>Full service list</h3>
+        <ul><li>Paving</li><li>Grading</li><li>Concrete</li><li>Excavating</li><li>Striping</li><li>Chip seal</li><li>Seal coat</li><li>Slurry seal</li><li>New construction</li><li>Developments</li></ul>
       </div>
     </div>
   </section>
 
-  <section class="section g2 ground-inverse" id="work" aria-labelledby="work-h">
+  <section class="work on-dark" id="work" aria-labelledby="work-h">
     <div class="wrap">
-      <div class="group">
-        <div class="section-head section-head--split">
-          <div><h2 id="work-h">Photos from our job sites</h2><p>Lots, roads, driveways and courts our crews paved, poured and striped.</p></div>
-          <a class="btn btn--secondary" href="https://www.instagram.com/jslmasterypavinginc/">See more on Instagram</a>
-        </div>
-        <ul class="wall">
-          <li><img src="img/foggy-road-paving.webp" width="750" height="1000" alt="Truck and roller laying a new asphalt lane on a foggy hillside road" loading="lazy" decoding="async"></li>
-          <li><img src="img/canyon-road-crew.webp" width="1000" height="929" alt="Paving crew working along a tree-lined canyon road" loading="lazy" decoding="async"></li>
-          <li><img src="img/shopping-center-lot.webp" width="750" height="1000" alt="Large freshly paved shopping center parking lot" loading="lazy" decoding="async"></li>
-          <li><img src="img/mural-court.webp" width="1000" height="750" alt="Newly striped outdoor basketball courts in front of a painted mural wall" loading="lazy" decoding="async"></li>
-        </ul>
+      <div class="head">
+        <h2 id="work-h">Our superior work</h2>
+        <p>Photos from our job sites: paving, grading, concrete, striping, courts and seal work. Tap any photo to see it larger.</p>
       </div>
-      <ul class="wall">
-        <li><img src="img/hillside-drive.webp" width="750" height="1000" alt="Freshly paved driveway curving along a hillside" loading="lazy" decoding="async"></li>
-        <li><img src="img/skid-steer.webp" width="1000" height="667" alt="Skid steer milling at the edge of a parking lot" loading="lazy" decoding="async"></li>
-        <li><img src="img/curved-concrete-drive.webp" width="750" height="1000" alt="New curved concrete driveway" loading="lazy" decoding="async"></li>
-        <li><img src="img/night-lot-striping.webp" width="750" height="1000" alt="Freshly striped parking stalls along a street at dusk" loading="lazy" decoding="async"></li>
-        <li><img src="img/townhome-alley.webp" width="750" height="1000" alt="New asphalt alley between townhomes with a concrete center drain" loading="lazy" decoding="async"></li>
-        <li><img src="img/backhoe-apartments.webp" width="1000" height="750" alt="Backhoe removing old pavement at an apartment complex" loading="lazy" decoding="async"></li>
-        <li><img src="img/cobble-edge-drive.webp" width="750" height="1000" alt="Fresh asphalt drive with a cobblestone border" loading="lazy" decoding="async"></li>
-        <li><img src="img/hotel-lot.webp" width="750" height="1000" alt="Hotel entrance drive with fresh asphalt and a red curb" loading="lazy" decoding="async"></li>
+      <div class="filters" role="group" aria-label="Filter photos by type of work">
+        <button type="button" data-f="all" aria-pressed="true">All<small>45</small></button>
+        <button type="button" data-f="paving" aria-pressed="false">Paving<small>14</small></button>
+        <button type="button" data-f="grading" aria-pressed="false">Grading<small>8</small></button>
+        <button type="button" data-f="concrete" aria-pressed="false">Concrete<small>7</small></button>
+        <button type="button" data-f="striping" aria-pressed="false">Striping<small>9</small></button>
+        <button type="button" data-f="courts" aria-pressed="false">Courts &amp; seal<small>7</small></button>
+      </div>
+      <ul class="gallery" id="gallery">
+        <li class="big" data-cat="paving"><button type="button" aria-label="View larger: Asphalt paver laying a new lot between apartment buildings, with a crew member walking ahead"><img src="img/paver-apartments.jpg" alt="Asphalt paver laying a new lot between apartment buildings, with a crew member walking ahead" width="800" height="533" loading="lazy" decoding="async"></button></li>
+        <li data-cat="striping"><button type="button" aria-label="View larger: Crew member running a line-striping machine on fresh asphalt"><img src="img/striping-machine.jpg" alt="Crew member running a line-striping machine on fresh asphalt" width="800" height="600" loading="lazy" decoding="async"></button></li>
+        <li data-cat="concrete"><button type="button" aria-label="View larger: Crew screeding a concrete pour over rebar beside a basketball hoop"><img src="img/concrete-pour-crew.jpg" alt="Crew screeding a concrete pour over rebar beside a basketball hoop" width="600" height="800" loading="lazy" decoding="async"></button></li>
+        <li data-cat="paving"><button type="button" aria-label="View larger: Paving crew working along a tree-lined canyon road"><img src="img/canyon-road-crew.jpg" alt="Paving crew working along a tree-lined canyon road" width="800" height="743" loading="lazy" decoding="async"></button></li>
+        <li data-cat="striping"><button type="button" aria-label="View larger: Numbered parking stalls and a painted curbside pickup curb at dusk"><img src="img/curbside-stalls.jpg" alt="Numbered parking stalls and a painted curbside pickup curb at dusk" width="600" height="800" loading="lazy" decoding="async"></button></li>
+        <li data-cat="courts"><button type="button" aria-label="View larger: Newly striped outdoor basketball courts in front of a painted mural wall"><img src="img/mural-court.jpg" alt="Newly striped outdoor basketball courts in front of a painted mural wall" width="800" height="600" loading="lazy" decoding="async"></button></li>
+        <li data-cat="grading"><button type="button" aria-label="View larger: Operator moving soil with a loader on a dusty grading job"><img src="img/loader-operator.jpg" alt="Operator moving soil with a loader on a dusty grading job" width="800" height="533" loading="lazy" decoding="async"></button></li>
+        <li data-cat="paving"><button type="button" aria-label="View larger: Crew raking hot asphalt by hand"><img src="img/raking-asphalt.jpg" alt="Crew raking hot asphalt by hand" width="800" height="533" loading="lazy" decoding="async"></button></li>
+        <li data-cat="striping"><button type="button" aria-label="View larger: Red NO PARKING lettering and fire-lane striping between townhomes"><img src="img/no-parking-striping.jpg" alt="Red NO PARKING lettering and fire-lane striping between townhomes" width="600" height="800" loading="lazy" decoding="async"></button></li>
+        <li data-cat="concrete"><button type="button" aria-label="View larger: Concrete crew placing a pour in a trench beside a building"><img src="img/concrete-pump-crew.jpg" alt="Concrete crew placing a pour in a trench beside a building" width="600" height="800" loading="lazy" decoding="async"></button></li>
+        <li data-cat="paving"><button type="button" aria-label="View larger: Truck and roller laying a new asphalt lane on a foggy hillside road"><img src="img/foggy-road-paving.jpg" alt="Truck and roller laying a new asphalt lane on a foggy hillside road" width="600" height="800" loading="lazy" decoding="async"></button></li>
+        <li data-cat="paving"><button type="button" aria-label="View larger: Fresh asphalt drive with a cobblestone border"><img src="img/cobble-edge-drive.jpg" alt="Fresh asphalt drive with a cobblestone border" width="600" height="800" loading="lazy" decoding="async"></button></li>
+        <li data-cat="paving" data-more><button type="button" aria-label="View larger: Crew and roller finishing a newly paved residential street"><img src="img/street-crew.jpg" alt="Crew and roller finishing a newly paved residential street" width="600" height="800" loading="lazy" decoding="async"></button></li>
+        <li data-cat="paving" data-more><button type="button" aria-label="View larger: Roller compacting fresh asphalt beside an industrial building"><img src="img/roller-industrial.jpg" alt="Roller compacting fresh asphalt beside an industrial building" width="600" height="800" loading="lazy" decoding="async"></button></li>
+        <li data-cat="paving" data-more><button type="button" aria-label="View larger: Roller on a newly paved path below a hillside"><img src="img/roller-path.jpg" alt="Roller on a newly paved path below a hillside" width="600" height="800" loading="lazy" decoding="async"></button></li>
+        <li data-cat="paving" data-more><button type="button" aria-label="View larger: Freshly paved driveway curving along a hillside"><img src="img/hillside-drive.jpg" alt="Freshly paved driveway curving along a hillside" width="600" height="800" loading="lazy" decoding="async"></button></li>
+        <li data-cat="paving" data-more><button type="button" aria-label="View larger: Large freshly paved shopping center parking lot"><img src="img/shopping-center-lot.jpg" alt="Large freshly paved shopping center parking lot" width="600" height="800" loading="lazy" decoding="async"></button></li>
+        <li data-cat="paving" data-more><button type="button" aria-label="View larger: Newly paved narrow lane under trees"><img src="img/shaded-lane.jpg" alt="Newly paved narrow lane under trees" width="600" height="800" loading="lazy" decoding="async"></button></li>
+        <li data-cat="paving" data-more><button type="button" aria-label="View larger: New asphalt section between concrete and pavers at a driveway entry"><img src="img/driveway-patch.jpg" alt="New asphalt section between concrete and pavers at a driveway entry" width="600" height="800" loading="lazy" decoding="async"></button></li>
+        <li data-cat="paving" data-more><button type="button" aria-label="View larger: New asphalt alley between townhomes with a concrete center drain"><img src="img/townhome-alley.jpg" alt="New asphalt alley between townhomes with a concrete center drain" width="600" height="800" loading="lazy" decoding="async"></button></li>
+        <li data-cat="paving" data-more><button type="button" aria-label="View larger: Private road with fresh asphalt and a red fire-lane edge"><img src="img/red-curb-road.jpg" alt="Private road with fresh asphalt and a red fire-lane edge" width="600" height="800" loading="lazy" decoding="async"></button></li>
+        <li data-cat="grading" data-more><button type="button" aria-label="View larger: Backhoe cutting into a hillside"><img src="img/backhoe-hillside.jpg" alt="Backhoe cutting into a hillside" width="600" height="800" loading="lazy" decoding="async"></button></li>
+        <li class="big" data-cat="grading" data-more><button type="button" aria-label="View larger: Skid steer working at the edge of a parking lot"><img src="img/skid-steer.jpg" alt="Skid steer working at the edge of a parking lot" width="800" height="533" loading="lazy" decoding="async"></button></li>
+        <li class="big" data-cat="grading" data-more><button type="button" aria-label="View larger: Backhoe removing old pavement at an apartment complex"><img src="img/backhoe-apartments.jpg" alt="Backhoe removing old pavement at an apartment complex" width="800" height="600" loading="lazy" decoding="async"></button></li>
+        <li data-cat="grading" data-more><button type="button" aria-label="View larger: Operator pushing soil with a bladed machine on a grading job"><img src="img/dozer-grading.jpg" alt="Operator pushing soil with a bladed machine on a grading job" width="800" height="533" loading="lazy" decoding="async"></button></li>
+        <li data-cat="grading" data-more><button type="button" aria-label="View larger: Site cleared and graded ahead of paving, with equipment at the far end"><img src="img/site-prep.jpg" alt="Site cleared and graded ahead of paving, with equipment at the far end" width="600" height="800" loading="lazy" decoding="async"></button></li>
+        <li data-cat="grading" data-more><button type="button" aria-label="View larger: Graded dirt lot with a roller in the distance"><img src="img/graded-lot.jpg" alt="Graded dirt lot with a roller in the distance" width="600" height="800" loading="lazy" decoding="async"></button></li>
+        <li data-cat="grading" data-more><button type="button" aria-label="View larger: Old pavement broken out and piled for removal"><img src="img/pavement-removal.jpg" alt="Old pavement broken out and piled for removal" width="600" height="800" loading="lazy" decoding="async"></button></li>
+        <li data-cat="concrete" data-more><button type="button" aria-label="View larger: Crew finishing a fresh concrete slab at a home entry"><img src="img/concrete-finishing.jpg" alt="Crew finishing a fresh concrete slab at a home entry" width="600" height="800" loading="lazy" decoding="async"></button></li>
+        <li data-cat="concrete" data-more><button type="button" aria-label="View larger: Crew member finishing a new concrete driveway"><img src="img/driveway-finishing.jpg" alt="Crew member finishing a new concrete driveway" width="600" height="800" loading="lazy" decoding="async"></button></li>
+        <li data-cat="concrete" data-more><button type="button" aria-label="View larger: New curved concrete driveway"><img src="img/curved-concrete-drive.jpg" alt="New curved concrete driveway" width="600" height="800" loading="lazy" decoding="async"></button></li>
+        <li data-cat="concrete" data-more><button type="button" aria-label="View larger: Fresh concrete slab behind caution tape"><img src="img/fresh-slab.jpg" alt="Fresh concrete slab behind caution tape" width="630" height="800" loading="lazy" decoding="async"></button></li>
+        <li data-cat="concrete" data-more><button type="button" aria-label="View larger: New concrete walk with yellow bollards and painted curb"><img src="img/bollards-walk.jpg" alt="New concrete walk with yellow bollards and painted curb" width="800" height="600" loading="lazy" decoding="async"></button></li>
+        <li data-cat="striping" data-more><button type="button" aria-label="View larger: Blue accessible-parking striping with a tactile warning strip"><img src="img/ada-striping.jpg" alt="Blue accessible-parking striping with a tactile warning strip" width="600" height="800" loading="lazy" decoding="async"></button></li>
+        <li data-cat="striping" data-more><button type="button" aria-label="View larger: White direction arrow painted on fresh asphalt"><img src="img/arrow-striping.jpg" alt="White direction arrow painted on fresh asphalt" width="600" height="800" loading="lazy" decoding="async"></button></li>
+        <li data-cat="striping" data-more><button type="button" aria-label="View larger: Blue accessible-parking striping in front of the Green Thumb International building"><img src="img/business-lot-striping.jpg" alt="Blue accessible-parking striping in front of the Green Thumb International building" width="600" height="800" loading="lazy" decoding="async"></button></li>
+        <li data-cat="striping" data-more><button type="button" aria-label="View larger: Freshly striped parking stalls along a street at dusk"><img src="img/night-lot-striping.jpg" alt="Freshly striped parking stalls along a street at dusk" width="600" height="800" loading="lazy" decoding="async"></button></li>
+        <li class="big" data-cat="striping" data-more><button type="button" aria-label="View larger: Newly striped apartment parking lot at night"><img src="img/apartment-lot-night.jpg" alt="Newly striped apartment parking lot at night" width="800" height="600" loading="lazy" decoding="async"></button></li>
+        <li data-cat="striping" data-more><button type="button" aria-label="View larger: Red fire-lane striping along a new asphalt lot"><img src="img/red-curb-striping.jpg" alt="Red fire-lane striping along a new asphalt lot" width="600" height="800" loading="lazy" decoding="async"></button></li>
+        <li data-cat="courts" data-more><button type="button" aria-label="View larger: Newly striped basketball court"><img src="img/sports-court.jpg" alt="Newly striped basketball court" width="900" height="1200" loading="lazy" decoding="async"></button></li>
+        <li data-cat="courts" data-more><button type="button" aria-label="View larger: Fresh white basketball court lines on new asphalt"><img src="img/court-lines.jpg" alt="Fresh white basketball court lines on new asphalt" width="900" height="1200" loading="lazy" decoding="async"></button></li>
+        <li class="big" data-cat="courts" data-more><button type="button" aria-label="View larger: Playground court painted with colorful game squares"><img src="img/court-games.jpg" alt="Playground court painted with colorful game squares" width="800" height="600" loading="lazy" decoding="async"></button></li>
+        <li data-cat="courts" data-more><button type="button" aria-label="View larger: Crew spreading seal coat over a court surface"><img src="img/court-seal-crew.jpg" alt="Crew spreading seal coat over a court surface" width="600" height="800" loading="lazy" decoding="async"></button></li>
+        <li data-cat="courts" data-more><button type="button" aria-label="View larger: Chip seal stone being spread over a sprayed surface"><img src="img/chip-seal-spread.jpg" alt="Chip seal stone being spread over a sprayed surface" width="692" height="700" loading="lazy" decoding="async"></button></li>
+        <li data-cat="courts" data-more><button type="button" aria-label="View larger: Fresh seal coat being squeegeed up to a blue-painted curb"><img src="img/seal-coat-edge.jpg" alt="Fresh seal coat being squeegeed up to a blue-painted curb" width="493" height="800" loading="lazy" decoding="async"></button></li>
       </ul>
+      <div class="more-row"><button class="btn dark" type="button" id="more">Show all 45 photos</button></div>
+    </div>
+    <dialog class="lightbox" id="lightbox" aria-label="Photo viewer">
+      <button class="close" type="button" aria-label="Close photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg></button>
+      <figure id="lb-fig"><figcaption id="lb-cap"></figcaption></figure>
+    </dialog>
+  </section>
+
+  <section id="serve" aria-labelledby="serve-h">
+    <div class="wrap serve-grid">
+      <div>
+        <div class="head">
+          <h2 id="serve-h">Parking lots to private roads</h2>
+          <p>We work alongside property managers and businesses, with traffic control to keep disruption to shoppers and employees down.</p>
+        </div>
+        <ul class="sectors">
+          <li>Commercial &amp; retail</li><li>Hospitality</li><li>Industrial</li><li>Public works</li><li>Highways &amp; roadways</li><li>HOA private roads</li><li>Residential driveways</li><li>Public &amp; private schools</li><li>Sports fields &amp; courts</li>
+        </ul>
+      </div>
+      <div class="serve-photos">
+        <figure class="a"><div class="ph"><img src="img/mural-court.jpg" alt="Newly striped outdoor basketball courts in front of a painted mural wall" loading="lazy" decoding="async" width="800" height="600"></div><figcaption>Sports court paving and striping, featured by the <a href="https://sbparksandrec.santabarbaraca.gov/news/new-and-upgraded-sports-courts-provide-more-opportunities-play">City of Santa Barbara Parks &amp; Recreation</a> (June 2024).</figcaption></figure>
+        <figure class="b"><div class="ph"><img src="img/hotel-lot.jpg" alt="Hotel entrance drive with fresh asphalt and red curb" loading="lazy" decoding="async" width="1200" height="1600"></div><figcaption>Hospitality: the outside as polished as the inside.</figcaption></figure>
+      </div>
     </div>
   </section>
 
-  <section class="section" id="industries" aria-labelledby="industries-h">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 id="industries-h">Industries and properties we pave</h2>
-        <p>We work with property managers and businesses, with traffic control that keeps shoppers and staff moving. Commercial and retail, hospitality, industrial, public works, highways, HOA roads, driveways, schools and sports courts.</p>
-        <p class="t-small">Our sports court work was featured by the <a class="link" href="https://sbparksandrec.santabarbaraca.gov/news/new-and-upgraded-sports-courts-provide-more-opportunities-play">City of Santa Barbara Parks and Recreation</a> in June 2024.</p>
-      </div>
-      <div class="grid pair">
-        <div class="span-6"><img src="img/court-color.webp" width="1024" height="768" alt="Newly surfaced outdoor courts painted green, yellow, red and blue" loading="lazy" decoding="async"></div>
-        <div class="span-6"><img src="img/apartment-lot-night.webp" width="1400" height="1050" alt="Newly paved and striped apartment parking lot at night" loading="lazy" decoding="async"></div>
+  <section class="about" id="about" aria-labelledby="about-h">
+    <div class="wrap about-grid">
+      <figure class="about-photo"><img src="img/crew-paving-roller.jpg" alt="JSL crew in hi-vis shirts paving a driveway with a small roller" width="750" height="1000" loading="lazy" decoding="async"></figure>
+      <div>
+        <h2 id="about-h">Built on craftsmanship, grounded in integrity</h2>
+        <blockquote class="statement">“Converting any terrain into a smooth, beautiful driving surface.”</blockquote>
+        <p>JSL Mastery Paving, Inc. has been delivering since 2016. J is third generation in the asphalt industry, a family line going back to 1955. S, a business graduate from CSUN, brings ethical business practices and a high standard of service to every client.</p>
+        <p>Our skilled operators and laborers take no shortcuts, and still finish efficiently. Ventura Chamber of Commerce member.</p>
+        <div class="lic"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2 4 5v6c0 5 3.4 9.7 8 11 4.6-1.3 8-6 8-11V5zm-1.2 14.2-3.5-3.5 1.4-1.4 2.1 2.1 4.9-4.9 1.4 1.4z"/></svg>
+          <div><b>CA licence #1023534, C-12</b>Earthwork and paving. Active, bonded, with workers’ compensation on file. <a href="https://www.cslb.ca.gov/1023534">Check it on the CSLB site</a>.</div></div>
       </div>
     </div>
   </section>
 
-  <section class="section" id="company" aria-labelledby="company-h">
-    <div class="wrap">
-      <div class="grid grid--top">
-        <div class="span-6">
-          <div class="section-head">
-            <h2 id="company-h">A family in asphalt since 1955</h2>
-            <p>J is the third generation of his family in the asphalt trade. With S, a business graduate of CSUN, he started JSL Mastery Paving in 2016. Our operators and laborers take no shortcuts, and still finish efficiently.</p>
+  <section class="bid on-dark" id="bid" aria-labelledby="bid-h">
+    <div class="wrap bid-grid">
+      <div class="head">
+        <h2 id="bid-h">Request a bid</h2>
+        <p>Tell us about the job and we’ll get you a free estimate. Six quick steps: the more we know about the site, the faster we can get back to you.</p>
+        <p class="call">Rather talk it through? <a href="tel:+18052939251">(805) 293-9251</a></p>
+      </div>
+      <form class="form f" id="bidform" novalidate>
+        <fieldset>
+          <legend><i>1</i>Project type</legend>
+          <div class="chips">
+            <label><input type="radio" name="type" value="New paving"><span>New paving</span></label>
+            <label><input type="radio" name="type" value="Resurfacing"><span>Resurfacing</span></label>
+            <label><input type="radio" name="type" value="Repair"><span>Repair</span></label>
+            <label><input type="radio" name="type" value="Grading"><span>Grading / excavating</span></label>
+            <label><input type="radio" name="type" value="Concrete"><span>Concrete</span></label>
+            <label><input type="radio" name="type" value="Striping"><span>Striping</span></label>
+            <label><input type="radio" name="type" value="Seal"><span>Seal coat / slurry / chip seal</span></label>
           </div>
-          <ul class="rows rows--spec">
-            <li><span class="rows__name">Licence</span><span class="rows__value"><a class="link" href="https://www.cslb.ca.gov/1023534">CSLB #1023534 · C-12</a></span></li>
-            <li><span class="rows__name">Coverage</span><span class="rows__value">Bonded with workers’ comp</span></li>
-            <li><span class="rows__name">Member</span><span class="rows__value"><a class="link" href="https://business.venturachamber.com/news/details/member-spotlight-jsl-mastery-paving-inc">Ventura Chamber of Commerce</a></span></li>
-            <li><span class="rows__name">Office hours</span><span class="rows__value">8 AM to 5 PM weekdays</span></li>
-          </ul>
+        </fieldset>
+        <fieldset>
+          <legend><i>2</i>Surface</legend>
+          <div class="chips">
+            <label><input type="radio" name="surface" value="Parking lot"><span>Parking lot</span></label>
+            <label><input type="radio" name="surface" value="Driveway"><span>Driveway</span></label>
+            <label><input type="radio" name="surface" value="Private road"><span>Private / HOA road</span></label>
+            <label><input type="radio" name="surface" value="Court"><span>Sports court / field</span></label>
+            <label><input type="radio" name="surface" value="Other"><span>Other</span></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend><i>3</i>Size and site</legend>
+          <div class="grid2">
+            <div><label class="l" for="size">Approximate size</label><select id="size" name="size"><option value="">Choose one</option><option>Under 1,000 sq ft</option><option>1,000 to 5,000 sq ft</option><option>5,000 to 20,000 sq ft</option><option>Over 20,000 sq ft</option><option>Not sure</option></select></div>
+            <div><label class="l" for="addr">Site address</label><input id="addr" name="address" autocomplete="street-address" placeholder="Street, city…"></div>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend><i>4</i>Photos</legend>
+          <div class="drop" role="group" aria-label="Photo upload placeholder"><b>Add site photos</b><br>Photo upload goes here on the live site. For now, text photos to (805) 293-9251.</div>
+        </fieldset>
+        <fieldset>
+          <legend><i>5</i>Timeline</legend>
+          <div class="chips">
+            <label><input type="radio" name="when" value="ASAP"><span>As soon as possible</span></label>
+            <label><input type="radio" name="when" value="1-3 months"><span>1 to 3 months</span></label>
+            <label><input type="radio" name="when" value="Bid due"><span>Bid due by a date</span></label>
+            <label><input type="radio" name="when" value="Planning"><span>Just planning</span></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend><i>6</i>Your details</legend>
+          <div class="grid2">
+            <div><label class="l" for="name">Name</label><input id="name" name="name" autocomplete="name"></div>
+            <div><label class="l" for="co">Company or property (optional)</label><input id="co" name="company" autocomplete="organization"></div>
+            <div><label class="l" for="tel">Mobile</label><input id="tel" name="phone" type="tel" autocomplete="tel" inputmode="tel"></div>
+            <div><label class="l" for="em">Email</label><input id="em" name="email" type="email" autocomplete="email" spellcheck="false"></div>
+          </div>
+          <div style="margin-top:14px"><label class="l" for="notes">Anything else? (plans, specs, access)</label><textarea id="notes" name="notes"></textarea></div>
+        </fieldset>
+        <div class="submit-row">
+          <button class="btn gold" type="submit">Send bid request</button>
+          <span class="hint">Or call (805) 293-9251, Monday to Friday, 8 AM to 5 PM.</span>
         </div>
-        <figure class="develop span-6 start-7" data-moment="picture-develops"><img src="img/crew-paving-roller.webp" width="1050" height="1400" alt="JSL crew in hi-vis shirts paving a driveway with a small roller" loading="lazy"></figure>
-      </div>
+        <p class="notice" id="notice" role="status" aria-live="polite">This is a design concept, so nothing was sent. On the live site this request would go straight to the JSL office with every detail filled in. To reach JSL now, call <a href="tel:+18052939251">(805) 293-9251</a> or email <a href="mailto:jsllandmarkpaving@gmail.com">jsllandmarkpaving@gmail.com</a>.</p>
+      </form>
     </div>
   </section>
 
-  <section class="section" id="estimate" style="--hm: 2" aria-labelledby="estimate-h">
+  <section id="contact" aria-labelledby="contact-h">
     <div class="wrap">
-      <div class="grid grid--top">
-        <div class="span-5">
-          <div class="section-head">
-            <h2 id="estimate-h">Free paving estimates</h2>
-            <p>Tell us what the job is and where. Photos, plans and bid dates help us price it faster.</p>
-          </div>
-          <p class="t-small">Or call the office on <a class="link" href="tel:+18052939251">(805) 293-9251</a>, 8 AM to 5 PM weekdays. Weekends by appointment.</p>
-          <picture><source media="(max-width: 639px)" srcset="img/street-crew-tall.webp" width="500" height="800"><img class="estimate-photo" src="img/street-crew.webp" width="1200" height="800" alt="JSL crew and roller finishing a newly paved residential street" loading="lazy" decoding="async"></picture>
-        </div>
-        <div class="span-6 start-7">
-          <form class="form" action="mailto:jsllandmarkpaving@gmail.com" method="post" enctype="text/plain" data-endpoint="" novalidate>
-            <div class="field"><label for="f-job">Type of work</label>
-              <select id="f-job" name="work" required aria-describedby="f-job-err">
-                <option value="">Choose one</option>
-                <option>New paving</option><option>Resurfacing or repair</option><option>Grading or excavating</option>
-                <option>Concrete</option><option>Striping</option><option>Seal coat, slurry or chip seal</option><option>Not sure yet</option>
-              </select>
-              <p class="field__error" id="f-job-err" hidden>Choose the type of work, or Not sure yet.</p></div>
-            <div class="field"><label for="f-site">Site address or city</label>
-              <input id="f-site" name="site" type="text" autocomplete="street-address" required aria-describedby="f-site-err">
-              <p class="field__error" id="f-site-err" hidden>Write where the job is, even just the city.</p></div>
-            <div class="field"><label for="f-name">Name</label>
-              <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="f-name-err">
-              <p class="field__error" id="f-name-err" hidden>Write the name we should ask for.</p></div>
-            <div class="field"><label for="f-phone">Phone</label>
-              <input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required aria-describedby="f-phone-err">
-              <p class="field__error" id="f-phone-err" hidden>Write a phone number we can call back.</p></div>
-            <div class="field field--full"><label for="f-email">Email</label>
-              <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" aria-describedby="f-email-err">
-              <p class="field__error" id="f-email-err" hidden>Write an email address with an @, like name@company.com.</p></div>
-            <div class="field field--full"><label for="f-notes">About the job</label>
-              <textarea id="f-notes" name="notes" rows="3"></textarea></div>
-            <div class="btn-row"><button class="btn btn--primary" type="submit">Request a free estimate</button></div>
-            <p class="form__status" role="status" data-form-status></p>
-          </form>
-        </div>
+      <div class="head"><h2 id="contact-h">Let’s work together</h2></div>
+      <div class="contact">
+        <div class="c"><h3>Office phone</h3><p class="big"><a href="tel:+18052939251">(805) 293-9251</a></p></div>
+        <div class="c"><h3>Email</h3><p><a href="mailto:jsllandmarkpaving@gmail.com">jsllandmarkpaving@gmail.com</a></p></div>
+        <div class="c"><h3>Office hours</h3><p>Monday to Friday, 8 AM to 5 PM<br>Weekends by appointment only</p></div>
       </div>
+      <p class="contact-foot"><span>Mailing address: P.O. Box 4962, Ventura, CA 93007</span><a href="https://www.instagram.com/jslmasterypavinginc/">Instagram</a><a href="https://www.facebook.com/people/JSL-Mastery-Paving/61577332648369/">Facebook</a></p>
     </div>
   </section>
 </main>
 
-<footer class="footer closing" id="contact" aria-labelledby="close-h">
+<footer>
   <div class="wrap">
-    <div class="closing__cta close--type">
-      <div class="section-head">
-        <h2 id="close-h">Paving work, priced for free</h2>
-        <p>Call the office or send the form. Monday to Friday, 8 AM to 5 PM; weekends by appointment.</p>
-      </div>
-      <a class="btn btn--primary btn--xl" href="#estimate">Request a free estimate<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
-    </div>
-    <div class="closing__links">
-      <div class="grid">
-        <div class="span-4 stack-4">
-          <a class="nav__logo" href="#top"><img src="img/logo.png" alt="JSL Paving Inc." width="480" height="212" loading="lazy"></a>
-          <p class="footer__lede">Asphalt paving and site work in Ventura County.</p>
-        </div>
-        <div class="span-2 footer__col"><h3>Services</h3><ul><li><a href="#services">Paving</a></li><li><a href="#services">Grading</a></li><li><a href="#services">Concrete</a></li><li><a href="#services">Striping</a></li><li><a href="#services">Seal coat</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>Work</h3><ul><li><a href="#work">Job photos</a></li><li><a href="#industries">Industries</a></li><li><a href="https://www.instagram.com/jslmasterypavinginc/">Instagram</a></li><li><a href="https://www.facebook.com/people/JSL-Mastery-Paving/61577332648369/">Facebook</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>Company</h3><ul><li><a href="#company">About JSL</a></li><li><a href="https://venturacollegefoundation.org/sulema-limon/">Ventura College story</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>Contact</h3><ul><li><a href="tel:+18052939251">(805) 293-9251</a></li><li><a href="mailto:jsllandmarkpaving@gmail.com">Email the office</a></li><li>Ventura, California</li></ul></div>
-      </div>
-      <div class="footer__legal">
-        <span>&copy; 2026 JSL Mastery Paving, Inc. &nbsp; CSLB #1023534</span>
-        <span>Homepage concept by <a href="https://www.social-gear.com">Social Gear AI</a>, not the live site. <a href="../../jsl-mastery-paving.html">Try the AI receptionist demo</a></span>
-      </div>
-    </div>
+    <span>© <span id="yr">2026</span> JSL Mastery Paving, Inc., CSLB #1023534</span>
+    <span>Homepage concept by <a href="https://www.social-gear.com">Social Gear AI</a>. Not the live site.</span>
   </div>
 </footer>
 
-<nav class="actionbar" aria-label="Quick actions">
-  <a class="btn btn--secondary" href="tel:+18052939251">Call</a>
-  <a class="btn btn--primary" href="#estimate">Request a free estimate</a>
-</nav>
+<div class="callbar on-dark">
+  <a class="btn gold" href="tel:+18052939251">Call now</a>
+  <a class="btn line" href="#bid">Free estimate</a>
+</div>
 
-<script type="module" src="assets/system.js"></script>
-<script type="module" src="assets/motion/motion.js"></script>
-<script type="module" src="assets/layout/layout.js"></script>
+<script>
+document.getElementById('yr').textContent = new Date().getFullYear();
+document.getElementById('bidform').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var n = document.getElementById('notice'); n.classList.add('show');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  n.scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block:'center'});
+});
+(function () {
+  var items = [].slice.call(document.querySelectorAll('#gallery li'));
+  var btns = [].slice.call(document.querySelectorAll('.filters button'));
+  var more = document.getElementById('more');
+  var expanded = false, current = 'all';
+  function apply() {
+    items.forEach(function (li) {
+      var show = current === 'all' ? (expanded || !li.hasAttribute('data-more')) : li.getAttribute('data-cat') === current;
+      li.hidden = !show;
+    });
+    more.parentNode.hidden = expanded || current !== 'all';
+  }
+  btns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      current = b.getAttribute('data-f');
+      btns.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      apply();
+    });
+  });
+  more.addEventListener('click', function () { expanded = true; apply(); });
+  apply();
+  var lb = document.getElementById('lightbox'), lbCap = document.getElementById('lb-cap'), lbImg = document.createElement('img');
+  lbImg.alt = '';
+  document.getElementById('lb-fig').insertBefore(lbImg, lbCap);
+  if (lb && typeof lb.showModal === 'function') {
+    items.forEach(function (li) {
+      li.querySelector('button').addEventListener('click', function () {
+        var im = li.querySelector('img');
+        lbImg.src = im.getAttribute('src'); lbImg.alt = im.alt; lbCap.textContent = im.alt;
+        lb.showModal();
+      });
+    });
+    lb.querySelector('.close').addEventListener('click', function () { lb.close(); });
+    lb.addEventListener('click', function (e) { if (e.target === lb) lb.close(); });
+  }
+})();
+</script>
 </body>
 </html>

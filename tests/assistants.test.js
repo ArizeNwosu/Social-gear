@@ -407,7 +407,7 @@ test('receptionist call: her audio starts after the ringing and before the greet
   assert.ok(suspend > 0 && suspend < start && start < say, 'ring engine stops, then audio starts, then she speaks');
   for (const page of ['proposals/conejo-chamber.html', 'proposals/stone-supply-co.html', 'audit.html']) {
     const html = fs.readFileSync(path.join(__dirname, '..', page), 'utf8');
-    assert.match(html, /realtime\.js\?v=9/, page);
+    assert.match(html, /realtime\.js\?v=11/, page);
   }
 });
 
@@ -416,7 +416,7 @@ test('hold the floor: nothing cuts the receptionist off; real speech is answered
   const sent = [];
   const call = { token: { vad: { threshold: 0.6, silenceMs: 500 } }, send: e => sent.push(e), setInterruptThreshold(t, i = true) { sent.push({ type: 'threshold', t, interrupt: i }); } };
   const log = R.transcript();
-  const g = R.echoGuard(() => call, undefined, { holdFloor: true, log });
+  const g = R.echoGuard(() => call, undefined, { holdFloor: true, log, tailMs: 0 });
   const speak = text => { g({ type: 'response.created' }); g({ type: 'response.output_audio_transcript.delta', delta: text }); g({ type: 'output_audio_buffer.started' }); };
   const finish = () => { g({ type: 'response.done', response: { status: 'completed' } }); g({ type: 'output_audio_buffer.stopped' }); };
   const creates = () => sent.filter(e => e.type === 'response.create').length;
@@ -451,6 +451,96 @@ test('hold the floor: nothing cuts the receptionist off; real speech is answered
   assert.equal(R.isEcho("yes that's right", "is that right? yes"), false);
 });
 
+test('hold the floor: taken when a reply starts, kept while her last words play, released when no audio comes', async () => {
+  const R = loadRealtime();
+  const sent = [];
+  const call = { token: { vad: { threshold: 0.6, silenceMs: 500 } }, send: e => sent.push(e), setInterruptThreshold(t, i = true) { sent.push({ type: 'threshold', t, interrupt: i }); } };
+  const g = R.echoGuard(() => call, undefined, { holdFloor: true, log: R.transcript(), tailMs: 40 });
+  const thresholds = () => sent.filter(e => e.type === 'threshold');
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+
+  // Interruptions are off as soon as the reply starts, before any audio plays.
+  g({ type: 'response.created' });
+  assert.deepEqual(thresholds().at(-1), { type: 'threshold', t: 0.85, interrupt: false });
+  g({ type: 'response.output_audio_transcript.delta', delta: 'One Westlake and 30301 Agoura Road both fit' });
+  g({ type: 'output_audio_buffer.started' });
+  assert.equal(thresholds().length, 1, 'no second update when the audio starts');
+  g({ type: 'response.done', response: { status: 'completed' } });
+  g({ type: 'output_audio_buffer.stopped' });
+  // Her last words are still coming out of the speaker: the floor stays hers for the tail.
+  assert.equal(thresholds().length, 1);
+  await wait(60);
+  assert.deepEqual(thresholds().at(-1), { type: 'threshold', t: 0.6, interrupt: true });
+
+  // She starts again inside the tail: the floor is never handed back in between.
+  sent.length = 0;
+  g({ type: 'response.created' }); g({ type: 'output_audio_buffer.started' });
+  g({ type: 'response.done', response: { status: 'completed' } }); g({ type: 'output_audio_buffer.stopped' });
+  await wait(10);
+  g({ type: 'response.created' }); g({ type: 'output_audio_buffer.started' });
+  await wait(60);
+  assert.equal(thresholds().length, 1, 'still held while she talks');
+  g({ type: 'response.done', response: { status: 'completed' } }); g({ type: 'output_audio_buffer.stopped' });
+  await wait(60);
+  assert.deepEqual(thresholds().at(-1), { type: 'threshold', t: 0.6, interrupt: true });
+
+  // A reply with no audio (a tool call) hands the floor straight back.
+  sent.length = 0;
+  g({ type: 'response.created' });
+  g({ type: 'response.done', response: { status: 'completed', output: [{ type: 'function_call', name: 'end_call' }] } });
+  await wait(5);
+  assert.deepEqual(thresholds().at(-1), { type: 'threshold', t: 0.6, interrupt: true });
+});
+
+test('the caller can still interrupt, and she never answers while they are mid-sentence', async () => {
+  const R = loadRealtime();
+  const sent = [];
+  const call = { token: { vad: { threshold: 0.6, silenceMs: 500 } }, send: e => sent.push(e), setInterruptThreshold() {} };
+  const g = R.echoGuard(() => call, undefined, { holdFloor: true, log: R.transcript(), tailMs: 0, yieldMs: 30 });
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  const cancels = () => sent.filter(e => e.type === 'response.cancel').length;
+
+  // A short burst while she talks (echo, a cough, "uh-huh") does not stop her.
+  g({ type: 'response.created' }); g({ type: 'output_audio_buffer.started' });
+  g({ type: 'input_audio_buffer.speech_started' }); await wait(10); g({ type: 'input_audio_buffer.speech_stopped' });
+  await wait(40);
+  assert.equal(cancels(), 0);
+
+  // The caller keeps talking: she stops and listens.
+  g({ type: 'input_audio_buffer.speech_started' }); await wait(50);
+  assert.equal(cancels(), 1);
+  assert.ok(sent.some(e => e.type === 'output_audio_buffer.clear'));
+
+  // Something said over her is not answered while the caller is still talking, only once they stop.
+  sent.length = 0;
+  g({ type: 'response.created' }); g({ type: 'output_audio_buffer.started' });
+  g({ type: 'input_audio_buffer.speech_started' }); g({ type: 'input_audio_buffer.speech_stopped' });
+  g({ type: 'input_audio_buffer.committed', item_id: 'u1' });
+  g({ type: 'conversation.item.input_audio_transcription.completed', item_id: 'u1', transcript: 'Which floor is it on?' });
+  g({ type: 'input_audio_buffer.speech_started' }); // they carry on
+  g({ type: 'response.done', response: { status: 'completed' } }); g({ type: 'output_audio_buffer.stopped' });
+  assert.equal(sent.filter(e => e.type === 'response.create').length, 0, 'not while they are mid-sentence');
+  g({ type: 'input_audio_buffer.speech_stopped' });
+  assert.equal(sent.filter(e => e.type === 'response.create').length, 1);
+});
+
+test('a short reply that repeats her words is not erased as echo', () => {
+  const R = loadRealtime();
+  const sent = []; const call = { token: {}, send: e => sent.push(e) }; const g = R.noiseGuard(() => call, R.transcript());
+  g({ type: 'response.created' });
+  g({ type: 'response.output_audio_transcript.delta', delta: 'One Westlake and 30301 Agoura Road both fit 8,000 square feet.' });
+  g({ type: 'output_audio_buffer.started' }); g({ type: 'output_audio_buffer.stopped' });
+  g({ type: 'input_audio_buffer.speech_started', item_id: 'u1', audio_start_ms: 0 });
+  g({ type: 'input_audio_buffer.speech_stopped', item_id: 'u1', audio_end_ms: 900 });
+  g({ type: 'conversation.item.input_audio_transcription.completed', item_id: 'u1', transcript: 'One Westlake?' });
+  assert.equal(sent.length, 0);
+});
+
+test('debug panel says why each reply was cut off', () => {
+  const src = require('node:fs').readFileSync(require('node:path').join(__dirname, '..', 'realtime.js'), 'utf8');
+  assert.match(src, /status_details\?\.reason === 'turn_detected'/);
+});
+
 test('receptionist never sits in silence after a goodbye', () => {
   const fs = require('node:fs'), path = require('node:path');
   const js = fs.readFileSync(path.join(__dirname, '..', 'receptionist.js'), 'utf8');
@@ -459,7 +549,7 @@ test('receptionist never sits in silence after a goodbye', () => {
   assert.match(js, /else if \(closing === null\) goodbyeWithoutHangUp\(ev\)/);
   // end_call after her audio already finished: hang up now instead of waiting for an event that already happened.
   assert.match(js, /if \(endingAfterGoodbye && !playing && !callerTalking\) hangUpWhenQuiet\(\)/);
-  for (const page of ['proposals/conejo-chamber.html', 'proposals/stone-supply-co.html']) assert.match(fs.readFileSync(path.join(__dirname, '..', page), 'utf8'), /receptionist\.js\?v=11/);
+  for (const page of ['proposals/conejo-chamber.html', 'proposals/stone-supply-co.html']) assert.match(fs.readFileSync(path.join(__dirname, '..', page), 'utf8'), /receptionist\.js\?v=12/);
 });
 
 test('every registered receptionist has a noindex call page wired to it', () => {
@@ -472,7 +562,7 @@ test('every registered receptionist has a noindex call page wired to it', () => 
     const html = fs.readFileSync(path.join(__dirname, '..', 'proposals', `${slug}.html`), 'utf8');
     assert.match(html, new RegExp(`data-business="${slug}"`), slug);
     assert.match(html, /<meta name="robots" content="noindex, nofollow">/, slug);
-    assert.match(html, /realtime\.js\?v=9/, slug); assert.match(html, /receptionist\.js\?v=11/, slug);
+    assert.match(html, /realtime\.js\?v=11/, slug); assert.match(html, /receptionist\.js\?v=12/, slug);
     assert.match(html, /Not an official/i, slug);
   }
 });
@@ -536,4 +626,43 @@ test('receptionists use female American voices and greet for the time of day in 
   const { partOfDay } = require('../lib/receptionists/common');
   assert.equal(partOfDay(new Date('2026-12-06T06:00:00Z')), 'night'); // 10 PM
   assert.equal(partOfDay(new Date('2026-12-06T01:00:00Z')), 'evening'); // 5 PM
+});
+
+test('demo tracking: tracked link opens email once per device, steps are logged, own tests and bad codes are ignored', async () => {
+  process.env.OPENAI_API_KEY = 'test'; delete process.env.AUDIT_LEADS_SHEET_ID;
+  const mail = captureMail();
+  const logs = []; const orig = console.log; console.log = (...a) => logs.push(a.join(' '));
+  try {
+    const api = require('../api/receptionist');
+    let r = await call(api, { action: 'track', business: 'colliers-heyn', event: 'open', ref: 'Matt', first: true, device: 'phone', referrer: 'mail.google.com' });
+    assert.equal(r.status, 200); assert.equal(r.body.logged, true);
+    assert.equal(mail.sent.length, 1); assert.match(mail.sent[0].subject, /Demo opened: Nora .* via link "matt"/);
+    assert.ok(logs.some(l => /DEMO_ACTIVITY/.test(l) && /"Link code":"matt"/.test(l) && /page opened/.test(l)));
+    await call(api, { action: 'track', business: 'colliers-heyn', event: 'open', ref: 'matt', first: false });
+    await call(api, { action: 'track', business: 'colliers-heyn', event: 'call_end', ref: 'matt', seconds: 95 });
+    assert.equal(mail.sent.length, 1, 'repeat opens and call steps do not email');
+    assert.ok(logs.some(l => /call ended/.test(l) && /"Call length \(s\)":95/.test(l)));
+    r = await call(api, { action: 'track', business: 'colliers-heyn', event: 'open', ref: 'riz', first: true });
+    assert.equal(r.body.logged, false); assert.equal(mail.sent.length, 1);
+    r = await call(api, { action: 'track', business: 'colliers-heyn', event: 'hack' });
+    assert.equal(r.status, 400);
+    const { toRow, cleanRef } = require('../lib/demo-activity');
+    assert.equal(cleanRef('=cmd|x'), ''); assert.equal(toRow({ business: 'X', event: 'open', ref: '' })[3], '(no code)');
+    assert.equal(toRow({ business: '=HYPERLINK("x")', event: 'open' })[1][0], "'");
+  } finally { mail.restore(); console.log = orig; }
+});
+
+test('call emails name the link code; the page sends its code with each step', async () => {
+  process.env.OPENAI_API_KEY = 'test';
+  const mail = captureMail(); const orig = console.log; console.log = () => {};
+  try {
+    const api = require('../api/receptionist');
+    global.fetch = async () => Response.json({ choices: [{ message: { content: JSON.stringify({ caller_name: 'Matt', message: 'Thanks Matt' }) } }] });
+    await call(api, { action: 'summary', business: 'colliers-heyn', ref: 'matt', seconds: 120, messages: [{ role: 'user', content: 'Hi, Matt here.' }] });
+    assert.match(mail.sent[0].subject, /New call to Nora .*: Matt via link "matt"/);
+    assert.match(mail.sent[0].text, /Link code: matt/);
+  } finally { mail.restore(); console.log = orig; }
+  const js = require('node:fs').readFileSync(require('node:path').join(__dirname, '..', 'receptionist.js'), 'utf8');
+  for (const ev of ["track('open'", "track('call_start')", "track('call_end'"]) assert.ok(js.includes(ev), ev);
+  assert.match(js, /keepalive: true/);
 });
