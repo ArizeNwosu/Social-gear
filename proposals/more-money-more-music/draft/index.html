@@ -49,7 +49,7 @@ p{margin:0}
 .draft{background:#FFE9A8;color:#3B2F00;font-size:14px;padding:8px 20px;text-align:center}
 
 /* Hero */
-.hero{background:var(--wall);color:var(--paper);padding:20px 0 64px}
+.hero{background:var(--wall);color:var(--paper);padding:calc(20px + env(safe-area-inset-top,0px)) 0 64px}
 .hero :focus-visible,.final :focus-visible{outline-color:var(--felt)}
 .brand{margin-bottom:28px}
 .brand img{width:190px;height:auto}
@@ -216,7 +216,6 @@ a:not(.btn):active{opacity:.6}
 </head>
 <body>
 
-<div class="draft">Draft preview. The sign-up form is live: it adds people to the Founding List in Klaviyo.</div>
 
 <header class="hero">
   <div class="wrap">
