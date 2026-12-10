@@ -49,7 +49,7 @@ p{margin:0}
 .draft{background:#FFE9A8;color:#3B2F00;font-size:14px;padding:8px 20px;text-align:center}
 
 /* Hero */
-.hero{background:var(--wall);color:var(--paper);padding:20px 0 64px}
+.hero{background:var(--wall);color:var(--paper);padding:calc(20px + env(safe-area-inset-top,0px)) 0 64px}
 .hero :focus-visible,.final :focus-visible{outline-color:var(--felt)}
 .brand{margin-bottom:28px}
 .brand img{width:190px;height:auto}
@@ -101,7 +101,7 @@ section.band{background:#fff;border-top:1px solid var(--line);border-bottom:1px 
 .problem{background:var(--felt)}
 .problem p+p{margin-top:16px}
 .problem .big{font-family:var(--display);font-weight:600;font-size:clamp(22px,3vw,30px);line-height:1.25}
-.photo{border-radius:20px;max-width:min(100%,360px);height:auto;justify-self:center}
+.photo{border-radius:20px;max-width:min(100%,360px);height:auto;justify-self:center;align-self:start}
 .site{font-weight:700;color:var(--hot-text);text-underline-offset:4px}
 .player.small{max-width:300px}
 .recital{margin:24px 0 0}
@@ -131,6 +131,7 @@ td:nth-child(n+2),th:nth-child(n+2){text-align:right;white-space:nowrap}
 .hero-p .hot{color:var(--felt)}
 .hero-btn{display:inline-flex;width:auto;margin-top:22px;padding-inline:26px;text-decoration:none}
 @media (min-width:860px){.hero-btn{display:none}}
+td small{display:block;font-size:14px;color:var(--soft,#555);margin-top:2px}
 tfoot td{font-weight:800;border-top:2px solid var(--line);border-bottom:0}
 .social{display:grid;gap:12px;margin-top:22px;max-width:640px}
 .social a{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:16px 18px;text-decoration:none;color:var(--ink);min-height:60px}
@@ -215,7 +216,6 @@ a:not(.btn):active{opacity:.6}
 </head>
 <body>
 
-<div class="draft">Draft preview. The sign-up form is live: it adds people to the Founding List in Klaviyo.</div>
 
 <header class="hero">
   <div class="wrap">
@@ -285,12 +285,12 @@ a:not(.btn):active{opacity:.6}
       <thead><tr><th scope="col">Lesson</th><th scope="col">Example rate</th><th scope="col">Piano portion</th><th scope="col">Students per week</th><th scope="col">Weekly piano revenue</th></tr></thead>
       <tbody>
         <tr><td>30-minute beginning piano</td><td>$35</td><td>$35</td><td>10</td><td>$350</td></tr>
-        <tr><td>30-minute voice and piano combo (15 minutes each)</td><td>$45</td><td>$22.50</td><td>2</td><td>$45</td></tr>
-        <tr><td>60-minute voice and piano combo (30 minutes each)</td><td>$80</td><td>$40</td><td>3</td><td>$120</td></tr>
+        <tr><td>60-minute voice and piano combo (30 minutes each)</td><td>$80</td><td>$35</td><td>3</td><td>$105</td></tr>
       </tbody>
-      <tfoot><tr><td>Total</td><td></td><td></td><td>15</td><td>$515</td></tr></tfoot>
+      <tfoot><tr><td>Total</td><td></td><td></td><td>13</td><td>$455</td></tr></tfoot>
     </table></div>
-    <p class="big">That’s <b>$2,060 a month from piano alone!</b> The example rates are based on average U.S. lesson pricing. For combo lessons, we count only the piano half, because the voice half may come from students who already take voice lessons with you. Revenue from your standalone voice lessons is separate.</p>
+    <p class="big">That’s <b>$1,820 a month from piano alone!</b> This example uses average U.S. lesson rates and counts only what students pay above their existing voice lesson rate as added revenue.</p>
+    <p class="big">A 30-minute combo gives young kids 15 minutes each of singing and piano. As they grow, they can move up to a one-hour combo that brings in more income.</p>
   </div>
 </section>
 <section aria-labelledby="h-list">
