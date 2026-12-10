@@ -124,3 +124,30 @@ test('voice greets from a recording and warns when the mic sends only silence', 
   assert.match(guideJs, /checkMic\(voice\)/, 'silent-mic check runs once listening');
   assert.match(guideJs, /can’t hear anything from your microphone/, 'silent mic gets a plain warning');
 });
+
+test('desk tracking: a prospect link code is logged and emailed on first open; own tests, bad events and question text are not', async () => {
+  const mail = require('../lib/sign-mail'), sent = [], realSend = mail.sendMail; mail.sendMail = async m => { sent.push(m); };
+  const logs = [], realLog = console.log; console.log = (...a) => logs.push(a.join(' '));
+  const key = process.env.OPENAI_API_KEY; process.env.OPENAI_API_KEY = 'test'; delete process.env.AUDIT_LEADS_SHEET_ID;
+  try {
+    const api = require('../api/desk-guide');
+    let r = await call(api, { action: 'track', event: 'open', ref: 'Alli', first: true, device: 'computer' });
+    assert.equal(r.status, 200); assert.equal(r.body.logged, true);
+    assert.equal(sent.length, 1); assert.match(sent[0].subject, /Demo opened: Desk guide \(EPOCH Projects Proposal Desk\) via link "alli"/);
+    for (const event of ['guide_open', 'question', 'call_start']) assert.equal((await call(api, { action: 'track', event, ref: 'alli' })).body.logged, true);
+    await call(api, { action: 'track', event: 'call_end', ref: 'alli', seconds: 42 });
+    assert.equal(sent.length, 1, 'only the first open emails');
+    for (const label of ['page opened', 'guide opened', 'typed a question', 'call started']) assert.ok(logs.some(l => l.includes(label) && l.includes('"Link code":"alli"')), label);
+    assert.ok(logs.some(l => /call ended/.test(l) && /"Call length \(s\)":42/.test(l)));
+    assert.equal((await call(api, { action: 'track', event: 'open', ref: 'riz', first: true })).body.logged, false);
+    assert.equal((await call(api, { action: 'track', event: 'hack', ref: 'alli' })).status, 400);
+    assert.equal(sent.length, 1);
+  } finally {
+    mail.sendMail = realSend; console.log = realLog;
+    if (key === undefined) delete process.env.OPENAI_API_KEY; else process.env.OPENAI_API_KEY = key;
+  }
+  for (const ev of ["trackEvent('open'", "trackEvent('guide_open'", "trackEvent('question'", "trackEvent('call_start')", "trackEvent('call_end'"]) assert.ok(guideJs.includes(ev), ev);
+  assert.match(guideJs, /keepalive: true/);
+  assert.doesNotMatch(guideJs, /trackEvent\([^)]*text/, 'question text is never sent');
+  assert.match(deskHtml, /desk-guide\.js\?v=5/);
+});

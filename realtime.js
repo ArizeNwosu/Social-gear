@@ -6,7 +6,8 @@
   // `audio` must be an <audio> element created/played inside a user gesture (iOS autoplay rules).
   // holdAudio: connect now but don't start playing the AI's audio until startAudio() is called. Used when the page
   // plays its own sounds first (the ringing phone), so the two never compete for the speakers.
-  async function connect({ endpoint, body = {}, stream, audio, onEvent, holdAudio = false }) {
+  // onDrop: called once if the connection dies on its own mid-call (network lost, server hung up); not on close().
+  async function connect({ endpoint, body = {}, stream, audio, onEvent, holdAudio = false, onDrop }) {
     const tokenRes = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...body, action: 'session' }) });
     if (!tokenRes.ok) { let msg = 'The line is busy right now. Please try again.'; try { msg = (await tokenRes.json()).error || msg; } catch {} throw new Error(msg); }
     const token = await tokenRes.json();
@@ -34,7 +35,10 @@
     await pc.setRemoteDescription({ type: 'answer', sdp: await sdp.text() });
     await opened;
 
-    let closed = false;
+    let closed = false, dropped = false;
+    const drop = () => { if (closed || dropped) return; dropped = true; if (onDrop) onDrop(); };
+    dc.onclose = drop;
+    pc.onconnectionstatechange = () => { if (pc.connectionState === 'failed' || pc.connectionState === 'closed') drop(); };
     return {
       token, track,
       // autoReply false: the caller's speech is still heard and transcribed, but the server no longer answers it on

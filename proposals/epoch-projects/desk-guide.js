@@ -10,6 +10,36 @@
   const desk = window.EpochDesk;
   if (!desk) return;
   const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // ---------- Who is trying the demo ----------
+  // Each prospect gets a link with a code (?r=alli), remembered on this device so a later visit without it still
+  // counts. Codes riz/test mark this browser as Social Gear's own: nothing from it is tracked. Only the steps are
+  // sent (opened, asked, talked), never the questions themselves.
+  const DEMO_KEY = 'epoch-proposal-desk';
+  const REF = (() => {
+    const key = `sg-demo-ref:${DEMO_KEY}`, valid = v => /^[a-z0-9][a-z0-9-]{0,39}$/.test(v || '');
+    let ref = (new URLSearchParams(location.search).get('r') || '').trim().toLowerCase();
+    try {
+      if (['riz', 'test', 'internal', 'socialgear', 'social-gear'].includes(ref)) localStorage.setItem('sg-demo-internal', '1');
+      if (valid(ref)) localStorage.setItem(key, ref); else ref = localStorage.getItem(key) || '';
+    } catch {}
+    return valid(ref) ? ref : '';
+  })();
+  const INTERNAL = (() => { try { return localStorage.getItem('sg-demo-internal') === '1'; } catch { return false; } })();
+  const isPhone = () => (window.Realtime ? Realtime.isPhone() : /Android|iPhone|iPad|iPod/i.test(navigator.userAgent));
+  const once = new Set();
+  function trackEvent(event, extra = {}, onlyOnce = false) {
+    if (INTERNAL || (onlyOnce && once.has(event))) return; once.add(event);
+    fetch(ENDPOINT, { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ action: 'track', event, ref: REF, device: isPhone() ? 'phone' : 'computer', ...extra }) }).catch(() => {});
+  }
+  (() => {
+    let first = false;
+    try { const k = `sg-demo-opened:${DEMO_KEY}:${REF}`; first = !localStorage.getItem(k); localStorage.setItem(k, '1'); } catch {}
+    let referrer = ''; try { referrer = document.referrer ? new URL(document.referrer).hostname : ''; } catch {}
+    trackEvent('open', { first, referrer });
+  })();
+  let voiceStartedAt = 0;
+
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
   // Each highlight target: the tab it lives on and how to find it. Ids match lib/desk-guide TARGETS (tests check).
@@ -167,7 +197,7 @@
 
   let greeted = false;
   function open() {
-    panel.hidden = false; fab.setAttribute('aria-expanded', 'true'); fab.hidden = true;
+    panel.hidden = false; fab.setAttribute('aria-expanded', 'true'); fab.hidden = true; trackEvent('guide_open', {}, true);
     hello.preload = 'auto'; // fetch the spoken greeting now, so Talk can play it at once
     if (!greeted) { greeted = true; addLine('ai', 'Hi, I’m the desk guide. Ask me how anything here works, or what’s waiting today, and I’ll show you where to click.'); }
     input.focus({ preventScroll: true });
@@ -190,7 +220,7 @@
   // ---------- Typed ----------
   const chat = []; let busy = false;
   async function typed(text) {
-    if (busy) return; busy = true; const mark = chat.length; chat.push({ role: 'user', content: text });
+    if (busy) return; busy = true; trackEvent('question', {}, true); const mark = chat.length; chat.push({ role: 'user', content: text });
     const wait = addLine('ai dg-wait', 'Looking…'); status('Thinking…');
     try {
       for (let round = 0; round <= MAX_TOOL_ROUNDS; round++) {
@@ -249,7 +279,7 @@
       // The AI didn't say the greeting itself, so add it to the conversation for context.
       voice.send({ type: 'conversation.item.create', item: { type: 'message', role: 'assistant', content: [{ type: 'output_text', text: HELLO }] } });
       await greeting; if (!voice) return;
-      track.enabled = true;
+      track.enabled = true; voiceStartedAt = Date.now(); trackEvent('call_start');
       status('Listening. Ask anything, or type below.');
       checkMic(voice);
       voiceTimer = setTimeout(() => stopVoice('Voice paused after 8 minutes. Press Talk to keep going.'), MAX_VOICE_MS);
@@ -276,6 +306,7 @@
   }
   function stopVoice(msg) {
     clearTimeout(voiceTimer); hello.pause();
+    if (voiceStartedAt) { trackEvent('call_end', { seconds: Math.round((Date.now() - voiceStartedAt) / 1000) }); voiceStartedAt = 0; }
     if (voice) { try { voice.close(); } catch {} voice = null; }
     if (stream) { stream.getTracks().forEach(t => t.stop()); stream = null; }
     setMic(false); if (msg) status(msg);
