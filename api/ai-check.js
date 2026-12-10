@@ -100,6 +100,24 @@ module.exports = endpoint({
     return { ok: true };
   },
 
+  // A visitor asked for one of the paid offers shown under the full report.
+  async interest(body) {
+    const t = V.readToken(body.token);
+    if (!t) throw new HttpError(400, 'This check has expired. Please start again.');
+    const offer = { fix: 'AI Visibility Fix', watch: 'AI Visibility Watch' }[body.offer];
+    if (!offer) throw new HttpError(400, 'Unknown offer.');
+    const c = body.contact && typeof body.contact === 'object' ? body.contact : {};
+    const name = str(c.name, 80), email = str(c.email, 254).toLowerCase(), phone = str(c.phone, 30);
+    if (name.length < 2 || !EMAIL_RE.test(email)) throw new HttpError(400, 'Add your name and email above first.');
+    const s = body.summary && typeof body.summary === 'object' ? body.summary : {};
+    await notifyLead({
+      subject: `Wants the ${offer}: ${t.host} (${name})`, replyTo: email,
+      heading: `${name} asked for the ${offer} from their free AI visibility report. Reply to this email to reach them.`,
+      fields: [['Offer', offer], ['Name', name], ['Email', email], ['Mobile', phone], ['Business', t.business], ['Website', t.host], ['Location', t.location], ['Score', s.score], ['Named in', `${Number(s.named) || 0} of ${Number(s.total) || 0} AI answers`], ['Rivals AI named', list(s.rivals, 12, 80).join('; ')], ['Sites AI cited', list(s.sources, 12, 80).join(', ')], ['Fixes shown', list(s.fixes, 3, 200).join(' | ')]]
+    });
+    return { ok: true };
+  },
+
   // Contact details unlock the full report on the page; Social Gear gets the lead with the results.
   async unlock(body) {
     const t = V.readToken(body.token);

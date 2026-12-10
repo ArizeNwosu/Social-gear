@@ -5,7 +5,12 @@
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const listWords = a => a.length < 2 ? a.join('') : `${a.slice(0, -1).join(', ')} and ${a[a.length - 1]}`;
   const CONCURRENCY = 6;
-  let check = null, results = [], unlocked = false;
+  let check = null, results = [], unlocked = false, contact = null;
+  // The paid follow-on to the free check. Prices live here only.
+  const OFFER = {
+    fix: { name: 'AI Visibility Fix', price: 'US$1,500', unit: 'one time' },
+    watch: { name: 'AI Visibility Watch', price: 'US$300', unit: 'a month' }
+  };
 
   async function api(body) {
     const res = await fetch('/api/ai-check', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
@@ -123,7 +128,7 @@
       <p class="quiet">Social Gear gets your details and results so we can follow up. Nothing else.</p></div>`;
     $('vc-contact').addEventListener('submit', async e => {
       e.preventDefault();
-      const contact = { name: $('vc-name').value.trim(), email: $('vc-email').value.trim(), phone: $('vc-phone').value.trim() };
+      contact = { name: $('vc-name').value.trim(), email: $('vc-email').value.trim(), phone: $('vc-phone').value.trim() };
       const err = $('vc-contact-error');
       if (contact.name.length < 2 || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(contact.email)) { err.textContent = 'Add your name and a valid email.'; return; }
       err.textContent = ''; e.submitter && (e.submitter.disabled = true);
@@ -150,11 +155,54 @@
       ${fixes.length ? `<h3>Your top ${fixes.length} fix${fixes.length > 1 ? 'es' : ''}</h3><div class="opps">${fixes.map((f, i) => `<div class="opp"><div class="opp-num">${i + 1}</div><div><h4>${esc(f.title)}</h4><p>${esc(f.text)}</p></div></div>`).join('')}</div>` : ''}
       <h3>Site basics</h3><ul class="vc-basics">${basics}</ul>
       <h3>What the assistants said</h3>${samples}
-      <div class="next"><div><p class="eyebrow">Want help?</p><h3>We can fix what this found.</h3><p>Social Gear builds the pages, listings and structured data that help AI recommend you, then re-checks your score.</p></div><div class="next-actions"><a class="button" href="book.html">Book a free call ↗</a><button class="link-button" id="vc-pdf2">Download report (PDF)</button><button class="link-button" id="vc-restart">Check another website</button></div></div>
+      ${offerBlock(t)}
+      <div class="next-actions vc-tail"><button class="link-button" id="vc-pdf2">Download report (PDF)</button><button class="link-button" id="vc-restart">Check another website</button></div>
       <p class="quiet">Results are a snapshot of answers given today. AI answers vary, so re-check now and then.</p>`;
     $('vc-restart').onclick = restart;
     $('vc-pdf').onclick = $('vc-pdf2').onclick = exportPdf;
+    document.querySelectorAll('[data-offer]').forEach(b => { b.onclick = () => interest(b); });
   }
+
+  // What Social Gear would do, built from this report's own findings.
+  function offerBlock(t) {
+    const missed = check.basics.checks.filter(c => c.earned < c.points);
+    const sites = t.sources.slice(0, 5).map(x => x.host);
+    const fixItems = [
+      missed.length ? `Fix the ${missed.length} site basic${missed.length > 1 ? 's' : ''} this check flagged: ${listWords(missed.map(c => c.label.charAt(0).toLowerCase() + c.label.slice(1)))}.` : 'Tighten the structured data, FAQ and service-area wording AI reads.',
+      `Write and publish a page that answers “${check.questions[0]}”, with your services, area and proof.`,
+      sites.length ? `Claim or complete your profiles on the sites AI relied on: ${listWords(sites)}.` : 'Claim or complete your profiles on the directories and review sites in your market.',
+      'Re-run this check 30 days later and send you the before and after.'
+    ];
+    const watchItems = [
+      `A fresh check every month on ${listWords(check.engines.map(e => e.label))}, with the same questions, so changes are real.`,
+      'A short email: your score, who gained or lost ground, and the sites AI is reading.',
+      'One improvement made for you each month: a new answer page, a listing fix or a review push.'
+    ];
+    const lead = t.score < 70 ? 'fix' : 'watch';
+    const card = (key, items, note) => `<div class="vc-offer${key === lead ? ' lead' : ''}"><p class="eyebrow">${key === lead ? 'Recommended for you' : key === 'fix' ? 'Get recommended' : 'Stay recommended'}</p>
+      <h4>${OFFER[key].name}</h4><p class="vc-price"><b>${OFFER[key].price}</b> ${OFFER[key].unit}</p>
+      <ul>${items.map(i => `<li>${esc(i)}</li>`).join('')}</ul>${note ? `<p class="vc-note">${note}</p>` : ''}
+      <button type="button" class="button${key === lead ? '' : ' secondary'}" data-offer="${key}">I want the ${OFFER[key].name.replace('AI Visibility ', '')} →</button></div>`;
+    return `<section class="vc-offers" aria-labelledby="vc-offer-title"><h3 id="vc-offer-title">Want AI to recommend ${esc(check.business)}?</h3>
+      <p class="vc-p">Social Gear does the work this report points to. No one can promise what an AI will say, but every step goes after the reasons it picks someone else.</p>
+      <div class="vc-offer-grid">${card('fix', fixItems)}${card('watch', watchItems, 'Monthly. Cancel any time.')}</div>
+      <p class="vc-p vc-or">Not sure yet? <a href="book.html">Book a free call ↗</a></p>
+      <p class="site-status" id="vc-offer-status" role="status"></p></section>`;
+  }
+
+  async function interest(btn) {
+    const status = $('vc-offer-status'), offer = btn.dataset.offer;
+    document.querySelectorAll('[data-offer]').forEach(b => { b.disabled = true; });
+    status.className = 'site-status loading'; status.textContent = 'Sending…';
+    try {
+      await api({ action: 'interest', token: check.token, offer, contact, summary: summary(tally()) });
+      status.className = 'site-status'; status.textContent = `Thanks, ${contact.name.split(' ')[0]}. Social Gear will email you at ${contact.email} about the ${OFFER[offer].name}.`;
+    } catch (err) {
+      status.className = 'site-status error'; status.textContent = err.message;
+      document.querySelectorAll('[data-offer]').forEach(b => { b.disabled = false; });
+    }
+  }
+
 
   // The browser's print dialog saves the report as a PDF ("Save as PDF"); print styles in ai-check.css keep only the report.
   function exportPdf() {
