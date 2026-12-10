@@ -45,3 +45,18 @@
  .vc-answer summary{list-style:none}.vc-answer summary::-webkit-details-marker{display:none}
  .report h3{break-after:avoid}
 }
+.vc-offers{margin-top:48px}
+.vc-offer-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:18px 0 10px}
+.vc-offer{background:#fffefa;border:1px solid #d9ded1;border-radius:16px;padding:26px;display:flex;flex-direction:column}
+.vc-offer.lead{background:#203c2f;border-color:#203c2f;color:#f3f6ee}.vc-offer.lead .eyebrow{color:#d9fa62}.vc-offer.lead li,.vc-offer.lead .vc-note,.vc-offer.lead .vc-price{color:#c4cfbb}.vc-offer.lead h4,.vc-offer.lead .vc-price b{color:#fff}
+.vc-offer h4{font:600 24px Manrope;letter-spacing:-.6px;margin:6px 0 4px;color:#203b30}
+.vc-price{margin:0 0 14px;color:#5f6a59}.vc-price b{font:700 26px Manrope;color:#244d3d;font-variant-numeric:tabular-nums}
+.vc-offer ul{margin:0 0 14px;padding-left:20px;display:grid;gap:8px;line-height:1.55;font-size:15px;color:#4f5a4a;flex:1}
+.vc-note{font-size:13px;margin:0 0 14px;color:#5f6a59}
+.vc-offer .button{align-self:flex-start}
+.vc-offer.lead .button{background:#d9fa62;color:#203c2f;border-color:#d9fa62}
+.vc-offer .button.secondary{background:transparent;color:#244d3d;border:1px solid #244d3d}
+.vc-or{margin-top:4px}
+.vc-tail{flex-direction:row;gap:24px;margin-top:28px}
+@media(max-width:800px){.vc-offer-grid{grid-template-columns:1fr}}
+@media print{.vc-offer .button,.vc-or,#vc-offer-status{display:none!important}.vc-offer{break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
