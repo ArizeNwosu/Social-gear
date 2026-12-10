@@ -67,3 +67,18 @@ test('the page is wired up and reachable at /free-ai-check', () => {
   assert.ok(vercel.rewrites.some(r => r.source === '/free-ai-check' && r.destination === '/ai-check.html'));
   assert.match(fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8'), /free-ai-check/);
 });
+
+test('Claude answers report the sites it cited, or else the sites it searched', () => {
+  const cited = V.claudeAnswer([
+    { type: 'server_tool_use', name: 'web_search' },
+    { type: 'web_search_tool_result', content: [{ type: 'web_search_result', url: 'https://www.yelp.com/x' }, { type: 'web_search_result', url: 'https://clutch.co/y' }] },
+    { type: 'text', text: 'Try Bob’s Pipes.', citations: [{ type: 'web_search_result_location', url: 'https://www.yelp.com/x' }] }
+  ]);
+  assert.strictEqual(cited.text, 'Try Bob’s Pipes.');
+  assert.deepStrictEqual(cited.sources, ['yelp.com']);
+  const searched = V.claudeAnswer([
+    { type: 'web_search_tool_result', content: [{ type: 'web_search_result', url: 'https://clutch.co/y' }] },
+    { type: 'text', text: 'Some options.' }
+  ]);
+  assert.deepStrictEqual(searched.sources, ['clutch.co']);
+});
