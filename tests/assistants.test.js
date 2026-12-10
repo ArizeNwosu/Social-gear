@@ -407,7 +407,7 @@ test('receptionist call: her audio starts after the ringing and before the greet
   assert.ok(suspend > 0 && suspend < start && start < say, 'ring engine stops, then audio starts, then she speaks');
   for (const page of ['proposals/conejo-chamber.html', 'proposals/stone-supply-co.html', 'audit.html']) {
     const html = fs.readFileSync(path.join(__dirname, '..', page), 'utf8');
-    assert.match(html, /realtime\.js\?v=11/, page);
+    assert.match(html, /realtime\.js\?v=12/, page);
   }
 });
 
@@ -549,7 +549,7 @@ test('receptionist never sits in silence after a goodbye', () => {
   assert.match(js, /else if \(closing === null\) goodbyeWithoutHangUp\(ev\)/);
   // end_call after her audio already finished: hang up now instead of waiting for an event that already happened.
   assert.match(js, /if \(endingAfterGoodbye && !playing && !callerTalking\) hangUpWhenQuiet\(\)/);
-  for (const page of ['proposals/conejo-chamber.html', 'proposals/stone-supply-co.html']) assert.match(fs.readFileSync(path.join(__dirname, '..', page), 'utf8'), /receptionist\.js\?v=12/);
+  for (const page of ['proposals/conejo-chamber.html', 'proposals/stone-supply-co.html']) assert.match(fs.readFileSync(path.join(__dirname, '..', page), 'utf8'), /receptionist\.js\?v=13/);
 });
 
 test('every registered receptionist has a noindex call page wired to it', () => {
@@ -562,7 +562,7 @@ test('every registered receptionist has a noindex call page wired to it', () => 
     const html = fs.readFileSync(path.join(__dirname, '..', 'proposals', `${slug}.html`), 'utf8');
     assert.match(html, new RegExp(`data-business="${slug}"`), slug);
     assert.match(html, /<meta name="robots" content="noindex, nofollow">/, slug);
-    assert.match(html, /realtime\.js\?v=11/, slug); assert.match(html, /receptionist\.js\?v=12/, slug);
+    assert.match(html, /realtime\.js\?v=12/, slug); assert.match(html, /receptionist\.js\?v=13/, slug);
     assert.match(html, /Not an official/i, slug);
   }
 });
@@ -665,4 +665,31 @@ test('call emails name the link code; the page sends its code with each step', a
   const js = require('node:fs').readFileSync(require('node:path').join(__dirname, '..', 'receptionist.js'), 'utf8');
   for (const ev of ["track('open'", "track('call_start')", "track('call_end'"]) assert.ok(js.includes(ev), ev);
   assert.match(js, /keepalive: true/);
+});
+
+test('calls cut short still email what was said, marked dropped or cut off; the page reports them once', async () => {
+  process.env.OPENAI_API_KEY = 'test'; delete process.env.AUDIT_LEADS_SHEET_ID;
+  const mail = captureMail(); const logs = []; const orig = console.log; console.log = (...a) => logs.push(a.join(' '));
+  try {
+    const api = require('../api/receptionist');
+    global.fetch = async () => Response.json({ choices: [{ message: { content: JSON.stringify({ caller_name: 'Matt', message: 'Thanks Matt' }) } }] });
+    const said = [{ role: 'user', content: 'Hi, Matt here, I have a question about a listing.' }];
+    await call(api, { action: 'summary', business: 'colliers-heyn', ended: 'left', ref: 'matt', seconds: 40, messages: said });
+    assert.match(mail.sent[0].subject, /^Call cut off: Nora .*: Matt via link "matt"/);
+    assert.match(mail.sent[0].text, /How the call ended: caller left the page mid-call/);
+    assert.match(mail.sent[0].text, /Matt here/);
+    await call(api, { action: 'summary', business: 'colliers-heyn', ended: 'dropped', ref: 'matt', messages: said });
+    assert.match(mail.sent[1].subject, /^Call dropped: Nora /);
+    await call(api, { action: 'summary', business: 'colliers-heyn', ended: 'nonsense', ref: 'matt', messages: said });
+    assert.match(mail.sent[2].subject, /^New call to Nora /, 'unknown endings count as a normal hang-up');
+    assert.ok(logs.some(l => /call cut off/.test(l) && /"Link code":"matt"/.test(l)));
+  } finally { mail.restore(); console.log = orig; }
+  const read = f => require('node:fs').readFileSync(require('node:path').join(__dirname, '..', f), 'utf8');
+  const js = read('receptionist.js'), rt = read('realtime.js');
+  assert.match(js, /addEventListener\('pagehide', reportInterrupted\)/);
+  assert.match(js, /visibilityState === 'hidden'\) reportInterrupted\(\)/);
+  assert.match(js, /if \(!active \|\| interrupted\) return;/, 'one cut-off email per call');
+  assert.match(js, /onDrop: \(\) => \{ if \(active\) endCall\('dropped'\); \}/);
+  assert.match(js, /transcriptSoFar\(\)\.slice\(-60\)/, 'never more turns than the server accepts');
+  assert.match(rt, /pc\.onconnectionstatechange/); assert.match(rt, /dc\.onclose = drop/);
 });

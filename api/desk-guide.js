@@ -3,6 +3,10 @@
 // conversation, so it never stores or sees more of the desk's data than the tool results the browser sends back.
 const GUIDE = require('../lib/desk-guide');
 const { HttpError, chatTools, realtimeSecret, endpoint } = require('../lib/openai');
+const { trackDemo } = require('../lib/demo-activity');
+
+const DEMO = 'EPOCH Projects Proposal Desk', GUIDE_LABEL = 'Desk guide';
+const TRACKED = ['open', 'guide_open', 'question', 'call_start', 'call_end'];
 
 const MAX_MESSAGES = 80;
 const MAX_TEXT = 1200, MAX_TOOL_OUTPUT = 6000, MAX_CALLS = 8;
@@ -61,6 +65,13 @@ module.exports = endpoint({
     const reply = String(out.content || '').trim().slice(0, 1500);
     if (!calls.length && !reply) throw new HttpError(502, 'The assistant is unavailable right now. Please try again.');
     return { reply, tool_calls: calls };
+  },
+  // Who is trying the desk: page opened, guide opened, first typed question, voice started/ended, tied to the
+  // prospect's link code (?r=alli). Never receives what they asked.
+  async track(body) {
+    if (!TRACKED.includes(body.event)) throw new HttpError(400, 'Unknown event.');
+    return trackDemo({ business: DEMO, receptionist: GUIDE_LABEL, ref: body.ref, event: body.event, device: body.device,
+      seconds: body.seconds, first: body.first === true, referrer: String(body.referrer || '').slice(0, 200) });
   }
 });
 
