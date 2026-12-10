@@ -18,7 +18,7 @@ Return JSON: {
  "what_they_do": one plain sentence,
  "category": what a customer would call this kind of business, plural, e.g. "family dentists", "commercial roofing contractors",
  "location": "City, State" (or the region the site names), or "",
- "questions": exactly 3 questions a customer would ask an AI assistant to find this kind of business, in natural words. Each must name the location when there is one. Never include the business's own name. Example: "Who are the best family dentists in Thousand Oaks, CA?"
+ "questions": exactly 3 questions a customer would ask an AI assistant when choosing a business to hire or buy from, in natural words. Every question must ask the assistant to recommend or name specific businesses or providers (who, which, recommend), never a how-to or general-advice question. Each must name the location when there is one; with no location, ask for providers in the country the site serves (e.g. "in the US"). Never include the business's own name. Examples: "Who are the best family dentists in Thousand Oaks, CA?", "Which companies offer AI automation services for small businesses in the US?"
 }`;
 
 const EXTRACT_PROMPT = `List the businesses, companies or professionals that this AI answer recommends or names as options. Copy each name exactly as written in the answer. Do not add any name that is not in the answer. Leave out directories and review sites (Yelp, Google, Angi and similar) unless the answer recommends them as a provider. Return JSON: {"names": [..]}.`;
