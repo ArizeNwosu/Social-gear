@@ -25,5 +25,16 @@
       "destination": "/proposals/conejo-chamber.html",
       "permanent": false
     }
-  ]
+  ],
+  "rewrites": [
+    {
+      "source": "/free-ai-check",
+      "destination": "/ai-check.html"
+    }
+  ],
+  "functions": {
+    "api/ai-check.js": {
+      "maxDuration": 60
+    }
+  }
 }
