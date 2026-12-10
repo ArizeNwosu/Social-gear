@@ -35,3 +35,13 @@
 .vc-faq details{border-bottom:1px solid #d9ded1;padding:16px 0}.vc-faq summary{cursor:pointer;font:600 18px Manrope;color:#203b30}.vc-faq p{color:#4f5a4a;line-height:1.7;margin:10px 0 0;max-width:760px}
 .vc-cta{margin-top:36px}
 @media(max-width:800px){.vc-cols,.vc-grid,.vc-bands{grid-template-columns:1fr}.vc-engines{margin-top:-24px}}
+.vc-export{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:8px 0 8px}.vc-export span{font-size:14px;color:#5f6a59}
+.vc-print-head{display:none}
+@media print{
+ .vc-heading,#vc-start,#vc-run,.vc-explain,.vc-export,.next-actions,.vc-unlock{display:none!important}
+ .vc-print-head{display:block;font:600 14px Manrope;color:#244d3d;margin:0 0 14px}
+ .vc-engines li,.vc-rivals li,.vc-basics li,.vc-answer,.vc-sources li{break-inside:avoid}
+ .vc-engines{margin-top:0}
+ .vc-answer summary{list-style:none}.vc-answer summary::-webkit-details-marker{display:none}
+ .report h3{break-after:avoid}
+}

@@ -105,6 +105,7 @@
     api({ action: 'finish', token: check.token, summary: summary(t) }).catch(() => {});
     const engineRows = t.byEngine.map(e => `<li><b>${esc(e.label)}</b><span>${e.total ? `named you in ${e.named} of ${e.total} answers` : 'didn’t answer'}</span></li>`).join('');
     $('vc-report').innerHTML = `
+      <p class="vc-print-head">✳ Social Gear AI · Free AI visibility check · ${esc(new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }))} · social-gear.com/free-ai-check</p>
       <div class="report-hero"><div><p class="eyebrow">AI visibility · ${esc(check.host)}</p><h2>${esc(band(t.score))}</h2>
         <p>We asked ${esc(listWords(check.engines.map(e => e.label)))} ${t.total} times who to choose for ${esc(check.category || 'your kind of business')}${check.location ? ` in ${esc(check.location)}` : ''}. ${esc(check.business)} was named in <b>${t.named}</b> of those answers.${t.failed ? ` (${t.failed} ask${t.failed > 1 ? 's' : ''} didn’t come back and ${t.failed > 1 ? 'aren’t' : 'isn’t'} counted.)` : ''}</p></div>
         <div class="score" style="--s:${t.score}"><div><b>${t.score}</b><small>out of 100</small></div></div></div>
@@ -143,14 +144,28 @@
       return `<details class="vc-answer"><summary>“${esc(q)}”<span>${rs.filter(r => r.named).length}/${rs.length} named you</span></summary><p class="vc-said"><b>${esc(label)} said:</b> ${esc(pick.excerpt)}${pick.excerpt.length >= 700 ? '…' : ''}</p></details>`;
     }).join('');
     $('vc-full').innerHTML = `
+      <div class="vc-export"><button type="button" class="button" id="vc-pdf">Download report (PDF) ↓</button><span>Saves the whole report as a PDF you can keep or share.</span></div>
       <h3>Who AI recommends</h3>${rivals}
       <h3>The sites AI relied on</h3><p class="vc-p">The websites the assistants cited while answering. Being listed and reviewed on these is how you get into the answer.</p>${sources}
       ${fixes.length ? `<h3>Your top ${fixes.length} fix${fixes.length > 1 ? 'es' : ''}</h3><div class="opps">${fixes.map((f, i) => `<div class="opp"><div class="opp-num">${i + 1}</div><div><h4>${esc(f.title)}</h4><p>${esc(f.text)}</p></div></div>`).join('')}</div>` : ''}
       <h3>Site basics</h3><ul class="vc-basics">${basics}</ul>
       <h3>What the assistants said</h3>${samples}
-      <div class="next"><div><p class="eyebrow">Want help?</p><h3>We can fix what this found.</h3><p>Social Gear builds the pages, listings and structured data that help AI recommend you, then re-checks your score.</p></div><div class="next-actions"><a class="button" href="book.html">Book a free call ↗</a><button class="link-button" id="vc-restart">Check another website</button></div></div>
+      <div class="next"><div><p class="eyebrow">Want help?</p><h3>We can fix what this found.</h3><p>Social Gear builds the pages, listings and structured data that help AI recommend you, then re-checks your score.</p></div><div class="next-actions"><a class="button" href="book.html">Book a free call ↗</a><button class="link-button" id="vc-pdf2">Download report (PDF)</button><button class="link-button" id="vc-restart">Check another website</button></div></div>
       <p class="quiet">Results are a snapshot of answers given today. AI answers vary, so re-check now and then.</p>`;
     $('vc-restart').onclick = restart;
+    $('vc-pdf').onclick = $('vc-pdf2').onclick = exportPdf;
+  }
+
+  // The browser's print dialog saves the report as a PDF ("Save as PDF"); print styles in ai-check.css keep only the report.
+  function exportPdf() {
+    const title = document.title, open = [...document.querySelectorAll('#vc-report details:not([open])')];
+    const date = new Date().toLocaleDateString('en-CA');
+    document.title = `AI visibility report - ${check.host} - ${date}`;
+    open.forEach(d => { d.open = true; });
+    document.body.classList.add('vc-printing');
+    const done = () => { document.title = title; open.forEach(d => { d.open = false; }); document.body.classList.remove('vc-printing'); removeEventListener('afterprint', done); };
+    addEventListener('afterprint', done);
+    window.print();
   }
 
   function restart() { check = null; results = []; $('vc-url').value = ''; show('vc-start'); $('vc-start').scrollIntoView({ behavior: 'smooth', block: 'start' }); $('vc-url').focus(); }
