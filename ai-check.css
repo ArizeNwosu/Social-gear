@@ -1,0 +1,37 @@
+/* Free AI visibility check (ai-check.html). Builds on audit.css. */
+.vc-heading .eyebrow{color:#65834e;margin-bottom:14px}
+.vc-ticks{list-style:none;padding:0;margin:18px 0 6px;display:flex;flex-wrap:wrap;gap:8px 22px;color:#25392e;font-size:15px}
+.vc-ticks li:before{content:'✓';font-weight:700;color:#65834e;margin-right:8px}
+.vc-questions{margin:0 0 22px;padding-left:22px;display:grid;gap:8px;color:#25392e;line-height:1.5}
+#vc-run .progress{height:8px;margin-top:6px}
+.vc-engines{list-style:none;padding:0;margin:-24px 0 32px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.vc-engines li{background:#fffefa;border:1px solid #d9ded1;border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:2px}
+.vc-engines b{font:600 16px Manrope;color:#203b30}.vc-engines span{font-size:14px;color:#5f6a59}
+.vc-unlock h3{margin:0 0 8px!important;font:500 28px/1.2 Manrope;letter-spacing:-.8px}
+.vc-rivals{margin:0;padding:0;list-style:none;display:grid;gap:8px;counter-reset:r}
+.vc-rivals li{counter-increment:r;background:#fffefa;border:1px solid #d9ded1;border-radius:12px;padding:14px 16px 14px 52px;position:relative;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.vc-rivals li:before{content:counter(r);position:absolute;left:16px;top:12px;width:26px;height:26px;border-radius:50%;background:#e1edc5;display:grid;place-items:center;font:700 13px Manrope;color:#244d3d}
+.vc-rivals b{font:600 16px Manrope;color:#203b30}.vc-rivals span{font-size:14px;color:#5f6a59}
+.vc-sources{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px}
+.vc-sources li{background:#eef3e3;border-radius:20px;padding:8px 14px;font-size:14px;font-weight:600;color:#244d3d}.vc-sources span{margin-left:8px;color:#65834e;font-weight:500}
+.vc-basics{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.vc-basics li{background:#fffefa;border:1px solid #d9ded1;border-radius:12px;padding:14px 70px 14px 48px;position:relative;line-height:1.5}
+.vc-basics li:before{position:absolute;left:18px;top:14px;font-weight:700}
+.vc-basics li.pass:before{content:'✓';color:#65834e}.vc-basics li.miss:before{content:'!';color:#923b2a}
+.vc-basics b{display:block;font:600 16px Manrope;color:#203b30}.vc-basics span{font-size:14px;color:#4f5a4a}
+.vc-basics em{position:absolute;right:16px;top:14px;font-style:normal;font-weight:700;color:#244d3d;font-variant-numeric:tabular-nums}
+.vc-answer{background:#fffefa;border:1px solid #d9ded1;border-radius:12px;margin-bottom:8px}
+.vc-answer summary{cursor:pointer;padding:14px 16px;font-weight:600;color:#203b30;display:flex;justify-content:space-between;gap:16px;line-height:1.5}
+.vc-answer summary span{font-weight:500;font-size:14px;color:#5f6a59;white-space:nowrap}
+.vc-said{margin:0;padding:0 16px 16px;line-height:1.65;color:#4f5a4a;font-size:15px;white-space:pre-wrap}
+.vc-p{color:#4f5a4a;line-height:1.7;max-width:720px;margin:0 0 16px}
+.vc-explain{padding-bottom:90px}
+.vc-explain>h2,.vc-cols h2{font:500 30px/1.2 Manrope;letter-spacing:-.8px;margin:56px 0 16px}
+.vc-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}.vc-cols h2{font-size:22px;margin:0 0 8px}.vc-cols p{color:#4f5a4a;line-height:1.7;margin:0}
+.vc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.vc-grid>div{background:#fffefa;border:1px solid #d9ded1;border-radius:14px;padding:22px}.vc-grid b{font:600 18px Manrope;color:#203b30}.vc-grid p{color:#4f5a4a;line-height:1.65;margin:8px 0 0;font-size:15px}
+.vc-bands{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.vc-bands div{border-radius:14px;padding:20px;background:#eef3e3}.vc-bands div:first-child{background:#d9fa62}.vc-bands b{display:block;font:700 22px Manrope;color:#203b30;font-variant-numeric:tabular-nums}.vc-bands span{color:#4f5a4a;line-height:1.6;font-size:15px}
+.vc-steps{padding-left:22px;display:grid;gap:10px;line-height:1.65;color:#4f5a4a;max-width:760px}.vc-steps b{color:#25392e}
+.vc-faq details{border-bottom:1px solid #d9ded1;padding:16px 0}.vc-faq summary{cursor:pointer;font:600 18px Manrope;color:#203b30}.vc-faq p{color:#4f5a4a;line-height:1.7;margin:10px 0 0;max-width:760px}
+.vc-cta{margin-top:36px}
+@media(max-width:800px){.vc-cols,.vc-grid,.vc-bands{grid-template-columns:1fr}.vc-engines{margin-top:-24px}}
