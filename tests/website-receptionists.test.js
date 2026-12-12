@@ -9,7 +9,7 @@ test('website receptionists: pages on disk match the generator', () => {
 test('website receptionists: prompt is grounded, safe, and can name every page', () => {
   for (const r of built) {
     const prompt = r.systemPrompt(new Date(), { voice: true });
-    assert.match(prompt, /^WEBSITE FACTS/, r.slug); assert.match(prompt, /call 911/, r.slug); assert.match(prompt, /UNCLEAR AUDIO/, r.slug);
+    assert.match(prompt, /^WEBSITE FACTS/, r.slug); assert.match(prompt, /call 911/, r.slug); assert.match(prompt, /NEVER INVENT/, r.slug); assert.match(prompt, /UNCLEAR AUDIO/, r.slug);
     assert.ok(r.FACTS.includes(r.page.phone), `${r.slug}: phone on the page is in the facts`);
     const names = r.pages.map(p => p.name.toLowerCase());
     assert.equal(new Set(names).size, names.length, r.slug);
