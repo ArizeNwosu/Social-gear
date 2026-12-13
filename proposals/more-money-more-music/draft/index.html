@@ -441,6 +441,7 @@ a:not(.btn):active{opacity:.6}
   document.querySelectorAll('form[data-signup]').forEach(function(form){
     form.addEventListener('submit',function(e){
       e.preventDefault();
+      if(form.classList.contains('done')) return;          // after sign-up the answer box takes over
       var name=form.elements.first_name.value.trim(), email=form.elements.email.value.trim(), err=form.querySelector('.err');
       if(form.elements.website.value) return;            // honeypot: a bot filled the hidden field
       if(!name){ err.textContent='Enter your first name.'; form.elements.first_name.focus(); return; }
