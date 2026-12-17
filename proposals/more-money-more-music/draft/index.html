@@ -240,13 +240,13 @@ a:not(.btn):active{opacity:.6}
       </div>
       <form class="card" id="form-top" data-signup novalidate>
         <h3>Join the Founding List</h3>
-        <p class="small">Get first access to the Beginning Piano Crash Course for <b>$49 at launch</b>. Regular price is $59. Both are one-time payments.</p>
+        <p class="small">Get a free first piano lesson plan, plus first access to the course at the <b>$49 founding price</b>.</p>
         <label for="top-name">First name</label>
         <input type="text" id="top-name" name="first_name" autocomplete="given-name" autocapitalize="words" autocorrect="off" spellcheck="false" enterkeyhint="next" maxlength="60" required>
         <label for="top-email">Email</label>
         <input type="email" id="top-email" name="email" autocomplete="email" inputmode="email" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go" maxlength="254" required>
         <div class="hp" aria-hidden="true"><label for="top-web">Website</label><input type="text" id="top-web" name="website" tabindex="-1" autocomplete="off"></div>
-        <button class="btn" type="submit">Join the Founding List</button>
+        <button class="btn" type="submit">Send me the free lesson plan</button>
         <p class="err" role="alert"></p>
         <p class="fine">No spam. Unsubscribe at any time. <a href="privacy.html">Privacy</a></p>
       </form>
@@ -289,7 +289,7 @@ a:not(.btn):active{opacity:.6}
       </tbody>
       <tfoot><tr><td>Total</td><td></td><td></td><td>13</td><td>$455</td></tr></tfoot>
     </table></div>
-    <p class="big">That’s <b>$1,820 a month from piano alone!</b> This example uses average U.S. lesson rates and counts only what students pay above their existing voice lesson rate as added revenue.</p>
+    <p class="big">That’s <b>$1,820 a month from piano alone!</b> This conservative example uses average U.S. lesson rates and counts only what students pay above their existing voice lesson rate as added revenue.</p>
     <p class="big">A 30-minute combo gives young kids 15 minutes each of singing and piano. As they grow, they can move up to a one-hour combo that brings in more income.</p>
   </div>
 </section>
@@ -352,12 +352,13 @@ a:not(.btn):active{opacity:.6}
     </div>
     <form class="card" id="form-bottom" data-signup novalidate>
       <h3>Join the Founding List</h3>
+      <p class="small">Get a free first piano lesson plan, plus first access to the course at the <b>$49 founding price</b>.</p>
       <label for="bot-name">First name</label>
       <input type="text" id="bot-name" name="first_name" autocomplete="given-name" autocapitalize="words" autocorrect="off" spellcheck="false" enterkeyhint="next" maxlength="60" required>
       <label for="bot-email">Email</label>
       <input type="email" id="bot-email" name="email" autocomplete="email" inputmode="email" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go" maxlength="254" required>
       <div class="hp" aria-hidden="true"><label for="bot-web">Website</label><input type="text" id="bot-web" name="website" tabindex="-1" autocomplete="off"></div>
-      <button class="btn" type="submit">Join the Founding List</button>
+      <button class="btn" type="submit">Send me the free lesson plan</button>
       <p class="err" role="alert"></p>
       <p class="fine">No spam. Unsubscribe at any time. <a href="privacy.html">Privacy</a></p>
     </form>
@@ -401,13 +402,6 @@ a:not(.btn):active{opacity:.6}
         subscriptions:{email:{marketing:{consent:'SUBSCRIBED'}}}}}}},
       relationships:{list:{data:{type:'list',id:KLAVIYO.list}}}}});
   }
-  // The answer to the thank-you question goes to Klaviyo as an event on the same profile.
-  function sendAnswer(email,answer){
-    return klaviyo('events',{data:{type:'event',attributes:{
-      properties:{answer:answer},
-      metric:{data:{type:'metric',attributes:{name:'Founding List Answer'}}},
-      profile:{data:{type:'profile',attributes:{email:email}}}}}});
-  }
 
   function utm(){
     var p=new URLSearchParams(location.search),o={};
@@ -416,23 +410,15 @@ a:not(.btn):active{opacity:.6}
   }
   function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;return e;}
 
+  var PDF_URL='media/first-piano-lesson-plan.pdf';
   function thanks(form,name,email){
-    var id=form.id;
     form.classList.add('done');
     form.textContent='';
-    form.appendChild(el('h3',null,'You are on the list'+(name?', '+name:'')+'.'));
-    form.appendChild(el('p','small','You will hear from Angela first when the course opens.'));
-    var lab=el('label',null,'One question: what is your biggest struggle with earning from teaching?');
-    lab.setAttribute('for',id+'-q'); form.appendChild(lab);
-    var ta=el('textarea'); ta.id=id+'-q'; ta.maxLength=600; form.appendChild(ta);
-    var b=el('button','btn','Send my answer'); b.type='submit'; form.appendChild(b);
-    form.onsubmit=function(e){
-      e.preventDefault();
-      var a=ta.value.trim(); if(a) sendAnswer(email,a.slice(0,600)).catch(function(){});
-      form.textContent='';
-      form.appendChild(el('h3',null,'Thank you.'));
-      form.appendChild(el('p','small','Your answer helps Angela build the course.'));
-    };
+    form.appendChild(el('h3',null,'You\u2019re on the list!'));
+    var p=el('p',null,'Download your free first piano lesson plan here: ');
+    var a=el('a',null,'First Piano Lesson Plan (PDF)'); a.href=PDF_URL; a.target='_blank'; a.rel='noopener';
+    p.appendChild(a); p.appendChild(document.createTextNode('. I\u2019ve also sent it to your email.')); form.appendChild(p);
+    var b=el('a','btn','Download the lesson plan'); b.href=PDF_URL; b.target='_blank'; b.rel='noopener'; form.appendChild(b);
     form.querySelector('h3').setAttribute('tabindex','-1'); form.querySelector('h3').focus({preventScroll:true});
     form.scrollIntoView({block:'center'});
     document.dispatchEvent(new Event('signup:done'));
@@ -441,7 +427,7 @@ a:not(.btn):active{opacity:.6}
   document.querySelectorAll('form[data-signup]').forEach(function(form){
     form.addEventListener('submit',function(e){
       e.preventDefault();
-      if(form.classList.contains('done')) return;          // after sign-up the answer box takes over
+      if(form.classList.contains('done')) return;          // form already replaced by the thank-you message
       var name=form.elements.first_name.value.trim(), email=form.elements.email.value.trim(), err=form.querySelector('.err');
       if(form.elements.website.value) return;            // honeypot: a bot filled the hidden field
       if(!name){ err.textContent='Enter your first name.'; form.elements.first_name.focus(); return; }
@@ -452,7 +438,7 @@ a:not(.btn):active{opacity:.6}
         if(!r||!r.ok) throw new Error('failed');
         thanks(form,name,email);
       }).catch(function(){
-        btn.disabled=false; btn.textContent='Join the Founding List';
+        btn.disabled=false; btn.textContent='Send me the free lesson plan';
         err.textContent='That did not go through. Check your connection and try again.';
       });
     });
