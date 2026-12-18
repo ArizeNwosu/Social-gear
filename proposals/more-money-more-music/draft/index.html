@@ -393,6 +393,13 @@ a:not(.btn):active{opacity:.6}
       body:JSON.stringify(body)
     }).then(function(r){ return {ok:r.status===202||r.ok, status:r.status}; });
   }
+  function sendAnswer(email,answer){
+    return klaviyo('events',{data:{type:'event',attributes:{
+      properties:{answer:answer},
+      metric:{data:{type:'metric',attributes:{name:'Founding List Answer'}}},
+      profile:{data:{type:'profile',attributes:{email:email}}}}}});
+  }
+
   function submitSignup(d){
     var props={signup_form:d.form, signup_page:location.hostname+location.pathname};
     ['utm_source','utm_medium','utm_campaign'].forEach(function(k){ if(d[k]) props[k]=d[k]; });
@@ -418,7 +425,19 @@ a:not(.btn):active{opacity:.6}
     var p=el('p',null,'Download your free first piano lesson plan here: ');
     var a=el('a',null,'First Piano Lesson Plan (PDF)'); a.href=PDF_URL; a.target='_blank'; a.rel='noopener';
     p.appendChild(a); p.appendChild(document.createTextNode('. I\u2019ve also sent it to your email.')); form.appendChild(p);
-    var b=el('a','btn','Download the lesson plan'); b.href=PDF_URL; b.target='_blank'; b.rel='noopener'; form.appendChild(b);
+    var lab=el('label',null,'One question: what is your biggest struggle with earning from teaching?');
+    lab.setAttribute('for',form.id+'-q'); form.appendChild(lab);
+    var ta=el('textarea'); ta.id=form.id+'-q'; ta.maxLength=600; form.appendChild(ta);
+    var b=el('button','btn','Send my answer'); b.type='submit'; form.appendChild(b);
+    form.onsubmit=function(e){
+      e.preventDefault();
+      var v=ta.value.trim(); if(v) sendAnswer(email,v.slice(0,600)).catch(function(){});
+      form.textContent='';
+      form.appendChild(el('h3',null,'Thank you.'));
+      var p2=el('p',null,'Your answer helps Angela build the course. Your lesson plan is here: ');
+      var a2=el('a',null,'First Piano Lesson Plan (PDF)'); a2.href=PDF_URL; a2.target='_blank'; a2.rel='noopener';
+      p2.appendChild(a2); form.appendChild(p2);
+    };
     form.querySelector('h3').setAttribute('tabindex','-1'); form.querySelector('h3').focus({preventScroll:true});
     form.scrollIntoView({block:'center'});
     document.dispatchEvent(new Event('signup:done'));
@@ -427,7 +446,7 @@ a:not(.btn):active{opacity:.6}
   document.querySelectorAll('form[data-signup]').forEach(function(form){
     form.addEventListener('submit',function(e){
       e.preventDefault();
-      if(form.classList.contains('done')) return;          // form already replaced by the thank-you message
+      if(form.classList.contains('done')) return;          // after sign-up the answer box takes over
       var name=form.elements.first_name.value.trim(), email=form.elements.email.value.trim(), err=form.querySelector('.err');
       if(form.elements.website.value) return;            // honeypot: a bot filled the hidden field
       if(!name){ err.textContent='Enter your first name.'; form.elements.first_name.focus(); return; }
