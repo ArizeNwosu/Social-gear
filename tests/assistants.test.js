@@ -407,7 +407,7 @@ test('receptionist call: her audio starts after the ringing and before the greet
   assert.ok(suspend > 0 && suspend < start && start < say, 'ring engine stops, then audio starts, then she speaks');
   for (const page of ['proposals/conejo-chamber.html', 'proposals/stone-supply-co.html', 'audit.html']) {
     const html = fs.readFileSync(path.join(__dirname, '..', page), 'utf8');
-    assert.match(html, /realtime\.js\?v=14/, page);
+    assert.match(html, /realtime\.js\?v=15/, page);
   }
 });
 
@@ -562,7 +562,7 @@ test('every registered receptionist has a noindex call page wired to it', () => 
     const html = fs.readFileSync(path.join(__dirname, '..', 'proposals', `${slug}.html`), 'utf8');
     assert.match(html, new RegExp(`data-business="${slug}"`), slug);
     assert.match(html, /<meta name="robots" content="noindex, nofollow">/, slug);
-    assert.match(html, /realtime\.js\?v=14/, slug); assert.match(html, /receptionist\.js\?v=14/, slug);
+    assert.match(html, /realtime\.js\?v=15/, slug); assert.match(html, /receptionist\.js\?v=14/, slug);
     assert.match(html, /Not an official/i, slug);
   }
 });
@@ -745,6 +745,13 @@ test('the line never stays quiet: after a cut-off or an unanswered turn she pick
   g({ type: 'input_audio_buffer.committed', item_id: 'u1' });
   g({ type: 'conversation.item.input_audio_transcription.completed', item_id: 'u1', transcript: 'I want to lease a Macan' });
   await wait(50); assert.equal(creates().length, 2); assert.equal(creates()[1].response, undefined);
+
+  // Her reply starts before the transcript of what the caller said arrives: that turn is answered, so no second reply.
+  g({ type: 'input_audio_buffer.committed', item_id: 'u2' });
+  g({ type: 'response.created' }); g({ type: 'output_audio_buffer.started' });
+  g({ type: 'conversation.item.input_audio_transcription.completed', item_id: 'u2', transcript: 'I want to buy outright' });
+  g({ type: 'response.done', response: { status: 'completed' } }); g({ type: 'output_audio_buffer.stopped' });
+  await wait(50); assert.equal(creates().length, 2, 'a late transcript is not an unanswered turn');
 
   // Erased as echo: nothing owed. After the goodbye (autoReply off): never.
   g({ type: 'response.created' }); g({ type: 'response.done', response: { status: 'completed' } });
