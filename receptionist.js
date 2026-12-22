@@ -8,7 +8,7 @@
   const sleep = ms => new Promise(r => setTimeout(r, ms));
   const MAX_CALL_MS = 8 * 60 * 1000;
 
-  let playing = false, ctx, stream, call, log, guard, closer, echo, debug, active = false, timerId, startedAt, greeting = '', hangupTimer, endingAfterGoodbye = false, maxTimer, liveCaption = '', captionItem = null;
+  let playing = false, ctx, stream, call, log, guard, closer, echo, stall, debug, active = false, timerId, startedAt, greeting = '', hangupTimer, endingAfterGoodbye = false, maxTimer, liveCaption = '', captionItem = null;
 
   const tick = () => { $('clock').textContent = new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }).replace(/\s?[AP]M/, ''); };
   tick(); setInterval(tick, 20000);
@@ -76,6 +76,7 @@
     log.handle(ev);
     if (guard) guard(ev);
     if (echo) echo(ev);
+    if (stall) stall(ev);
     if (debug) debug(ev);
     if (ev.type === 'response.output_audio_transcript.done' && !closingMode) lastGoodbye = String(ev.transcript || '');
     if (ev.type === 'response.created' && !closingMode) spokeDuringReply = [];
@@ -193,6 +194,7 @@
     stream.getAudioTracks()[0].enabled = false; // stay muted until the receptionist has answered
     log = Realtime.transcript(); guard = Realtime.noiseGuard(() => call, log, { onErase: () => { caption(''); setState('listening', 'Listening…'); } });
     echo = Realtime.echoGuard(() => call, undefined, { holdFloor: true, log, onErase: () => setState('listening', 'Listening…') }); debug = debug || Realtime.debugPanel(() => call);
+    stall = Realtime.stallGuard(() => call, { onNudge: why => console.info(`Picked the call back up (${why})`) });
     closer = Realtime.closingGuard(() => call, 'end_call', `Reply warmly and specifically to what the caller just said. Only if they gave you a mobile number, tell them their summary text is on its way; otherwise tell them how to reach the team. Then say a friendly goodbye that fits the time of day (it is ${Realtime.partOfDay()} now), such as 'Have a wonderful ${{ morning: 'morning', afternoon: 'afternoon', evening: 'evening', night: 'night' }[Realtime.partOfDay()]}!'. Two short sentences, spoken naturally, no narration.`, undefined, { beforeEnd: contactCheck }); active = true; endingAfterGoodbye = false; saidGoodbye = false; goodbyeNudges = 0; playing = false; closingMode = false; callerTalking = false; reopened = 0; reopening = false; lastGoodbye = ''; spokeDuringReply = []; greetingStarted = false; onGreetingDone = null; liveCaption = ''; startedAt = 0; interrupted = false;
     track('call_start');
     show('call'); $('hangup').hidden = false; $('call-name').textContent = CALLER_ID; $('call-status').textContent = 'calling…'; caption(''); setState(null);

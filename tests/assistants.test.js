@@ -407,7 +407,7 @@ test('receptionist call: her audio starts after the ringing and before the greet
   assert.ok(suspend > 0 && suspend < start && start < say, 'ring engine stops, then audio starts, then she speaks');
   for (const page of ['proposals/conejo-chamber.html', 'proposals/stone-supply-co.html', 'audit.html']) {
     const html = fs.readFileSync(path.join(__dirname, '..', page), 'utf8');
-    assert.match(html, /realtime\.js\?v=13/, page);
+    assert.match(html, /realtime\.js\?v=14/, page);
   }
 });
 
@@ -549,7 +549,7 @@ test('receptionist never sits in silence after a goodbye', () => {
   assert.match(js, /else if \(closing === null\) goodbyeWithoutHangUp\(ev\)/);
   // end_call after her audio already finished: hang up now instead of waiting for an event that already happened.
   assert.match(js, /if \(endingAfterGoodbye && !playing && !callerTalking\) hangUpWhenQuiet\(\)/);
-  for (const page of ['proposals/conejo-chamber.html', 'proposals/stone-supply-co.html']) assert.match(fs.readFileSync(path.join(__dirname, '..', page), 'utf8'), /receptionist\.js\?v=13/);
+  for (const page of ['proposals/conejo-chamber.html', 'proposals/stone-supply-co.html']) assert.match(fs.readFileSync(path.join(__dirname, '..', page), 'utf8'), /receptionist\.js\?v=14/);
 });
 
 test('every registered receptionist has a noindex call page wired to it', () => {
@@ -562,7 +562,7 @@ test('every registered receptionist has a noindex call page wired to it', () => 
     const html = fs.readFileSync(path.join(__dirname, '..', 'proposals', `${slug}.html`), 'utf8');
     assert.match(html, new RegExp(`data-business="${slug}"`), slug);
     assert.match(html, /<meta name="robots" content="noindex, nofollow">/, slug);
-    assert.match(html, /realtime\.js\?v=13/, slug); assert.match(html, /receptionist\.js\?v=13/, slug);
+    assert.match(html, /realtime\.js\?v=14/, slug); assert.match(html, /receptionist\.js\?v=14/, slug);
     assert.match(html, /Not an official/i, slug);
   }
 });
@@ -713,4 +713,49 @@ test('echo means her words in order; answers that reuse her words still count as
   assert.equal(R.isEcho('this is Grace can I help you', 'this is Grace, how can I help you today'), true, 'one dropped word');
   assert.equal(R.isEcho('looking to lease', 'Are you looking to buy or lease?', 3), false);
   assert.equal(R.isEcho('lease a new car please', 'would you like a new car to buy or lease please', 3), false);
+});
+
+test('the line never stays quiet: after a cut-off or an unanswered turn she picks back up, never while anyone talks', async () => {
+  const R = loadRealtime();
+  const sent = [], nudges = [];
+  const call = { send: e => sent.push(e) };
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  const g = R.stallGuard(() => call, { idleMs: 30, onNudge: w => nudges.push(w) });
+  const creates = () => sent.filter(e => e.type === 'response.create');
+
+  // A finished reply (a question to the caller): she waits for them, as she should.
+  g({ type: 'response.created' }); g({ type: 'output_audio_buffer.started' });
+  g({ type: 'response.done', response: { status: 'completed' } }); g({ type: 'output_audio_buffer.stopped' });
+  await wait(50); assert.equal(creates().length, 0);
+
+  // A noise reply is thrown away after a few words: after the silence she finishes or repeats her question.
+  g({ type: 'input_audio_buffer.speech_started' }); g({ type: 'input_audio_buffer.speech_stopped' });
+  g({ type: 'input_audio_buffer.committed', item_id: 'n1' });
+  g({ type: 'response.created' }); g({ type: 'output_audio_buffer.started' });
+  await wait(50); assert.equal(creates().length, 0, 'not while she talks or a transcript is due');
+  g({ type: 'conversation.item.input_audio_transcription.completed', item_id: 'n1', transcript: 'um' });
+  g({ type: 'response.done', response: { status: 'cancelled' } }); g({ type: 'output_audio_buffer.cleared' });
+  g({ type: 'input_audio_buffer.speech_started' }); await wait(50);
+  assert.equal(creates().length, 0, 'not while the caller talks');
+  g({ type: 'input_audio_buffer.speech_stopped' }); await wait(50);
+  assert.equal(creates().length, 1); assert.match(creates()[0].response.instructions, /repeat your last question/); assert.deepEqual(nudges, ['cut off']);
+
+  // The caller said something real and nothing answered: she answers it.
+  g({ type: 'response.created' }); g({ type: 'response.done', response: { status: 'completed' } });
+  g({ type: 'input_audio_buffer.committed', item_id: 'u1' });
+  g({ type: 'conversation.item.input_audio_transcription.completed', item_id: 'u1', transcript: 'I want to lease a Macan' });
+  await wait(50); assert.equal(creates().length, 2); assert.equal(creates()[1].response, undefined);
+
+  // Erased as echo: nothing owed. After the goodbye (autoReply off): never.
+  g({ type: 'response.created' }); g({ type: 'response.done', response: { status: 'completed' } });
+  g({ type: 'input_audio_buffer.committed', item_id: 'e1' });
+  g({ type: 'conversation.item.input_audio_transcription.completed', item_id: 'e1', transcript: 'what make and model' });
+  g({ type: 'conversation.item.deleted', item_id: 'e1' });
+  await wait(50); assert.equal(creates().length, 2);
+  call.autoReply = false;
+  g({ type: 'response.created' }); g({ type: 'response.done', response: { status: 'cancelled' } });
+  await wait(50); assert.equal(creates().length, 2);
+
+  const js = require('node:fs').readFileSync(require('node:path').join(__dirname, '..', 'receptionist.js'), 'utf8');
+  assert.match(js, /if \(stall\) stall\(ev\);/); assert.match(js, /Realtime\.stallGuard\(/);
 });

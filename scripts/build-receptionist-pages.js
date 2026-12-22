@@ -45,7 +45,7 @@ function render(r) {
  </aside>
 </main>
 <script type="application/json" id="site-pages">${pages}</script>
-<script src="../realtime.js?v=13"></script><script src="../receptionist.js?v=13"></script><script src="../site-pages.js?v=1"></script>
+<script src="../realtime.js?v=14"></script><script src="../receptionist.js?v=14"></script><script src="../site-pages.js?v=1"></script>
 </body></html>
 `;
 }
