@@ -350,7 +350,7 @@
   const RESUME = 'Background noise on the line cut you off. If you were in the middle of a sentence, finish that point briefly without repeating all of it; otherwise briefly repeat your last question. Never mention the noise.';
   function stallGuard(getCall, { idleMs = 3000, maxNudges = 2, onNudge } = {}) {
     let responding = false, playing = false, callerSpeaking = false, cut = false, nudges = 0, timer = null;
-    const awaiting = new Set(), owed = new Set();
+    const awaiting = new Set(), owed = new Set(), answered = new Set(); // answered: turns a reply already started on, whose transcript came late
     const idle = () => !responding && !playing && !callerSpeaking && !awaiting.size;
     function arm() {
       clearTimeout(timer); timer = null;
@@ -365,7 +365,7 @@
     }
     return ev => {
       switch (ev.type) {
-        case 'response.created': responding = true; owed.clear(); break;
+        case 'response.created': responding = true; owed.clear(); for (const id of awaiting) answered.add(id); break;
         case 'response.done': responding = false; cut = ev.response?.status === 'cancelled'; break;
         case 'output_audio_buffer.started': playing = true; break;
         case 'output_audio_buffer.stopped': playing = false; break;
@@ -373,10 +373,10 @@
         case 'input_audio_buffer.speech_started': callerSpeaking = true; break;
         case 'input_audio_buffer.speech_stopped': callerSpeaking = false; break;
         case 'input_audio_buffer.committed': awaiting.add(ev.item_id); break;
-        case 'conversation.item.input_audio_transcription.failed': awaiting.delete(ev.item_id); break;
+        case 'conversation.item.input_audio_transcription.failed': awaiting.delete(ev.item_id); answered.delete(ev.item_id); break;
         case 'conversation.item.input_audio_transcription.completed':
           awaiting.delete(ev.item_id);
-          if (!isNoise(ev.transcript)) { owed.add(ev.item_id); nudges = 0; }
+          if (!isNoise(ev.transcript)) { if (!answered.delete(ev.item_id)) owed.add(ev.item_id); nudges = 0; }
           break;
         case 'conversation.item.deleted': owed.delete(ev.item_id); break; // erased as noise or echo: nothing owed
         default: return;
