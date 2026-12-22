@@ -341,6 +341,50 @@
     };
   }
 
+  // Safety net so the line never goes quiet with the AI waiting: after `idleMs` of silence it picks back up if
+  //  - its last reply was cut off (cancelled, or its audio cleared): by the caller, noise, or a reply to noise that
+  //    the page threw away after a few words. It finishes its point briefly, or repeats its last question.
+  //  - the caller said something real that nothing answered (a reply lost or erased): it answers it.
+  // It never fires while either side is talking, a reply is being made, or a transcript is still on its way, and
+  // never after the goodbye (autoReply off). At most `maxNudges` in a row without the caller speaking.
+  const RESUME = 'Background noise on the line cut you off. If you were in the middle of a sentence, finish that point briefly without repeating all of it; otherwise briefly repeat your last question. Never mention the noise.';
+  function stallGuard(getCall, { idleMs = 3000, maxNudges = 2, onNudge } = {}) {
+    let responding = false, playing = false, callerSpeaking = false, cut = false, nudges = 0, timer = null;
+    const awaiting = new Set(), owed = new Set();
+    const idle = () => !responding && !playing && !callerSpeaking && !awaiting.size;
+    function arm() {
+      clearTimeout(timer); timer = null;
+      if (!idle() || !(cut || owed.size) || nudges >= maxNudges) return;
+      timer = setTimeout(() => {
+        const call = getCall(); timer = null;
+        if (!call || call.autoReply === false || !idle() || !(cut || owed.size)) return;
+        nudges++; const why = owed.size ? 'unanswered' : 'cut off';
+        call.send(owed.size ? { type: 'response.create' } : { type: 'response.create', response: { instructions: RESUME } });
+        if (onNudge) onNudge(why);
+      }, idleMs);
+    }
+    return ev => {
+      switch (ev.type) {
+        case 'response.created': responding = true; owed.clear(); break;
+        case 'response.done': responding = false; cut = ev.response?.status === 'cancelled'; break;
+        case 'output_audio_buffer.started': playing = true; break;
+        case 'output_audio_buffer.stopped': playing = false; break;
+        case 'output_audio_buffer.cleared': playing = false; cut = true; break;
+        case 'input_audio_buffer.speech_started': callerSpeaking = true; break;
+        case 'input_audio_buffer.speech_stopped': callerSpeaking = false; break;
+        case 'input_audio_buffer.committed': awaiting.add(ev.item_id); break;
+        case 'conversation.item.input_audio_transcription.failed': awaiting.delete(ev.item_id); break;
+        case 'conversation.item.input_audio_transcription.completed':
+          awaiting.delete(ev.item_id);
+          if (!isNoise(ev.transcript)) { owed.add(ev.item_id); nudges = 0; }
+          break;
+        case 'conversation.item.deleted': owed.delete(ev.item_id); break; // erased as noise or echo: nothing owed
+        default: return;
+      }
+      arm();
+    };
+  }
+
   // ?debug=1 shows live audio stats during a call, to tell network trouble from echo or device problems.
   function debugPanel(getCall) {
     if (!/[?&]debug=1\b/.test(location.search)) return () => {};
@@ -379,5 +423,5 @@
     return h < 12 ? 'morning' : h < 17 ? 'afternoon' : h < 21 ? 'evening' : 'night';
   }
 
-  window.Realtime = { connect, transcript, functionCalls, noiseGuard, closingGuard, missingContact, echoGuard, isEcho, debugPanel, isNoise, isPhone, micConstraints, partOfDay };
+  window.Realtime = { connect, transcript, functionCalls, noiseGuard, closingGuard, missingContact, echoGuard, stallGuard, isEcho, debugPanel, isNoise, isPhone, micConstraints, partOfDay };
 })();
