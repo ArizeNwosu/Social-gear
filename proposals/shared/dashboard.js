@@ -62,6 +62,14 @@
     hw.appendChild(el('p', 'eyebrow', 'Project dashboard · ' + p.client));
     hw.appendChild(el('h1', null, p.project));
     hw.appendChild(el('p', 'sub', p.summary));
+    // Optional "live" badge: { "label": "Live and ready for use", "href": "https://...", "linkLabel": "...", "note": "..." }
+    if (p.live) {
+      var lv = el('p', 'live');
+      lv.appendChild(el('span', 'live-pill', p.live.label || 'Live'));
+      if (p.live.href) { var la = link({ label: p.live.linkLabel || p.live.href.replace(/^https?:\/\//, ''), href: p.live.href }); lv.appendChild(la); }
+      if (p.live.note) lv.appendChild(el('span', 'live-note', p.live.note));
+      hw.appendChild(lv);
+    }
     var bar = el('div', 'bar'), track = el('div', 'bar-track'), fill = el('div', 'bar-fill');
     fill.style.width = (all.length ? Math.round(done / all.length * 100) : 0) + '%';
     track.setAttribute('role', 'img'); track.setAttribute('aria-label', done + ' of ' + all.length + ' steps done');
@@ -96,7 +104,7 @@
         a.href = '#timeline'; more.appendChild(a); now.appendChild(more);
       }
     } else {
-      now.appendChild(el('p', 'clear', 'We have all that we need. The next update comes from us.'));
+      now.appendChild(el('p', 'clear', p.clearText || 'We have all that we need. The next update comes from us.'));
     }
     w.appendChild(now);
 
