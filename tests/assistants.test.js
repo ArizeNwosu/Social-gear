@@ -407,7 +407,7 @@ test('receptionist call: her audio starts after the ringing and before the greet
   assert.ok(suspend > 0 && suspend < start && start < say, 'ring engine stops, then audio starts, then she speaks');
   for (const page of ['proposals/conejo-chamber.html', 'proposals/stone-supply-co.html', 'audit.html']) {
     const html = fs.readFileSync(path.join(__dirname, '..', page), 'utf8');
-    assert.match(html, /realtime\.js\?v=12/, page);
+    assert.match(html, /realtime\.js\?v=13/, page);
   }
 });
 
@@ -562,7 +562,7 @@ test('every registered receptionist has a noindex call page wired to it', () => 
     const html = fs.readFileSync(path.join(__dirname, '..', 'proposals', `${slug}.html`), 'utf8');
     assert.match(html, new RegExp(`data-business="${slug}"`), slug);
     assert.match(html, /<meta name="robots" content="noindex, nofollow">/, slug);
-    assert.match(html, /realtime\.js\?v=12/, slug); assert.match(html, /receptionist\.js\?v=13/, slug);
+    assert.match(html, /realtime\.js\?v=13/, slug); assert.match(html, /receptionist\.js\?v=13/, slug);
     assert.match(html, /Not an official/i, slug);
   }
 });
@@ -595,7 +595,7 @@ test('her own voice echoed back is erased and never answered, even just after sh
 test('after her goodbye nothing answers on its own, so she never repeats her last line', () => {
   const R = loadRealtime();
   const src = require('node:fs').readFileSync(require('node:path').join(__dirname, '..', 'realtime.js'), 'utf8');
-  assert.match(src, /create_response: this\.autoReply !== false/);
+  assert.match(src, /create_response: reply && this\.autoReply !== false/);
   const sent = [];
   const call = { token: { vad: { threshold: 0.6, silenceMs: 500 } }, autoReply: false, send: e => sent.push(e), setInterruptThreshold() {} };
   const g = R.echoGuard(() => call, undefined, { holdFloor: true, log: R.transcript() });
@@ -692,4 +692,25 @@ test('calls cut short still email what was said, marked dropped or cut off; the 
   assert.match(js, /onDrop: \(\) => \{ if \(active\) endCall\('dropped'\); \}/);
   assert.match(js, /transcriptSoFar\(\)\.slice\(-60\)/, 'never more turns than the server accepts');
   assert.match(rt, /pc\.onconnectionstatechange/); assert.match(rt, /dc\.onclose = drop/);
+});
+
+test('holding the floor, the server never answers on its own, so a reply to her echo can never cut off her line', () => {
+  const R = loadRealtime();
+  const sent = [];
+  const call = { token: { vad: { threshold: 0.6, silenceMs: 500 } }, send: e => sent.push(e), setInterruptThreshold(t, i = true, reply = true) { sent.push({ type: 'threshold', t, interrupt: i, reply }); } };
+  const g = R.echoGuard(() => call, undefined, { holdFloor: true, log: R.transcript(), tailMs: 0 });
+  g({ type: 'response.created' });
+  assert.deepEqual(sent.at(-1), { type: 'threshold', t: 0.85, interrupt: false, reply: false });
+  g({ type: 'output_audio_buffer.started' }); g({ type: 'response.done', response: { status: 'completed' } }); g({ type: 'output_audio_buffer.stopped' });
+  assert.deepEqual(sent.filter(e => e.type === 'threshold').at(-1), { type: 'threshold', t: 0.6, interrupt: true, reply: true });
+  const src = require('node:fs').readFileSync(require('node:path').join(__dirname, '..', 'realtime.js'), 'utf8');
+  assert.match(src, /create_response: reply && this\.autoReply !== false/);
+});
+
+test('echo means her words in order; answers that reuse her words still count as the caller speaking', () => {
+  const R = loadRealtime();
+  assert.equal(R.isEcho('this is Grace how can I help you', 'Thanks for calling the Chamber, this is Grace, how can I help you today'), true);
+  assert.equal(R.isEcho('this is Grace can I help you', 'this is Grace, how can I help you today'), true, 'one dropped word');
+  assert.equal(R.isEcho('looking to lease', 'Are you looking to buy or lease?', 3), false);
+  assert.equal(R.isEcho('lease a new car please', 'would you like a new car to buy or lease please', 3), false);
 });

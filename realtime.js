@@ -55,9 +55,10 @@
       // While the AI is talking, require louder speech to interrupt, so its own voice leaking from laptop
       // speakers into the microphone can't cut it off (heard as crackle) or be mistaken for the person.
       // interrupt=false: speech no longer stops the AI mid-sentence (it is still heard and answered afterwards).
-      setInterruptThreshold(threshold, interrupt = true) {
+      // reply=false: the server doesn't answer speech on its own either; the page decides (see echoGuard's holdFloor).
+      setInterruptThreshold(threshold, interrupt = true, reply = true) {
         const vad = token.vad || { threshold: 0.6, silenceMs: 500 };
-        this.send({ type: 'session.update', session: { type: 'realtime', audio: { input: { turn_detection: { type: 'server_vad', threshold, prefix_padding_ms: 300, silence_duration_ms: vad.silenceMs, interrupt_response: interrupt && this.autoReply !== false, create_response: this.autoReply !== false } } } } });
+        this.send({ type: 'session.update', session: { type: 'realtime', audio: { input: { turn_detection: { type: 'server_vad', threshold, prefix_padding_ms: 300, silence_duration_ms: vad.silenceMs, interrupt_response: interrupt && this.autoReply !== false, create_response: reply && this.autoReply !== false } } } } });
       },
       setAutoReply(on) { this.autoReply = !!on; const vad = token.vad || { threshold: 0.6 }; this.setInterruptThreshold(vad.threshold, !!on); },
       say(line) { this.send({ type: 'response.create', response: { instructions: `Say exactly this, warmly and naturally, and nothing else: "${line}"` } }); },
@@ -228,12 +229,20 @@
   }
 
   // True when what the "person" said is really the AI's own voice leaking from the speakers back into the mic:
-  // at least four words, nearly all of them words the AI just said (short replies like "yes that's right" never count).
+  // at least four words, nearly all of them a run of words the AI just said, in the same order and close together
+  // (one dropped word allowed). Answers that reuse her words, like "looking to lease" after "looking to buy or
+  // lease?", or short replies like "yes that's right", are never mistaken for echo.
   function isEcho(transcript, aiSaid, minWords = 4) {
     const words = t => (String(t || '').toLowerCase().match(/[a-z0-9']+/g) || []);
     const heard = words(transcript); if (heard.length < minWords) return false;
-    const said = new Set(words(aiSaid));
-    return heard.filter(w => said.has(w)).length / heard.length >= 0.9;
+    const said = words(aiSaid);
+    for (let i = 0; i < said.length; i++) {
+      const end = Math.min(said.length, i + heard.length + 1);
+      let k = i, matched = 0;
+      for (const w of heard) { const p = said.indexOf(w, k); if (p >= 0 && p < end) { matched++; k = p + 1; } }
+      if (matched / heard.length >= 0.9) return true;
+    }
+    return false;
   }
 
   // Raises the interrupt threshold while the AI speaks and restores it when it stops.
@@ -262,7 +271,9 @@
     }
     function raise(call, base) {
       clearTimeout(releaseTimer); releaseTimer = null;
-      if (!raised) { raised = true; call.setInterruptThreshold(Math.min(0.92, base + boost), !holdFloor); }
+      // Holding the floor, the server must not answer on its own: it would reply to her own echo, and when the page
+      // then cancelled that reply, clearing its audio also cut off the end of her real line still playing.
+      if (!raised) { raised = true; call.setInterruptThreshold(Math.min(0.92, base + boost), !holdFloor, !holdFloor); }
     }
     function lower(call, base) {
       clearTimeout(releaseTimer); releaseTimer = null; clearTimeout(noAudioTimer);
