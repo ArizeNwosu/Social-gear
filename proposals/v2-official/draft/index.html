@@ -1,16 +1,14 @@
 <!doctype html>
 <!--
   Website redesign concept for V2 Official (v2official.com), by Social Gear. Not the live site.
-  Every fact and line below comes from v2official.com (home, /how-it-works, /services, /frequently-asked-questions,
-  /recent-deliveries, /about-us) and the bio of instagram.com/_v2official, read 2026-12-22. Every photograph is
-  V2 Official's own, downloaded from their site. No prices, reviews or figures were added.
+  Copy and photography from v2official.com.
   Look: the Instagram feed's black ground and the logo's yellow, as one accent.
 -->
 <html lang="en" data-type="service" data-radius="soft" data-buttons="block" data-motion>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="robots" content="noindex, nofollow">
+<meta name="robots" content="noindex">
 <title>V2 Official: auto concierge in Westlake Village</title>
 <meta name="description" content="V2 Official sources, negotiates and delivers your next vehicle, with financing, insurance and registration handled by one team in Westlake Village.">
 <meta property="og:type" content="website">
@@ -54,10 +52,116 @@
   .footer .nav__logo img { height: 56px; }
   @media (max-width: 639px) { .nav__logo img { height: 32px; } }
   #questions .frame { aspect-ratio: 4 / 3; }
-  /* on a phone the steps show still, as tall as they are: hold the section to its two screens */
-  @media (max-width: 639px) { main > #how[data-moment]:not(.is-live) { min-height: calc(2 * 100lvh); } #how .mo-pc__visual > img { aspect-ratio: 3 / 2; max-height: none; } }
-  @media (min-width: 640px) and (max-width: 1023px) { #team { --h: 2 } #deliveries .tile { --tile-ratio: 16 / 9; } }
-  @media (max-width: 639px) { #questions .frame { aspect-ratio: 3 / 5; } #team .grid > .tile { grid-column: 1 / -1; --tile-ratio: 4 / 3; } }
+  :root { --p-bg: #0b0b0a; --gold-line: 1px solid #e8c21e55; }
+  .kicker, .tile__facts, #team .t-small, .nav__link {
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1.5;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+  }
+  .kicker, #team .t-small { color: var(--p-accent); }
+  .kicker, .section h2, #close-h { display: grid; gap: 20px; }
+  :is(.kicker, .section h2, #close-h)::before {
+    content: "";
+    width: 48px;
+    height: 1px;
+    background: var(--p-accent);
+  }
+  .hero--photo .hero__text { width: 60%; }
+  #hero-h {
+    margin-top: 24px;
+    font-size: clamp(46px, 5.1vw, 94px);
+    line-height: 1.04;
+    letter-spacing: -.055em;
+    max-width: none;
+  }
+  #hero-h span { color: #c6c2b9; }
+  .hero .hero__lead { max-width: 39ch; color: #d0cec8; }
+  html[data-buttons] .btn--primary { border-radius: 2px; padding-inline: 28px; }
+  html[data-buttons] .nav .btn--primary {
+    background: transparent;
+    color: var(--p-accent);
+    border: var(--gold-line);
+  }
+  html[data-buttons] .nav .btn--primary:hover { border-color: var(--p-accent); }
+  main .section, #contact { border-top: var(--gold-line); }
+  main .section h2, #close-h { font-size: clamp(40px, 4.4vw, 80px); letter-spacing: -.05em; }
+  .section .frame, .tile__media, #contact .close__media { border-radius: 2px; }
+  #services .rows li { padding-left: 38px; position: relative; counter-increment: service; }
+  #services .rows li::before {
+    content: counter(service, decimal-leading-zero);
+    position: absolute;
+    left: 0;
+    font-size: 12px;
+    color: var(--p-accent);
+    letter-spacing: .1em;
+  }
+  #services .rows li:is(:hover,:focus-visible) .rows__name { color: var(--p-accent); }
+  #deliveries .section-head p { max-width: 40ch; color: var(--muted); }
+  #deliveries .grid, #team .grid { display: grid; flex: none; gap: 28px; }
+  .tile .tile__facts { color: #c6b880; font-size: 11px; }
+  .tile .tile__head > * { letter-spacing: -.03em; font-size: clamp(20px, 1.65vw, 30px); }
+  #team .t-lead { font-size: clamp(22px, 2vw, 34px); line-height: 1.32; letter-spacing: -.025em; }
+  #team .tile { --tile-ratio: 4 / 5; }
+  #team .tile img { object-position: center 25%; filter: grayscale(1); }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .tile .tile__media img { transition: scale .8s ease, filter .65s ease; }
+    .tile:hover .tile__media img { scale: 1.035; }
+    #team .tile:hover img { filter: none; }
+  }
+  #questions, #deliveries, #team { height: auto; min-height: 100svh; }
+  #questions > .wrap, #deliveries > .wrap, #team > .wrap { height: auto; }
+  #questions details { border-top: 1px solid #ffffff30; padding-block: 20px; }
+  #questions summary { cursor: pointer; display: flex; justify-content: space-between; gap: 24px; font-size: 1.1rem; }
+  summary::-webkit-details-marker { display: none; }
+  #questions summary::after { content: "+"; color: var(--p-accent); }
+  #questions [open] summary::after { content: "−"; }
+  #questions details p { margin-top: 16px; color: #bab7af; }
+  #contact .footer__address { font-size: clamp(22px, 2.5vw, 44px); }
+  #contact .closing__links { border-top: var(--gold-line); padding-top: 20px; }
+  #contact [href^="tel"] { color: var(--p-accent); font-size: 24px; }
+
+  @media (min-width: 1024px) and (max-width: 1279px) {
+    #services .grid { flex: 1 0 auto; }
+  }
+  @media (min-width: 1024px) {
+    /* Keep the sticky stage one viewport tall inside the tablet flex layout. */
+    #how.is-live > .mo-pc__grid { flex: none; }
+    #deliveries .section-head { max-width: none; display: flex; justify-content: space-between; align-items: end; }
+    #deliveries .grid { grid-template-columns: 1.9fr 1fr; }
+    #deliveries .tile { grid-column: auto; gap: 8px; }
+    #deliveries .tile:first-child { grid-row: span 2; }
+    #deliveries .tile:first-child h3 { font-size: 2.7vw; }
+    #deliveries .tile__media { aspect-ratio: auto; height: clamp(140px, 21svh, 17vw); }
+    #deliveries .tile:first-child .tile__media { height: clamp(355px, calc(42svh + 85px), 40vw); }
+    #team .grid { grid-template-columns: 1.25fr repeat(3,1fr); }
+    #team .grid > * { grid-column: auto; }
+    #team .grid > div { align-self: center; }
+    #team { display: flex; align-items: center; }
+    #questions .frame { aspect-ratio: 3 / 2; }
+  }
+  @media (max-width: 1023px) {
+    .hero--photo .hero__text { width: 100%; }
+    .hero--photo { --photo: min(42svh, 73vw); }
+    .hero--photo > .hero__bg { object-position: 88% center; mask-image: linear-gradient(black 74%, transparent); }
+    #deliveries .grid { grid-template-columns: repeat(2,1fr); }
+    #team .grid { grid-template-columns: repeat(3,1fr); }
+    #team .grid > *, #deliveries .tile { grid-column: auto; }
+    #team .grid > div, #deliveries .tile:first-child { grid-column: 1 / -1; }
+    #deliveries .tile:first-child { --tile-ratio: 2 / 1; }
+  }
+  @media (max-width: 639px) {
+    .kicker { font-size: 10px; letter-spacing: .1em; gap: 14px; }
+    #hero-h { font-size: 10vw; margin-top: 18px; }
+
+    #hero-h span { display: block; }
+    #team .grid, #deliveries .grid { grid-template-columns: 1fr; gap: 34px; }
+    #deliveries .tile, #deliveries .tile:first-child { --tile-ratio: 3 / 2; }
+    #team .tile { --tile-ratio: 6 / 5; }
+    #questions .frame { aspect-ratio: 3 / 2; }
+    #how .mo-pc__visual > img { aspect-ratio: 2 / 1; }
+  }
 </style>
 </head>
 <body>
@@ -79,7 +183,7 @@
       <div class="nav__item"><a class="nav__link" href="#questions">Questions</a></div>
     </nav>
     <div class="nav__actions">
-      <a class="btn btn--primary" href="https://go.v2official.com/intake/lead">Request a vehicle</a>
+      <a class="btn btn--primary" href="https://go.v2official.com/intake/lead">Get Started</a>
     </div>
     <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
       <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
@@ -92,32 +196,28 @@
     <img decoding="async" width="1920" height="1080" class="hero__bg" src="img/hero-porsche-crest-1920.webp" srcset="img/hero-porsche-crest-780.webp 780w, img/hero-porsche-crest-1280.webp 1280w, img/hero-porsche-crest-1920.webp 1920w" sizes="100vw" alt="The Porsche crest on a car's dark grey bonnet" style="--ly-pos: 50% 50%; --ly-pos-phone: 72% 50%" fetchpriority="high" data-source="client" data-subject="a client's car, detail">
     <div class="wrap"><div class="hero-text">
       <div class="hero__text">
-        <h1 id="hero-h">Westlake Village auto concierge</h1>
-        <p class="hero__lead">Tell V2 Official the car you want. We source it, negotiate it, and handle financing, insurance, registration and delivery to your driveway.</p>
-        <div class="btn-row"><a class="btn btn--primary" href="https://go.v2official.com/intake/lead">Request a vehicle<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="#how">See how it works</a></div>
+        <p class="kicker">Luxury Auto Concierge in Westlake Village</p>
+        <h1 id="hero-h">You choose the vehicle.<br><span>We handle the rest.</span></h1>
+        <p class="hero__lead">V2 Official sources, negotiates, and delivers the exact vehicle you want effortlessly.</p>
+        <div class="btn-row"><a class="btn btn--primary" href="https://go.v2official.com/intake/lead">Get Started<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="#how">How it works</a></div>
       </div>
-      <dl class="hero__facts">
-        <div><dt>Founder</dt><dd>Eric Brooks, 30+ years in cars</dd></div>
-        <div><dt>Vehicles</dt><dd>Daily drivers to exotics</dd></div>
-        <div><dt>Delivery</dt><dd>Across town or the country</dd></div>
-        <div><dt>Office</dt><dd>Mon to Fri, 9 AM to 5 PM</dd></div>
-      </dl>
+
     </div></div>
   </section>
 
   <section class="section" id="services" style="--hm: 2" aria-labelledby="services-h">
     <div class="wrap">
       <div class="section-head">
-        <h2 id="services-h">Services. <span class="muted">One team for the whole purchase.</span></h2>
+        <h2 id="services-h">Services</h2>
       </div>
       <div class="grid grid--top fill" data-peek>
         <ul class="rows span-6">
-          <li data-peek-to="sourcing" tabindex="0"><span class="rows__name">Vehicle sourcing</span><p>The exact car you want, found and negotiated for you.</p></li>
-          <li data-peek-to="financing" tabindex="0"><span class="rows__name">Financing</span><p>Purchase or lease, lined up with the deal and its paperwork.</p></li>
-          <li data-peek-to="insurance" tabindex="0"><span class="rows__name">Insurance</span><p>Arranged as part of the purchase, timed to delivery.</p></li>
-          <li data-peek-to="registration" tabindex="0"><span class="rows__name">Registration and title</span><p>Documents and title work handled on your behalf.</p></li>
-          <li data-peek-to="delivery" tabindex="0"><span class="rows__name">Delivery</span><p>Pickup, transport and timing managed to your doorstep.</p></li>
-          <li data-peek-to="modifications" tabindex="0"><span class="rows__name">Light modifications</span><p>Tint, paint protection and wraps done before it reaches you.</p></li>
+          <li data-peek-to="sourcing" tabindex="0"><span class="rows__name">Vehicle sourcing</span><p>The exact vehicle you’re looking for</p></li>
+          <li data-peek-to="financing" tabindex="0"><span class="rows__name">Financing</span><p>Purchasing or leasing</p></li>
+          <li data-peek-to="insurance" tabindex="0"><span class="rows__name">Insurance</span><p>Insurance as part of the vehicle-buying process</p></li>
+          <li data-peek-to="registration" tabindex="0"><span class="rows__name">Registration and title</span><p>Registration, title work, and the paperwork that follows</p></li>
+          <li data-peek-to="delivery" tabindex="0"><span class="rows__name">Delivery</span><p>From pickup to your doorstep</p></li>
+          <li data-peek-to="modifications" tabindex="0"><span class="rows__name">Light modifications</span><p>Window tint, paint protection, wraps, and other finishing touches</p></li>
         </ul>
         <div class="frame frame--photo frame--fill span-6 start-7">
           <img decoding="async" loading="lazy" width="1600" height="1066" class="frame__img" data-peek-for="sourcing" src="img/xm-grille-1600.webp" srcset="img/xm-grille-640.webp 640w, img/xm-grille-1024.webp 1024w, img/xm-grille-1600.webp 1600w" sizes="(min-width: 1024px) 50vw, 100vw" alt="The illuminated grille of a black BMW XM" data-source="client" data-subject="BMW XM delivered by V2">
@@ -134,26 +234,26 @@
   <section class="section" id="how" style="--h: 2; --hm: 2" data-moment="pinned-chapters" aria-labelledby="how-h">
     <div class="wrap mo-pc__grid">
       <div class="mo-pc__text">
-        <h2 id="how-h">How a V2 purchase works</h2>
+        <h2 id="how-h">How it works</h2>
         <ol class="mo-pc__steps">
           <li class="mo-pc__step">
-            <h3>A short call about the car</h3>
-            <p>A short call to confirm the vehicle, options, budget and must-haves. No pressure and no obligation.</p>
+            <h3>Tell us what you're looking for.</h3>
+            <p>Following your Get Started submission, your V2 Official contact will have a quick conversation to confirm information about your vehicle, options, budget, and any must-haves. No pressure, no obligation.</p>
             <figure class="mo-pc__visual"><img decoding="async" loading="lazy" width="1600" height="1066" src="img/gx-paint-1600.webp" srcset="img/gx-paint-640.webp 640w, img/gx-paint-1024.webp 1024w, img/gx-paint-1600.webp 1600w" sizes="(min-width: 1024px) 50vw, 100vw" alt="Nori Green Pearl paint on a Lexus GX, close up" data-source="client" data-subject="Lexus GX paint detail"></figure>
           </li>
           <li class="mo-pc__step">
-            <h3>Sourcing the exact vehicle</h3>
-            <p>Suppliers, trade-ins and private acquisitions, often below what you would pay buying it yourself.</p>
+            <h3>We source it.</h3>
+            <p>We use our network — suppliers, trade-ins, and private acquisitions — to find the specific vehicle you discussed with us, often below what you would pay purchasing yourself.</p>
             <figure class="mo-pc__visual"><img decoding="async" loading="lazy" width="1600" height="1066" src="img/tacoma-trd-badge-1600.webp" srcset="img/tacoma-trd-badge-640.webp 640w, img/tacoma-trd-badge-1024.webp 1024w, img/tacoma-trd-badge-1600.webp 1600w" sizes="(min-width: 1024px) 50vw, 100vw" alt="The TRD Off Road badge on a black Toyota Tacoma" data-source="client" data-subject="Toyota Tacoma badge"></figure>
           </li>
           <li class="mo-pc__step">
-            <h3>Inspecting and approving the vehicle</h3>
-            <p>Financing, inspection and paperwork are done for you. Nothing moves without your sign-off.</p>
+            <h3>We handle the details.</h3>
+            <p>Financing coordination, vehicle inspection, paperwork — we manage the details that would otherwise take up your valuable time. Nothing moves without your sign-off.</p>
             <figure class="mo-pc__visual"><img decoding="async" loading="lazy" width="1600" height="1066" src="img/tacoma-interior-1600.webp" srcset="img/tacoma-interior-640.webp 640w, img/tacoma-interior-1024.webp 1024w, img/tacoma-interior-1600.webp 1600w" sizes="(min-width: 1024px) 50vw, 100vw" alt="The cabin of a Toyota Tacoma with two-tone seats" data-source="client" data-subject="Toyota Tacoma interior"></figure>
           </li>
           <li class="mo-pc__step">
-            <h3>Delivery to your door</h3>
-            <p>To one of our locations or straight to your door, wherever you are.</p>
+            <h3>We deliver your vehicle.</h3>
+            <p>Once everything has been approved, we coordinate delivery — to one of our locations or directly to you.</p>
             <figure class="mo-pc__visual"><img decoding="async" loading="lazy" width="1600" height="1066" src="img/xm-rear-1600.webp" srcset="img/xm-rear-640.webp 640w, img/xm-rear-1024.webp 1024w, img/xm-rear-1600.webp 1600w" sizes="(min-width: 1024px) 50vw, 100vw" alt="A black BMW XM from the rear, parked in the sun" data-source="client" data-subject="BMW XM delivered by V2"></figure>
           </li>
         </ol>
@@ -166,21 +266,21 @@
     <div class="wrap">
       <div class="section-head">
         <h2 id="deliveries-h">Recent deliveries</h2>
-        <p>Each one sourced, prepared and handed over by V2 Official.</p>
+        <p>Every detail matters—from how we advise our clients to how we deliver their vehicle.</p>
       </div>
       <div class="grid fill">
         <article class="tile span-4">
-          <div class="tile__media"><img decoding="async" width="1600" height="1066" src="img/xm-three-quarter-1600.webp" srcset="img/xm-three-quarter-640.webp 640w, img/xm-three-quarter-1024.webp 1024w, img/xm-three-quarter-1600.webp 1600w" sizes="(min-width: 1024px) 33vw, 50vw" alt="A black 2026 BMW XM" loading="lazy" data-source="client" data-subject="2026 BMW XM"></div>
+          <div class="tile__media"><img decoding="async" width="1600" height="1066" src="img/xm-three-quarter-1600.webp" srcset="img/xm-three-quarter-640.webp 640w, img/xm-three-quarter-1024.webp 1024w, img/xm-three-quarter-1600.webp 1600w" sizes="(min-width: 1024px) 57vw, 100vw" alt="A black 2026 BMW XM" loading="lazy" data-source="client" data-subject="2026 BMW XM"></div>
           <div class="tile__head"><h3>2026 BMW XM</h3></div>
-          <p class="tile__facts">Los Angeles, CA · Carbon Black</p>
+          <p class="tile__facts">Los Angeles, CA · Carbon Black Metallic</p>
         </article>
         <article class="tile span-4">
-          <div class="tile__media"><img decoding="async" width="1600" height="1066" src="img/gx-front-1600.webp" srcset="img/gx-front-640.webp 640w, img/gx-front-1024.webp 1024w, img/gx-front-1600.webp 1600w" sizes="(min-width: 1024px) 33vw, 50vw" alt="A green 2026 Lexus GX 550 Overtrail+" loading="lazy" data-source="client" data-subject="2026 Lexus GX 550"></div>
+          <div class="tile__media"><img decoding="async" width="1600" height="1066" src="img/gx-front-1600.webp" srcset="img/gx-front-640.webp 640w, img/gx-front-1024.webp 1024w, img/gx-front-1600.webp 1600w" sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" alt="A green 2026 Lexus GX 550 Overtrail+" loading="lazy" data-source="client" data-subject="2026 Lexus GX 550"></div>
           <div class="tile__head"><h3>2026 Lexus GX 550 Overtrail+</h3></div>
           <p class="tile__facts">Phoenix, AZ · Nori Green Pearl</p>
         </article>
         <article class="tile span-4">
-          <div class="tile__media"><img decoding="async" width="1600" height="1066" src="img/tacoma-three-quarter-1600.webp" srcset="img/tacoma-three-quarter-640.webp 640w, img/tacoma-three-quarter-1024.webp 1024w, img/tacoma-three-quarter-1600.webp 1600w" sizes="(min-width: 1024px) 33vw, 100vw" alt="A black 2026 Toyota Tacoma TRD Off-Road" loading="lazy" data-source="client" data-subject="2026 Toyota Tacoma"></div>
+          <div class="tile__media"><img decoding="async" width="1600" height="1066" src="img/tacoma-three-quarter-1600.webp" srcset="img/tacoma-three-quarter-640.webp 640w, img/tacoma-three-quarter-1024.webp 1024w, img/tacoma-three-quarter-1600.webp 1600w" sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" alt="A black 2026 Toyota Tacoma TRD Off-Road" loading="lazy" data-source="client" data-subject="2026 Toyota Tacoma"></div>
           <div class="tile__head"><h3>2026 Toyota Tacoma TRD Off-Road</h3></div>
           <p class="tile__facts">Los Angeles, CA · Black</p>
         </article>
@@ -188,50 +288,50 @@
     </div>
   </section>
 
-  <section class="section" id="team" style="--hm: 2" aria-labelledby="team-h">
+  <section class="section" id="team" aria-labelledby="team-h">
     <div class="wrap">
       <div class="section-head">
-        <h2 id="team-h">The team in Westlake Village</h2>
+        <h2 id="team-h">Meet the Team</h2>
       </div>
       <div class="grid fill">
         <div class="span-3 stack-4">
-          <p class="t-lead">“Whether we are handling a $10,000 vehicle or a $10 million purchase, every client receives the same level of attention.”</p>
-          <p class="t-small muted">From V2 Official’s founding note</p>
+          <p class="t-lead">“Whether we are handling a $10,000 vehicle or a $10 million purchase, every client receives the same level of attention, precision, and accountability.”</p>
+          <p class="t-small muted">V2 Official</p>
         </div>
         <article class="tile tile--portrait span-3">
           <div class="tile__media"><img decoding="async" width="640" height="800" src="img/team-1-480.webp" srcset="img/team-1-480.webp 480w" sizes="(min-width: 1024px) 25vw, 100vw" alt="Eric Brooks" loading="lazy" data-source="client" data-subject="Eric Brooks, founder"></div>
           <div class="tile__head"><p class="t-card">Eric Brooks</p></div>
-          <p class="tile__facts">Founder. Over 30 years in the car business; founded L.A. Car Connection.</p>
+          <p class="tile__facts">Founder</p>
         </article>
         <article class="tile tile--portrait span-3">
           <div class="tile__media"><img decoding="async" width="640" height="800" src="img/team-2-480.webp" srcset="img/team-2-480.webp 480w" sizes="(min-width: 1024px) 25vw, 100vw" alt="Kimberlee Strickland" loading="lazy" data-source="client" data-subject="Kimberlee Strickland"></div>
           <div class="tile__head"><p class="t-card">Kimberlee Strickland</p></div>
-          <p class="tile__facts">Executive assistant to Eric and head of client operations.</p>
+          <p class="tile__facts">Head of Client Operations</p>
         </article>
         <article class="tile tile--portrait span-3">
           <div class="tile__media"><img decoding="async" width="640" height="800" src="img/team-3-480.webp" srcset="img/team-3-480.webp 480w" sizes="(min-width: 1024px) 25vw, 100vw" alt="Trevor Zinn" loading="lazy" data-source="client" data-subject="Trevor Zinn"></div>
           <div class="tile__head"><p class="t-card">Trevor Zinn</p></div>
-          <p class="tile__facts">Director of client acquisition.</p>
+          <p class="tile__facts">Director of Client Acquisition</p>
         </article>
       </div>
     </div>
   </section>
 
-  <section class="section" id="questions" style="--hm: 2" aria-labelledby="questions-h">
+  <section class="section" id="questions" aria-labelledby="questions-h">
     <div class="wrap">
       <div class="grid grid--top">
         <div class="span-5 stack-4">
           <h2 id="questions-h">Questions</h2>
-          <p class="muted">Monday to Friday, 9 AM to 5 PM.</p>
+          <p class="muted">Mon - Fri, 9 AM - 5 PM</p>
           <div class="frame frame--photo"><img decoding="async" width="1600" height="1066" class="frame__img" src="img/gx-grille-1600.webp" srcset="img/gx-grille-640.webp 640w, img/gx-grille-1024.webp 1024w, img/gx-grille-1600.webp 1600w" sizes="(min-width: 1024px) 50vw, 100vw" alt="The grille and badge of a green Lexus GX" loading="lazy" data-source="client" data-subject="Lexus GX detail"></div>
         </div>
-        <div class="faq span-6 start-7">
-          <div class="faq__item"><h3>How is V2 Official different from a dealership?</h3><p>We are not a dealership. We work for you, without being tied to one inventory or manufacturer.</p></div>
-          <div class="faq__item"><h3>What vehicles can you source?</h3><p>Virtually any, from daily drivers and family SUVs to luxury, exotic and enthusiast cars.</p></div>
-          <div class="faq__item"><h3>I already have a dealer quote. Can you help?</h3><p>Yes. We can negotiate better terms, acquire the vehicle, arrange financing or a lease, and deliver it.</p></div>
-          <div class="faq__item"><h3>Can you buy or trade in my current vehicle?</h3><p>Yes. We give a transparent valuation and handle the paperwork and the pickup.</p></div>
-          <div class="faq__item"><h3>Can you arrange vehicle financing and insurance?</h3><p>Yes, through your own providers or ones we coordinate.</p></div>
-          <div class="faq__item"><h3>How long do sourcing and delivery take?</h3><p>Some vehicles arrive within days. Rare or very specific ones take longer, and we say so at the start.</p></div>
+        <div class="span-6 start-7">
+          <details><summary>What is an auto concierge, and how is V2 Official different from a dealership?</summary><p>V2 Official is not a dealership—we are your advocate in the vehicle-buying process.</p></details>
+          <details><summary>What types of vehicles can V2 Official source?</summary><p>V2 Official can source virtually any vehicle, from daily drivers and family SUVs to high-performance, luxury, exotic, and enthusiast vehicles.</p></details>
+          <details><summary>Can V2 Official help if I've already found a vehicle or received a dealer quote?</summary><p>Of course. V2 Official can still step in to negotiate better terms, acquire the vehicle, secure financing or leasing, and deliver that vehicle to you.</p></details>
+          <details><summary>Will V2 Official help with my trade-in or sell my current vehicle?</summary><p>Absolutely. V2 Official will help evaluate your current vehicle and explore options for selling or trading it as part of your next vehicle transaction.</p></details>
+          <details><summary>Will V2 Official help me finance and insure my vehicle?</summary><p>Yes. V2 Official will coordinate financing and insurance as part of the vehicle-buying process, helping you navigate the details without having to manage multiple parties yourself.</p></details>
+          <details><summary>How long does it typically take to find and deliver a vehicle?</summary><p>Every vehicle and transaction is different. Some vehicles can be sourced and delivered within days, while highly specific, rare, or hard-to-find vehicles may take longer.</p></details>
         </div>
       </div>
     </div>
@@ -242,20 +342,20 @@
   <div class="wrap">
     <div class="closing__cta close--photo">
       <div class="section-head--split">
-        <div><h2 id="close-h">Tell us the car you want next</h2><p class="t-lead">We call you back to confirm the details. No pressure, no obligation.</p></div>
-        <a class="btn btn--primary" href="https://go.v2official.com/intake/lead">Request a vehicle<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+        <div><h2 id="close-h">Tell us what you're looking for</h2><p class="t-lead">No pressure, no obligation.</p></div>
+        <a class="btn btn--primary" href="https://go.v2official.com/intake/lead">Get Started<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
       </div>
       <div class="close__media"><img decoding="async" width="1600" height="1066" src="img/xm-badge-1600.webp" srcset="img/xm-badge-640.webp 640w, img/xm-badge-1024.webp 1024w, img/xm-badge-1600.webp 1600w" sizes="100vw" alt="The XM badge on the wing of a dark BMW" loading="lazy" data-source="client" data-subject="BMW XM detail"></div>
     </div>
     <div class="closing__links">
       <div class="grid">
         <div class="span-6 stack-4">
-          <address class="footer__address">Via Colinas, Westlake Village</address>
-          <p><a class="link" href="https://www.openstreetmap.org/search?query=Via%20Colinas%20Westlake%20Village">Get directions</a></p>
+          <address class="footer__address">31293 Via Colinas,<br>Westlake Village, CA 91362</address>
+          <p><a class="link" href="https://www.openstreetmap.org/search?query=31293%20Via%20Colinas%20Westlake%20Village">Get directions</a></p>
         </div>
         <div class="span-6 start-7 stack-4">
           <h3>Office hours</h3>
-          <dl class="hours" data-tz="America/Los_Angeles"><dt data-days="mon-fri">Mon to Fri</dt><dd>9 AM to 5 PM</dd></dl>
+          <dl class="hours" data-tz="America/Los_Angeles"><dt data-days="mon-fri">Mon - Fri</dt><dd>9 AM - 5 PM</dd></dl>
           <p><a class="link" href="tel:+18182131052">(818) 213-1052</a></p>
         </div>
       </div>
