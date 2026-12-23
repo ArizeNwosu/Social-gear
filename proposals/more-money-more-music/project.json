@@ -1,10 +1,10 @@
 {
   "client": "Angela Michael",
   "project": "More Money More Music",
-  "summary": "Your landing page, video and email list. This page shows where the project is, what comes next, and what we need from you.",
-  "updated": "December 3, 2026",
-  "needsIntro": "Thank you for the words and the offer. These are the open items now.",
-  "timelineIntro": "A green check means the step is done. Steps marked \"Waiting on you\" cannot move until we have your items.",
+  "summary": "Your landing page, video and email list. Phase 1 is complete. Your page is live and ready for use.",
+  "updated": "December 22, 2026",
+  "needsIntro": "One item is left: your launch date.",
+  "timelineIntro": "Every Phase 1 milestone is done. The page, the sign-up forms and the welcome email are built, tested and working.",
   "tracks": [
     {
       "title": "Phase 1: Landing page",
@@ -47,7 +47,7 @@
           "title": "First draft of the page",
           "status": "done",
           "when": "First draft November 29 · Second draft November 30 · Third draft December 3",
-          "note": "The third draft has your December 3 changes: the course name, what is included, the $49 founding offer, your new words for the problem, Meet Angela and the sign-up sections, your numbers, and your TikTok and Instagram accounts. It uses your new logo and its green, and it works better on phones. The sign-up form does not save emails yet.",
+          "note": "The third draft has your December 3 changes: the course name, what is included, the $49 founding offer, your new words for the problem, Meet Angela and the sign-up sections, your numbers, and your TikTok and Instagram accounts. It uses your new logo and its green, and it works better on phones.",
           "links": [
             {
               "label": "Open the draft",
@@ -76,8 +76,8 @@
         },
         {
           "title": "Your brand materials",
-          "status": "active",
-          "note": "We design the final page around these items. Thank you for sending them.",
+          "status": "done",
+          "note": "Thank you for your logo, photos, colors, credits and the final video. They are all on the page.",
           "needs": [
             {
               "text": "A logo for More Money More Music",
@@ -109,10 +109,6 @@
               "text": "The final video",
               "detail": "The first video ends with \"Follow me\". For this page, record the same video with this ending: \"Enter your name and email below, and I'll tell you first when the course opens.\"",
               "done": true
-            },
-            {
-              "text": "Permission for the recital photo",
-              "detail": "We took the recital photo out of the draft. Tell us when the permission is confirmed, where you would like us to put it, and we will put it back."
             },
             {
               "text": "The new logo color file",
@@ -157,8 +153,8 @@
         },
         {
           "title": "In-person meeting: Vercel and Klaviyo setup",
-          "status": "waiting",
-          "note": "You create and own each account, so everything stays yours. Riz sets up both accounts with you at one in-person meeting. The Social Starter session happens at the same meeting, unless you want a separate call. You sent Thursday and Friday times; Riz will confirm one.",
+          "status": "done",
+          "note": "We set up your Vercel and Klaviyo accounts together. Both are in your name, so everything stays yours.",
           "needs": [
             {
               "text": "Send two or three times that work for the meeting",
@@ -166,56 +162,101 @@
             },
             {
               "text": "A Vercel account on the Pro plan",
-              "detail": "This is the website hosting. We create it together at the meeting."
+              "detail": "This is the website hosting. We create it together at the meeting.",
+              "done": true
             },
             {
               "text": "A Klaviyo account",
-              "detail": "This is the email list. The free plan is enough to start. We create it together at the meeting."
+              "detail": "This is the email list. The free plan is enough to start. We create it together at the meeting.",
+              "done": true
             },
             {
               "text": "Bring your laptop and a payment card",
-              "detail": "Vercel Pro bills $20 per month to your card. Klaviyo is free to start."
+              "detail": "Vercel Pro bills $20 per month to your card. Klaviyo is free to start.",
+              "done": true
             },
             {
               "text": "Tell us where you bought moremoneymoremusic.com",
-              "detail": "Bring that login to the meeting, so we can connect the domain. Your login stays with you."
+              "detail": "Bring that login to the meeting, so we can connect the domain. Your login stays with you.",
+              "done": true
             }
-          ]
+          ],
+          "when": "December 3"
         },
         {
           "title": "Full build",
-          "status": "upcoming",
-          "note": "The final design with your brand, the edited video, the sign-up form connected to Klaviyo, one automatic welcome email, visitor tracking, and the domain connected."
+          "status": "done",
+          "note": "The final design with your brand, the edited video, both sign-up forms connected to your Klaviyo list, the welcome email, your privacy page, and your domain connected.",
+          "when": "December 4 to 9"
         },
         {
           "title": "Your review: two rounds of changes",
-          "status": "upcoming",
-          "note": "You see the full page on a private link. You send your changes in one list for each round.",
+          "status": "done",
+          "note": "Your changes are all on the page: the new hero and numbers, the revenue table, the black-and-white photo, and the free lesson plan offer.",
           "needs": [
             {
-              "text": "Round 1 changes, in one list"
+              "text": "Round 1 changes, in one list",
+              "done": true
             },
             {
-              "text": "Round 2 changes, in one list"
+              "text": "Round 2 changes, in one list",
+              "done": true
+            }
+          ],
+          "when": "December 7 to 9, plus your December 16 and 17 updates"
+        },
+        {
+          "title": "Email set up on your domain",
+          "status": "done",
+          "when": "December 11 to 13",
+          "note": "info@moremoneymoremusic.com works and forwards to you. Emails send from your own domain and pass the checks that keep them out of spam."
+        },
+        {
+          "title": "Free lesson plan and welcome email",
+          "status": "done",
+          "when": "December 16",
+          "note": "New sign-ups get your free first piano lesson plan on the page and in the welcome email, sent from your name. The question box is back after sign-up, and the answers are saved in Klaviyo.",
+          "links": [
+            {
+              "label": "Open the lesson plan",
+              "href": "https://www.moremoneymoremusic.com/media/first-piano-lesson-plan.pdf"
             }
           ]
         },
         {
-          "title": "Your final approval and launch",
-          "status": "upcoming",
-          "when": "Target: 10 days after we have your logo, photos, credits and final video",
-          "note": "We test the form, the welcome email and the page on phones. Then the page goes live at moremoneymoremusic.com.",
+          "title": "Final test",
+          "status": "done",
+          "when": "December 17",
+          "note": "We tested both forms, the thank-you message, the lesson plan link, the question box and the welcome email with a real email address. All of them worked."
+        },
+        {
+          "title": "Live and ready for use",
+          "status": "done",
+          "when": "December 22",
+          "note": "Your page is live at moremoneymoremusic.com and ready for visitors.",
+          "links": [
+            {
+              "label": "Visit your page",
+              "href": "https://www.moremoneymoremusic.com"
+            }
+          ]
+        },
+        {
+          "title": "Your official launch date",
+          "status": "waiting",
+          "note": "Tell us the date you want to call launch day. If you have no date in mind, we use the day you reply. If you have any questions or see anything to fix, send it and we take care of it first.",
           "needs": [
             {
-              "text": "Your written approval to go live"
+              "text": "Confirm your launch date, or send any questions",
+              "first": true
             }
           ]
         },
         {
           "title": "Management plan starts",
           "status": "upcoming",
-          "when": "On launch day",
-          "note": "$150 per month, month to month. You can cancel with 30 days' notice by email."
+          "when": "On your official launch date",
+          "note": "$150 per month, month to month, paid automatically by card or bank. You can cancel with 30 days' notice by email."
         }
       ]
     },
@@ -242,7 +283,7 @@
         },
         {
           "title": "45-minute session",
-          "status": "active",
+          "status": "done",
           "note": "We go through the profile, the ideas and how to post. We do this at the in-person meeting, unless you want a separate call.",
           "when": "December 9"
         },
@@ -272,14 +313,19 @@
       "href": "/proposals/more-money-more-music/agreement.html"
     },
     {
-      "label": "Page draft",
-      "note": "First draft, November 29",
-      "href": "/proposals/more-money-more-music/draft/index.html"
+      "label": "Your live page",
+      "note": "moremoneymoremusic.com",
+      "href": "https://www.moremoneymoremusic.com"
     },
     {
       "label": "Social Starter playbook",
       "note": "Profile, 15 video ideas, posting plan and checklist",
       "href": "/proposals/more-money-more-music/social-starter.html"
+    },
+    {
+      "label": "Free lesson plan",
+      "note": "The PDF your sign-ups get",
+      "href": "https://www.moremoneymoremusic.com/media/first-piano-lesson-plan.pdf"
     }
   ],
   "costsIntro": "You pay third-party services directly, in your own accounts. Their prices can change.",
@@ -317,8 +363,8 @@
   ],
   "faq": [
     {
-      "q": "When does my page go live?",
-      "a": "The target is 10 days after we have your logo, photos, credits and final video. It is a target, not a guarantee. Late materials or late approvals move the date."
+      "q": "Is my page live?",
+      "a": "Yes. It is live at moremoneymoremusic.com and ready for use. Your official launch date is the day you choose, and the management plan starts that day."
     },
     {
       "q": "What do you need from me first?",
@@ -366,5 +412,11 @@
     "role": "Founder, Social Gear",
     "email": "riz@social-gear.com",
     "phone": "310-873-8883"
+  },
+  "live": {
+    "label": "Live and ready for use",
+    "href": "https://www.moremoneymoremusic.com",
+    "linkLabel": "moremoneymoremusic.com",
+    "note": "Phase 1 complete on December 22, 2026. Every sign-up gets your free lesson plan and welcome email."
   }
 }
