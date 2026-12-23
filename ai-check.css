@@ -1,5 +1,5 @@
 /* Free AI visibility check (ai-check.html). Builds on audit.css. */
-.vc-heading .eyebrow{color:#65834e;margin-bottom:14px}
+.vc-heading .intro{color:#5f6a59}
 .vc-ticks{list-style:none;padding:0;margin:18px 0 6px;display:flex;flex-wrap:wrap;gap:8px 22px;color:#25392e;font-size:15px}
 .vc-ticks li:before{content:'✓';font-weight:700;color:#65834e;margin-right:8px}
 .vc-questions{margin:0 0 22px;padding-left:22px;display:grid;gap:8px;color:#25392e;line-height:1.5}
