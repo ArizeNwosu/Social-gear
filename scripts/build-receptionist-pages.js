@@ -41,7 +41,7 @@ function render(r) {
   <p class="tries-label">Try saying</p>
   <ul class="tries">${p.tries.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
   <p><a class="button" href="../book.html">Talk to Social Gear about this ↗</a></p>
-  <p class="fine">Independent demo by Social Gear AI. Not an official ${b} service, and no real calls or texts are made. ${n} cannot dispatch anyone or reach the ${b} team. Voice is processed live by OpenAI to run the demo. When you hang up, the details you shared and the call transcript are sent to Social Gear so we can follow up. For real help, call ${b} at ${esc(p.phone)}.</p>
+  <p class="fine">Independent demo by Social Gear AI. Not an official ${b} service, and no real calls or texts are made. ${n} cannot dispatch anyone or reach the ${b} team. Voice is processed live by OpenAI to run the demo. When you hang up, the details you shared and the call transcript are sent to Social Gear so we can follow up. For real help, ${p.phone ? `call ${b} at ${esc(p.phone)}` : `email ${b} at ${esc(p.email)}`}.</p>
  </aside>
 </main>
 <script type="application/json" id="site-pages">${pages}</script>
