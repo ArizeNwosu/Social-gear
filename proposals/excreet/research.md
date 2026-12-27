@@ -137,3 +137,7 @@ The receptionist in the "Ask before you join" section is a Social Gear proposal,
 - Explainer video: /wp-content/uploads/2026/04/Excreet_SaaS_Explainer_Video_16x9.mp4 (Explore page)
 
 Not used: healer-bg-12.jpg (crosswalk crowd) and member-stories-library-clear-20261111.jpg (library). Both look like stock photography, and their source isn't stated.
+
+## Member app concept (proposals/excreet/draft/app/)
+
+Excreet's member app is a web app on excreet.com (manifest at /manifest.json: name "Excreet", start_url "/?pwa=1", display "standalone"). It sits behind a WordPress login, so nothing inside it was seen. The concept builds only on the features Excreet publishes: Daily Body Check, Vitality Score and pattern reading, Ministry of Healing sessions (10 or 20 a month), Doctor Visit Summary, SMS reminders, referrals and the Formula. Everything else is marked "Proposed". Every name and number is sample data, and the app never interprets a reading or gives health advice.

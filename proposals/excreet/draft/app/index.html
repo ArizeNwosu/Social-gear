@@ -1,0 +1,508 @@
+<!doctype html>
+<!--
+  Member app concept for Excreet (excreet.com), by Social Gear. Not Excreet's app.
+  Features Excreet publishes are marked "Excreet today"; everything else is a Social Gear proposal.
+  All numbers in the app are sample data. The app never interprets a reading or gives health advice.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Excreet member app · Concept by Social Gear</title>
+<meta name="description" content="A clickable member app concept for Excreet by Social Gear. Not Excreet's app; sample data only.">
+<meta name="theme-color" content="#3a0634">
+<link rel="icon" href="https://excreet.com/wp-content/uploads/2026/06/excreet-pwa-icon.png">
+<style>
+@font-face{font-family:"Bricolage Grotesque";font-weight:200 800;font-display:swap;src:url("../assets/fonts/bricolage-grotesque-latin.woff2") format("woff2")}
+@font-face{font-family:"Figtree";font-weight:300 900;font-display:swap;src:url("../assets/fonts/figtree-latin.woff2") format("woff2")}
+:root{
+  --plum-900:#3a0634;--plum-800:#5c0b53;--plum-700:#7a1270;--magenta:#a3168f;--magenta-soft:#f3d9ee;
+  --tile:#f6f4f7;--tile-2:#ebe6ee;--card:#fff;--ink:#231321;--ink-2:#5a4657;--line:#e1d8e0;
+  --gold:#d9b24c;--on-plum:#fbeff8;--on-plum-2:#e3c3dc;
+  --ph-50:#e2832e;--ph-55:#e4a22c;--ph-60:#cdb536;--ph-65:#9dbb47;--ph-70:#58a55a;--ph-75:#2e917f;--ph-80:#2b6a8e;
+  --display:"Bricolage Grotesque",ui-sans-serif,sans-serif;--body:"Figtree",ui-sans-serif,sans-serif;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{font-family:var(--body);color:var(--ink);background:var(--plum-900);-webkit-font-smoothing:antialiased;line-height:1.5}
+::selection{background:var(--magenta);color:#fff}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:6px}
+svg{display:block}
+.tnum{font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* stage: phone + explainer */
+.stage{min-height:100%;display:grid;grid-template-columns:auto minmax(0,520px);gap:clamp(32px,5vw,80px);justify-content:center;align-items:start;padding:40px 24px}
+.device{position:sticky;top:40px;width:390px;height:min(844px,calc(100vh - 80px));min-height:640px;border-radius:48px;padding:10px;background:#120010;box-shadow:0 50px 100px -40px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.08) inset}
+.app{position:relative;height:100%;border-radius:38px;overflow:hidden;background:var(--tile);display:flex;flex-direction:column}
+
+/* app chrome */
+.status{display:flex;justify-content:space-between;align-items:center;padding:14px 26px 6px;font:600 .8125rem/1 var(--body);background:var(--tile)}
+.sample-tag{font:600 .6875rem/1 var(--body);letter-spacing:.02em;color:var(--plum-800);background:var(--magenta-soft);padding:5px 8px;border-radius:999px}
+.view{flex:1;overflow-y:auto;padding:8px 20px 24px;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.view[hidden]{display:none}
+.tabs{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--line);background:#fff;padding:6px 6px calc(10px + env(safe-area-inset-bottom))}
+.tab{display:grid;justify-items:center;gap:3px;padding:6px 0;font-size:.6875rem;font-weight:600;color:var(--ink-2);border-radius:12px}
+.tab svg{width:24px;height:24px}
+.tab[aria-current="page"]{color:var(--plum-800)}
+.tab[aria-current="page"] svg{color:var(--magenta)}
+.tab.check{color:var(--plum-800)}
+.tab.check span.dot{width:44px;height:44px;margin-top:-18px;border-radius:50%;background:var(--plum-800);color:#fff;display:grid;place-items:center;box-shadow:0 8px 16px -6px rgba(0,0,0,.3)}
+.tab.check span.dot svg{width:22px;height:22px}
+
+h1,h2,h3{font-family:var(--display);letter-spacing:-.02em;line-height:1.1;font-weight:700}
+.v-title{font-size:1.75rem;margin:6px 0 4px}
+.v-sub{color:var(--ink-2);font-size:.9375rem;margin-bottom:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;margin-bottom:12px}
+.card h2{font-size:1.0625rem;margin-bottom:4px}
+.muted{color:var(--ink-2);font-size:.875rem}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:700;border-radius:999px;padding:14px 18px;transition:transform .4s var(--ease),background-color .2s}
+.btn:active{transform:scale(.97)}
+.btn-primary{background:var(--plum-800);color:#fff;width:100%}
+.btn-primary:hover{background:var(--plum-700)}
+.btn-gold{background:var(--gold);color:var(--plum-900)}
+.btn-soft{background:var(--magenta-soft);color:var(--plum-800)}
+.btn-line{border:1.5px solid var(--line);color:var(--ink)}
+.btn svg{width:18px;height:18px}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:.75rem;font-weight:700;padding:4px 9px;border-radius:999px;background:var(--tile-2);color:var(--ink-2)}
+.pill.new{background:#fdf3d7;color:#6b4e00}
+
+/* today */
+.hero-card{background:var(--plum-800);color:var(--on-plum);border:0;padding:20px}
+.hero-card h2{font-size:1.5rem;margin-bottom:6px}
+.hero-card p{color:var(--on-plum-2);font-size:.9375rem;margin-bottom:16px}
+.hero-card .btn{background:var(--gold);color:var(--plum-900);width:100%}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:12px}
+.day{display:grid;justify-items:center;gap:6px;font-size:.75rem;color:var(--ink-2);font-weight:600}
+.day i{width:100%;aspect-ratio:1;border-radius:10px;background:var(--tile-2);display:block;border:2px solid transparent}
+.day.today i{border-color:var(--plum-800);background:#fff}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px}
+.stat b{display:block;font:700 1.75rem/1.1 var(--display);letter-spacing:-.03em}
+.stat span{font-size:.8125rem;color:var(--ink-2)}
+.meter{height:8px;border-radius:99px;background:var(--tile-2);overflow:hidden;margin-top:10px}
+.meter i{display:block;height:100%;background:var(--plum-800);border-radius:inherit}
+.list-btn{display:flex;width:100%;text-align:left;align-items:center;gap:12px;padding:14px 0;border-top:1px solid var(--line)}
+.list-btn:first-of-type{border-top:0}
+.list-btn .ic{width:38px;height:38px;border-radius:12px;background:var(--magenta-soft);color:var(--plum-800);display:grid;place-items:center;flex:none}
+.list-btn .ic svg{width:20px;height:20px}
+.list-btn b{display:block;font-size:.9375rem}
+.list-btn small{color:var(--ink-2);font-size:.8125rem}
+.list-btn .chev{margin-left:auto;color:var(--ink-2);width:18px;height:18px}
+
+/* check flow */
+.flow{position:absolute;inset:0;background:var(--tile);z-index:5;display:flex;flex-direction:column;transform:translateY(100%);transition:transform .55s var(--ease);visibility:hidden}
+.flow.open{transform:none;visibility:visible}
+.flow-head{display:flex;align-items:center;justify-content:space-between;padding:18px 20px 8px}
+.flow-head button{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#fff;border:1px solid var(--line)}
+.flow-head button svg{width:18px;height:18px}
+.progress{display:flex;gap:6px;padding:0 20px 8px}
+.progress i{flex:1;height:4px;border-radius:9px;background:var(--line);transition:background-color .3s}
+.progress i.on{background:var(--plum-800)}
+.flow-body{flex:1;overflow-y:auto;padding:8px 20px 16px}
+.flow-foot{padding:12px 20px calc(18px + env(safe-area-inset-bottom));display:grid;gap:8px}
+.step h2{font-size:1.625rem;margin-bottom:8px}
+.step p{color:var(--ink-2);margin-bottom:16px}
+.tips{list-style:none;padding:0;display:grid;gap:10px;margin-bottom:12px}
+.tips li{display:grid;grid-template-columns:28px 1fr;gap:10px;font-size:.9375rem}
+.tips li span{width:28px;height:28px;border-radius:50%;background:var(--magenta-soft);color:var(--plum-800);display:grid;place-items:center;font-weight:700;font-size:.8125rem}
+.timer{display:grid;place-items:center;margin:8px 0 16px}
+.timer-ring{position:relative;width:150px;height:150px}
+.timer-ring svg{width:150px;height:150px;transform:rotate(-90deg)}
+.timer-ring b{position:absolute;inset:0;display:grid;place-items:center;font:700 2.25rem/1 var(--display)}
+.viewfinder{position:relative;border-radius:22px;background:linear-gradient(160deg,#2a1f28,#0f0a0e);aspect-ratio:3/4;overflow:hidden;margin-bottom:12px}
+.viewfinder .frame{position:absolute;left:50%;top:50%;width:52%;height:72%;transform:translate(-50%,-50%);border:2px dashed rgba(255,255,255,.55);border-radius:14px}
+.viewfinder .strip{position:absolute;left:50%;top:50%;width:13%;height:56%;transform:translate(-50%,-50%) rotate(-3deg);background:#f7f4ef;border-radius:4px;box-shadow:0 8px 18px rgba(0,0,0,.5)}
+.viewfinder .strip i{position:absolute;left:12%;right:12%;bottom:6%;height:16%;border-radius:2px;background:var(--ph-65)}
+.viewfinder .hint{position:absolute;left:12px;right:12px;bottom:12px;display:flex;gap:8px;flex-wrap:wrap}
+.viewfinder .hint span{font-size:.75rem;font-weight:600;color:#fff;background:rgba(0,0,0,.45);padding:6px 10px;border-radius:999px;display:inline-flex;gap:6px;align-items:center}
+.viewfinder .hint svg{width:14px;height:14px;color:#9be39b}
+.chips{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:8px 0 6px}
+.chips button{display:grid;gap:6px;justify-items:center;font-size:.75rem;font-weight:700;color:var(--ink-2);padding:0;border-radius:10px}
+.chips button i{width:100%;aspect-ratio:2/3;border-radius:8px;display:block;transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
+.chips button[aria-pressed="true"] i{transform:translateY(-4px);outline:2px solid var(--plum-800);outline-offset:3px}
+.chips button[aria-pressed="true"]{color:var(--plum-800)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.tags button{padding:9px 14px;border-radius:999px;border:1.5px solid var(--line);font-size:.875rem;font-weight:600;background:#fff}
+.tags button[aria-pressed="true"]{background:var(--plum-800);border-color:var(--plum-800);color:#fff}
+textarea{width:100%;min-height:84px;border:1.5px solid var(--line);border-radius:14px;padding:12px;font:inherit;resize:vertical;background:#fff}
+textarea:focus{outline:none;border-color:var(--plum-700)}
+.done-mark{width:84px;height:84px;border-radius:50%;background:var(--ph-70);color:#fff;display:grid;place-items:center;margin:20px auto 16px;animation:pop .6s var(--ease) both}
+.done-mark svg{width:40px;height:40px}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+.center{text-align:center}
+
+/* pattern */
+.seg{display:grid;grid-template-columns:repeat(3,1fr);background:var(--tile-2);border-radius:12px;padding:3px;margin-bottom:14px}
+.seg button{padding:8px;border-radius:10px;font-weight:700;font-size:.8125rem;color:var(--ink-2)}
+.seg button[aria-pressed="true"]{background:#fff;color:var(--plum-800);box-shadow:0 1px 3px rgba(35,19,33,.15)}
+.chart-wrap svg{width:100%;height:auto}
+.legend{display:flex;justify-content:space-between;font-size:.75rem;color:var(--ink-2);margin-top:6px}
+.log{list-style:none;padding:0}
+.log li{display:grid;grid-template-columns:28px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line);font-size:.9375rem}
+.log li:first-child{border-top:0}
+.log i{width:28px;height:28px;border-radius:8px;display:block}
+.log small{display:block;color:var(--ink-2);font-size:.8125rem}
+
+/* ministry */
+.chat{display:grid;gap:10px;margin-bottom:12px}
+.msg{max-width:86%;padding:12px 14px;border-radius:18px;font-size:.9375rem;line-height:1.45}
+.msg.ai{background:#fff;border:1px solid var(--line);border-bottom-left-radius:6px}
+.msg.me{background:var(--plum-800);color:#fff;justify-self:end;border-bottom-right-radius:6px}
+.msg ul{padding-left:18px;margin-top:6px}
+.guard{display:flex;gap:10px;align-items:flex-start;font-size:.8125rem;color:var(--ink-2);background:var(--tile-2);border-radius:14px;padding:10px 12px;margin-bottom:12px}
+.guard svg{flex:none;width:18px;height:18px;margin-top:1px;color:var(--plum-800)}
+.prompts{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:10px;scrollbar-width:none}
+.prompts button{flex:none;padding:9px 13px;border-radius:999px;background:var(--magenta-soft);color:var(--plum-800);font-size:.8125rem;font-weight:700}
+.composer{display:flex;gap:8px;align-items:center;background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:6px 6px 6px 16px}
+.composer input{flex:1;border:0;font:inherit;background:transparent;min-width:0}
+.composer input:focus{outline:none}
+.composer button{width:38px;height:38px;border-radius:50%;background:var(--plum-800);color:#fff;display:grid;place-items:center}
+.composer button svg{width:18px;height:18px}
+
+/* summary sheet */
+.doc{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;font-size:.875rem;box-shadow:0 20px 40px -28px rgba(35,19,33,.5)}
+.doc h2{font-size:1.125rem}
+.doc dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:12px 0}
+.doc dt{color:var(--ink-2)}
+.doc dd{margin:0;font-weight:600}
+.doc h3{font:700 .8125rem/1.2 var(--body);margin:14px 0 6px;color:var(--plum-800)}
+.doc ol{padding-left:18px;display:grid;gap:4px}
+.doc .disc{margin-top:14px;padding-top:10px;border-top:1px solid var(--line);font-size:.75rem;color:var(--ink-2)}
+
+/* me */
+.toggle{position:relative;width:46px;height:28px;border-radius:99px;background:var(--line);flex:none;transition:background-color .25s}
+.toggle::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .3s var(--ease)}
+.toggle[aria-checked="true"]{background:var(--plum-800)}
+.toggle[aria-checked="true"]::after{transform:translateX(18px)}
+.setting{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line);font-size:.9375rem}
+.setting:first-of-type{border-top:0}
+.setting small{display:block;color:var(--ink-2);font-size:.8125rem}
+.toast{position:absolute;left:16px;right:16px;bottom:84px;z-index:9;background:var(--ink);color:#fff;border-radius:14px;padding:12px 14px;font-size:.875rem;transform:translateY(20px);opacity:0;transition:transform .4s var(--ease),opacity .3s;pointer-events:none}
+.toast.show{transform:none;opacity:1}
+
+/* explainer */
+.explain{color:var(--on-plum)}
+.explain .brand{display:flex;align-items:center;gap:10px;font:700 1.25rem/1 var(--display);margin-bottom:24px}
+.explain .brand img{width:34px;height:34px}
+.explain h1{font-size:clamp(2rem,3.4vw,3rem);letter-spacing:-.03em;margin-bottom:14px}
+.explain > p{color:var(--on-plum-2);font-size:1.0625rem;max-width:56ch;margin-bottom:24px}
+.compare{list-style:none;padding:0;display:grid;gap:0;border-top:1px solid rgba(251,239,248,.18)}
+.compare li{padding:14px 0;border-bottom:1px solid rgba(251,239,248,.18)}
+.compare button{display:grid;grid-template-columns:1fr auto;gap:4px 12px;width:100%;text-align:left;align-items:baseline}
+.compare b{font:700 1.0625rem/1.3 var(--display)}
+.compare .go{font-size:.8125rem;font-weight:700;color:var(--gold);white-space:nowrap}
+.compare span.now{grid-column:1/-1;font-size:.875rem;color:var(--on-plum-2)}
+.compare button:hover b{text-decoration:underline;text-underline-offset:.2em}
+.explain .fine{margin-top:22px;font-size:.8125rem;color:var(--on-plum-2);max-width:60ch}
+.explain .fine a{color:var(--on-plum)}
+
+@media (max-width:980px){
+  .stage{grid-template-columns:1fr;justify-items:center}
+  .device{position:relative;top:0}
+  .explain{max-width:560px}
+}
+@media (max-width:480px){
+  .stage{padding:0 0 40px;gap:32px}
+  .device{position:relative;top:0;width:100%;height:100svh;min-height:0;border-radius:0;padding:0;box-shadow:none;background:var(--tile)}
+  .app{border-radius:0}
+  .explain{padding:0 20px}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11l8-6.5 8 6.5V20h-5v-5.5H9V20H4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  <symbol id="i-trend" viewBox="0 0 24 24"><path d="M4 19h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M5 15l4-4 3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M5 5.5h14a1.5 1.5 0 0 1 1.5 1.5v8a1.5 1.5 0 0 1-1.5 1.5H10l-4.5 3.5V16.5H5A1.5 1.5 0 0 1 3.5 15V7A1.5 1.5 0 0 1 5 5.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.7" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4.5 20c1.2-3.6 4-5.3 7.5-5.3s6.3 1.7 7.5 5.3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M7 3.5h7l4 4v13H7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 3.5v4h4M9.5 12h6M9.5 15.5h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-bottle" viewBox="0 0 24 24"><path d="M10 3h4v3l2 2.5V20a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1V8.5L10 6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8 12h8" stroke="currentColor" stroke-width="1.8"/></symbol>
+  <symbol id="i-gift" viewBox="0 0 24 24"><rect x="4" y="9" width="16" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 9v11M4 13h16M12 9c-2-3.5-6-3.5-5.5-1S12 9 12 9zm0 0c2-3.5 6-3.5 5.5-1S12 9 12 9z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 11v6M12 7.5v.1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.2 5.2l1.8 1.8M17 17l1.8 1.8M5.2 18.8L7 17M17 7l1.8-1.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+</svg>
+
+<div class="stage">
+  <div class="device">
+    <div class="app" id="app">
+      <div class="status"><span class="tnum" id="clock">7:02</span><span class="sample-tag">Concept · sample data</span></div>
+
+      <!-- TODAY -->
+      <section class="view" id="v-today" aria-label="Today">
+        <h1 class="v-title">Good morning, Sam</h1>
+        <p class="v-sub">Your check takes under five minutes.</p>
+        <div class="card hero-card">
+          <h2>Today’s Body Check</h2>
+          <p>Have a pH strip ready. We’ll walk you through each step, including a timer.</p>
+          <button class="btn" data-open-check id="today-btn">Start today’s check</button>
+        </div>
+        <div class="card">
+          <div class="row"><h2>This week</h2><span class="pill new">Proposed: streak</span></div>
+          <div class="week" id="week"></div>
+          <p class="muted" style="margin-top:10px"><span id="week-count"></span> A missed day never breaks your history.</p>
+        </div>
+        <div class="stats">
+          <div class="stat"><b class="tnum">72</b><span>Vitality Score (sample)</span></div>
+          <div class="stat"><b class="tnum" id="sess-left">7 of 10</b><span>Ministry sessions left</span><div class="meter"><i style="width:70%"></i></div></div>
+        </div>
+        <div class="card">
+          <button class="list-btn" data-go="v-summary"><span class="ic"><svg><use href="#i-doc"/></svg></span><span><b>Doctor Visit Summary</b><small>Ready to share · 30 days</small></span><svg class="chev"><use href="#i-chev"/></svg></button>
+          <button class="list-btn" data-toast="Concept: reorder opens the $65 Formula checkout with your saved address."><span class="ic"><svg><use href="#i-bottle"/></svg></span><span><b>Formula: day 24 of 30</b><small>Proposed: reorder reminder</small></span><svg class="chev"><use href="#i-chev"/></svg></button>
+          <button class="list-btn" data-go="v-me"><span class="ic"><svg><use href="#i-gift"/></svg></span><span><b>Referrals: $35 of $50</b><small>Payout once you reach $50</small></span><svg class="chev"><use href="#i-chev"/></svg></button>
+        </div>
+      </section>
+
+      <!-- PATTERN -->
+      <section class="view" id="v-pattern" aria-label="Pattern" hidden>
+        <h1 class="v-title">Your pattern</h1>
+        <p class="v-sub">Your readings and notes over time. Patterns are for conversations with your doctor, not diagnoses.</p>
+        <div class="seg" role="group" aria-label="Range">
+          <button aria-pressed="false" data-range="7">7 days</button>
+          <button aria-pressed="true" data-range="30">30 days</button>
+          <button aria-pressed="false" data-range="90">90 days</button>
+        </div>
+        <div class="card chart-wrap">
+          <div class="row" style="margin-bottom:8px"><h2>Strip pH</h2><span class="pill">Sample data</span></div>
+          <div id="chart"></div>
+          <div class="legend"><span id="range-start">30 days ago</span><span>Today</span></div>
+        </div>
+        <div class="card">
+          <div class="row" style="margin-bottom:4px"><h2>Recent checks</h2><span class="pill new">Proposed: your notes</span></div>
+          <ul class="log" id="log"></ul>
+        </div>
+        <button class="btn btn-primary" data-go="v-summary">Build my Doctor Visit Summary</button>
+      </section>
+
+      <!-- MINISTRY -->
+      <section class="view" id="v-ministry" aria-label="Ministry of Healing" hidden>
+        <h1 class="v-title">Ministry of Healing</h1>
+        <p class="v-sub">Your private AI companion. It knows your check-in history.</p>
+        <div class="guard"><svg><use href="#i-info"/></svg><span>It can explain your history and help you prepare for a doctor visit. It does not diagnose or treat. In an emergency, call 911.</span></div>
+        <div class="row" style="margin-bottom:10px"><span class="muted"><b class="tnum" id="sess-left-2">7 of 10</b> sessions left this month</span><span class="pill new">Proposed: counter</span></div>
+        <div class="chat" id="chat">
+          <div class="msg ai">Morning, Sam. What would you like to look at today?</div>
+        </div>
+        <div class="prompts" id="prompts">
+          <button>Prepare for my checkup</button>
+          <button>What did I log last week?</button>
+          <button>How do sessions work?</button>
+        </div>
+        <form class="composer" id="composer"><input id="ask" placeholder="Ask about your history…" aria-label="Message"><button aria-label="Send"><svg><use href="#i-send"/></svg></button></form>
+      </section>
+
+      <!-- SUMMARY -->
+      <section class="view" id="v-summary" aria-label="Doctor Visit Summary" hidden>
+        <button class="btn btn-line" data-go="v-today" style="padding:8px 14px;margin:4px 0 10px"><svg><use href="#i-back"/></svg> Back</button>
+        <h1 class="v-title">Doctor Visit Summary</h1>
+        <p class="v-sub">A one-page summary of your last 30 days to share with your provider.</p>
+        <div class="doc">
+          <div class="row"><h2>Sam R. · last 30 days</h2><span class="pill">Sample</span></div>
+          <dl>
+            <dt>Checks logged</dt><dd class="tnum">26 of 30 days</dd>
+            <dt>Strip pH range</dt><dd class="tnum">6.0 to 7.0</dd>
+            <dt>Most common</dt><dd class="tnum">6.5</dd>
+          </dl>
+          <div id="mini-chart"></div>
+          <h3>My notes</h3>
+          <ol><li>Days marked “poor sleep”: 4</li><li>Days marked “travel”: 3</li></ol>
+          <h3>Questions I want to ask</h3>
+          <ol id="questions"><li>Is home pH strip testing useful for me?</li><li>Should anything here be checked with a lab test?</li></ol>
+          <p class="disc">Created with Excreet, an educational wellness tool. Self-recorded strip readings, not a lab result or a diagnosis.</p>
+        </div>
+        <div style="display:grid;gap:8px;margin-top:14px">
+          <button class="btn btn-primary" data-toast="Concept: exports a PDF you can print or email.">Download PDF</button>
+          <button class="btn btn-soft" data-toast="Concept: a private link that expires in 7 days.">Share a private link</button>
+        </div>
+      </section>
+
+      <!-- ME -->
+      <section class="view" id="v-me" aria-label="Me" hidden>
+        <h1 class="v-title">Me</h1>
+        <p class="v-sub">Plan, reminders, referrals and privacy in one place.</p>
+        <div class="card">
+          <div class="row"><h2>Starter · $15/month</h2><span class="pill">Renews Jan 12</span></div>
+          <p class="muted" style="margin:6px 0 12px">10 Ministry sessions a month. Premium doubles it to 20 for $25.</p>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+            <button class="btn btn-gold" data-toast="Concept: upgrade takes effect today.">Upgrade</button>
+            <button class="btn btn-line" data-cancel>Cancel plan</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="row"><h2>Referral earnings</h2><span class="pill">Sample</span></div>
+          <p class="muted" style="margin-top:4px">On Starter you earn $5 a month for each active referral. Payouts every two weeks from $50.</p>
+          <div class="meter" style="height:10px;margin-top:12px"><i style="width:70%;background:var(--gold)"></i></div>
+          <div class="row muted" style="margin-top:6px"><span class="tnum">$35 earned</span><span class="tnum">$15 to payout</span></div>
+          <button class="btn btn-soft" style="width:100%;margin-top:12px" data-toast="Concept: copies your personal referral link.">Copy my referral link</button>
+        </div>
+        <div class="card">
+          <h2>Reminders</h2>
+          <div class="setting"><span>Morning text<small>US numbers only</small></span><button class="toggle" role="switch" aria-checked="true" aria-label="Morning text"></button></div>
+          <div class="setting"><span>Reminder time<small>Proposed: pick your own time</small></span><b class="tnum">7:00 AM</b></div>
+          <div class="setting"><span>Español<small>Proposed: whole app in Spanish</small></span><button class="toggle" role="switch" aria-checked="false" aria-label="Spanish"></button></div>
+        </div>
+        <div class="card">
+          <h2>Your data</h2>
+          <div class="setting"><span>Who processes it<small>AI models from Anthropic and/or OpenAI; texts via Twilio</small></span><svg width="20" height="20" style="color:var(--plum-800)"><use href="#i-lock"/></svg></div>
+          <div class="setting"><span>Download my data<small>Proposed</small></span><button class="btn btn-line" style="padding:8px 12px" data-toast="Concept: emails you a file of every check and note.">Request</button></div>
+          <div class="setting"><span>Delete my history<small>Proposed</small></span><button class="btn btn-line" style="padding:8px 12px" data-toast="Concept: asks you to confirm before anything is deleted.">Delete</button></div>
+        </div>
+      </section>
+
+      <nav class="tabs" aria-label="App">
+        <button class="tab" data-go="v-today" aria-current="page"><svg><use href="#i-home"/></svg>Today</button>
+        <button class="tab" data-go="v-pattern"><svg><use href="#i-trend"/></svg>Pattern</button>
+        <button class="tab check" data-open-check aria-label="Start Body Check"><span class="dot"><svg><use href="#i-plus"/></svg></span>Check</button>
+        <button class="tab" data-go="v-ministry"><svg><use href="#i-chat"/></svg>Ministry</button>
+        <button class="tab" data-go="v-me"><svg><use href="#i-user"/></svg>Me</button>
+      </nav>
+
+      <!-- CHECK FLOW -->
+      <div class="flow" id="flow" role="dialog" aria-modal="true" aria-label="Daily Body Check">
+        <div class="flow-head"><button id="flow-back" aria-label="Back"><svg><use href="#i-back"/></svg></button><b>Daily Body Check</b><button id="flow-close" aria-label="Close"><svg><use href="#i-x"/></svg></button></div>
+        <div class="progress" id="progress"><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="flow-body" id="flow-body"></div>
+        <div class="flow-foot" id="flow-foot"></div>
+      </div>
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <aside class="explain">
+    <div class="brand"><img src="https://excreet.com/wp-content/uploads/2026/06/excreet-pwa-icon.png" alt="" width="34" height="34">Excreet</div>
+    <h1>The member app, rebuilt around the five-minute check.</h1>
+    <p>A clickable concept. It keeps everything Excreet already offers, makes each step easier, and adds the features members would expect. Tap any line to see it in the app.</p>
+    <ul class="compare">
+      <li><button data-demo="check"><b>A guided check with a timer</b><span class="go">Try it</span><span class="now">Today: members photograph a strip. Proposed: step-by-step prompts, a lighting check, and tap-to-match if the photo is unclear.</span></button></li>
+      <li><button data-demo="v-pattern"><b>Your pattern, with your own notes</b><span class="go">Open</span><span class="now">Today: Vitality Score and pattern reading. Proposed: 7, 30 and 90-day views with tags like sleep or travel that you add yourself.</span></button></li>
+      <li><button data-demo="v-summary"><b>A summary you can hand to a doctor</b><span class="go">Open</span><span class="now">Today: Doctor Visit Summary. Proposed: one page, your own questions, a PDF and a private expiring link.</span></button></li>
+      <li><button data-demo="v-ministry"><b>Ministry of Healing with visible limits</b><span class="go">Open</span><span class="now">Today: 10 or 20 sessions a month. Proposed: a session counter, starter prompts, and a clear note that it does not diagnose.</span></button></li>
+      <li><button data-demo="v-me"><b>Plan, referrals and privacy on one screen</b><span class="go">Open</span><span class="now">Today: spread across WordPress account pages. Proposed: upgrade or cancel in two taps, a payout progress bar, and data export or deletion.</span></button></li>
+    </ul>
+    <p class="fine">Design concept by Social Gear, not Excreet’s app. All names and numbers are sample data, and the app never interprets a reading. Features marked “Proposed” are suggestions; the rest is published on excreet.com. <a href="../">See the website concept</a> · <a href="../../../excreet.html">Call the AI receptionist demo</a></p>
+  </aside>
+</div>
+
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const PH = ['5.0','5.5','6.0','6.5','7.0','7.5','8.0'];
+  const COL = ['--ph-50','--ph-55','--ph-60','--ph-65','--ph-70','--ph-75','--ph-80'].map(v => `var(${v})`);
+  const colorOf = v => COL[PH.indexOf(v.toFixed(1))] || COL[3];
+
+  // Sample history: 90 days, values between 6.0 and 7.0 in 0.5 steps, a few missed days.
+  let seed = 7; const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+  let walk = 6.5;
+  const history = Array.from({ length: 90 }, (_, i) => { if (rnd() < .25) walk = Math.min(7.0, Math.max(6.0, walk + (rnd() < .5 ? -.5 : .5))); return i < 89 && rnd() < .1 ? null : walk; });
+  history[89] = null;
+  const notes = ['', 'Travel', '', 'Long run', '', 'Big dinner', 'Poor sleep'];
+
+  // tabs
+  const views = $$('.view');
+  function go(id) {
+    views.forEach(v => v.hidden = v.id !== id);
+    $$('.tab[data-go]').forEach(t => t.dataset.go === id ? t.setAttribute('aria-current', 'page') : t.removeAttribute('aria-current'));
+    $('#' + id).scrollTop = 0;
+  }
+  document.addEventListener('click', e => {
+    const g = e.target.closest('[data-go]'); if (g) go(g.dataset.go);
+    const t = e.target.closest('[data-toast]'); if (t) toast(t.dataset.toast);
+    if (e.target.closest('[data-open-check]')) openCheck();
+    const d = e.target.closest('[data-demo]'); if (d) { closeCheck(); d.dataset.demo === 'check' ? openCheck() : go(d.dataset.demo); if (innerWidth <= 480) $('.device').scrollIntoView({ behavior: 'smooth' }); }
+    const tg = e.target.closest('.toggle'); if (tg) tg.setAttribute('aria-checked', tg.getAttribute('aria-checked') !== 'true');
+    if (e.target.closest('[data-cancel]')) toast('Concept: cancel in one more tap. Billing stops now; access lasts until Jan 12.');
+  });
+  let tt; function toast(msg) { const el = $('#toast'); el.textContent = msg; el.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => el.classList.remove('show'), 3200); }
+
+  // today: week strip
+  const days = ['M','T','W','T','F','S','S'], week = history.slice(84, 90).concat([undefined]);
+  function renderWeek() {
+    week[5] = history[89];
+    $('#week').innerHTML = days.map((d, i) => { const v = week[i]; return `<div class="day${i === 5 ? ' today' : ''}"><i style="${v ? `background:${colorOf(v)}` : ''}"></i>${d}</div>`; }).join('');
+    const n = week.filter(Boolean).length; $('#week-count').textContent = `${n} check${n === 1 ? '' : 's'} this week.`;
+  }
+  renderWeek();
+
+  // pattern chart
+  function chart(el, n, h = 150) {
+    const data = history.slice(-n), w = 320, pad = 18, step = (w - pad * 2) / Math.max(1, n - 1);
+    const y = v => h - pad - ((v - 5.0) / 3.0) * (h - pad * 2);
+    let path = '', dots = '';
+    data.forEach((v, i) => { if (v == null) return; const x = pad + i * step; path += (path && data[i - 1] != null ? 'L' : 'M') + x.toFixed(1) + ' ' + y(v).toFixed(1); dots += `<circle cx="${x.toFixed(1)}" cy="${y(v).toFixed(1)}" r="${n > 40 ? 2 : 3.5}" fill="${colorOf(v)}"/>`; });
+    const grid = [5.0, 6.0, 7.0, 8.0].map(v => `<line x1="${pad}" x2="${w - pad}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="0" y="${y(v) + 4}" font-size="10" fill="var(--ink-2)">${v.toFixed(1)}</text>`).join('');
+    el.innerHTML = `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Sample strip pH readings, last ${n} days">${grid}<path d="${path}" fill="none" stroke="var(--plum-800)" stroke-width="1.6" stroke-linejoin="round" opacity=".55"/>${dots}</svg>`;
+  }
+  $$('[data-range]').forEach(b => b.addEventListener('click', () => {
+    $$('[data-range]').forEach(x => x.setAttribute('aria-pressed', x === b)); range = +b.dataset.range; chart($('#chart'), range);
+    $('#range-start').textContent = `${b.dataset.range} days ago`;
+  }));
+  let range = 30;
+  function renderPattern() { chart($('#chart'), range); chart($('#mini-chart'), 30, 110); renderLog(); }
+  function renderLog() { $('#log').innerHTML = history.slice(-7).reverse().map((v, i) => v == null
+    ? `<li><i style="background:var(--tile-2)"></i><span>No check<small>${i === 0 ? 'Today' : i + ' days ago'}</small></span><span class="muted">–</span></li>`
+    : `<li><i style="background:${colorOf(v)}"></i><span>pH ${v.toFixed(1)}<small>${i === 0 ? 'Today' : i + ' days ago'}${notes[i] ? ' · ' + notes[i] : ''}</small></span><span class="muted tnum">7:0${i}</span></li>`).join(''); }
+  renderPattern();
+
+  // ministry (scripted, never gives health advice)
+  let left = 7;
+  const replies = {
+    'prepare for my checkup': `Happy to help you get ready. Over the last 30 days you logged 26 checks, mostly 6.5, with notes on 4 poor-sleep days. Two questions you could bring:<ul><li>Is home pH strip testing useful for me?</li><li>Should anything here be checked with a lab test?</li></ul>I’ve added them to your Doctor Visit Summary.`,
+    'what did i log last week': `Last week you logged 5 checks: 6.5, 6.0, 6.5, 7.0 and 6.5, with “Travel” on two days. Want me to add a note to your summary?`,
+    'how do sessions work': `Starter includes 10 sessions a month and Premium includes 20. Each conversation counts as one session, and the counter resets on your renewal date.`
+  };
+  function ask(text) {
+    if (!text.trim()) return;
+    const chat = $('#chat'), key = text.toLowerCase().replace(/[?.!]/g, '').trim();
+    chat.insertAdjacentHTML('beforeend', `<div class="msg me"></div>`); chat.lastElementChild.textContent = text;
+    const r = replies[key] || `I can only talk about your logged history, your plan and preparing for a doctor visit. For anything about symptoms or treatment, your doctor is the right person to ask. In an emergency, call 911.`;
+    if (replies[key] && key !== 'how do sessions work' && left > 0) { left--; ['#sess-left', '#sess-left-2'].forEach(s => $(s).textContent = `${left} of 10`); }
+    setTimeout(() => { chat.insertAdjacentHTML('beforeend', `<div class="msg ai">${r}</div>`); chat.lastElementChild.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }, 500);
+  }
+  $('#prompts').addEventListener('click', e => { const b = e.target.closest('button'); if (b) ask(b.textContent); });
+  $('#composer').addEventListener('submit', e => { e.preventDefault(); ask($('#ask').value); $('#ask').value = ''; });
+
+  // check flow
+  let step = 0, picked = '6.5', tags = new Set(), timer;
+  const STEPS = [
+    () => ({ body: `<div class="step"><h2>Get ready</h2><p>Follow the timing on your strip’s packaging. We’ll remind you when to take the photo.</p><ul class="tips"><li><span>1</span>Wash and dry your hands.</li><li><span>2</span>Have a new pH strip and a clean, dry surface ready.</li><li><span>3</span>Find good light: daylight or a bright bathroom light.</li></ul><span class="pill new">Proposed: guided steps</span></div>`, foot: `<button class="btn btn-primary" data-next>I’m ready</button>` }),
+    () => ({ body: `<div class="step"><h2>Dip and wait</h2><p>Dip the strip, then start the timer. Set it to your packaging’s wait time.</p><div class="timer"><div class="timer-ring"><svg viewBox="0 0 150 150"><circle cx="75" cy="75" r="66" fill="none" stroke="var(--line)" stroke-width="10"/><circle id="ring" cx="75" cy="75" r="66" fill="none" stroke="var(--plum-800)" stroke-width="10" stroke-linecap="round" stroke-dasharray="414.7" stroke-dashoffset="0"/></svg><b class="tnum" id="secs">15</b></div></div><span class="pill new">Proposed: built-in timer</span></div>`, foot: `<button class="btn btn-soft" id="start-timer">Start 15-second timer</button><button class="btn btn-primary" data-next>Take the photo</button>` }),
+    () => ({ body: `<div class="step"><h2>Photograph the strip</h2><div class="viewfinder" aria-label="Sample camera view"><div class="frame"></div><div class="strip"><i></i></div><div class="hint"><span><svg><use href="#i-sun"/></svg>Light looks good</span><span><svg><use href="#i-check"/></svg>Strip inside the frame</span></div></div><span class="pill new">Proposed: lighting check</span></div>`, foot: `<button class="btn btn-primary" data-next>Capture</button>` }),
+    () => ({ body: `<div class="step"><h2>Confirm the colour</h2><p>We matched your photo to <b>${picked}</b>. If the closest colour looks different, tap it.</p><div class="chips" role="group" aria-label="pH colour chart">${PH.map((v, i) => `<button aria-pressed="${v === picked}" data-ph="${v}"><i style="background:${COL[i]}"></i>${v}</button>`).join('')}</div><p class="muted" style="margin-top:10px">Sample match. This logs your reading; it doesn’t interpret it.</p><span class="pill new">Proposed: tap-to-correct</span></div>`, foot: `<button class="btn btn-primary" data-next>Looks right</button>` }),
+    () => ({ body: `<div class="step"><h2>Anything to note?</h2><p>Optional. Notes appear in your pattern and your Doctor Visit Summary.</p><div class="tags" role="group" aria-label="Quick notes">${['Poor sleep','Travel','Long run','Big dinner','Busy day','Felt great'].map(t => `<button aria-pressed="${tags.has(t)}" data-tag="${t}">${t}</button>`).join('')}</div><label class="muted" for="note">Your own words</label><textarea id="note" placeholder="Anything you want to remember"></textarea><span class="pill new" style="margin-top:10px">Proposed: your notes</span></div>`, foot: `<button class="btn btn-primary" data-next>Save today’s check</button>` }),
+    () => ({ body: `<div class="center"><div class="done-mark"><svg><use href="#i-check"/></svg></div><h2 style="font-size:1.75rem">Logged: pH ${picked}</h2><p class="muted" style="margin:8px auto 16px;max-width:30ch">Your Vitality Score and pattern update with today’s check.${tags.size ? ' Notes: ' + [...tags].join(', ') + '.' : ''}</p></div>`, foot: `<button class="btn btn-primary" data-done="v-pattern">See my pattern</button><button class="btn btn-line" data-done="v-ministry">Talk it through with Ministry</button>` })
+  ];
+  function render() {
+    const s = STEPS[step](); $('#flow-body').innerHTML = s.body; $('#flow-foot').innerHTML = s.foot;
+    $$('#progress i').forEach((p, i) => p.classList.toggle('on', i <= Math.min(step, 4)));
+    $('#flow-back').style.visibility = step && step < 5 ? 'visible' : 'hidden'; $('#flow-body').scrollTop = 0;
+  }
+  function openCheck() { step = 0; tags = new Set(); picked = '6.5'; render(); $('#flow').classList.add('open'); setTimeout(() => $('#flow-close').focus(), 50); }
+  function closeCheck() { clearInterval(timer); $('#flow').classList.remove('open'); }
+  $('#flow').addEventListener('click', e => {
+    if (e.target.closest('[data-next]')) { clearInterval(timer); step++; render(); }
+    const ph = e.target.closest('[data-ph]'); if (ph) { picked = ph.dataset.ph; $$('[data-ph]').forEach(b => b.setAttribute('aria-pressed', b === ph)); $('#flow-body p b').textContent = picked; }
+    const tg = e.target.closest('[data-tag]'); if (tg) { tags.has(tg.dataset.tag) ? tags.delete(tg.dataset.tag) : tags.add(tg.dataset.tag); tg.setAttribute('aria-pressed', tags.has(tg.dataset.tag)); }
+    const dn = e.target.closest('[data-done]'); if (dn) { history[89] = +picked; notes[0] = [...tags].join(', '); renderWeek(); renderPattern(); $('.hero-card h2').textContent = 'Today’s check is done'; $('.hero-card p').textContent = `Logged pH ${picked}. See you tomorrow morning.`; $('#today-btn').textContent = 'Check again'; closeCheck(); go(dn.dataset.done); toast('Saved to your history (concept).'); }
+    if (e.target.closest('#start-timer')) {
+      clearInterval(timer); let s = 15; const ring = $('#ring'); e.target.closest('button').disabled = true;
+      timer = setInterval(() => { s--; $('#secs').textContent = s; ring.style.strokeDashoffset = (414.7 * (15 - s) / 15).toFixed(1); if (s <= 0) { clearInterval(timer); $('#secs').textContent = 'Go'; toast('Time to take the photo.'); } }, 1000);
+    }
+  });
+  $('#flow-back').addEventListener('click', () => { clearInterval(timer); step = Math.max(0, step - 1); render(); });
+  $('#flow-close').addEventListener('click', closeCheck);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('#flow').classList.contains('open')) closeCheck(); });
+})();
+</script>
+</body>
+</html>
