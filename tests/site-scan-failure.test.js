@@ -7,6 +7,7 @@ const httpErr = status => Object.assign(new Error(`status ${status}`), { status 
 test('bad or unknown addresses are reported as an address problem', () => {
   assert.strictEqual(scanFailure(new Error('invalid url')), 'address');
   assert.strictEqual(scanFailure(new Error('blocked host')), 'address');
+  assert.strictEqual(scanFailure(new Error('unknown host')), 'address');
   assert.strictEqual(scanFailure(Object.assign(new Error('getaddrinfo ENOTFOUND nope.example'), { code: 'ENOTFOUND' })), 'address');
 });
 
