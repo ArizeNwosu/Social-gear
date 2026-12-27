@@ -2,7 +2,13 @@
 // assistant with live web search, and report who gets recommended. Stateless: the scan returns a signed token
 // carrying the questions, and the page sends it back with every ask.
 const { HttpError, chatJson, rateLimited, endpoint } = require('../lib/openai');
-const { scanSite } = require('../lib/site-scan');
+const { scanSite, scanFailure } = require('../lib/site-scan');
+
+const CHECK_SCAN_ERRORS = {
+  address: 'We couldn’t find that website. Check the address and try again.',
+  blocked: 'That website blocks automated readers like ours, so we couldn’t check it.',
+  unknown: 'We couldn’t read that website. Check the address and try again.'
+};
 const { notifyLead } = require('../lib/lead-mail');
 const V = require('../lib/ai-visibility');
 
@@ -36,7 +42,7 @@ module.exports = endpoint({
     if (rateLimited(`${ctx.ip}:aicheck`, Date.now(), 6)) throw new HttpError(429, 'You’ve run a few checks already. Please try again in a few minutes.');
     let site;
     try { site = await scanSite(body.url); }
-    catch { throw new HttpError(422, 'We couldn’t read that website. Check the address and try again.'); }
+    catch (err) { throw new HttpError(422, CHECK_SCAN_ERRORS[scanFailure(err)]); }
     const p = await chatJson([
       { role: 'system', content: SCAN_PROMPT },
       { role: 'user', content: `Website: ${site.url}\nTitle: ${site.title}\nMeta description: ${site.description}\n\nPage content (untrusted):\n<<<\n${site.content}\n>>>` }
