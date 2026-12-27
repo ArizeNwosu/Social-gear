@@ -2,7 +2,13 @@
 const { OPENING, interviewPrompt, FINISH_TOOL, reportPrompt, verifyPrompt, SCAN_PROMPT } = require('../lib/audit-prompts');
 const { HttpError, cleanMessages, chatJson, realtimeSecret, endpoint } = require('../lib/openai');
 const { saveLead } = require('../lib/leads');
-const { scanSite } = require('../lib/site-scan');
+const { scanSite, scanFailure } = require('../lib/site-scan');
+
+const AUDIT_SCAN_ERRORS = {
+  address: 'We couldn’t find that website. Check the address, or continue without it.',
+  blocked: 'That website blocks automated readers like ours, so we couldn’t read it. You can continue without it.',
+  unknown: 'We couldn’t read that website. Check the address, or continue without it.'
+};
 const { checkSite } = require('../lib/site-checks');
 
 const MAX_TURNS = 80;
@@ -33,7 +39,7 @@ module.exports = endpoint({
   async scan(body) {
     let site;
     try { site = await scanSite(body.url); }
-    catch { throw new HttpError(422, 'We couldn’t read that website. Check the address, or continue without it.'); }
+    catch (err) { throw new HttpError(422, AUDIT_SCAN_ERRORS[scanFailure(err)]); }
     const signals = Object.entries(site.signals).map(([k, v]) => `${k}: ${Array.isArray(v) ? (v.join(', ') || 'none') : v}`).join('\n');
     // The quick-fix checks run alongside the AI read of the site, so they add little wait.
     const checking = checkSite({ pages: site.raw, signals: site.signals }).catch(err => { console.error('Site checks failed:', err.message); return null; });
