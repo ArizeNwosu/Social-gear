@@ -72,121 +72,99 @@ p{max-width:66ch;text-wrap:pretty}
 .nav .btn:hover{color:var(--plum-900);text-decoration:none}
 @media (max-width:860px){.nav a:not(.btn):not(.login){display:none}}
 
-/* hero */
-.hero{background:radial-gradient(120% 90% at 85% 10%,var(--plum-700) 0%,var(--plum-800) 45%,var(--plum-900) 100%);color:var(--on-plum);overflow:hidden}
-.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(32px,5vw,72px);align-items:center;padding-top:clamp(56px,8vw,104px);padding-bottom:clamp(64px,8vw,112px)}
-.hero h1{font-size:clamp(2.6rem,6.2vw,5.25rem);letter-spacing:-.035em;margin-bottom:.35em}
-.hero h1 em{font-style:normal;color:#fff;text-decoration:underline;text-decoration-color:var(--ph-65);text-decoration-thickness:.09em;text-underline-offset:.12em}
-.hero .lede{color:var(--on-plum-2);font-size:clamp(1.0625rem,1.5vw,1.25rem);margin-bottom:32px}
-.cta-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
-.hero .fine{margin-top:28px;font-size:.9375rem;color:var(--on-plum-2);display:flex;gap:10px;align-items:flex-start;max-width:52ch}
-.hero .fine svg{flex:none;width:20px;height:20px;margin-top:2px;color:var(--on-plum-2)}
 
-/* the ritual plate */
-.plate{position:relative;background:var(--tile);color:var(--ink);border-radius:28px;padding:28px 28px 22px;box-shadow:0 40px 80px -40px rgba(10,0,9,.8),0 2px 0 rgba(255,255,255,.2) inset}
-.plate-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:22px;font-size:.875rem;color:var(--ink-2)}
-.plate-head b{font:700 1.125rem/1 var(--display);color:var(--ink);letter-spacing:-.01em}
-.stickrow{display:grid;grid-template-columns:72px 1fr;gap:22px;align-items:end}
-.stick{width:72px;height:200px;position:relative}
-.stick .body{position:absolute;inset:0 22px;background:#fff;border:1px solid var(--line);border-radius:6px 6px 3px 3px;box-shadow:0 8px 18px -12px rgba(35,19,33,.5)}
-.stick .pad{position:absolute;left:22px;right:22px;bottom:14px;height:46px;border-radius:2px;background:var(--ph-65);animation:read 2.8s var(--ease) .9s backwards}
-@keyframes read{0%{background:#f4efe6}30%{background:var(--ph-55)}65%{background:var(--ph-60)}100%{background:var(--ph-65)}}
-.chip.hit i{animation:hit .7s var(--ease) 3.6s backwards;box-shadow:0 0 0 3px var(--tile),0 0 0 5px var(--plum-800),0 10px 18px -8px rgba(35,19,33,.55);transform:translateY(-6px)}
-@keyframes hit{from{box-shadow:0 0 0 3px var(--tile),0 0 0 3px transparent;transform:none}}
-.chip.hit span{color:var(--plum-800);font-weight:700}
-.readout{margin-top:14px;font-size:.875rem;color:var(--ink-2);animation:chip .7s var(--ease) 3.9s backwards}
-.readout b{color:var(--plum-800)}
-.chart{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
-.chip{display:flex;flex-direction:column;gap:8px;align-items:stretch;opacity:1;transform:none;animation:chip .9s var(--ease) both}
-.chip i{display:block;aspect-ratio:2/3;transition:transform .5s var(--ease);border-radius:6px;box-shadow:0 1px 0 rgba(255,255,255,.4) inset,0 4px 10px -6px rgba(35,19,33,.5)}
-.chip span{font:600 .8125rem/1 var(--body);text-align:center;color:var(--ink-2)}
-@keyframes chip{from{opacity:.001;transform:translateY(10px);filter:blur(4px)}}
-.chip:nth-child(2){animation-delay:.06s}.chip:nth-child(3){animation-delay:.12s}.chip:nth-child(4){animation-delay:.18s}.chip:nth-child(5){animation-delay:.24s}.chip:nth-child(6){animation-delay:.3s}.chip:nth-child(7){animation-delay:.36s}
-.plate-steps{margin-top:22px;padding-top:18px;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(3,1fr);gap:12px;font-size:.875rem;line-height:1.35;color:var(--ink-2);list-style:none;padding-left:0}
-.plate-steps b{display:block;color:var(--ink);font-size:.9375rem}
-.plate-note{margin-top:14px;font-size:.75rem;color:var(--ink-2)}
+/* hero: Excreet's own bathroom photo, bottle and phone */
+.hero{background:var(--plum-900);color:var(--on-plum);overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,72px);align-items:center;padding-top:clamp(40px,6vw,80px);padding-bottom:clamp(40px,6vw,80px)}
+.hero h1{font-size:clamp(2.5rem,5.4vw,4.75rem);letter-spacing:-.035em;margin-bottom:.35em}
+.hero .lede{color:var(--on-plum-2);font-size:clamp(1.0625rem,1.4vw,1.25rem);margin-bottom:28px}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.hero .fine{margin-top:24px;font-size:.9375rem;color:var(--on-plum-2);display:flex;gap:10px;align-items:flex-start;max-width:50ch}
+.hero .fine svg{flex:none;width:20px;height:20px;margin-top:2px}
+.scene{position:relative;margin:0;border-radius:28px;overflow:hidden;aspect-ratio:4/4.4;box-shadow:0 40px 80px -40px rgba(10,0,9,.9)}
+.scene>img.room{width:100%;height:100%;object-fit:cover;object-position:50% 60%;animation:settle 1.6s var(--ease) both}
+@keyframes settle{from{transform:scale(1.06);filter:saturate(.7)}}
+.scene::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(58,6,52,.55) 100%);pointer-events:none}
+.scene .bottle,.scene .phone{position:absolute;z-index:1;filter:drop-shadow(0 22px 22px rgba(20,0,18,.5));animation:rise 1.1s var(--ease) both}
+.scene .bottle{right:24%;bottom:6%;width:clamp(92px,12vw,150px);height:auto;animation-delay:.25s}
+.scene .phone{right:7%;bottom:5%;width:clamp(78px,9vw,120px);height:auto;border-radius:12px;animation-delay:.4s}
+@keyframes rise{from{opacity:.001;transform:translateY(24px)}}
+.scene figcaption{position:absolute;left:18px;bottom:16px;z-index:1;max-width:46%;font:600 .9375rem/1.3 var(--display);color:#fff;text-shadow:0 1px 8px rgba(20,0,18,.6)}
 
 /* sections */
 section{scroll-margin-top:68px}
-.band{padding:clamp(72px,10vw,128px) 0}
-.split{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(32px,6vw,96px);align-items:start}
-.steps{list-style:none;padding:0;display:grid;gap:0;counter-reset:s}
-.steps li{display:grid;grid-template-columns:64px 1fr;gap:20px;padding:28px 0;border-top:1px solid var(--line)}
-.steps li:last-child{border-bottom:1px solid var(--line)}
-.steps .ic{width:52px;height:52px;border-radius:14px;background:var(--magenta-soft);color:var(--plum-800);display:grid;place-items:center}
-.steps .ic svg{width:28px;height:28px}
-.steps p{color:var(--ink-2)}
+.band{padding:clamp(64px,8vw,112px) 0}
+.sec-head{max-width:720px;margin-bottom:clamp(32px,4vw,48px)}
+.sec-head p{color:var(--ink-2)}
 
-/* honest block */
-.honest{background:var(--tile-2)}
-.honest .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,96px)}
-.honest blockquote{font:600 clamp(1.5rem,2.6vw,2.125rem)/1.25 var(--display);letter-spacing:-.015em;color:var(--plum-800)}
-.honest cite{display:block;margin-top:18px;font:500 .9375rem/1.4 var(--body);color:var(--ink-2);font-style:normal}
-.isnt{list-style:none;padding:0;display:grid;gap:16px}
-.isnt li{display:grid;grid-template-columns:28px 1fr;gap:12px;align-items:start}
-.isnt svg{width:24px;height:24px;margin-top:2px}
+/* how it works */
+.how{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(28px,5vw,72px);align-items:start}
+.video{border-radius:20px;overflow:hidden;background:var(--plum-900);aspect-ratio:16/9;box-shadow:0 30px 60px -36px rgba(35,19,33,.7)}
+.video video{width:100%;height:100%;display:block;object-fit:cover}
+.video-note{margin-top:10px;font-size:.8125rem;color:var(--ink-2)}
+.steps{list-style:none;padding:0;display:grid}
+.steps li{display:grid;grid-template-columns:44px 1fr;gap:16px;padding:20px 0}
+.steps li:first-child{padding-top:0}
+.steps li+li{border-top:1px solid var(--line)}
+.steps .ic{width:44px;height:44px;border-radius:12px;background:var(--magenta-soft);color:var(--plum-800);display:grid;place-items:center}
+.steps .ic svg{width:24px;height:24px}
+.steps h3{font-size:1.1875rem}
+.steps p{color:var(--ink-2);font-size:.98rem}
+.chart{display:flex;gap:4px;margin-top:10px}
+.chart i{flex:1;height:14px;border-radius:3px}
+.isnt{margin-top:clamp(36px,5vw,56px);display:grid;grid-template-columns:repeat(4,1fr);gap:20px;padding-top:24px;border-top:2px solid var(--plum-800);list-style:none;padding-left:0;font-size:.9375rem;color:var(--ink-2)}
+.isnt li{display:grid;grid-template-columns:22px 1fr;gap:10px;align-items:start}
+.isnt svg{width:20px;height:20px;margin-top:2px}
 .isnt .yes svg{color:var(--ph-70)}
 .isnt .no svg{color:var(--magenta)}
 
 /* plans */
-.plans-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:40px}
-.plans-head p{color:var(--ink-2)}
+.plans-band{background:var(--tile-2)}
 .plans{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-.plan{border-radius:24px;padding:clamp(24px,3vw,40px);display:flex;flex-direction:column;gap:20px;border:1px solid var(--line);background:#fff}
+.plan{border-radius:24px;padding:clamp(24px,3vw,36px);display:flex;flex-direction:column;gap:18px;border:1px solid var(--line);background:#fff}
 .plan.prem{background:var(--plum-800);color:var(--on-plum);border-color:var(--plum-800)}
-.plan h3{font-size:1.5rem}
-.price{font:700 clamp(3rem,5vw,4.25rem)/1 var(--display);letter-spacing:-.04em}
+.plan-top{display:grid;gap:14px}
+.plan h3{font-size:1.5rem;margin:0}
+.price{font:700 clamp(2.75rem,4.4vw,3.75rem)/1 var(--display);letter-spacing:-.04em}
 .price small{font:500 1rem/1 var(--body);letter-spacing:0;color:var(--ink-2);margin-left:4px}
 .prem .price small,.prem .sub{color:var(--on-plum-2)}
-.sub{color:var(--ink-2);font-size:.9375rem}
-.feat{list-style:none;padding:0;display:grid;gap:10px;font-size:.98rem}
+.sub{color:var(--ink-2);font-size:.9375rem;margin-top:4px}
+.feat{list-style:none;padding:0;display:grid;gap:9px;font-size:.98rem}
 .feat li{display:grid;grid-template-columns:22px 1fr;gap:10px}
 .feat svg{width:20px;height:20px;margin-top:3px;color:var(--ph-75)}
 .prem .feat svg{color:var(--on-plum)}
-.feat strong{font-weight:700}
 .plan .btn{align-self:flex-start;margin-top:auto}
-.plan.prem .btn-gold{color:var(--plum-900)}
-.extras{margin-top:20px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px;font-size:.9375rem;color:var(--ink-2)}
-.extras div{border-top:2px solid var(--plum-800);padding-top:14px}
-.extras b{display:block;color:var(--ink);font-size:1rem;margin-bottom:4px}
+.plans-note{margin-top:20px;font-size:.9375rem;color:var(--ink-2);max-width:none}
+.plans-note b{color:var(--ink)}
 
 /* formula */
-.formula{background:var(--plum-900);color:var(--on-plum);overflow:hidden}
-.formula .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(32px,6vw,96px);align-items:center}
-.bottle-stage{position:relative;display:grid;place-items:center;min-height:440px;border-radius:28px;background:radial-gradient(60% 55% at 50% 60%,rgba(217,178,76,.22),transparent 70%),linear-gradient(180deg,var(--plum-800),#4a0943);border:1px solid rgba(251,239,248,.1)}
-.bottle-stage img{width:186px;height:auto;filter:drop-shadow(0 30px 30px rgba(0,0,0,.45))}
-.bottle-stage{padding:40px 20px}
+.formula{background:var(--plum-900);color:var(--on-plum)}
+.formula .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(32px,6vw,88px);align-items:center}
+.formula figure{margin:0;border-radius:24px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(0,0,0,.7)}
+.formula figure img{width:100%;height:auto;display:block}
 .formula .lede{color:var(--on-plum-2)}
-.formula .price small{color:var(--on-plum-2)}
-.facts{list-style:none;padding:0;margin:28px 0;display:grid;grid-template-columns:1fr 1fr;gap:0}
-.facts li{padding:14px 0;border-top:1px solid rgba(251,239,248,.18);font-size:.98rem}
-.facts li:nth-child(odd){padding-right:20px}
+.facts{list-style:none;padding:0;margin:24px 0 28px;display:grid;grid-template-columns:1fr 1fr}
+.facts li{padding:14px 20px 14px 0;border-top:1px solid rgba(251,239,248,.18);font-size:.98rem}
 .facts b{display:block;font-weight:600;color:#fff}
 .facts span{color:var(--on-plum-2)}
 
-/* faq */
-.faq{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(32px,6vw,96px)}
-.qa details{border-bottom:1px solid var(--line)}
-.qa details:first-child{border-top:1px solid var(--line)}
-.qa summary{list-style:none;cursor:pointer;padding:22px 44px 22px 0;font:600 1.125rem/1.35 var(--display);letter-spacing:-.01em;position:relative}
-.qa summary::-webkit-details-marker{display:none}
-.qa summary::after{content:"";position:absolute;right:6px;top:50%;width:14px;height:14px;margin-top:-9px;border-right:2px solid var(--plum-800);border-bottom:2px solid var(--plum-800);transform:rotate(45deg);transition:transform .4s var(--ease)}
-.qa details[open] summary::after{transform:rotate(225deg);margin-top:-2px}
-.qa summary:hover{color:var(--plum-700)}
-.qa .a{padding:0 0 24px;color:var(--ink-2)}
-.qa .a p+p{margin-top:.7em}
-
-/* ask */
-.ask{background:var(--magenta-soft)}
-.ask .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(32px,6vw,96px);align-items:center}
-.ask p{color:var(--ink-2)}
-.ask .cta-row{margin-top:28px}
-.mail{list-style:none;padding:0;display:grid;gap:0;font-size:.98rem}
-.mail li{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-top:1px solid rgba(92,11,83,.2);flex-wrap:wrap}
-.mail li:last-child{border-bottom:1px solid rgba(92,11,83,.2)}
+/* faq + contact */
+.faq{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(32px,6vw,96px)}
+.faq aside p{color:var(--ink-2)}
+.faq aside .cta-row{margin:24px 0 28px}
+.mail{list-style:none;padding:0;font-size:.9375rem}
+.mail li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line);flex-wrap:wrap}
 .mail a{font-weight:600;color:var(--plum-800)}
 .mail span{color:var(--ink-2)}
-
+.qa details{border-bottom:1px solid var(--line)}
+.qa details:first-child{border-top:1px solid var(--line)}
+.qa summary{list-style:none;cursor:pointer;padding:20px 44px 20px 0;font:600 1.125rem/1.35 var(--display);letter-spacing:-.01em;position:relative}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary::after{content:"";position:absolute;right:6px;top:50%;width:12px;height:12px;margin-top:-8px;border-right:2px solid var(--plum-800);border-bottom:2px solid var(--plum-800);transform:rotate(45deg);transition:transform .4s var(--ease)}
+.qa details[open] summary::after{transform:rotate(225deg);margin-top:-2px}
+.qa summary:hover{color:var(--plum-700)}
+.qa .a{padding:0 0 22px;color:var(--ink-2)}
+.qa .a p+p{margin-top:.6em}
 /* footer */
 footer{background:var(--plum-900);color:var(--on-plum-2);padding:56px 0 40px;font-size:.9375rem}
 footer .wrap{display:grid;gap:28px}
@@ -196,33 +174,21 @@ footer .wrap{display:grid;gap:28px}
 .credit{border-top:1px solid rgba(251,239,248,.18);padding-top:22px;font-size:.875rem;max-width:none}
 .credit a{color:var(--on-plum)}
 
+
 /* responsive */
 @media (max-width:1000px){
-  .hero .wrap,.split,.honest .wrap,.formula .wrap,.faq,.ask .wrap{grid-template-columns:1fr}
-  .plate{max-width:560px}
-  .bottle-stage{min-height:360px}
+  .hero .wrap,.how,.formula .wrap,.faq{grid-template-columns:1fr}
+  .scene{aspect-ratio:16/12}
+  .isnt{grid-template-columns:1fr 1fr}
+  .formula figure{max-width:520px}
 }
 @media (max-width:720px){
-  .plans,.extras,.facts{grid-template-columns:1fr}
-  .facts li:nth-child(odd){padding-right:0}
-  .stickrow{grid-template-columns:48px 1fr;gap:14px}
-  .stick{width:48px;height:190px}.stick .body,.stick .pad{left:14px;right:14px}.stick .body{inset:0 14px}
-  .chart{gap:4px}.chip span{font-size:.6875rem}
-  .plate{padding:22px 18px 18px;border-radius:22px}
-  .plate-steps{gap:8px;font-size:.8125rem}
-  .steps li{grid-template-columns:52px 1fr;gap:16px}
-  .steps .ic{width:44px;height:44px}
+  .hero .wrap{padding-top:28px;row-gap:28px}
+  .hero h1{font-size:2.35rem}
+  .scene{aspect-ratio:4/4.2;border-radius:22px}
+  .scene figcaption{max-width:44%;font-size:.8125rem}
+  .plans,.facts,.isnt{grid-template-columns:1fr}
   .nav{gap:14px}
-  .hero .wrap{padding-top:28px;row-gap:24px}
-  .hero h1{font-size:2.3rem}
-  .hero .lede{margin-bottom:22px}
-  .hero .wrap>div:first-child{display:contents}
-  .hero .fine{order:2;margin-top:0}
-  .plate{order:1}
-  .stick{height:120px}
-  .stick .pad{height:36px;bottom:10px}
-  .plate-head{margin-bottom:14px}
-  .plate-steps{margin-top:14px;padding-top:12px}
 }
 </style>
 </head>
@@ -237,7 +203,6 @@ footer .wrap{display:grid;gap:28px}
   <symbol id="i-strip" viewBox="0 0 24 24"><rect x="9" y="2.5" width="6" height="19" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="10.5" y="15" width="3" height="4" rx=".5" fill="currentColor"/></symbol>
   <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8.5A1.5 1.5 0 0 1 5.5 7h2.2l1.5-2h5.6l1.5 2h2.2A1.5 1.5 0 0 1 20 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 17.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.4" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
   <symbol id="i-trend" viewBox="0 0 24 24"><path d="M4 19h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M5 15l4-4 3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M5 5.5h14a1.5 1.5 0 0 1 1.5 1.5v8a1.5 1.5 0 0 1-1.5 1.5H10l-4.5 3.5V16.5H5A1.5 1.5 0 0 1 3.5 15V7A1.5 1.5 0 0 1 5 5.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
   <symbol id="i-doc" viewBox="0 0 24 24"><path d="M7 3.5h7l4 4v13H7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 3.5v4h4M9.5 12h6M9.5 15.5h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
   <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.5 4h3l1.5 4-2 1.3a10 10 0 0 0 5.7 5.7L16 13l4 1.5v3A2 2 0 0 1 18 19.5 15.5 15.5 0 0 1 4.5 6 2 2 0 0 1 6.5 4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
 </svg>
@@ -262,125 +227,94 @@ footer .wrap{display:grid;gap:28px}
   <section class="hero" aria-labelledby="hero-h">
     <div class="wrap">
       <div>
-        <h1 id="hero-h">Read your body’s daily signals in <em>five&nbsp;minutes</em>.</h1>
-        <p class="lede">A pH test strip, your phone camera and the Daily Body Check. Excreet tracks your patterns over time, so you walk into your next doctor visit with better questions.</p>
+        <h1 id="hero-h">Read your body’s daily signals in five minutes.</h1>
+        <p class="lede">A pH test strip, your phone camera and the Daily Body Check. Excreet tracks your pattern over time, so you walk into your next doctor visit with better questions.</p>
         <div class="cta-row">
           <a class="btn btn-gold" href="#plans">Start with Starter, $15/mo <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-          <a class="btn btn-ghost" href="#how">See how it works</a>
+          <a class="btn btn-ghost" href="#how">Watch how it works</a>
         </div>
         <p class="fine"><svg aria-hidden="true"><use href="#i-info"/></svg><span>An educational wellness tool. It does not diagnose, treat, or replace medical care. Billed monthly, cancel anytime.</span></p>
       </div>
-
-      <figure class="plate" aria-label="Illustration: a pH test strip next to a pH colour chart">
-        <div class="plate-head"><b>Your morning check</b><span>under 5 minutes</span></div>
-        <div class="stickrow">
-          <div class="stick" aria-hidden="true"><div class="body"></div><div class="pad"></div></div>
-          <div>
-            <div class="chart" role="list" aria-label="pH colour chart, 5.0 to 8.0">
-              <div class="chip" role="listitem"><i style="background:var(--ph-50)"></i><span class="tnum">5.0</span></div>
-              <div class="chip" role="listitem"><i style="background:var(--ph-55)"></i><span class="tnum">5.5</span></div>
-              <div class="chip" role="listitem"><i style="background:var(--ph-60)"></i><span class="tnum">6.0</span></div>
-              <div class="chip hit" role="listitem"><i style="background:var(--ph-65)"></i><span class="tnum">6.5</span></div>
-              <div class="chip" role="listitem"><i style="background:var(--ph-70)"></i><span class="tnum">7.0</span></div>
-              <div class="chip" role="listitem"><i style="background:var(--ph-75)"></i><span class="tnum">7.5</span></div>
-              <div class="chip" role="listitem"><i style="background:var(--ph-80)"></i><span class="tnum">8.0</span></div>
-            </div>
-            <p class="readout" aria-hidden="true">Closest match: <b class="tnum">6.5</b>, logged to today</p>
-          </div>
-        </div>
-        <ol class="plate-steps">
-          <li><b>Dip</b>a pH strip</li>
-          <li><b>Snap</b>it with your phone</li>
-          <li><b>Track</b>your pattern</li>
-        </ol>
-        <figcaption class="plate-note">Illustration of a generic pH strip and colour chart, not a real reading.</figcaption>
+      <figure class="scene">
+        <img class="room" src="https://excreet.com/wp-content/uploads/excreet-home-mobile-20261109/bathroom.webp" alt="A bright, modern bathroom" width="800" height="1200" fetchpriority="high">
+        <img class="bottle" src="https://excreet.com/wp-content/uploads/excreet-home-mobile-20261109/bottle.png" alt="Excreet Signature Formula bottle" width="186" height="448">
+        <img class="phone" src="https://excreet.com/wp-content/uploads/excreet-home-mobile-20261109/phone.png" alt="The Daily Body Check on a phone screen" width="140" height="259">
+        <figcaption>Your bathroom becomes your laboratory.</figcaption>
       </figure>
     </div>
   </section>
 
   <section class="band" id="how" aria-labelledby="how-h">
-    <div class="wrap split">
-      <div>
-        <h2 id="how-h">How the daily check works</h2>
-        <p class="lede">You need pH test strips (about $8 on Amazon) and the phone you already have, with no lab visit or special equipment.</p>
-      </div>
-      <ol class="steps">
-        <li><span class="ic"><svg aria-hidden="true"><use href="#i-strip"/></svg></span><div><h3>Dip a strip each morning</h3><p>Use a standard pH test strip. The whole check-in takes under five minutes.</p></div></li>
-        <li><span class="ic"><svg aria-hidden="true"><use href="#i-camera"/></svg></span><div><h3>Photograph it with your phone</h3><p>Your Daily Body Check is unlimited on both plans. Opt in and Excreet sends a morning reminder by text (US numbers only).</p></div></li>
-        <li><span class="ic"><svg aria-hidden="true"><use href="#i-trend"/></svg></span><div><h3>See your score and your pattern</h3><p>Each check feeds your Vitality Score and pattern reading, so you see trends over weeks rather than a single day.</p></div></li>
-        <li><span class="ic"><svg aria-hidden="true"><use href="#i-chat"/></svg></span><div><h3>Ask the Ministry of Healing</h3><p>Your private AI companion knows your check-in history. It helps you understand your signals and work out what to bring to a doctor visit.</p></div></li>
-        <li><span class="ic"><svg aria-hidden="true"><use href="#i-doc"/></svg></span><div><h3>Take a summary to your doctor</h3><p>The Doctor Visit Summary gathers your pattern into a report you can share with your provider.</p></div></li>
-      </ol>
-    </div>
-  </section>
-
-  <section class="band honest" aria-labelledby="honest-h">
     <div class="wrap">
-      <div>
-        <h2 id="honest-h">What Excreet is, plainly</h2>
-        <blockquote>“Excreet is an educational wellness tool. It reads body signal patterns and helps you ask better questions.”<cite>From Excreet’s membership FAQ</cite></blockquote>
+      <div class="sec-head">
+        <h2 id="how-h">How the daily check works</h2>
+        <p class="lede">You need pH test strips (about $8 on Amazon) and the phone you already have. The check-in takes under five minutes.</p>
       </div>
-      <ul class="isnt">
-        <li class="yes"><svg aria-hidden="true"><use href="#i-check"/></svg><span>A daily habit that tracks your own body signals over time.</span></li>
+      <div class="how">
+        <div>
+          <div class="video">
+            <video controls playsinline preload="metadata" controlslist="nodownload" aria-label="Excreet explainer video">
+              <source src="https://excreet.com/wp-content/uploads/2026/04/Excreet_SaaS_Explainer_Video_16x9.mp4#t=1" type="video/mp4">
+            </video>
+          </div>
+          <p class="video-note">Excreet’s own explainer video.</p>
+        </div>
+        <ol class="steps">
+          <li><span class="ic"><svg aria-hidden="true"><use href="#i-strip"/></svg></span><div><h3>Dip a pH strip</h3><p>Any standard pH test strip, each morning.</p><div class="chart" aria-hidden="true"><i style="background:var(--ph-50)"></i><i style="background:var(--ph-55)"></i><i style="background:var(--ph-60)"></i><i style="background:var(--ph-65)"></i><i style="background:var(--ph-70)"></i><i style="background:var(--ph-75)"></i><i style="background:var(--ph-80)"></i></div></div></li>
+          <li><span class="ic"><svg aria-hidden="true"><use href="#i-camera"/></svg></span><div><h3>Photograph it</h3><p>The Daily Body Check is unlimited on both plans. Opt in for a morning text reminder (US numbers).</p></div></li>
+          <li><span class="ic"><svg aria-hidden="true"><use href="#i-trend"/></svg></span><div><h3>Follow your pattern</h3><p>Your Vitality Score and pattern reading build over weeks. The Ministry of Healing, a private AI companion, helps you understand them.</p></div></li>
+          <li><span class="ic"><svg aria-hidden="true"><use href="#i-doc"/></svg></span><div><h3>Bring it to your doctor</h3><p>The Doctor Visit Summary gathers your pattern into a report to share with your provider.</p></div></li>
+        </ol>
+      </div>
+      <ul class="isnt" aria-label="What Excreet is and is not">
+        <li class="yes"><svg aria-hidden="true"><use href="#i-check"/></svg><span>A daily habit that tracks your own body signals.</span></li>
         <li class="yes"><svg aria-hidden="true"><use href="#i-check"/></svg><span>A way to prepare clearer questions for your doctor.</span></li>
-        <li class="no"><svg aria-hidden="true"><use href="#i-x"/></svg><span>Not a medical product, and it does not diagnose or treat anything.</span></li>
-        <li class="no"><svg aria-hidden="true"><use href="#i-x"/></svg><span>Not a replacement for medical care: if something feels wrong, see your doctor.</span></li>
+        <li class="no"><svg aria-hidden="true"><use href="#i-x"/></svg><span>Not a medical product, and it does not diagnose or treat.</span></li>
+        <li class="no"><svg aria-hidden="true"><use href="#i-x"/></svg><span>Not a replacement for care: if something feels wrong, see your doctor.</span></li>
       </ul>
     </div>
   </section>
 
-  <section class="band" id="plans" aria-labelledby="plans-h">
+  <section class="band plans-band" id="plans" aria-labelledby="plans-h">
     <div class="wrap">
-      <div class="plans-head">
-        <div>
-          <h2 id="plans-h">Two plans, the same daily check</h2>
-          <p>Billed monthly through Stripe. No contracts, no cancellation fees. Upgrade from your dashboard at any time.</p>
-        </div>
+      <div class="sec-head">
+        <h2 id="plans-h">Two plans, the same daily check</h2>
+        <p>Billed monthly through Stripe. No contracts and no cancellation fees. Upgrade from your dashboard at any time.</p>
       </div>
       <div class="plans">
         <article class="plan">
-          <div><h3>Starter</h3><p class="sub">The best way to start reading your body.</p></div>
-          <p class="price tnum">$15<small>/ month</small></p>
+          <div class="plan-top"><div><h3>Starter</h3><p class="sub">The best way to start reading your body.</p></div><p class="price tnum">$15<small>/ month</small></p></div>
           <ul class="feat">
-            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Daily Body Check, <strong>unlimited</strong></span></li>
-            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><strong>10</strong> Ministry of Healing sessions a month</span></li>
-            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Vitality Score and pattern reading</span></li>
-            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Doctor Visit Summary</span></li>
-            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Excreet Store access</span></li>
-            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>SMS morning reminders (US numbers)</span></li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Unlimited Daily Body Check</span></li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>10 Ministry of Healing sessions a month</span></li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Vitality Score, pattern reading and Doctor Visit Summary</span></li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Excreet Store access and SMS reminders (US)</span></li>
           </ul>
           <a class="btn btn-plum" href="https://excreet.com/membership-options/">Join Starter, $15/mo <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
         </article>
         <article class="plan prem">
-          <div><h3>Premium</h3><p class="sub">Double the healing sessions. Double the insight.</p></div>
-          <p class="price tnum">$25<small>/ month</small></p>
+          <div class="plan-top"><div><h3>Premium</h3><p class="sub">Double the healing sessions. Double the insight.</p></div><p class="price tnum">$25<small>/ month</small></p></div>
           <ul class="feat">
-            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Daily Body Check, <strong>unlimited</strong></span></li>
-            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><strong>20</strong> Ministry of Healing sessions a month</span></li>
-            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Vitality Score and pattern reading</span></li>
-            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Doctor Visit Summary</span></li>
-            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Excreet Store access</span></li>
-            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>SMS morning reminders (US numbers)</span></li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Unlimited Daily Body Check</span></li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>20 Ministry of Healing sessions a month</span></li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Vitality Score, pattern reading and Doctor Visit Summary</span></li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Excreet Store access and SMS reminders (US)</span></li>
           </ul>
           <a class="btn btn-gold" href="https://excreet.com/membership-options/">Join Premium, $25/mo <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
         </article>
       </div>
-      <div class="extras">
-        <div><b>What you need</b>pH test strips (about $8 on Amazon) and your phone camera.</div>
-        <div><b>Protocol Session, $29 once</b>30 days of access to an AI-generated personalised protocol.</div>
-        <div><b>Referrals</b>Every member gets a referral link. Details are in the FAQ below.</div>
-      </div>
+      <p class="plans-note"><b>Also available:</b> a one-time Protocol Session for $29, with 30 days of access to an AI-generated personalised protocol. Every member gets a referral link; see the FAQ.</p>
     </div>
   </section>
 
   <section class="band formula" id="formula" aria-labelledby="formula-h">
     <div class="wrap">
-      <figure class="bottle-stage">
-        <img src="https://excreet.com/wp-content/uploads/excreet-home-mobile-20261109/bottle.png" alt="The Excreet Signature Formula bottle, 32 fluid ounces" width="186" height="448" loading="lazy">
+      <figure>
+        <img src="https://excreet.com/wp-content/uploads/2026/05/excreet-formula-bottle.png" alt="Excreet Signature Formula, Cell Ready Minerals, 32 fl oz bottle" width="1024" height="1296" loading="lazy">
       </figure>
       <div>
         <h2 id="formula-h">The Excreet Signature Formula</h2>
-        <p class="lede">Bioavailable ionic minerals with Cassia and Aloe, made with no fillers or artificial colours. One 32 fl oz bottle is a 30-day supply.</p>
+        <p class="lede">Ionic minerals with Cassia and Aloe, with no fillers or artificial colours. One 32 fl oz bottle is a 30-day supply.</p>
         <ul class="facts">
           <li><b>$65 a bottle</b><span>30-day supply, 32 fl oz</span></li>
           <li><b>Free US shipping</b><span>Ships within 3 business days</span></li>
@@ -394,38 +328,25 @@ footer .wrap{display:grid;gap:28px}
 
   <section class="band" id="faq" aria-labelledby="faq-h">
     <div class="wrap faq">
-      <div>
-        <h2 id="faq-h">Questions people ask before joining</h2>
-        <p class="lede">Straight answers on billing, refunds, shipping and privacy.</p>
-      </div>
-      <div class="qa">
-        <details open><summary>Is Excreet a medical product?</summary><div class="a"><p>No. Excreet is an educational wellness tool. It reads body signal patterns and helps you ask better questions. It does not diagnose, treat, or replace medical care.</p></div></details>
-        <details><summary>What do I need for the daily check?</summary><div class="a"><p>pH test strips, about $8 on Amazon, and your phone camera. The check-in takes under five minutes and needs no special equipment.</p></div></details>
-        <details><summary>Can I cancel anytime?</summary><div class="a"><p>Yes, from Membership Account → Cancel. Billing stops right away and you keep access until the end of the period you already paid for. There are no cancellation fees.</p></div></details>
-        <details><summary>Can I get a refund?</summary><div class="a"><p>You can get a full refund of your first month within 48 hours of signing up, as long as you haven’t used an AI report or a Ministry of Healing session. After that, and for renewals, fees are not refundable.</p><p>To ask for one, email billing@excreet.com from your account email. Replies take 3 to 5 business days.</p></div></details>
-        <details><summary>Do you ship outside the US?</summary><div class="a"><p>Not at this time. The Formula ships within the United States only, and SMS reminders work with US phone numbers only.</p></div></details>
-        <details><summary>How do referrals work?</summary><div class="a"><p>Every member gets a referral link on day one. While both memberships stay active, a Starter member earns $5 a month per person referred. A Premium member earns $5 a month for each Starter and $10 a month for each Premium member they refer.</p><p>Payouts go out every two weeks once your balance reaches $50.</p></div></details>
-        <details><summary>Who sees my check-ins?</summary><div class="a"><p>Your health intake data and daily wellness logs are processed by AI models from Anthropic (Claude) and/or OpenAI for pattern analysis and reports. Phone numbers are stored encrypted and shared only with Twilio to deliver texts. The full detail is in the Privacy Policy.</p></div></details>
-      </div>
-    </div>
-  </section>
-
-  <section class="band ask" aria-labelledby="ask-h">
-    <div class="wrap">
-      <div>
-        <h2 id="ask-h">Ask before you join</h2>
-        <p class="lede">Right now the only written way to reach Excreet before buying is email. This concept adds an AI receptionist, Nora, who answers questions about plans, billing and shipping at any hour from Excreet’s published policies, then passes your questions to the team. She takes no health details.</p>
+      <aside>
+        <h2 id="faq-h">Questions before you join</h2>
+        <p>Right now the only way to reach Excreet before buying is email. This concept adds an AI receptionist, Nora, who answers plan, billing and shipping questions at any hour from Excreet’s published policies and passes your questions to the team. She takes no health details.</p>
         <div class="cta-row">
           <a class="btn btn-plum" href="../../excreet.html"><svg aria-hidden="true"><use href="#i-phone"/></svg> Try the receptionist demo</a>
-          <a class="btn btn-line" href="mailto:support@excreet.com">Email support</a>
         </div>
+        <ul class="mail">
+          <li><span>Orders and returns</span><a href="mailto:support@excreet.com">support@excreet.com</a></li>
+          <li><span>Billing and refunds</span><a href="mailto:billing@excreet.com">billing@excreet.com</a></li>
+          <li><span>Partners and wholesale</span><a href="mailto:partnerships@excreet.com">partnerships@excreet.com</a></li>
+        </ul>
+      </aside>
+      <div class="qa">
+        <details open><summary>Is Excreet a medical product?</summary><div class="a"><p>No. Excreet is an educational wellness tool. It reads body signal patterns and helps you ask better questions. It does not diagnose, treat, or replace medical care.</p></div></details>
+        <details><summary>Can I cancel or get a refund?</summary><div class="a"><p>Cancel anytime from Membership Account → Cancel. Billing stops right away and you keep access to the end of the period you paid for, with no cancellation fees.</p><p>A full first-month refund is possible within 48 hours of signing up if you haven’t used an AI report or a Ministry of Healing session. Email billing@excreet.com from your account email; replies take 3 to 5 business days.</p></div></details>
+        <details><summary>Do you ship outside the US?</summary><div class="a"><p>Not at this time. The Formula ships within the United States only, and SMS reminders work with US numbers only.</p></div></details>
+        <details><summary>How do referrals work?</summary><div class="a"><p>Every member gets a referral link on day one. While both memberships stay active, a Starter member earns $5 a month per referral; a Premium member earns $5 a month per Starter and $10 a month per Premium referral. Payouts go out every two weeks once your balance reaches $50.</p></div></details>
+        <details><summary>Who sees my check-ins?</summary><div class="a"><p>Your intake data and daily logs are processed by AI models from Anthropic (Claude) and/or OpenAI for pattern analysis and reports. Phone numbers are stored encrypted and shared only with Twilio to send texts. Details are in the Privacy Policy.</p></div></details>
       </div>
-      <ul class="mail">
-        <li><span>Orders and returns</span><a href="mailto:support@excreet.com">support@excreet.com</a></li>
-        <li><span>Billing and refunds</span><a href="mailto:billing@excreet.com">billing@excreet.com</a></li>
-        <li><span>Partners and wholesale</span><a href="mailto:partnerships@excreet.com">partnerships@excreet.com</a></li>
-        <li><span>Privacy</span><a href="mailto:privacy@excreet.com">privacy@excreet.com</a></li>
-      </ul>
     </div>
   </section>
 </main>
