@@ -82,6 +82,15 @@
         ],
         "createdAt": "2026-12-08T19:01:14.550Z",
         "reason": "Claude, Hallmark Rim theme: square (radius 0) selected-row and fit-row markers in a data table/list, not a side bar on a rounded card"
+      },
+      {
+        "rule": "nested-cards",
+        "value": "*",
+        "files": [
+          "proposals/excreet/draft/app/index.html"
+        ],
+        "createdAt": "2026-12-27T23:11:05.604Z",
+        "reason": "Claude: the outer container is the phone-device frame around the app screens, not a card"
       }
     ]
   }
