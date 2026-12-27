@@ -127,3 +127,13 @@ robots.txt sets `Content-Signal: search=yes,ai-train=no,use=reference` and block
 | Phone numbers "stored encrypted" | "Phone numbers are stored encrypted and are never shared with third parties except Twilio" | https://excreet.com/privacy-policy/ |
 
 The receptionist in the "Ask before you join" section is a Social Gear proposal, not an existing Excreet service; the draft says so.
+
+## Images used in the draft (all Excreet's own, loaded from excreet.com)
+
+- Bathroom hero photo: /wp-content/uploads/excreet-home-mobile-20261109/bathroom.webp (homepage)
+- Bottle and phone cut-outs: /wp-content/uploads/excreet-home-mobile-20261109/bottle.png, phone.png (homepage)
+- Logo: /wp-content/uploads/2026/06/excreet-pwa-icon.png
+- Formula "Preparation Guide" artwork: /wp-content/uploads/2026/05/excreet-formula-bottle.png (Signature Formula page)
+- Explainer video: /wp-content/uploads/2026/04/Excreet_SaaS_Explainer_Video_16x9.mp4 (Explore page)
+
+Not used: healer-bg-12.jpg (crosswalk crowd) and member-stories-library-clear-20261111.jpg (library). Both look like stock photography, and their source isn't stated.
