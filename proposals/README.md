@@ -32,3 +32,9 @@ Edit `project.json` only, then change `updated`.
 - These pages are `noindex`, but anyone with the link can open them, and this repo is public.
   Do not put signed documents, pay links, passwords or private client data in `project.json`.
 - Write only what the signed agreement supports. Do not promise results or dates that it does not.
+
+## Standalone tools
+
+`shut-in-barrel-tracker/index.html` is one self-contained page (data, styles and code in one file), not a dashboard.
+It has no server code, and everything that a visitor types stays in their browser. Edit that file directly.
+Keep the "Independent test version" notice, the source links and the `noindex` tag. Use public data only.
