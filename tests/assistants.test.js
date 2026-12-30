@@ -352,6 +352,20 @@ test('every receptionist requires name, mobile and email on every call', async (
   assert.deepEqual(Object.keys(END_CALL_TOOL.parameters.properties), ['caller_name', 'contact_declined']);
 });
 
+test('every receptionist, voice and typed, is told never to invent anything', async () => {
+  const RECEPTIONISTS = require('../lib/receptionists');
+  assert.ok(Object.keys(RECEPTIONISTS).length >= 2);
+  for (const r of Object.values(RECEPTIONISTS)) {
+    for (const voice of [true, false]) {
+      const prompt = r.systemPrompt(new Date(), { voice });
+      assert.match(prompt, /answer ONLY from the WEBSITE FACTS/, r.slug);
+      assert.match(prompt, /Never invent, guess or assume anything/, r.slug);
+      assert.match(prompt, /Never put words in the caller's mouth/, r.slug);
+    }
+    assert.match(r.SUMMARY_PROMPT || '', /Never invent details/, r.slug);
+  }
+});
+
 test('site quick fixes: only verified problems, worded for owners, broken links confirmed', async () => {
   const { checkSite } = require('../lib/site-checks');
   const status = { '/gone': 404, '/blocked': 403, '/ok': 200, '/moved': 301 };
